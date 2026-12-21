@@ -1,0 +1,33 @@
+"""Lejek open source → portal: każde narzędzie kończy odpowiedź linkiem do właściwego kalkulatora."""
+import re
+
+import pytest
+
+from finanse_pl_mcp import narzedzia as N
+from finanse_pl_mcp.server import wywolaj_narzedzie
+
+from test_v2 import LICZBA_NARZEDZI, PRZYKLADY
+
+
+def test_portal_to_czysty_adres_dla_podmien_domene():
+    # tools/podmien_domene.py podmienia https://kalkulatory.pages.dev na https://<domena>; dopiski w tej samej
+    # linijce psułyby f"{PORTAL}/{ścieżka}", więc stała to sam adres bez ukośnika na końcu.
+    assert re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}", N.PORTAL)
+
+
+def test_kazde_narzedzie_ma_sciezke():
+    assert set(N.SCIEZKI_PORTALU) == set(N.FUNKCJE) and len(N.FUNKCJE) == LICZBA_NARZEDZI
+    znane = {"kalkulator-oki-2027", "porownywarka-etf", "rentgen-2027", "obligacje-skarbowe", "nadplata-kredytu",
+             "rebalancing", "audytor-kid", "emerytura-4-procent", "refinansowanie-kredytu", "kalkulator-ppk",
+             "800-plus-do-18-lat", "koszt-czekania", "nowe-czy-uzywane-auto", "cztery-piate-etatu",
+             "pit-38-etf-fifo-dywidendy", "oplaty-ter"}  # kalkulatory/public/sitemap.xml, odczyt 21.12.2026
+    assert set(N.SCIEZKI_PORTALU.values()) <= znane
+
+
+@pytest.mark.parametrize("nazwa", list(PRZYKLADY))
+def test_odpowiedz_konczy_sie_linkiem(nazwa):
+    args, _ = PRZYKLADY[nazwa]
+    d = wywolaj_narzedzie(nazwa, args)["structuredContent"]
+    link = f"Policz w przeglądarce: {N.PORTAL}/{N.SCIEZKI_PORTALU[nazwa]}"
+    assert d["policz_w_przegladarce"] == link
+    assert d["zalozenia_i_uwagi"][-1] == link

@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testy:
+    name: pytest (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Instalacja (z klientem oficjalnego SDK mcp do testów)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,sdk-test]"
+      - name: Testy
+        run: python -m pytest -q
+      - name: Serwer odpowiada po stdio (tools/list = 19 narzędzi)
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | finanse-pl-mcp \
+            | python -c "import json,sys; n=len(json.load(sys.stdin)['result']['tools']); print(n, 'narzędzi'); sys.exit(0 if n == 19 else 1)"
+
+  skill-zip:
+    name: Artefakt Skilla (.zip)
+    runs-on: ubuntu-latest
+    needs: testy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Zbuduj ZIP
+        run: python scripts/zbuduj_skill_zip.py out
+      - name: Sprawdź ZIP (rozpakowanie, SKILL.md, zgodność z dist/)
+        run: |
+          python - <<'PY'
+          import zipfile
+          nowy, repo = zipfile.ZipFile("out/finanse-pl-2027.zip"), zipfile.ZipFile("dist/finanse-pl-2027.zip")
+          assert nowy.testzip() is None
+          assert "finanse-pl-2027/SKILL.md" in nowy.namelist()
+          tresc = lambda z: {n: z.read(n) for n in z.namelist()}
+          assert tresc(nowy) == tresc(repo), "dist/finanse-pl-2027.zip nieaktualny: python scripts/zbuduj_skill_zip.py"
+          nowy.extractall("out/rozpakowane")
+          print("OK:", nowy.namelist())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: finanse-pl-2027-skill
+          path: out/finanse-pl-2027.zip
+          if-no-files-found: error

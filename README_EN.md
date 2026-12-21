@@ -1,0 +1,108 @@
+# finanse-pl-mcp
+
+> **In your browser, no install.** Not using an AI client, or don't want to install anything? The same formulas run
+> as free calculators (in Polish): **[kalkulatory.pages.dev](https://kalkulatory.pages.dev)**: OKI 2027, treasury
+> bonds, mortgage overpayment, rebalancing, KID fund costs, 4% retirement. Every server answer ends with a
+> "Policz w przeglądarce" (compute it in your browser) link to the matching calculator. Author:
+> [@michal_gorgolewski](https://www.instagram.com/michal_gorgolewski/) ("Finanse po inżyniersku", finance the engineering
+> way). Polish README: [README.md](README.md).
+
+**Polish personal-finance math for 2027, for your AI.** A deterministic MCP (Model Context Protocol) server plus a
+Claude Skill that compute Poland's new OKI personal investment account (Journal of Laws 2026 item 1098), IKE / IKZE
+retirement accounts, the 8 retail treasury bonds and whether to break an old series, the PPK employee capital plan,
+retirement capital with historical safe withdrawal rates, mortgage overpayment vs ETF and refinancing, no-sell
+rebalancing, fund costs from a KID document, PIT-38 capital gains by FIFO, foreign dividend tax, 800+ child savings,
+cost of waiting, new vs used car and a 4-day work week (19 tools).
+
+**Why:** a general chat model guesses. It mixes up the 25k / 100k PLN OKI exemption baskets, forgets that the tax rate
+from 2028 is rounded *down*, or divides the average by the days you held the account. This server does not guess:
+it runs code covered by 319 tests, including 115 *golden* cases computed by hand straight from the statute text, the Ministry of
+Finance bond tables and our research cards (`tests/test_zlote_*.py`), so the tests do not just check the code
+against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unhandled errors, no NaN, no negative tax.
+
+- Python 3.10+, **zero dependencies** (standard library). PDF KID parsing: optional `pypdf`.
+- Runs locally over stdio: no network calls, no API key. You only pay for your own chat client.
+- Every answer carries `zrodla` (statute article or source), `stan_danych` (data date, 18 Dec 2026), `klauzula`
+  (educational disclaimer) and `zalozenia_i_uwagi` (model assumptions).
+- Educational tool. Not investment, tax or legal advice (KNF / ESMA rules).
+
+## 19 tools
+
+| tool | what it computes | browser calculator |
+|---|---|---|
+| `policz_oki_2027` | OKI average value (art. 23, 365/366 days), exemptions OKI 25 / OKI 100 / none (art. 26), tax 2027 (0.85%, art. 43) and 2028+ (19% of the NBP reference rate rounded down, art. 25), break-even vs 19% capital-gains tax | `/kalkulator-oki-2027` |
+| `sprawdz_aktywo_w_oki` | tax basket of an asset on OKI (VWCE, BETA ETF WIG20TR, EDO, gold ETC, broker cash, options…) with the statute article | `/porownywarka-etf` |
+| `kolejnosc_kont_2027` | after 10 and 20 years: everything on OKI vs IKZE (12,039.60 PLN) → IKE (30,099 PLN) → OKI (100,000 PLN) → taxable | `/rentgen-2027` |
+| `porownaj_obligacje_skarbowe` | 8 treasury bonds from the December 2026 offer: taxable vs OKI 25 vs IKE, with early-redemption fees | `/obligacje-skarbowe` |
+| `nadplata_kredytu_vs_etf` | shorter term vs lower instalment vs ETF after tax; ETF hurdle = loan rate ÷ 0.81 | `/nadplata-kredytu` |
+| `policz_rebalancing_bez_belki` | how much to add to each holding, to the złoty, to get back to target weights without selling | `/rebalancing` |
+| `wyciagnij_koszty_z_kid` | costs from a KID text or PDF and what they eat over 10 and 20 years vs a 0.07% ETF | `/audytor-kid` |
+| `policz_zamiane_obligacji` | break an old bond series and buy a new one? fee + tax, both paths in cash, break-even month | `/obligacje-skarbowe` |
+| `policz_emeryture_swr_pln` | capital for a monthly net payout, time to get there, 30-year survival in 69 US windows 1928–1996, SAFEMAX | `/emerytura-4-procent` |
+| `policz_ppk_zostac_czy_wypisac` | PPK by the statute: stay to 60 vs early withdrawal vs opt out and invest yourself | `/rentgen-2027` |
+| `refinansowanie_kredytu_pl` | mortgage refinancing: instalment difference, all costs incl. the art. 40 early-repayment compensation before month 36, break-even month and savings to the end | `/refinansowanie-kredytu` |
+| `ppk_zostac_czy_zwrot_pl` | PPK made simple: cash kept without PPK, account value, net payout on early withdrawal before 60 (art. 105), advantage over opting out | `/kalkulator-ppk` |
+| `osiemset_plus_18_lat_pl` | 800+ child benefit saved until 18: 0% account vs ROD vs ROS family bonds vs 80/20 ETF after tax | `/800-plus-do-18-lat` |
+| `koszt_czekania_start_pl` | how much higher the monthly payment must be after 1–10 years of delay to reach the same capital | `/koszt-czekania` |
+| `auto_nowe_vs_uzywane_pl` | 10-year total cost of a new vs used car plus the opportunity cost of investing the difference | `/nowe-czy-uzywane-auto` |
+| `pit38_fifo_pl` | PIT-38 capital gains on shares and ETFs: FIFO per account, NBP D−1 FX rates, fees, 5-year loss carry-forward, 19% tax | `/pit-38-etf-fifo-dywidendy` |
+| `dywidenda_zagraniczna_wht_pl` | foreign dividends: 19% minus withholding tax capped at the treaty rate (US 15%) or 19%, top-up for PIT-38 | `/pit-38-etf-fifo-dywidendy` |
+| `cztery_piate_etatu_pl` | 4-day week (80% FTE): net cost per month and per day off, lower state pension, the gap invested for 20 years, capital that replaces it at 4% | `/cztery-piate-etatu` |
+| `oplata_tfi_vs_etf_i_acc_dist_pl` | what a 2% fund fee takes vs a 0.07% ETF over 10/20/30 years and accumulating vs distributing ETF after 19% dividend tax | `/oplaty-ter` |
+
+Rates in the input are percentages (`8` = 8%). Rates in the output are fractions (`0.0085` = 0.85%).
+
+## Install in 2 minutes
+
+```bash
+git clone https://github.com/gorgol1/polski-finanse-mcp.git
+cd polski-finanse-mcp
+python -m pip install .          # or: uv pip install .
+```
+
+**Claude Desktop:** Settings → Developer → Edit Config, then paste [examples/claude_desktop_config.json](examples/claude_desktop_config.json):
+
+```json
+{ "mcpServers": { "finanse-pl": { "command": "finanse-pl-mcp" } } }
+```
+
+**Claude Code:** `claude mcp add finanse-pl -- finanse-pl-mcp`
+**Cursor:** the same `mcpServers` block in `~/.cursor/mcp.json`.
+**No clone, with uv:** `"command": "uvx", "args": ["--from", "git+https://github.com/gorgol1/polski-finanse-mcp", "finanse-pl-mcp"]`.
+
+The optional Claude Skill (`skill/finanse-pl-2027/`, ZIP in `dist/`) carries the same rules for chats without MCP.
+
+## Quick demo, no AI needed
+
+```bash
+echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"policz_oki_2027","arguments":{"srednia_oki25":75000}}}' | finanse-pl-mcp
+```
+
+75,000 PLN in savings on OKI at 4%: 25,000 PLN exempt, tax 50,000 × 0.85% = **425 PLN** in 2027. The same 50,000 PLN
+on a regular account pays 2,000 × 19% = **380 PLN** of capital-gains tax, so below 4.47% (0.85% ÷ 0.19) the surplus
+is better off outside OKI. Example prompts with real outputs (in Polish): [examples/10_PRZYKLADOWYCH_PROMPTOW.md](examples/10_PRZYKLADOWYCH_PROMPTOW.md).
+
+## Tests
+
+```bash
+python -m pip install -e ".[dev,sdk-test]"
+python -m pytest
+```
+
+CI runs on Python 3.10, 3.11 and 3.12, starts the real stdio server and calls every tool through the official `mcp`
+SDK client. All legal constants live in one audited block in `src/finanse_pl_mcp/oki.py`; a test fails if a legal
+number appears anywhere else, or if a 2025/2026 limit comes back.
+
+## Protocol
+
+stdio, JSON-RPC 2.0, one message per line. `initialize` for revisions 2024-11-05 … 2025-11-25 and the stateless
+2026-07-28 revision (`_meta` version, `server/discover`). Methods: `ping`, `tools/list`, `tools/call`. Logs on stderr only.
+
+## Limits
+
+- Law and offers as of 18 Dec 2026; the bond offer changes monthly (`src/finanse_pl_mcp/dane/`).
+- The OKI rate from 2028 depends on the NBP rate of 31 Oct 2027: 0.71% assumes 3.75% stays.
+- Models have explicit simplifications (constant return, one-off deposit); each answer lists them.
+- Retirement: US history 1928–2025, not Polish; there are no full 30-year PLN windows.
+
+Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) (in Polish). Security: [SECURITY.md](SECURITY.md). License: [MIT](LICENSE).

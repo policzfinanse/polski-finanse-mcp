@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "finanse-pl": {
+      "command": "finanse-pl-mcp"
+    }
+  }
+}

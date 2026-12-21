@@ -1,0 +1,140 @@
+{
+ "strata_niekwal_15": {
+  "srednia": 92296.94070933053,
+  "strata": 15000.0,
+  "podatek_oki": 784.5239960293096,
+  "podatek_zwykle": 0.0
+ },
+ "prog_lok_085": 0.04473684210526316,
+ "prog_lok_071": 0.03736842105263158,
+ "prog_akum10_085": 0.055903760813996395,
+ "prog_akum20_071": 0.05874614986205573,
+ "str|50000|0.12|10|085": {
+  "tylko zwyk\u0142e konto": 96936.46238954793,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 107913.12567095425,
+  "wszystko na OKI": 107913.12567095425,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 108235.05645694124,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 108235.05645694124
+ },
+ "str|50000|0.12|10|071": {
+  "tylko zwyk\u0142e konto": 96936.46238954793,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 107918.58142033768,
+  "wszystko na OKI": 107918.58142033768,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 108235.05645694124,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 108235.05645694124
+ },
+ "str|50000|0.12|20|085": {
+  "tylko zwyk\u0142e konto": 198268.76432589698,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 226411.58383672987,
+  "wszystko na OKI": 226411.58383672987,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 233671.36896612193,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 233671.36896612193
+ },
+ "str|50000|0.12|20|071": {
+  "tylko zwyk\u0142e konto": 198268.76432589698,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 227479.19376123333,
+  "wszystko na OKI": 227479.19376123333,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 233671.36896612193,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 233671.36896612193
+ },
+ "str|50000|0.32|10|085": {
+  "tylko zwyk\u0142e konto": 96936.46238954793,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 107913.12567095425,
+  "wszystko na OKI": 107913.12567095425,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 113048.49967863855,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 113048.49967863855
+ },
+ "str|50000|0.32|10|071": {
+  "tylko zwyk\u0142e konto": 96936.46238954793,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 107918.58142033768,
+  "wszystko na OKI": 107918.58142033768,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 113048.49967863855,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 113048.49967863855
+ },
+ "str|50000|0.32|20|085": {
+  "tylko zwyk\u0142e konto": 198268.76432589698,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 226411.58383672987,
+  "wszystko na OKI": 226411.58383672987,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 244063.23186039753,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 244063.23186039753
+ },
+ "str|50000|0.32|20|071": {
+  "tylko zwyk\u0142e konto": 198268.76432589698,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 227479.19376123333,
+  "wszystko na OKI": 227479.19376123333,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 244063.23186039753,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 244063.23186039753
+ },
+ "str|250000|0.12|10|085": {
+  "tylko zwyk\u0142e konto": 484682.31194773957,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 501484.432495749,
+  "wszystko na OKI": 508974.4625988437,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 510777.75005089235,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 516163.65093730524
+ },
+ "str|250000|0.12|10|071": {
+  "tylko zwyk\u0142e konto": 484682.31194773957,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 502315.546861054,
+  "wszystko na OKI": 513472.8823929317,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 511608.8644161974,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 519631.83662111766
+ },
+ "str|250000|0.12|20|085": {
+  "tylko zwyk\u0142e konto": 991343.821629485,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 1025576.681822121,
+  "wszystko na OKI": 1023987.3378088218,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 1054600.8697591738,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 1053458.0106234667
+ },
+ "str|250000|0.12|20|071": {
+  "tylko zwyk\u0142e konto": 991343.821629485,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 1031102.1432128933,
+  "wszystko na OKI": 1045014.4094731588,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 1060126.3311499462,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 1070130.307923312
+ },
+ "str|250000|0.32|10|085": {
+  "tylko zwyk\u0142e konto": 484682.31194773957,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 501484.432495749,
+  "wszystko na OKI": 508974.4625988437,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 515134.1438604672,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 520520.04474688007
+ },
+ "str|250000|0.32|10|071": {
+  "tylko zwyk\u0142e konto": 484682.31194773957,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 502315.546861054,
+  "wszystko na OKI": 513472.8823929317,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 515965.25822577224,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 523988.2304306925
+ },
+ "str|250000|0.32|20|085": {
+  "tylko zwyk\u0142e konto": 991343.821629485,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 1025576.681822121,
+  "wszystko na OKI": 1023987.3378088218,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 1063475.783503537,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 1062332.92436783
+ },
+ "str|250000|0.32|20|071": {
+  "tylko zwyk\u0142e konto": 991343.821629485,
+  "OKI do 100 tys. \u2192 zwyk\u0142e": 1031102.1432128933,
+  "wszystko na OKI": 1045014.4094731588,
+  "IKZE \u2192 IKE \u2192 OKI \u2192 zwyk\u0142e": 1069001.2448943094,
+  "IKZE \u2192 IKE \u2192 wszystko na OKI": 1079005.2216676753
+ },
+ "polowa": {
+  "dni_posiadania": 183,
+  "srednia_365": 100273.97260273973,
+  "podatek_365": 2.3287671232876748,
+  "srednia_dni_posiadania": 200000.0,
+  "podatek_dni_posiadania": 850.0000000000001
+ },
+ "nadpl": {
+  "nadplata": 764039.209447263,
+  "etf": 827331.3795943313,
+  "miesiace_kredytu_przy_nadplacie": 164,
+  "odsetki_zaoszczedzone": 206987.1269169688
+ },
+ "nadpl_okres": 203261.46670019114,
+ "nadpl_rata": 269585.913074126,
+ "prog_num": 0.07143018263708578
+}

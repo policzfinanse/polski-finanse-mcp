@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finanse-pl-mcp"
+version = "2.0.0"
+description = "Deterministyczny serwer MCP z polską matematyką finansów osobistych 2027 (19 narzędzi): OKI (Dz.U. 2026 poz. 1098), IKE, IKZE, obligacje skarbowe, nadpłata i refinansowanie kredytu, rebalancing, koszty z KID, emerytura SWR, PPK, 800+, PIT-38 FIFO, dywidendy zagraniczne, 4/5 etatu, opłaty TFI vs ETF."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Michał Gorgolewski" }]
+keywords = ["mcp", "model-context-protocol", "claude", "oki", "ike", "ikze", "obligacje", "ppk", "emerytura", "swr", "finanse", "polska", "pit-38", "fifo", "800plus", "refinansowanie"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Polish",
+  "Topic :: Office/Business :: Financial",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4"]
+dev = ["pytest>=8", "pypdf>=4"]
+sdk-test = ["mcp>=1.20,<2"]
+
+[project.scripts]
+finanse-pl-mcp = "finanse_pl_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+finanse_pl_mcp = ["dane/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

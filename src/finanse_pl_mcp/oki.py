@@ -1,0 +1,397 @@
+"""Model OKI 2027: kopia czystych funkcji z modułu oki_2027.py (projekt „Finanse po inżyniersku”, stan 18.12.2026,
+po poprawkach z 18.12.2026: stawka 2028+ zaokrąglana w dół do 0,71%, art. 23 ust. 4 = min(wpłaty, wypłaty)).
+
+Skopiowane bez zmian w logice; usunięte tylko generowanie raportów i ścieżki plików. Biblioteka standardowa.
+"""
+from __future__ import annotations
+
+import json
+import math
+
+# ================================================================ źródła (odczyt 17.12.2026)
+ZRODLA_OKI = {
+    "USTAWA": "Ustawa z 3 lipca 2026 r. o osobistych kontach inwestycyjnych, Dz.U. 2026 poz. 1098 (ogł. 18.08.2026, "
+              "w życie 1.01.2027, art. 46), https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf; odczyt 17.12.2026",
+    "ART25": "Dz.U. 2026 poz. 1098, art. 25 ust. 1: stawka = 19% stopy referencyjnej NBP z 31 października roku "
+             "poprzedniego, nie mniej niż 0,1%, „zaokrągla się do dwóch miejsc po przecinku w dół”; odczyt 18.12.2026",
+    "ART43": "Dz.U. 2026 poz. 1098, art. 43: w 2027 r. stawka wynosi 0,85%; odczyt 17.12.2026",
+    "ART26": "Dz.U. 2026 poz. 1098, art. 26 ust. 1–2: zwolnienie do 25 000 zł (pkt 1: PLN na rachunku bankowym, "
+             "obligacje skarbowe oszczędnościowe, bony skarbowe w PLN, fundusze PRIIP ryzyka 1) i do 100 000 zł (pkt 2: "
+             "fundusze z min. 70% aktywów kwalifikowanych, obligacje i listy zastawne w PLN, akcje spółek z kapitałem "
+             "w PLN, PLN na innych rachunkach); łącznie max 100 000 zł; najpierw pkt 1; odczyt 17.12.2026",
+    "ART23": "Dz.U. 2026 poz. 1098, art. 23 ust. 1–2 i art. 24 ust. 1: suma średnich wartości wszystkich OKI; średnia = "
+             "(suma dziennych wycen na koniec dnia + suma wpłat) / „liczba dni roku podatkowego, w którym podatnik "
+             "posiadał to OKI” (365/366); art. 23 ust. 4: sumę wpłat pomniejsza się o wpłaty z dni bez wypłat i o "
+             "nadwyżkę wpłat nad wypłatami, więc zostaje min(wpłaty, wypłaty) z każdego dnia; odczyt 18.12.2026",
+    "NBP-REF": "bank.pl, „Stopy NBP w listopadzie ’26 bez zmian” (4.11.2026): stopa referencyjna 3,75%, bez zmian od "
+               "marca 2026, https://bank.pl/stopy-nbp-w-listopadzie-26-bez-zmian/; odczyt 17.12.2026",
+    "MP-IKE": "Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); kwota 30 099 zł za "
+              "czasopismo.legeartis.org (3.11.2026) i finwire.pl; równa limitowi OIPE z M.P. 2026 poz. 1146 "
+              "(https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text/O/M20261146.pdf); odczyt 17.12.2026",
+    "MP-IKZE": "Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), "
+               "18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; "
+               "odczyt 17.12.2026",
+    "PIT": "Skala PIT 12% / 32% (podatki.gov.pl, „Stawki i limity”) i 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 "
+           "pkt 14); odczyt 7.12.2026",
+    "BELKA": "Ustawa o PIT, art. 30a ust. 1: 19% od dochodów kapitałowych (podatek Belki)",
+    "UKH-40": "Ustawa z 23.03.2017 o kredycie hipotecznym (Dz.U. 2017 poz. 819 z późn. zm.), art. 40: przy zmiennej "
+              "stopie rekompensata tylko w 36 miesiącach od zawarcia umowy, nie więcej niż odsetki za rok od spłaconej "
+              "kwoty i nie więcej niż 3% tej kwoty; przy stałej stopie w okresie stałej stopy do kosztów banku (ust. 7); "
+              "dlajurysty.pl, stan „obowiązuje”, odczyt 18.12.2026",
+    "UKSC-42": "Ustawa o kosztach sądowych w sprawach cywilnych: wpis hipoteki 200 zł, wykreślenie 100 zł; ustawa o PCC: "
+               "19 zł od hipoteki na zabezpieczenie wierzytelności o nieustalonej wysokości; stawki powszechnie znane, "
+               "tekstów ustaw w tym repozytorium nie otwierałem; stan 18.12.2026",
+    "PIT-38": "Ustawa o PIT: art. 30b ust. 1 (19% od dochodu ze zbycia papierów wartościowych), art. 24 ust. 10 (FIFO "
+              "dla papierów wartościowych na rachunku, osobno dla każdego rachunku), art. 30a ust. 3 (FIFO dla jednostek "
+              "funduszy), art. 11a ust. 1–2 i art. 22 ust. 1 (przychody i koszty w walucie po średnim kursie NBP z "
+              "ostatniego dnia roboczego przed dniem przychodu / kosztu), art. 9 ust. 3 (strata: 5 lat, max 50% rocznie "
+              "albo raz do 5 mln zł); FIFO potwierdzone w sii.org.pl i ksiegowosc.infor.pl (odczyt 21.12.2026), "
+              "pozostałe reguły powszechnie znane, tekstu ustawy w tym repozytorium nie otwierałem",
+    "PIT-WHT": "Ustawa o PIT, art. 30a ust. 1 pkt 4 (19% od dywidend) i ust. 9 (odliczenie podatku zapłaconego za granicą, "
+               "najwyżej do 19%; organy podatkowe ograniczają je do stawki z umowy o unikaniu podwójnego opodatkowania, "
+               "NSA w części wyroków uznaje odliczenie do 19% bez tego limitu: spór otwarty); art. 30a ust. 11 (wykazanie "
+               "w PIT-38); odczyt artykułów prasowych i broszur podatki.gov.pl przez wyszukiwarkę 21.12.2026",
+    "ZUS-SKLADKI": "Składki 2026: emerytalna 19,52% (9,76% + 9,76%), rentowa 1,50% i chorobowa 2,45% po stronie pracownika, "
+                   "zdrowotna 9% od podstawy po składkach społecznych; KUP 250 zł/mies., kwota zmniejszająca 300 zł/mies., "
+                   "skala 12% / 32% z progiem 120 000 zł; stawki powszechnie znane, tekstów ustaw nie otwierałem; stan 18.12.2026",
+    "GUS-TRWANIE": "GUS, tablica średniego dalszego trwania życia (komunikat z 25.03.2026, obowiązuje 1.04.2026–31.03.2027): "
+                   "60 lat = 268,9 mies., 65 lat = 222,7 mies. (analizy.pl 25.03.2026 i kadry.infor.pl; PDF M.P. 2026 poz. 319 "
+                   "nie dał się odczytać)",
+    "ZLECENIE": "Profile 20/50/100/250/500 tys. zł i stopa 8% w przykładach: założenia porównania, nie dane rynkowe",
+}
+
+# ================================================================ STAŁE PRAWNE 2027 (jedyne miejsce w repo)
+# Każda liczba z przepisu albo obwieszczenia stoi TYLKO tutaj; obligacje.py, kredyt.py i narzedzia.py importują
+# je stąd. Strażnik stałych (animacje/tools/sprawdz_stale_3_repo.py) czyta ten blok. Limity IKE/IKZE z 2025 i 2026 r.
+# nie występują nigdzie w kodzie: pilnuje tego tests/test_zlote_ustawa_mf.py.
+STAWKA_2027 = 0.0085            # ART43: 0,85% w 2027
+STAWKA_2028_PRZY_NBP_3_75 = 0.0071  # ART25 ust. 1: 19% × 3,75% = 0,7125% → w dół do 0,71% (gdy NBP bez zmian)
+WSP_STAWKI = 0.19               # ART25
+STAWKA_MIN = 0.001              # ART25
+STOPA_REF_31_10_2026 = 0.0375   # NBP-REF (nie wpływa na 2027, bo art. 43 ustala 0,85%)
+LIMIT_LACZNY = 100_000.00       # ART26 ust. 2 (OKI 100: łącznie z OKI 25)
+LIMIT_OSZCZ = 25_000.00         # ART26 ust. 1 pkt 1 (OKI 25)
+BELKA = 0.19                    # BELKA
+LIMIT_IKE_2027 = 30_099.00      # MP-IKE (art. 13 ust. 1 ustawy o IKE/IKZE: 3 × prognozowane wynagrodzenie)
+LIMIT_IKZE_2027 = 12_039.60     # MP-IKZE (art. 13a ust. 1: 1,2 × to samo wynagrodzenie)
+LIMIT_IKZE_JDG_2027 = 18_059.40 # MP-IKZE (art. 13a ust. 1a: 1,8 ×)
+PIT_PROG_1 = 0.12               # PIT
+PIT_PROG_2 = 0.32               # PIT
+IKZE_PODATEK_WYPLATY = 0.10     # PIT
+DNI_ROKU = 365
+# kredyt hipoteczny (refinansowanie, v1.1)
+WPIS_HIPOTEKI = 200.00          # UKSC-42: wpis hipoteki do księgi wieczystej
+WYKRESLENIE_HIPOTEKI = 100.00   # UKSC-42: wykreślenie hipoteki
+PCC_HIPOTEKA = 19.00            # PCC: hipoteka na zabezpieczenie wierzytelności o nieustalonej wysokości
+REKOMPENSATA_LIMIT = 0.03       # UKH-40: max 3% spłaconej kwoty (i max odsetki za rok)
+REKOMPENSATA_MIESIACE = 36      # UKH-40: przy zmiennej stopie tylko w 36 mies. od zawarcia umowy
+# PIT-38 (v1.3)
+STRATA_LAT = 5                  # PIT art. 9 ust. 3: stratę odlicza się w 5 kolejnych latach
+STRATA_CZESC_ROCZNA = 0.50      # PIT art. 9 ust. 3 pkt 1: max 50% straty w jednym roku
+STRATA_JEDNORAZOWO = 5_000_000.00  # PIT art. 9 ust. 3 pkt 2: albo jednorazowo do 5 mln zł (reszta wg pkt 1)
+# etat i ZUS (v1.4)
+SKLADKI_PRACOWNIKA = 0.0976 + 0.015 + 0.0245  # ZUS-SKLADKI: emerytalna 9,76% + rentowa 1,50% + chorobowa 2,45%
+SKLADKA_EMERYTALNA = 0.1952     # ZUS-SKLADKI: 9,76% pracownik + 9,76% pracodawca
+SKLADKA_ZDROWOTNA = 0.09        # ZUS-SKLADKI: od (brutto − społeczne)
+KUP_ETAT_ROK = 3000.00          # PIT: koszty uzyskania przychodu 250 zł/mies.
+PIT_PROG_KWOTA = 120_000.00     # PIT: próg skali
+KWOTA_ZMNIEJSZAJACA = 3600.00   # PIT: 300 zł/mies.
+TRWANIE_ZYCIA_65 = 222.7        # GUS-TRWANIE: tablica 1.04.2026–31.03.2027, 65 lat, miesiące
+TRWANIE_ZYCIA_60 = 268.9        # GUS-TRWANIE: 60 lat
+
+GRUPY = ("oszcz", "inw", "niekwal")  # art. 23 ust. 3: trzy grupy aktywów
+
+
+# ================================================================ warunki wypłaty IKE / IKZE (ustawa o IKE i IKZE)
+def wyplata_ike_mozliwa(wiek: int, lata_kalendarzowe_wplat: int, uprawnienia_emerytalne: bool = False,
+                        ponad_polowa_wplat_5_lat_przed_wnioskiem: bool = False) -> bool:
+    """Art. 34 ust. 1 pkt 1 ustawy o IKE i IKZE (Dz.U. 2022 poz. 1792 t.j.): wypłata z IKE (bez Belki)
+    po 60. r.ż. albo po nabyciu uprawnień emerytalnych i ukończeniu 55 lat, gdy wpłaty
+    były w co najmniej 5 dowolnych latach kalendarzowych (lit. a) albo ponad połowę wpłat zrobiono nie później niż
+    5 lat przed wnioskiem (lit. b)."""
+    wiek_ok = wiek >= 60 or (uprawnienia_emerytalne and wiek >= 55)
+    staz_ok = lata_kalendarzowe_wplat >= 5 or ponad_polowa_wplat_5_lat_przed_wnioskiem
+    return wiek_ok and staz_ok
+
+
+def wyplata_ikze_mozliwa(wiek: int, lata_kalendarzowe_wplat: int) -> bool:
+    """Art. 34a ust. 1 pkt 1 ustawy o IKE i IKZE: wypłata z IKZE (z 10% podatku) po 65. r.ż. i przy wpłatach
+    w co najmniej 5 latach kalendarzowych."""
+    return wiek >= 65 and lata_kalendarzowe_wplat >= 5
+
+
+# ================================================================ stawka i podstawa
+def stawka(rok: int, stopa_ref: float = STOPA_REF_31_10_2026) -> float:
+    """Stawka podatku od wartości aktywów OKI w danym roku (art. 43 dla 2027, art. 25 ust. 1 dla kolejnych)."""
+    if rok < 2027:
+        raise ValueError("OKI istnieje od 1.01.2027 (art. 46)")
+    if rok == 2027:
+        return STAWKA_2027
+    # art. 25 ust. 1: 19% stopy, zaokrąglone do dwóch miejsc po przecinku w dół (w procentach, czyli do 0,0001),
+    # nie mniej niż 0,1%. round(…, 6) usuwa błąd float przed floor (0,19 × 3,75% = 71,25 · 10⁻⁴ → 71 · 10⁻⁴).
+    surowa = math.floor(round(WSP_STAWKI * stopa_ref * 10_000, 6)) / 10_000
+    return max(surowa, STAWKA_MIN)
+
+
+def stawki(lata: int, stopa_ref: float = STOPA_REF_31_10_2026, stala: float | None = None) -> list:
+    """Lista stawek na lata 2027, 2028, … (stala = jedna stawka na cały okres, np. 0,85%)."""
+    if stala is not None:
+        return [stala] * lata
+    return [stawka(2027 + k, stopa_ref) for k in range(lata)]
+
+
+def srednia_wartosc(wyceny_dzienne, wplaty_dzienne=None, wyplaty_dzienne=None, dzielnik: int | None = None) -> float:
+    """Średnia wartość aktywów jednego OKI (art. 23 ust. 2 i 4, art. 24 ust. 1).
+
+    wyceny_dzienne: wycena na koniec każdego dnia posiadania OKI w roku; wplaty_dzienne i wyplaty_dzienne: wpłaty
+    i wypłaty z tych samych dni (listy równoległe, brakujące = 0).
+    Art. 23 ust. 4 pomniejsza sumę wpłat o wpłaty z dnia bez wypłat (pkt 1) i o nadwyżkę wpłat nad wypłatami
+    (pkt 2), więc do wycen dolicza się z każdego dnia tylko min(wpłaty, wypłaty): pieniądze wpłacone i wypłacone
+    tego samego dnia, których nie widać w wycenie na koniec dnia. Zwykła wpłata jest już w wycenie i nie liczy się
+    drugi raz (poprawka 18.12.2026; wcześniej model doliczał max(wpłaty − wypłaty, 0), czyli odwrotnie).
+    dzielnik: None = 365 dni roku (art. 23 ust. 2, POTWIERDZONE 18.12.2026: „liczba dni roku podatkowego, w którym
+    podatnik posiadał to OKI”, „w którym” odnosi się do roku); len(wyceny_dzienne) = odrzucone czytanie, tylko
+    do porównania.
+    """
+    wyceny = list(wyceny_dzienne)
+    wplaty = [max(float(w), 0.0) for w in (wplaty_dzienne or [])]
+    wyplaty = [max(float(w), 0.0) for w in (wyplaty_dzienne or [])]
+    n = max(len(wplaty), len(wyplaty))
+    wplaty += [0.0] * (n - len(wplaty))
+    wyplaty += [0.0] * (n - len(wyplaty))
+    doliczone = sum(min(w, x) for w, x in zip(wplaty, wyplaty))
+    d = DNI_ROKU if dzielnik is None else dzielnik
+    return (sum(wyceny) + doliczone) / d
+
+
+def podatek_oki(srednie: dict, stawka_roku: float = STAWKA_2027) -> dict:
+    """Podatek od sumy średnich wartości wszystkich OKI podatnika (art. 23 ust. 1, art. 26).
+
+    srednie: {"oszcz": …, "inw": …, "niekwal": …} — sumy średnich ze wszystkich OKI w danej grupie.
+    Kolejność z art. 26 ust. 2: najpierw grupa 25 000 zł, potem 100 000 zł minus to, co zużyła grupa oszczędnościowa.
+    """
+    oszcz = float(srednie.get("oszcz", 0.0))
+    inw = float(srednie.get("inw", 0.0))
+    niekwal = float(srednie.get("niekwal", 0.0))
+    zw1 = min(oszcz, LIMIT_OSZCZ)
+    zw2 = min(inw, LIMIT_LACZNY - zw1)
+    podstawa = (oszcz - zw1) + (inw - zw2) + niekwal
+    return {"zwolnione_oszcz": zw1, "zwolnione_inw": zw2, "podstawa": podstawa,
+            "podatek": podstawa * stawka_roku}
+
+
+# ================================================================ średnia w roku przy stałej stopie
+def wsp_sredniej(r: float, rodzaj: str = "etf") -> float:
+    """Średnia wartość w roku / wartość na początku roku. ETF: r/ln(1+r); lokata (odsetki na koniec roku): 1."""
+    if rodzaj == "lokata" or abs(r) < 1e-12:
+        return 1.0
+    return r / math.log1p(r)
+
+
+# ================================================================ jedno konto, wiele lat
+def zwykle_konto_akum(kapital: float, r: float, lata: int, belka: float = BELKA) -> float:
+    """ETF akumulujący na zwykłym rachunku: Belka raz, od zysku przy sprzedaży (strata = 0 podatku)."""
+    brutto = kapital * (1.0 + r) ** lata
+    return brutto - belka * max(brutto - kapital, 0.0)
+
+
+def zwykle_konto_coroczna(kapital: float, r: float, lata: int, belka: float = BELKA) -> float:
+    """Lokata / obligacje z wypłatą odsetek / całość zwrotu wypłacana co roku: Belka co roku od dodatniego zwrotu."""
+    v = kapital
+    for _ in range(lata):
+        zysk = v * r
+        v += zysk - belka * max(zysk, 0.0)
+    return v
+
+
+def oki_konto(kapital: float, r: float, lata: int, grupa: str = "inw", stawki_lat=None,
+              rodzaj: str = "etf", wolne_zwolnienie: float | None = None, cel_przyciecia: float | None = None):
+    """OKI z jedną grupą aktywów. Zwraca dict: wartosc_koncowa, podatki (lista), wyplaty_przyciecia (lista).
+
+    grupa: "oszcz" (limit 25 000), "inw" (limit 100 000), "niekwal" (bez zwolnienia: np. ETF zagraniczny, akcje USA,
+    waluta). wolne_zwolnienie: ile limitu zostało dla tej grupy (domyślnie pełny limit grupy).
+    cel_przyciecia: po każdym roku wypłacam nadwyżkę ponad tę wartość (zwraca się w wyplaty_przyciecia).
+    """
+    if stawki_lat is None:
+        stawki_lat = stawki(lata)
+    if wolne_zwolnienie is None:
+        wolne_zwolnienie = {"oszcz": LIMIT_OSZCZ, "inw": LIMIT_LACZNY, "niekwal": 0.0}[grupa]
+    k = wsp_sredniej(r, rodzaj)
+    v = kapital
+    podatki, wyplaty = [], []
+    for rok in range(lata):
+        srednia = v * k
+        pod = stawki_lat[rok] * max(srednia - wolne_zwolnienie, 0.0)
+        v = v * (1.0 + r) - pod
+        podatki.append(pod)
+        if cel_przyciecia is not None and v > cel_przyciecia:
+            wyplaty.append(v - cel_przyciecia)
+            v = cel_przyciecia
+        else:
+            wyplaty.append(0.0)
+    return {"wartosc_koncowa": v, "podatki": podatki, "wyplaty_przyciecia": wyplaty}
+
+
+# ================================================================ progi opłacalności (nadwyżka ponad limit)
+def prog_coroczna_belka(t: float = STAWKA_2027, rodzaj: str = "lokata") -> float:
+    """Stopa, od której nadwyżka na OKI bije zwykłe konto z coroczną Belką: 0,19·r = t·k(r).
+
+    Dla lokaty k = 1, więc r* = t / 0,19 (dla 0,85%: 4,4737%) niezależnie od horyzontu.
+    Dla rodzaj="etf" (średnia rośnie w roku) rozwiązuje równanie bisekcją.
+    """
+    if rodzaj == "lokata":
+        return t / BELKA
+    lo, hi = 1e-9, 1.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if BELKA * mid > t * wsp_sredniej(mid, "etf"):
+            hi = mid
+        else:
+            lo = mid
+    return (lo + hi) / 2
+
+
+def przewaga_oki_akum(r: float, lata: int, t: float = STAWKA_2027, rodzaj: str = "etf") -> float:
+    """Wynik nadwyżki (cały kapitał opodatkowany, jak ETF zagraniczny) na OKI minus zwykłe konto akum. (na 1 zł)."""
+    oki = oki_konto(1.0, r, lata, grupa="niekwal", stawki_lat=[t] * lata, rodzaj=rodzaj)["wartosc_koncowa"]
+    return oki - zwykle_konto_akum(1.0, r, lata)
+
+
+def prog_akum(lata: int, t: float = STAWKA_2027, r_max: float = 1.0, krok: float = 0.0005):
+    """Najniższa stopa (0…r_max), od której nadwyżka na OKI bije ETF akumulujący na zwykłym koncie.
+
+    Zwraca None, gdy w całym przedziale wygrywa zwykłe konto. Skan + bisekcja na pierwszej zmianie znaku.
+    """
+    r_prev = 0.0
+    f_prev = przewaga_oki_akum(r_prev, lata, t)
+    r = krok
+    while r <= r_max + 1e-12:
+        f = przewaga_oki_akum(r, lata, t)
+        if f_prev < 0 <= f:
+            lo, hi = r_prev, r
+            for _ in range(80):
+                mid = (lo + hi) / 2
+                if przewaga_oki_akum(mid, lata, t) >= 0:
+                    hi = mid
+                else:
+                    lo = mid
+            return hi
+        r_prev, f_prev = r, f
+        r += krok
+    return None
+
+
+def horyzont_przelamania(r: float, t: float = STAWKA_2027, max_lat: int = 100):
+    """Pierwszy rok, w którym ETF akumulujący na zwykłym koncie zaczyna bić nadwyżkę na OKI (None = nigdy do max_lat)."""
+    for n in range(1, max_lat + 1):
+        if przewaga_oki_akum(r, n, t) < 0:
+            return n
+    return None
+
+
+def koszt_roku_straty(wartosc_pocz: float, spadek: float, t: float = STAWKA_2027, grupa: str = "inw") -> dict:
+    """Rok ze stratą: podatek OKI od średniej ponad limit vs 0 zł Belki na zwykłym koncie."""
+    srednia = wartosc_pocz * wsp_sredniej(spadek, "etf")
+    wolne = {"oszcz": LIMIT_OSZCZ, "inw": LIMIT_LACZNY, "niekwal": 0.0}[grupa]
+    pod = t * max(srednia - wolne, 0.0)
+    return {"srednia": srednia, "strata": -wartosc_pocz * spadek, "podatek_oki": pod, "podatek_zwykle": 0.0}
+
+
+# ================================================================ profile: kolejność kont
+def ikze_wynik(wplata: float, r: float, lata: int, pit: float) -> float:
+    """IKZE: wpłata raz w 2027; wypłata po 65 r.ż. z 10% podatku; zwrot PIT (pit·wpłata) po roku na zwykłe konto."""
+    if wplata <= 0:
+        return 0.0
+    ikze = wplata * (1.0 + r) ** lata * (1.0 - IKZE_PODATEK_WYPLATY)
+    zwrot = zwykle_konto_akum(pit * wplata, r, max(lata - 1, 0)) if lata >= 1 else 0.0
+    return ikze + zwrot
+
+
+def strategia(kapital: float, r: float, lata: int, kolejnosc: tuple, pit: float = PIT_PROG_1,
+              stawki_lat=None) -> dict:
+    """Kapitał rozlany kaskadą po kontach w podanej kolejności. Konta: "ikze", "ike", "oki", "oki_calosc", "zwykle".
+
+    "oki": do 100 000 zł (aktywa kwalifikowane, grupa inw); "oki_calosc": cała reszta na OKI, nadwyżka opodatkowana.
+    IKE i IKZE zakładają wypłatę po spełnieniu warunków wieku na końcu horyzontu (ZAŁOŻENIE).
+    """
+    if stawki_lat is None:
+        stawki_lat = stawki(lata)
+    reszta = kapital
+    czesci = {}
+    wplata_ikze = wplata_oki = 0.0
+    for konto in kolejnosc:
+        if reszta <= 0:
+            break
+        if konto == "ikze":
+            x = min(reszta, LIMIT_IKZE_2027)
+            wplata_ikze = x
+            czesci["ikze"] = ikze_wynik(x, r, lata, pit)
+        elif konto == "ike":
+            x = min(reszta, LIMIT_IKE_2027)
+            czesci["ike"] = x * (1.0 + r) ** lata
+        elif konto == "oki":
+            x = min(reszta, LIMIT_LACZNY)
+            wplata_oki = x
+            czesci["oki"] = oki_konto(x, r, lata, "inw", stawki_lat)["wartosc_koncowa"]
+        elif konto == "oki_calosc":
+            x = reszta
+            wplata_oki = x
+            czesci["oki"] = oki_konto(x, r, lata, "inw", stawki_lat)["wartosc_koncowa"]
+        elif konto == "zwykle":
+            x = reszta
+            czesci["zwykle"] = zwykle_konto_akum(x, r, lata)
+        else:
+            raise ValueError(konto)
+        reszta -= x
+    # Zwrot PIT z IKZE: gdy na OKI zostało miejsce w limicie (wpłata OKI · (1+r)^lata + zwrot ≤ 100 000),
+    # zwrot idzie na OKI bez podatku; inaczej zostaje na zwykłym koncie (tak liczy ikze_wynik).
+    if wplata_ikze and lata >= 1 and any(k.startswith("oki") for k in kolejnosc):
+        zwrot = pit * wplata_ikze
+        if wplata_oki * (1.0 + r) ** lata + zwrot * (1.0 + r) ** (lata - 1) <= LIMIT_LACZNY:
+            czesci["ikze"] += zwrot * (1.0 + r) ** (lata - 1) - zwykle_konto_akum(zwrot, r, lata - 1)
+    return {"czesci": czesci, "razem": sum(czesci.values())}
+
+
+STRATEGIE = {
+    "tylko zwykłe konto": ("zwykle",),
+    "OKI do 100 tys. → zwykłe": ("oki", "zwykle"),
+    "wszystko na OKI": ("oki_calosc",),
+    "IKZE → IKE → OKI → zwykłe": ("ikze", "ike", "oki", "zwykle"),
+    "IKZE → IKE → wszystko na OKI": ("ikze", "ike", "oki_calosc"),
+}
+
+
+# ================================================================ ucieczka z nadwyżką
+def ucieczka_z_nadwyzka(kapital: float = 100_000.0, r: float = 0.08, lata: int = 10, stawki_lat=None) -> dict:
+    """100 tys. na OKI rośnie po r. A: trzymam całość. B: co roku przycinam do 100 000/k(r) i nadwyżkę daję na
+    zwykłe konto (ETF akum., Belka na końcu). C: nadwyżkę na IKE (mieści się w rocznym limicie; wypłata po 60 r.ż.)."""
+    if stawki_lat is None:
+        stawki_lat = stawki(lata)
+    a = oki_konto(kapital, r, lata, "inw", stawki_lat)
+    cel = LIMIT_LACZNY / wsp_sredniej(r, "etf")
+    b = oki_konto(kapital, r, lata, "inw", stawki_lat, cel_przyciecia=cel)
+    zwykle = ike = 0.0
+    for rok, w in enumerate(b["wyplaty_przyciecia"]):
+        n = lata - 1 - rok  # wypłata na koniec roku `rok`, rośnie przez resztę lat
+        zwykle += zwykle_konto_akum(w, r, n)
+        if w > LIMIT_IKE_2027:
+            raise ValueError("nadwyżka roczna większa niż limit IKE")
+        ike += w * (1.0 + r) ** n
+    return {
+        "A_trzymam_na_OKI": a["wartosc_koncowa"], "A_suma_podatku": sum(a["podatki"]),
+        "B_przycinam_na_zwykle": b["wartosc_koncowa"] + zwykle, "B_suma_podatku_oki": sum(b["podatki"]),
+        "C_przycinam_na_IKE": b["wartosc_koncowa"] + ike, "cel_przyciecia": cel,
+    }
+
+
+def wplata_w_polowie_roku(kwota: float = 200_000.0, dzien_wplaty: int = 183) -> dict:
+    """Wpłata w trakcie roku, wartość stała: średnia i podatek 2027 (dzielnik 365, potwierdzony) i, dla porównania,
+    przy odrzuconym czytaniu art. 23 ust. 2 (dni posiadania)."""
+    dni = DNI_ROKU - dzien_wplaty + 1
+    wyceny = [kwota] * dni
+    wplaty = [kwota] + [0.0] * (dni - 1)
+    s365 = srednia_wartosc(wyceny, wplaty)
+    sdni = srednia_wartosc(wyceny, wplaty, dzielnik=dni)  # wpłaty bez wypłat tego dnia: art. 23 ust. 4 dolicza 0
+    return {"dni_posiadania": dni, "srednia_365": s365, "podatek_365": podatek_oki({"inw": s365})["podatek"],
+            "srednia_dni_posiadania": sdni, "podatek_dni_posiadania": podatek_oki({"inw": sdni})["podatek"]}
+

@@ -1,0 +1,130 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
+Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
+
+## [Nieopublikowane]
+
+## [2.0.0] – 2026-12-21
+
+Komplet 19 narzędzi (v1.1–v1.4 z tego samego dnia) gotowy do publikacji. Zmiana numeru głównego, bo walidacja
+wejścia jest ostrzejsza: `"nan"`, `"inf"` i `true`/`false` w polach liczbowych dają teraz błąd zamiast wyniku.
+
+### Dodane
+- `tests/test_fuzz_10k.py`: 10 000 wejść z seedem 2027 dla wszystkich 19 narzędzi (60% skrajnych, ale poprawnych typów,
+  40% złośliwych: NaN/Infinity jako tekst, null, listy zamiast liczb, FIFO w pomieszanej kolejności), niezmienniki:
+  tylko `ValueError` z komunikatem, zero NaN/Inf w JSON, podatek nigdy ujemny, źródła i klauzula. Plus 9 regresji.
+
+### Naprawione (znalezione przez fuzzing)
+- `"nan"`, `"inf"`, `"1e400"` przechodziły przez walidację liczb (`float()` je akceptuje) i dawały NaN/Infinity w
+  odpowiedzi albo `OverflowError` (OKI, obligacje, rebalancing, zamiana obligacji, PPK, emerytura i 8 innych):
+  `_liczba` odrzuca teraz liczby nieskończone i true/false.
+- `null` w polu z wartością domyślną (np. `dni_roku`) dawał `TypeError`: teraz bierze wartość domyślną.
+- `lata` i `dywidendy` niebędące listą: `TypeError` → komunikat walidacji (`_lista_liczb`).
+- `wyciagnij_koszty_z_kid`: `oplata_roczna` > 100% dawała liczby zespolone i `TypeError`, lista → `TypeError`;
+  `wplata_miesieczna` i `kwota` bez walidacji. Teraz zakresy 0–50% i limity kwot.
+- `policz_rebalancing_bez_belki`: składnik nie-obiekt albo wartość tekstowa → `TypeError`/`AttributeError`.
+- `policz_emeryture_swr_pln`: SAFEMAX liczony od nowa przy każdym wywołaniu (21 ms): wynik zapamiętany, 18× szybciej.
+
+## [1.4.0] – 2026-12-21
+
+### Dodane
+- Moduł `etat_koszty.py` (port 1:1 z badania 06 i modelu kosztów ETF) i dwa narzędzia: **#18 `cztery_piate_etatu_pl`**
+  (netto 5/5 vs 4/5, koszt dnia, emerytura ZUS z tablicą GUS 2026, ETF po 20 latach, kapitał 4%) i **#19
+  `oplata_tfi_vs_etf_i_acc_dist_pl`** (TER 2% vs 0,07% po 10/20/30 latach, Acc vs Dist przy dywidendzie 2%/4%).
+  Komplet 19 narzędzi.
+- Stałe etatu (składki 13,71% i 19,52%, zdrowotna 9%, KUP 3 000 zł, próg 120 000 zł, kwota zmniejszająca 3 600 zł,
+  trwanie życia 222,7 / 268,9 mies.) w „STAŁE PRAWNE” `oki.py`.
+- `tests/test_zlote_18_19.py`: 22 złote przypadki (karta 06, raport §4, rolka ETF #7: +83 726 zł). Razem 290 testów.
+
+## [1.3.0] – 2026-12-21
+
+### Dodane
+- Moduł `pit38.py` i dwa narzędzia: **#16 `pit38_fifo_pl`** (FIFO z art. 24 ust. 10 osobno dla rachunku i
+  instrumentu, kurs NBP D−1 w wejściu, prowizje, strata z 5 lat: 50% albo raz do 5 mln zł, podatek 19% w pełnych
+  złotych, rozpisanie partii) i **#17 `dywidenda_zagraniczna_wht_pl`** (19% minus podatek u źródła z limitem UPO
+  albo 19%, nadwyżka do odzyskania za granicą, lista dywidend). Link: `/pit-38-etf-fifo-dywidendy`.
+- Stałe straty (5 lat, 50%, 5 mln zł) w „STAŁE PRAWNE” `oki.py`; źródła `PIT-38` i `PIT-WHT`.
+- `tests/test_zlote_pit38_wht.py`: 20 złotych przypadków. Razem 262 testy.
+
+## [1.2.0] – 2026-12-21
+
+### Dodane
+- Moduł `zycie.py` (port 1:1 z badań 07, 08, 10) i trzy narzędzia: **#13 `osiemset_plus_18_lat_pl`** (konto 0% vs ROD
+  vs ROS vs ETF 80/20, transze, odnowienia, Belka, opłata za wykup), **#14 `koszt_czekania_start_pl`** (wyższa wpłata
+  po 1–10 latach zwłoki i strata przy tej samej wpłacie), **#15 `auto_nowe_vs_uzywane_pl`** (TCO 10 lat + koszt
+  alternatywny). Linki: `/800-plus-do-18-lat`, `/koszt-czekania`, `/nowe-czy-uzywane-auto`.
+- `tests/test_zlote_13_15.py`: 29 złotych przypadków (karty 07, 08, 10 1:1 i rachunek ręczny). Razem 236 testów.
+
+### Zmienione
+- Narzędzia #11 i #12 linkują do nowych kalkulatorów `/refinansowanie-kredytu` i `/kalkulator-ppk` (sitemap portalu,
+  odczyt 21.12.2026).
+
+## [1.1.0] – 2026-12-21
+
+### Dodane
+- **#11 `refinansowanie_kredytu_pl`** (moduł `refinansowanie.py`, logika z badania 04): różnica raty, koszty
+  przeniesienia (sąd 300 zł, PCC 19 zł, wycena 700 zł, pomost +1 pp × 3 mies., prowizja, inne), rekompensata z art. 40
+  ustawy o kredycie hipotecznym (zmienna stopa: do 36. mies., min(odsetki za rok, 3%); stała: koszt banku), miesiąc
+  zwrotu i oszczędność do końca. 400 tys. zł, 20 lat, 7,02% → 6,02%: −236 zł, 9. miesiąc, 54 539 zł.
+- **#12 `ppk_zostac_czy_zwrot_pl`**: w kieszeni bez PPK, wartość konta, zwrot przed 60. (art. 105), przewaga nad
+  wypisaniem; `ppk.zwrot_przed_60()` jako jedna funkcja art. 105 dla obu narzędzi PPK.
+- `tests/test_zlote_refi_ppk.py`: 18 złotych przypadków (karty 04 i 02 1:1, rachunek ręczny).
+- Stałe prawne kredytu (wpis 200 zł, wykreślenie 100 zł, PCC 19 zł, 3%, 36 mies.) w sekcji „STAŁE PRAWNE” `oki.py`.
+
+### Zmienione
+- Testy liczby narzędzi czytają jedną stałą `LICZBA_NARZEDZI`; wersja serwera z `__version__`. Razem 198 testów.
+
+## [1.0.0] – 2026-12-19
+
+Pierwsze wydanie publiczne (GitHub, katalogi MCP).
+
+### Dodane
+- **Lejek do portalu:** każde z 10 narzędzi kończy odpowiedź polem `policz_w_przegladarce` i ostatnią uwagą
+  „Policz w przeglądarce: https://kalkulatory.pages.dev/<kalkulator>” (mapa narzędzie → kalkulator w
+  `SCIEZKI_PORTALU`). `PORTAL` to sam adres, zgodny z `podmien_domene.py`.
+- **Złote testy** `tests/test_zlote_ustawa_mf.py` (26 przypadków): liczby policzone ręcznie z ustawy OKI (art. 23,
+  25, 26, 43: 0,85%, 0,71%, limity 25 i 100 tys. zł, ETF zagraniczny od 1. zł, 75 tys. zł na 4%: 425 zł OKI vs
+  380 zł Belki, progi 4,47% i 3,74%), ustawy o IKE/IKZE (art. 13, 13a, 34, 34a: wiek 60/55/65, 5 lat
+  kalendarzowych, limity 30 099 zł i 12 039,60 zł z jednej podstawy 10 033 zł) i oferty MF z grudnia 2026
+  (opłaty EDO 3 zł, COI 2 zł, TOS 1 zł, ROR 0,50 zł i ich pułapy do wysokości odsetek).
+- `oki.wyplata_ike_mozliwa()` i `oki.wyplata_ikze_mozliwa()`: warunki wypłaty z art. 34 i 34a.
+- `tests/test_lejek_portal.py`, `README_EN.md`, `SECURITY.md`, `examples/claude_desktop_config.json`,
+  `examples/10_PRZYKLADOWYCH_PROMPTOW.md`, `docs/GITHUB_LAUNCH_KIT.md`. Razem 174 testy.
+
+### Zmienione
+- Stałe prawne (0,85%, 0,71%, 25 000, 100 000, 30 099, 12 039,60, 18 059,40 zł) tylko w sekcji „STAŁE PRAWNE”
+  w `oki.py`; `obligacje.py` i `kredyt.py` je importują. Test odrzuca stałą wpisaną gdzie indziej i limity z 2025–2026.
+- README: sekcja „W przeglądarce, bez instalacji”, opis złotych testów, adres repozytorium.
+
+## [0.2.0] – 2026-12-18
+
+### Dodane
+- `policz_zamiane_obligacji`: czy zerwać starą serię obligacji skarbowych (dowolny stan: miesiące od zakupu,
+  oprocentowanie rozpoczętych okresów, marża i opłata z listu emisyjnego) i kupić nową z oferty MF z grudnia 2026.
+  Koszt zerwania (opłata + Belka), obie ścieżki na gotówkę do wykupu starej serii, miesiąc break-even. Zgodne 1:1
+  z porównywarką obligacji w każdym miesiącu i z przykładem MF ze strony EDO (101,75 zł).
+- `policz_emeryture_swr_pln`: kapitał na wypłatę na rękę (IKE albo zwykłe konto z Belką od udziału zysku), czas
+  dojścia, przeżywalność 30 lat w 69 oknach 1928–1996 (USA: S&P 500 z dywidendami, Damodaran; CPI-U, FRED) i SAFEMAX
+  dla 100/0, 80/20, 60/40, 50/50 (3,52% / 3,99% / 4,20% / 4,23%). Port 1:1 z kalkulatora #13.
+- `policz_ppk_zostac_czy_wypisac`: PPK z ustawy (tekst jednolity Dz.U. 2026 poz. 192, art. 26, 27, 31, 32, 49, 99,
+  105): wpłaty 2% + 1,5%, PIT od wpłaty pracodawcy, 250 zł powitalnej i 240 zł dopłaty z progiem 3,5% × 6 ×
+  minimalne (2027: 1 039,50 zł), do 60. r.ż. vs zwrot przed 60. (30% do ZUS, dopłaty do Funduszu Pracy, Belka) vs
+  wypisanie i samodzielny ETF.
+- Dane `dane/usa_1928_2025.json` (98 lat) ze źródłami.
+- CI na GitHub Actions: pytest na Pythonie 3.10, 3.11, 3.12, test serwera po stdio i artefakt `.zip` Skilla.
+- `scripts/zbuduj_skill_zip.py`: deterministyczny ZIP Skilla (stała data, LF), sprawdzany w testach i CI.
+- `CONTRIBUTING.md`, szablony zgłoszeń (błąd w wyliczeniu, nowy przepis), `.gitattributes`.
+- 56 nowych testów (razem 136), w tym każde z 10 narzędzi przez klienta oficjalnego SDK `mcp`.
+
+### Zmienione
+- Skill `finanse-pl-2027`: sekcje o zerwaniu obligacji, PPK i bezpiecznej stopie wypłat, nowe wzory, tabela 10 narzędzi.
+- README: tabela 10 narzędzi, 8 przykładowych promptów, Quick Demo z prawdziwym wywołaniem JSON.
+
+## [0.1.0] – 2026-12-18
+
+### Dodane
+- Serwer MCP po stdio bez zależności (JSON-RPC 2.0, rewizje 2024-11-05 … 2025-11-25 i bezstanowa 2026-07-28).
+- 7 narzędzi: `policz_oki_2027`, `sprawdz_aktywo_w_oki`, `kolejnosc_kont_2027`, `porownaj_obligacje_skarbowe`,
+  `nadplata_kredytu_vs_etf`, `policz_rebalancing_bez_belki`, `wyciagnij_koszty_z_kid`.
+- Skill `finanse-pl-2027` i `dist/finanse-pl-2027.zip`; 80 testów.

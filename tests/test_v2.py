@@ -1,0 +1,351 @@
+"""Testy v0.2: narzędzia 8–10 (zerwanie obligacji, emerytura SWR, PPK) i klient oficjalnego SDK `mcp` dla wszystkich
+10 narzędzi.
+
+Wzorce: tests/wzorce/wzorzec_emerytura_ts.json wygenerowany 18.12.2026 z kalkulatora #13 (src/math/emerytura.ts,
+node --experimental-strip-types). Zerwanie obligacji sprawdzane 1:1 z portem kalkulatora #14 (obligacje.py, którego
+wzorce są w test_narzedzia.py) i z przykładem MF ze strony EDO (101,75 zł). PPK: przykład mediany 7 575 zł brutto
+(3 671,50 zł w pierwszym roku) i rachunki ręczne przy stopie 0%.
+"""
+import asyncio
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+from finanse_pl_mcp import emerytura as E, narzedzia as N, obligacje as O, ppk, zamiana as Z
+from finanse_pl_mcp.narzedzia import FUNKCJE, NARZEDZIA
+
+SRC = str(Path(__file__).resolve().parents[1] / "src")
+LICZBA_NARZEDZI = 19   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist)
+WZ_E = json.loads((Path(__file__).parent / "wzorce" / "wzorzec_emerytura_ts.json").read_text(encoding="utf-8"))
+
+
+def blisko(a, b, tol=1e-6):
+    return math.isclose(a, b, rel_tol=1e-9, abs_tol=tol)
+
+
+# ================================================================ 8. policz_zamiane_obligacji
+@pytest.mark.parametrize("kod", O.KODY)
+def test_stara_seria_od_zera_1do1_z_portem_kalkulatora(kod):
+    """Stara seria kupiona dziś po stopach z oferty = dokładnie ścieżka z obligacje.py, w każdym miesiącu."""
+    o = O.obligacja(kod)
+    for konto in ("zwykle", "ike"):
+        for m in range(1, o["miesiecy"] + 1):
+            a = Z.sciezka_starej(o, 0, 50, [o["pierwsza"]], 0.035, konto, m)["gotowka"]
+            b = O.symuluj_obligacje(o, 5_000, m, 0.035, konto)["koniec"]
+            assert blisko(a, b), (kod, konto, m)
+
+
+def test_przyklad_mf_101_75_zl():
+    # obligacjeskarbowe.pl, strona EDO: 100 zł + 4,16 zł odsetek − 2 zł opłaty − 0,41 zł podatku = 101,75 zł
+    edo = O.obligacja("EDO")
+    w = Z.wykup_teraz(edo, 5, 1, [0.0416 * 12 / 5], 0.0, "zwykle", oplata_zl=2.0)
+    assert round(w["gotowka"], 2) == 101.75
+    assert round(w["podatek"], 2) == 0.41 and w["oplaty"] == 2.0
+
+
+def test_zamiana_swiezej_serii_na_te_sama_nic_nie_zmienia():
+    w = N.policz_zamiane_obligacji({"stara_kod": "EDO", "kwota_nominalna": 10_000, "miesiace_od_zakupu": 0})["wynik"]
+    assert w["zerwanie_dzis"]["koszt_zerwania"] == 0
+    assert blisko(w["roznica_zamiana_minus_trzymanie"], 0)
+    assert w["wygrywa"] == "trzymanie"
+
+
+def test_edo_z_marza_1_25_koszt_zerwania_i_break_even():
+    # 200 szt. EDO, 30 mies., lata 7,25% / 6,25% / 5,00%: V = 100 × 1,0725 × 1,0625 × (1 + 5% × 6/12) = 116,8024
+    w = N.policz_zamiane_obligacji({"stara_kod": "EDO", "kwota_nominalna": 20_000, "miesiace_od_zakupu": 30,
+                                    "oprocentowanie_okresow": [7.25, 6.25, 5.0], "marza_starej": 1.25,
+                                    "oplata_wykupu_starej_zl": 2, "inflacja": 3})["wynik"]
+    z = w["zerwanie_dzis"]
+    narosle = 100 * 1.0725 * 1.0625 * 1.025 - 100
+    assert z["oplata_za_wykup"] == 400
+    assert blisko(z["podatek_belki"], 0.19 * 200 * (narosle - 2))
+    assert z["sztuk_nowej"] == 223 and w["horyzont_miesiace"] == 90
+    assert w["wygrywa"] == "zamiana" and w["break_even_miesiac"] == 54
+    # od break-even do końca horyzontu zamiana nie przegrywa
+    assert all(x["zamien"] >= x["trzymaj"] for x in w["co_12_miesiecy"] if x["miesiac"] >= 54)
+
+
+def test_wyzsza_marza_starej_serii_trzymanie_wygrywa():
+    w = N.policz_zamiane_obligacji({"stara_kod": "EDO", "sztuk": 100, "miesiace_od_zakupu": 40,
+                                    "oprocentowanie_okresow": [7.0, 6.5, 6.0, 5.5], "marza_starej": 3.0,
+                                    "inflacja": 3})["wynik"]
+    assert w["wygrywa"] == "trzymanie" and w["break_even_miesiac"] is None
+
+
+def test_coi_po_pierwszym_roku_pelna_oplata_nawet_ponad_odsetki():
+    coi = O.obligacja("COI")
+    s = Z.stan_sztuki(coi, 13, [0.0475, 0.045], 0.03)      # miesiąc po kuponie: narosło 0,375 zł
+    assert blisko(s["narosle"], 100 * 0.045 / 12) and s["oplata"] == 2
+    s1 = Z.stan_sztuki(coi, 5, [0.0475], 0.03)            # 1. rok: opłata do wysokości odsetek
+    assert blisko(s1["oplata"], min(2, 100 * 0.0475 * 5 / 12))
+
+
+def test_zerwanie_na_ike_bez_belki():
+    a = dict(stara_kod="TOS", kwota_nominalna=10_000, miesiace_od_zakupu=20, oprocentowanie_okresow=[6.6, 6.6])
+    zw = N.policz_zamiane_obligacji(a)["wynik"]["zerwanie_dzis"]
+    ike = N.policz_zamiane_obligacji({**a, "konto": "ike"})["wynik"]["zerwanie_dzis"]
+    assert ike["podatek_belki"] == 0 and zw["podatek_belki"] > 0
+    assert ike["oplata_za_wykup"] == zw["oplata_za_wykup"] == 100
+
+
+def test_zamiana_bledy_wejscia():
+    with pytest.raises(ValueError, match="zamiana w terminie"):
+        N.policz_zamiane_obligacji({"stara_kod": "TOS", "sztuk": 1, "miesiace_od_zakupu": 36})
+    with pytest.raises(ValueError, match="rozpoczętego okresu"):
+        N.policz_zamiane_obligacji({"stara_kod": "EDO", "sztuk": 1, "miesiace_od_zakupu": 30,
+                                    "oprocentowanie_okresow": [7.25]})
+    with pytest.raises(ValueError, match="horyzont"):
+        N.policz_zamiane_obligacji({"stara_kod": "TOS", "sztuk": 1, "miesiace_od_zakupu": 30, "horyzont_miesiace": 7,
+                                    "oprocentowanie_okresow": [6.6, 6.6, 6.6]})
+    with pytest.raises(ValueError, match="nieznana obligacja"):
+        N.policz_zamiane_obligacji({"stara_kod": "XYZ", "sztuk": 1, "miesiace_od_zakupu": 3})
+
+
+# ================================================================ 9. policz_emeryture_swr_pln
+def test_69_okien_1928_1996():
+    o = E.okna30(0.6, 0.04)
+    assert (o["okien"], o["od"], o["do"]) == (69, 1928, 1996)
+    assert len(E.USA) == 98 and E.USA[0][0] == 1928 and E.USA[-1][0] == 2025
+
+
+@pytest.mark.parametrize("waga", ["1", "0.8", "0.6", "0.5"])
+def test_okna_i_safemax_1do1_z_kalkulatorem_ts(waga):
+    sm = E.safemax(float(waga))
+    assert blisko(sm["stopa"], WZ_E["safemax"][waga]["stopa"], 1e-15)
+    assert sm["rok_startu"] == WZ_E["safemax"][waga]["rokStartu"]
+    for s in ("0.03", "0.035", "0.04", "0.05"):
+        o, wz = E.okna30(float(waga), float(s)), WZ_E["okna"][f"{waga}|{s}"]
+        assert o["lata_porazek"] == wz["lataPorazek"] and o["najgorszy_start"] == wz["najgorszyStart"]
+        assert blisko(o["mediana_konca"], wz["medianaKonca"], 1e-12)
+        assert blisko(o["najgorszy_koniec"], wz["najgorszyKoniec"], 1e-12)
+
+
+def test_safemax_jak_w_kompendium():
+    # KOMPENDIUM_BEN_NICK_PLN.md: 100% akcji 3,52% (start 1929), 60/40 z EDO 4,20% (start 1966)
+    assert round(E.safemax(1.0)["stopa"] * 100, 2) == 3.52 and E.safemax(1.0)["rok_startu"] == 1929
+    assert round(E.safemax(0.6)["stopa"] * 100, 2) == 4.20 and E.safemax(0.6)["rok_startu"] == 1966
+
+
+def test_emerytura_1do1_z_kalkulatorem_ts():
+    for c in WZ_E["emerytura"]:
+        d, wz = c["wejscie"], c["wynik"]
+        w = E.emerytura(d["wyplata"], d["zus"], d["stopa"], d["konto"], d["kapitalTeraz"], d["wplataMies"],
+                        d["zwrotRealny"])
+        assert blisko(w["kapital_cel"], wz["kapitalCel"], 1e-6)
+        assert w["miesiecy_do_celu"] == wz["miesiecyDoCelu"]
+        assert blisko(w["udzial_zysku"], wz["udzialZysku"], 1e-9)
+
+
+def test_kapital_900_tys_i_czas_dojscia():
+    w = N.policz_emeryture_swr_pln({"wyplata_netto_mies": 5000, "zus_mies": 2000, "kapital_teraz": 50_000,
+                                    "wplata_mies": 2000})["wynik"]
+    assert w["kapital_potrzebny"] == pytest.approx(900_000)     # 12 × 3000 / 4%
+    assert w["miesiecy_do_celu"] == 233
+    p = w["przezywalnosc_30_lat_USA_1928_2025"]
+    assert set(p) == {"100/0", "80/20", "60/40", "50/50"}
+    assert p["60/40"]["przetrwalo_okien"] == 69 and p["100/0"]["SAFEMAX_rok_startu"] == 1929
+
+
+def test_zwykle_konto_wymaga_wiecej_kapitalu_niz_ike():
+    a = {"wyplata_netto_mies": 5000, "zus_mies": 2000, "kapital_teraz": 50_000, "wplata_mies": 2000}
+    ike = N.policz_emeryture_swr_pln(a)["wynik"]
+    zw = N.policz_emeryture_swr_pln({**a, "konto": "zwykle"})["wynik"]
+    assert zw["kapital_potrzebny"] > ike["kapital_potrzebny"]
+    assert 0 < zw["udzial_zysku_w_wyplacie"] < 1
+
+
+def test_porazki_przy_5_proc_i_zus_pokrywa_wszystko():
+    w = N.policz_emeryture_swr_pln({"wyplata_netto_mies": 4000, "stopa_wyplaty": 5, "portfel": "100/0"})["wynik"]
+    assert w["przezywalnosc_30_lat_USA_1928_2025"]["100/0"]["lata_startu_porazek"]
+    assert w["stopy_dla_portfela_100/0"]["5,0%"]["porazek"] > 0
+    z = N.policz_emeryture_swr_pln({"wyplata_netto_mies": 3000, "zus_mies": 3500})["wynik"]
+    assert z["kapital_potrzebny"] == 0 and z["miesiecy_do_celu"] == 0
+
+
+def test_emerytura_bledy_wejscia():
+    with pytest.raises(ValueError, match="portfel"):
+        N.policz_emeryture_swr_pln({"wyplata_netto_mies": 5000, "portfel": "70/30"})
+    with pytest.raises(ValueError, match="wyplata_netto_mies"):
+        N.policz_emeryture_swr_pln({})
+
+
+# ================================================================ 10. policz_ppk_zostac_czy_wypisac
+def test_ppk_mediana_7575_pierwszy_rok_3671_50():
+    # mozg/pojecia/ppk-i-doplaty.md: 151,50 + 113,63 zł/mies., rok 1 818 + 1 363,50 + 490 = 3 671,50 zł
+    w = N.policz_ppk_zostac_czy_wypisac({"pensja_brutto": 7575})["wynik"]
+    assert w["miesiecznie"]["pracownik"] == pytest.approx(151.50)
+    assert w["miesiecznie"]["pracodawca"] == pytest.approx(113.625)
+    assert w["pierwszy_rok"]["razem"] == pytest.approx(3671.50)
+    assert w["miesiecznie"]["pit_od_wplaty_pracodawcy"] == pytest.approx(113.625 * 0.12)
+
+
+def test_prog_doplaty_rocznej_2027_art32():
+    assert ppk.prog_doplaty(4950, False) == pytest.approx(1039.50)   # 3,5% × 6 × 4 950 zł
+    assert ppk.prog_doplaty(4950, True) == pytest.approx(259.875)    # 25% tej kwoty (ust. 3)
+    # kontrola wsteczna z 2024: 3,5% × 6 × 4 242 zł = 890,82 zł (próg podawany przez prasę)
+    assert ppk.prog_doplaty(4242, False) == pytest.approx(890.82)
+
+
+def test_ppk_stopa_zero_rachunek_reczny():
+    # 2 lata, 5 000 zł: 24 × (100 + 75) + 250 powitalna + 240 za rok 1 (wpływa w 16. mies.; za rok 2 już po horyzoncie)
+    w = N.policz_ppk_zostac_czy_wypisac({"pensja_brutto": 5000, "horyzont_lat": 2, "stopa_zwrotu": 0,
+                                         "oplata_roczna": 0, "alternatywa_oplata": 0})["wynik"]
+    assert w["zostac_do_60"]["do_reki"] == pytest.approx(24 * 175 + 250 + 240)
+    assert w["doplaty_roczne_w_horyzoncie"] == 1
+    z = w["zostac_zwrot_przed_60"]
+    assert z["podatek_belki"] == 0
+    assert z["do_reki"] == pytest.approx(24 * 100 + 0.7 * 24 * 75)
+    assert z["do_zus"] == pytest.approx(0.3 * 24 * 75) and z["do_funduszu_pracy"] == pytest.approx(490)
+    wyp = w["wypisac_i_inwestowac_samemu"]
+    assert wyp["do_reki"] == pytest.approx(24 * (100 + 75 * 0.12))
+    assert w["wplaty"]["wlasne_pieniadze"] == pytest.approx(wyp["wplaty"])
+
+
+def test_ppk_zwrot_przed_60_podzial_art105():
+    w = N.policz_ppk_zostac_czy_wypisac({"pensja_brutto": 9000, "horyzont_lat": 15, "stopa_zwrotu": 6})["wynik"]
+    v, z = w["wartosci"], w["zostac_zwrot_przed_60"]
+    zysk = (v["z_wplat_pracownika"] - w["wplaty"]["pracownik"]) + 0.7 * (v["z_wplat_pracodawcy"] - w["wplaty"]["pracodawca"])
+    assert z["podatek_belki"] == pytest.approx(0.19 * zysk)
+    assert z["do_reki"] + z["podatek_belki"] + z["do_zus"] + z["do_funduszu_pracy"] == pytest.approx(
+        w["zostac_do_60"]["do_reki"])
+
+
+def test_ppk_ranking_przy_typowych_zalozeniach():
+    w = N.policz_ppk_zostac_czy_wypisac({"pensja_brutto": 7575, "horyzont_lat": 20})["wynik"]
+    assert w["ranking_do_reki"] == ["zostac_do_60", "zwrot_przed_60", "wypisac"]
+    assert w["zostac_do_60"]["na_zlotowke_wlasna"] > w["wypisac_i_inwestowac_samemu"]["na_zlotowke_wlasna"]
+    assert w["doplaty_roczne_w_horyzoncie"] == 19
+
+
+def test_ppk_pit_32_podnosi_koszt_wlasny():
+    a = N.policz_ppk_zostac_czy_wypisac({"pensja_brutto": 15_000, "prog_pit": 12})["wynik"]
+    b = N.policz_ppk_zostac_czy_wypisac({"pensja_brutto": 15_000, "prog_pit": 32})["wynik"]
+    assert b["wplaty"]["wlasne_pieniadze"] > a["wplaty"]["wlasne_pieniadze"]
+    assert b["miesiecznie"]["koszt_netto_pracownika"] == pytest.approx(300 + 225 * 0.32)
+
+
+def test_ppk_obnizona_wplata_tylko_do_1_2_minimalnej():
+    with pytest.raises(ValueError, match="art. 27 ust. 2"):
+        N.policz_ppk_zostac_czy_wypisac({"pensja_brutto": 7000, "wplata_pracownika": 0.5})
+    w = N.policz_ppk_zostac_czy_wypisac({"pensja_brutto": 5000, "wplata_pracownika": 0.5})["wynik"]
+    assert w["obnizona_wplata"] is True and w["prog_doplaty_rocznej_zl"] == pytest.approx(259.875)
+    assert w["pierwszy_rok"]["doplata_roczna"] == 240      # 12 × (25 + 75) = 1 200 zł ≥ 259,88 zł
+
+
+def test_ppk_bledy_wejscia():
+    with pytest.raises(ValueError, match="prog_pit"):
+        N.policz_ppk_zostac_czy_wypisac({"pensja_brutto": 5000, "prog_pit": 18})
+    with pytest.raises(ValueError, match="alternatywa_konto"):
+        N.policz_ppk_zostac_czy_wypisac({"pensja_brutto": 5000, "alternatywa_konto": "oki"})
+
+
+# ================================================================ wszystkie 10: schematy i SDK
+PRZYKLADY = {
+    "policz_oki_2027": ({"srednia_bez_zwolnienia": 92296.94070933053},
+                        lambda w: w["podatek_2027"]["do_zaplaty_zl"] == 785),
+    "sprawdz_aktywo_w_oki": ({"aktywo": "VWCE"}, lambda w: w["koszyk"] == "OKI Ø"),
+    "kolejnosc_kont_2027": ({"kwota": 200_000, "prog_pit": 32}, lambda w: "10 lat" in w["horyzonty"]),
+    "porownaj_obligacje_skarbowe": ({"kwota": 10_000, "horyzont_lata": 1, "inflacja": 3},
+                                    lambda w: len(w["ranking_zwykle_konto"]) == 8),
+    "nadplata_kredytu_vs_etf": ({"saldo_kredytu": 400_000, "oprocentowanie": 6.5, "lata_do_konca": 25,
+                                 "nadwyzka_miesieczna": 1000}, lambda w: w["majatek_po_okresie_kredytu"]["wygrywa"]),
+    "policz_rebalancing_bez_belki": ({"portfel": [{"nazwa": "akcje", "wartosc": 60_000, "waga_docelowa": 60},
+                                                  {"nazwa": "obligacje", "wartosc": 30_000, "waga_docelowa": 40}],
+                                      "doplata": 5000}, lambda w: w["doplata_zl"] == 5000),
+    "wyciagnij_koszty_z_kid": ({"tekst": "Koszty bieżące 1,85% wartości inwestycji rocznie."},
+                               lambda w: abs(w["koszt_roczny_liczony"] - 0.0185) < 1e-12),
+    "policz_zamiane_obligacji": ({"stara_kod": "EDO", "kwota_nominalna": 20_000, "miesiace_od_zakupu": 30,
+                                  "oprocentowanie_okresow": [7.25, 6.25, 5.0], "marza_starej": 1.25,
+                                  "oplata_wykupu_starej_zl": 2}, lambda w: w["break_even_miesiac"] == 54),
+    "policz_emeryture_swr_pln": ({"wyplata_netto_mies": 5000, "zus_mies": 2000}, lambda w: w["kapital_potrzebny"] == 900_000),
+    "policz_ppk_zostac_czy_wypisac": ({"pensja_brutto": 7575}, lambda w: abs(w["pierwszy_rok"]["razem"] - 3671.5) < 1e-9),
+    "refinansowanie_kredytu_pl": ({"kwota_pozostala": 400_000, "lata_pozostale": 20, "oprocentowanie_stare": 7.02,
+                                   "oprocentowanie_nowe": 6.02}, lambda w: w["miesiac_zwrotu"] == 9),
+    "ppk_zostac_czy_zwrot_pl": ({"pensja_brutto": 7574.76, "lata": 7},
+                                lambda w: round(w["bez_ppk_w_kieszeni"]["lacznie"]) == 13_871),
+    "osiemset_plus_18_lat_pl": ({}, lambda w: round(w["nominalnie"]["ROD"]) == 253_130),
+    "koszt_czekania_start_pl": ({"wiek": 40, "zwloka_lat": 5}, lambda w: round(w["potrzebna_wplata"]) == 1550),
+    "auto_nowe_vs_uzywane_pl": ({}, lambda w: round(w["przewaga_tanszego_z_inwestowaniem"]["roznica"]) == 70_599),
+    "pit38_fifo_pl": ({"transakcje": [{"typ": "kupno", "data": "2026-01-02", "instrument": "VWCE", "ilosc": 10,
+                                       "cena": 100, "kurs": 4.3},
+                                      {"typ": "sprzedaz", "data": "2026-06-01", "instrument": "VWCE", "ilosc": 10,
+                                       "cena": 110, "kurs": 4.3}]}, lambda w: w["podatek_zl"] == 82),
+    "dywidenda_zagraniczna_wht_pl": ({"brutto": 100, "kurs": 4.0, "stawka_pobrana_pct": 15, "kraj": "USA"},
+                                     lambda w: w["doplata_pit38_zl"] == 16),
+    "cztery_piate_etatu_pl": ({"pensja_brutto": 8000}, lambda w: round(w["koszt_jednego_dnia"]) == 252),
+    "oplata_tfi_vs_etf_i_acc_dist_pl": ({}, lambda w: round(
+        w["acc_vs_dist_zwykle_konto"]["dywidenda 4%"]["30 lat"]["przewaga_acc"]) == 83_726),
+}
+
+
+def test_dziesiec_narzedzi_schematy_spojne():
+    assert len(NARZEDZIA) == len(FUNKCJE) == LICZBA_NARZEDZI and set(PRZYKLADY) == set(FUNKCJE)
+    for t in NARZEDZIA:
+        props = t["inputSchema"]["properties"]
+        assert set(t["inputSchema"].get("required", [])) <= set(props), t["name"]
+        assert t["title"] and len(t["description"]) > 80
+
+
+@pytest.mark.parametrize("nazwa", list(PRZYKLADY))
+def test_kazde_narzedzie_ma_zrodla_date_i_klauzule(nazwa):
+    args, sprawdz = PRZYKLADY[nazwa]
+    d = FUNKCJE[nazwa](args)
+    assert d["stan_danych"] == N.STAN_DANYCH and "KNF/ESMA" in d["klauzula"] and d["zrodla"]
+    assert sprawdz(d["wynik"])
+    assert d["serwer"].endswith(N.__version__)
+
+
+@pytest.mark.parametrize("nazwa", list(PRZYKLADY))
+def test_oficjalny_klient_sdk_mcp_kazde_narzedzie(nazwa):
+    pytest.importorskip("mcp")
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
+
+    args, sprawdz = PRZYKLADY[nazwa]
+
+    async def scenariusz():
+        par = StdioServerParameters(command=sys.executable, args=["-m", "finanse_pl_mcp"],
+                                    env=dict(os.environ, PYTHONPATH=SRC))
+        async with stdio_client(par) as (r, w):
+            async with ClientSession(r, w) as s:
+                await s.initialize()
+                tools = await s.list_tools()
+                return tools, await s.call_tool(nazwa, args)
+
+    tools, wynik = asyncio.run(scenariusz())
+    assert nazwa in [t.name for t in tools.tools] and len(tools.tools) == LICZBA_NARZEDZI
+    assert not wynik.isError, wynik.content[0].text
+    sc = wynik.structuredContent
+    assert sc["klauzula"] and sc["zrodla"] and sc["stan_danych"] == "18.12.2026"
+    assert sprawdz(sc["wynik"])
+    assert json.loads(wynik.content[0].text)["wynik"] == sc["wynik"]
+
+
+# ================================================================ Skill ZIP
+def test_skill_zip_buduje_sie_deterministycznie_i_rozpakowuje(tmp_path):
+    import importlib.util
+    import zipfile
+
+    sciezka = Path(__file__).resolve().parents[1] / "scripts" / "zbuduj_skill_zip.py"
+    spec = importlib.util.spec_from_file_location("zbuduj_skill_zip", sciezka)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    a = mod.zbuduj(tmp_path / "a")
+    b = mod.zbuduj(tmp_path / "b")
+    assert a.read_bytes() == b.read_bytes()                       # bajt w bajt
+    with zipfile.ZipFile(a) as z:
+        assert z.testzip() is None
+        assert sorted(z.namelist()) == ["finanse-pl-2027/SKILL.md", "finanse-pl-2027/reference.md"]
+        z.extractall(tmp_path / "rozpakowane")
+    skill = (tmp_path / "rozpakowane" / "finanse-pl-2027" / "SKILL.md").read_text(encoding="utf-8")
+    assert skill.startswith("---\nname: finanse-pl-2027\n")
+    for nazwa in FUNKCJE:                                          # Skill zna wszystkie 10 narzędzi
+        assert f"`{nazwa}`" in skill, nazwa
+    dist = Path(__file__).resolve().parents[1] / "dist" / "finanse-pl-2027.zip"
+    with zipfile.ZipFile(dist) as zd, zipfile.ZipFile(a) as za:   # treść, nie bajty: zlib bywa różny na CI
+        assert {n: zd.read(n) for n in zd.namelist()} == {n: za.read(n) for n in za.namelist()}, \
+            "dist/ nieaktualny: uruchom python scripts/zbuduj_skill_zip.py"
