@@ -135,6 +135,11 @@ obligacjach i zasadzie KNF/ESMA. Gdy MCP nie jest podpięty, Skill podaje dokła
   `finanse-pl-2027-skill` z ostatniego przebiegu CI; przebudowa: `python scripts/zbuduj_skill_zip.py`).
 - Claude Code: skopiuj folder do `~/.claude/skills/finanse-pl-2027/`.
 
+## Dokumentacja
+
+Strona z katalogiem 19 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
+Settings → Pages → Deploy from a branch → `main` / `docs`.
+
 ## Claude, ChatGPT, Gemini i inni agenci
 
 Te same 19 narzędzi poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):

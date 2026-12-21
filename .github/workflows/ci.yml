@@ -30,6 +30,8 @@ jobs:
           python -m pip install -e ".[dev,sdk-test]"
       - name: Schematy OpenAI / Gemini / OpenAPI aktualne
         run: python scripts/eksportuj_schematy.py --sprawdz
+      - name: Dokumentacja docs/ aktualna
+        run: python scripts/zbuduj_docs.py --sprawdz
       - name: Testy
         run: python -m pytest -q
       - name: Serwer odpowiada po stdio (tools/list = 19 narzędzi)

@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>polski-finanse-mcp: 19 narzędzi polskich finansów osobistych 2027</title>
+<meta name="description" content="Deterministyczny serwer MCP i CLI: OKI, IKE, IKZE, obligacje skarbowe, PPK, PIT-38 i inne. Źródła w każdej odpowiedzi.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="strona">
+<header class="naglowek">
+  <h1>polski-finanse-mcp <span class="zakr">2027</span></h1>
+  <p class="lead">19 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
+  Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 2.0.0, stan danych 18.12.2026.</p>
+  <ul class="tagi"><li>zero zależności</li><li>zero sieci</li><li>zero danych osobowych</li><li>MIT</li></ul>
+  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">19 narzędzi</a><a href="#testy">Metodologia testów</a>
+  <a href="https://github.com/gorgol1/polski-finanse-mcp">GitHub</a><a href="https://kalkulatory.pages.dev">Kalkulatory w przeglądarce</a></nav>
+</header>
+
+<section id="start">
+  <h2>Start w 60 sekund</h2>
+  <div class="kroki">
+    <div class="blok"><h3>Claude Desktop</h3>
+      <p class="male">Ustawienia → Developer → Edit Config, potem restart:</p>
+      <pre><code>{
+  "mcpServers": {
+    "finanse-pl": {
+      "command": "uvx",
+      "args": ["polski-finanse-mcp"]
+    }
+  }
+}</code></pre>
+      <p class="male">Działa po publikacji paczki na PyPI; do tego czasu wariant z gita z bloku „uvx / pip”.</p></div>
+    <div class="blok"><h3>uvx / pip</h3>
+      <pre><code>uvx polski-finanse-mcp
+pip install polski-finanse-mcp</code></pre>
+      <p class="male">Przed publikacją na PyPI: <code>uvx --from git+https://github.com/gorgol1/polski-finanse-mcp polski-finanse-mcp</code></p>
+      <p class="male">Claude Code: <code>claude mcp add finanse-pl -- uvx polski-finanse-mcp</code></p></div>
+    <div class="blok"><h3>CLI w terminalu</h3>
+      <pre><code>finanse-pl lista
+finanse-pl oki --srednia-oki100 150000
+finanse-pl pomoc obligacje
+finanse-pl http --port 8765</code></pre>
+      <p class="male">ChatGPT i Gemini: gotowe schematy w <a href="https://github.com/gorgol1/polski-finanse-mcp/tree/main/schemas"><code>schemas/</code></a>.</p></div>
+  </div>
+</section>
+
+<section id="katalog">
+  <h2>19 narzędzi</h2>
+  <div class="szukaj"><label for="szukaj" class="male">Szukaj po nazwie, temacie albo słowie (np. „obligacje”, „PPK”, „dywidenda”):</label>
+    <input id="szukaj" type="search" placeholder="Szukaj narzędzia…" autocomplete="off">
+    <p class="licznik" id="licznik" aria-live="polite"></p></div>
+  <div class="katalog">
+<article class="karta" id="policz_oki_2027" data-szukaj="policz_oki_2027 podatek oki 2027 i 2028+ liczy podatek od wartości aktywów na osobistym koncie inwestycyjnym (oki, dz.u. 2026 poz. 1098): średnią (art. 23, dzielnik 365/366), zwolnienia w koszykach oki 25 / oki 100 / oki ø (art. 26), podatek 2027 (0,85%, art. 43) i 2028+ (19% stopy nbp, w dół do 0,01 pp, art. 25), zaokrąglony do pełnych złotych, oraz próg opłacalności nadwyżki vs zwykłe konto z belką 19%. użyj zawsze, gdy ktoś pyta, ile zapłaci podatku na oki. oki">
+  <header>
+    <span class="nr">01</span>
+    <div>
+      <h3>Podatek OKI 2027 i 2028+</h3>
+      <p class="nazwa"><code>policz_oki_2027</code> · CLI: <code>finanse-pl oki</code></p>
+    </div>
+  </header>
+  <p>Liczy podatek od wartości aktywów na Osobistym Koncie Inwestycyjnym (OKI, Dz.U. 2026 poz. 1098): średnią (art. 23, dzielnik 365/366), zwolnienia w koszykach OKI 25 / OKI 100 / OKI Ø (art. 26), podatek 2027 (0,85%, art. 43) i 2028+ (19% stopy NBP, w dół do 0,01 pp, art. 25), zaokrąglony do pełnych złotych, oraz próg opłacalności nadwyżki vs zwykłe konto z Belką 19%. Użyj zawsze, gdy ktoś pyta, ile zapłaci podatku na OKI.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/kalkulator-oki-2027" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>srednia_oki25</code></td><td>number</td><td></td><td>Średnia wartość w koszyku 25 tys. (PLN w banku, obligacje detaliczne), zł</td></tr><tr><td><code>srednia_oki100</code></td><td>number</td><td></td><td>Średnia w koszyku 100 tys. (akcje PL, fundusze z klauzulą 70%, gotówka PLN u brokera), zł</td></tr><tr><td><code>srednia_bez_zwolnienia</code></td><td>number</td><td></td><td>Średnia aktywów bez zwolnienia (ETF zagraniczny, akcje zagraniczne, waluty, ETC), zł</td></tr><tr><td><code>wyceny_dzienne</code></td><td>object</td><td></td><td>Opcjonalnie: {oszcz|inw|niekwal: {wyceny: [...], wplaty: [...], wyplaty: [...]}} na każdy dzień roku</td></tr><tr><td><code>dni_roku</code></td><td>integer: 365 | 366</td><td>365</td><td></td></tr><tr><td><code>stopa_ref_nbp</code></td><td>number</td><td>3.75</td><td>Stopa referencyjna NBP z 31.10 roku poprzedniego dla 2028+ (domyślnie 3,75)</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl oki --srednia-bez-zwolnienia 92296.94070933053</code></pre>
+    <pre><code>{&quot;srednia_bez_zwolnienia&quot;: 92296.94070933053}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;srednie&quot;: {
+    &quot;OKI 25&quot;: 0.0,
+    &quot;OKI 100&quot;: 0.0,
+    &quot;OKI Ø&quot;: 92296.94070933053
+  },
+  &quot;sposob_sredniej&quot;: &quot;podane średnie&quot;,
+  &quot;dzielnik_dni&quot;: 365,
+  &quot;zwolnione&quot;: {
+    &quot;OKI 25&quot;: 0.0,
+    &quot;OKI 100&quot;: 0.0,
+    &quot;razem&quot;: 0.0
+  },
+  &quot;podstawa_zl&quot;: 92297,
+  &quot;podatek_2027&quot;: {
+    &quot;stawka&quot;: 0.0085,
+    &quot;dokladnie&quot;: 784.5239960293096,
+    &quot;do_zaplaty_zl&quot;: 785,
+    &quot;artykul&quot;: &quot;art. 43 (0,85% w 2027), art. 26 (zwolnienia), art. 23 (średnia)&quot;
+  },
+  &quot;podatek_2028_plus&quot;: {
+    &quot;stawka&quot;: 0.0071,
+    &quot;stopa_ref_nbp_zalozona&quot;: 0.0375,
+    &quot;dokladnie&quot;: 655.3082790362469,
+    &quot;do_zaplaty_zl&quot;: 655,
+    &quot;artykul&quot;: &quot;art. 25 ust. 1: 19% stopy referencyjnej NBP z 31.10 roku poprzedniego, zaokrąglone w dół do 0,01 pp, min. 0,1%&quot;
+  },
+  &quot;prog_oplacalnosci_nadwyzki_vs_belka_19&quot;: {
+    &quot;opis&quot;: &quot;Stopa zwrotu, od której pieniądze PONAD limit (albo w koszyku OKI Ø) dają na OKI więcej niż na zwykłym koncie z Belką 19%.&quot;,
+    &quot;lokata_obligacje_odsetki_co_rok&quot;: {
+      &quot;2027 (0,85%)&quot;: 0.04473684210526316,
+      &quot;2028+&quot;: 0.03736842105263158
+    },
+    &quot;etf_akumulujacy_10_lat&quot;: {
+      &quot;0,85%&quot;: 0.055903760813996395,
+      &quot;2028+&quot;: 0.04472989901725522
+    },
+    &quot;etf_akumulujacy_20_lat&quot;: {
+      &quot;0,85%&quot;: 0.08284789691005447,
+      &quot;2028+&quot;: 0.05874614986205573
+    }
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>bank.pl, „Stopy NBP w listopadzie ’26 bez zmian” (4.11.2026): stopa referencyjna 3,75%, bez zmian od marca 2026, https://bank.pl/stopy-nbp-w-listopadzie-26-bez-zmian/; odczyt 17.12.2026</li><li>Ordynacja podatkowa, art. 63 § 1: podstawę i podatek zaokrągla się do pełnych złotych (końcówki &lt; 50 gr pomija się, ≥ 50 gr podwyższa); reguła ogólna, tekstu nie otwierałem w tym repozytorium</li><li>Ustawa o PIT, art. 30a ust. 1: Belka 19%</li></ul></details>
+</article>
+<article class="karta" id="sprawdz_aktywo_w_oki" data-szukaj="sprawdz_aktywo_w_oki koszyk aktywa na oki zwraca koszyk podatkowy aktywa na oki (oki 25 / oki 100 / oki ø / niedozwolone) z artykułem ustawy dz.u. 2026 poz. 1098 i statusem klauzuli 70% ze statutów beta etf (agiofunds, stan 18.12.2026). przykłady: vwce, beta etf wig20tr, beta etf s&amp;p 500 pln-hedged, edo, złoto etc, gotówka u brokera, opcje. aktywo">
+  <header>
+    <span class="nr">02</span>
+    <div>
+      <h3>Koszyk aktywa na OKI</h3>
+      <p class="nazwa"><code>sprawdz_aktywo_w_oki</code> · CLI: <code>finanse-pl aktywo</code></p>
+    </div>
+  </header>
+  <p>Zwraca koszyk podatkowy aktywa na OKI (OKI 25 / OKI 100 / OKI Ø / niedozwolone) z artykułem ustawy Dz.U. 2026 poz. 1098 i statusem klauzuli 70% ze statutów BETA ETF (AgioFunds, stan 18.12.2026). Przykłady: VWCE, BETA ETF WIG20TR, BETA ETF S&amp;P 500 PLN-Hedged, EDO, złoto ETC, gotówka u brokera, opcje.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/porownywarka-etf" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>aktywo</code> <b class="wym">wymagany</b></td><td>string</td><td></td><td>Nazwa, ticker albo kategoria aktywa</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl aktywo --aktywo VWCE</code></pre>
+    <pre><code>{&quot;aktywo&quot;: &quot;VWCE&quot;}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;id&quot;: &quot;etf_zagraniczny&quot;,
+  &quot;nazwa&quot;: &quot;zagraniczny ETF UCITS (np. VWCE, IWDA, CSPX, EUNL, SXR8)&quot;,
+  &quot;koszyk&quot;: &quot;OKI Ø&quot;,
+  &quot;artykul&quot;: &quot;aktywo: art. 2 ust. 1 pkt 1 lit. i i pkt 7 (tytuły uczestnictwa) albo lit. g; waluta: art. 14; zwolnienie tylko przy klauzuli 70% w PLN (art. 26 ust. 1 pkt 2 lit. b), której te fundusze nie mają&quot;,
+  &quot;klauzula_70&quot;: &quot;NIE (fundusz na akcje zagraniczne nie trzyma 70% aktywów kwalifikowanych w PLN)&quot;,
+  &quot;uwaga&quot;: &quot;Czy dany dom maklerski da go kupić na OKI, zależy od jego oferty. ETF-y z USA (SPY, VOO, QQQ) zwykle są niedostępne dla klientów detalicznych z UE (brak KID), niezależnie od OKI.&quot;,
+  &quot;rozpoznano&quot;: true,
+  &quot;zapytanie&quot;: &quot;VWCE&quot;,
+  &quot;stan_na&quot;: &quot;18.12.2026&quot;,
+  &quot;zrodlo&quot;: &quot;Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026&quot;
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>AgioFunds TFI, dokumenty BETA ETF (https://agiofunds.pl/dokumenty/dokumenty-beta-etf/), odczyt 18.12.2026</li></ul></details>
+</article>
+<article class="karta" id="kolejnosc_kont_2027" data-szukaj="kolejnosc_kont_2027 kolejność kont ikze → ike → oki porównuje majątek netto po 10 i 20 latach: wszystko na oki vs kolejność ikze (12 039,60 zł) → ike (30 099 zł) → oki (100 000 zł) → zwykłe konto, dla podanej kwoty i progu pit 12% / 32%. kolejnosc">
+  <header>
+    <span class="nr">03</span>
+    <div>
+      <h3>Kolejność kont IKZE → IKE → OKI</h3>
+      <p class="nazwa"><code>kolejnosc_kont_2027</code> · CLI: <code>finanse-pl kolejnosc</code></p>
+    </div>
+  </header>
+  <p>Porównuje majątek netto po 10 i 20 latach: wszystko na OKI vs kolejność IKZE (12 039,60 zł) → IKE (30 099 zł) → OKI (100 000 zł) → zwykłe konto, dla podanej kwoty i progu PIT 12% / 32%.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/rentgen-2027" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Kapitał wpłacany na początku 2027, zł</td></tr><tr><td><code>prog_pit</code></td><td>number: 12 | 32</td><td>12</td><td></td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>8</td><td>Roczna stopa zwrotu w %, założenie</td></tr><tr><td><code>lata</code></td><td>lista (integer)</td><td>[10, 20]</td><td></td></tr><tr><td><code>stawka_od_2028</code></td><td>string: 0,85% | 0,71%</td><td>&quot;0,85%&quot;</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl kolejnosc --kwota 200000 --prog-pit 32</code></pre>
+    <pre><code>{&quot;kwota&quot;: 200000, &quot;prog_pit&quot;: 32}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;kwota&quot;: 200000.0,
+  &quot;prog_pit&quot;: 0.32,
+  &quot;stopa_zwrotu&quot;: 0.08,
+  &quot;stawka_od_2028&quot;: &quot;0,85%&quot;,
+  &quot;horyzonty&quot;: {
+    &quot;10 lat&quot;: {
+      &quot;wszystko_na_OKI&quot;: 409541.32350826426,
+      &quot;IKZE_IKE_OKI_zwykle&quot;: 418197.6814709192,
+      &quot;roznica_optymalna_minus_wszystko_na_OKI&quot;: 8656.357962654962,
+      &quot;czesci_optymalnej&quot;: {
+        &quot;ikze&quot;: 30363.564152768624,
+        &quot;ike&quot;: 64981.48349291365,
+        &quot;oki&quot;: 210675.0453271052,
+        &quot;zwykle&quot;: 112177.58849813175
+      },
+      &quot;wszystkie_strategie&quot;: {
+        &quot;tylko zwykłe konto&quot;: 387745.8495581917,
+        &quot;OKI do 100 tys. → zwykłe&quot;: 404547.9701062011,
+        &quot;wszystko na OKI&quot;: 409541.32350826426,
+        &quot;IKZE → IKE → OKI → zwykłe&quot;: 418197.6814709192,
+        &quot;IKZE → IKE → wszystko na OKI&quot;: 421086.9056563006
+      },
+      &quot;najlepsza&quot;: &quot;IKZE → IKE → wszystko na OKI&quot;
+    },
+    &quot;20 lat&quot;: {
+      &quot;wszystko_na_OKI&quot;: 826248.3548206913,
+      &quot;IKZE_IKE_OKI_zwykle&quot;: 865207.01917764,
+      &quot;roznica_optymalna_minus_wszystko_na_OKI&quot;: 38958.66435694869,
+      &quot;czesci_optymalnej&quot;: {
+        &quot;ikze&quot;: 64704.31565716048,
+        &quot;ike&quot;: 140290.14907272032,
+        &quot;oki&quot;: 430770.3888444301,
+        &quot;zwykle&quot;: 229442.16560332908
+      },
+      &quot;wszystkie_strategie&quot;: {
+        &quot;tylko zwykłe konto&quot;: 793075.0573035879,
+        &quot;OKI do 100 tys. → zwykłe&quot;: 827307.917496224,
+        &quot;wszystko na OKI&quot;: 826248.3548206913,
+        &quot;IKZE → IKE → OKI → zwykłe&quot;: 865207.01917764,
+        &quot;IKZE → IKE → wszystko na OKI&quot;: 864593.9413796992
+      },
+      &quot;najlepsza&quot;: &quot;IKZE → IKE → OKI → zwykłe&quot;
+    }
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); kwota 30 099 zł za czasopismo.legeartis.org (3.11.2026) i finwire.pl; równa limitowi OIPE z M.P. 2026 poz. 1146 (https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text/O/M20261146.pdf); odczyt 17.12.2026</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li><li>Skala PIT 12%/32%, 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 pkt 14)</li></ul></details>
+</article>
+<article class="karta" id="porownaj_obligacje_skarbowe" data-szukaj="porownaj_obligacje_skarbowe 8 obligacji skarbowych mf porównuje 8 detalicznych obligacji skarbowych z oferty mf z grudnia 2026 (ots, ror, dor, tos, coi, edo, ros, rod) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z belką, oki 25 i ike, z opłatą za wcześniejszy wykup. opcjonalnie dokłada lokatę do rankingu. obligacje">
+  <header>
+    <span class="nr">04</span>
+    <div>
+      <h3>8 obligacji skarbowych MF</h3>
+      <p class="nazwa"><code>porownaj_obligacje_skarbowe</code> · CLI: <code>finanse-pl obligacje</code></p>
+    </div>
+  </header>
+  <p>Porównuje 8 detalicznych obligacji skarbowych z oferty MF z grudnia 2026 (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z Belką, OKI 25 i IKE, z opłatą za wcześniejszy wykup. Opcjonalnie dokłada lokatę do rankingu.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/obligacje-skarbowe" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>zł</td></tr><tr><td><code>horyzont_lata</code></td><td>number</td><td>1</td><td></td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Zamiast lat, np. 18</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji rocznej, %</td></tr><tr><td><code>lokata</code></td><td>number</td><td></td><td>Opcjonalnie: oprocentowanie lokaty, %</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl obligacje --kwota 10000 --horyzont-lata 1 --inflacja 3</code></pre>
+    <pre><code>{&quot;kwota&quot;: 10000, &quot;horyzont_lata&quot;: 1, &quot;inflacja&quot;: 3}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;kwota&quot;: 10000.0,
+  &quot;horyzont_miesiace&quot;: 12,
+  &quot;inflacja_zalozona&quot;: 0.03,
+  &quot;lokata&quot;: null,
+  &quot;ranking_zwykle_konto&quot;: [
+    {
+      &quot;kod&quot;: &quot;ROR&quot;,
+      &quot;nazwa&quot;: &quot;roczne&quot;,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;przedterminowy_wykup&quot;: false,
+      &quot;oplaty_wykupu&quot;: 0.0,
+      &quot;zwykle_konto_po_Belce&quot;: 10324.0,
+      &quot;podatek_Belki&quot;: 76.00000000000001,
+      &quot;OKI_25&quot;: 10400.0,
+      &quot;podatek_OKI&quot;: 0.0,
+      &quot;IKE&quot;: 10400.0,
+      &quot;srednio_rocznie_zwykle&quot;: 0.032399999999999984,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 10023.300970873786
+    },
+    {
+      &quot;kod&quot;: &quot;TOS&quot;,
+      &quot;nazwa&quot;: &quot;3-letnie&quot;,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;przedterminowy_wykup&quot;: true,
+      &quot;oplaty_wykupu&quot;: 100.0,
+      &quot;zwykle_konto_po_Belce&quot;: 10275.4,
+      &quot;podatek_Belki&quot;: 64.60000000000011,
+      &quot;OKI_25&quot;: 10340.0,
+      &quot;podatek_OKI&quot;: 0.0,
+      &quot;IKE&quot;: 10340.0,
+      &quot;srednio_rocznie_zwykle&quot;: 0.027539999999999898,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9976.116504854368
+    },
+    {
+      &quot;kod&quot;: &quot;DOR&quot;,
+      &quot;nazwa&quot;: &quot;2-letnie&quot;,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;przedterminowy_wykup&quot;: true,
+      &quot;oplaty_wykupu&quot;: 70.0,
+      &quot;zwykle_konto_po_Belce&quot;: 10266.15,
+      &quot;podatek_Belki&quot;: 78.85000000000002,
+      &quot;OKI_25&quot;: 10345.0,
+      &quot;podatek_OKI&quot;: 0.0,
+      &quot;IKE&quot;: 10345.0,
+      &quot;srednio_rocznie_zwykle&quot;: 0.026615000000000055,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9967.135922330097
+    },
+    {
+      &quot;kod&quot;: &quot;ROS&quot;,
+      &quot;nazwa&quot;: &quot;6-letnie rodzinne&quot;,
+      &quot;tylko_800_plus&quot;: true,
+      &quot;przedterminowy_wykup&quot;: true,
+      &quot;oplaty_wykupu&quot;: 200.0,
+      &quot;zwykle_konto_po_Belce&quot;: 10243.0,
+      &quot;podatek_Belki&quot;: 57.0,
+      &quot;OKI_25&quot;: 10300.0,
+      &quot;podatek_OKI&quot;: 0.0,
+      &quot;IKE&quot;: 10300.0,
+      &quot;srednio_rocznie_zwykle&quot;: 0.02429999999999999,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9944.660194174758
+    },
+    {
+      &quot;kod&quot;: &quot;ROD&quot;,
+      &quot;nazwa&quot;: &quot;12-letnie rodzinne&quot;,
+      &quot;tylko_800_plus&quot;: true,
+      &quot;przedterminowy_wykup&quot;: true,
+      &quot;oplaty_wykupu&quot;: 300.0,
+      &quot;zwykle_konto_po_Belce&quot;: 10210.6,
+      &quot;podatek_Belki&quot;: 49.40000000000016,
+      &quot;OKI_25&quot;: 10260.0,
+      &quot;podatek_OKI&quot;: 0.0,
+      &quot;IKE&quot;: 10260.0,
+      &quot;srednio_rocznie_zwykle&quot;: 0.02106000000000008,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9913.203883495145
+    },
+    {
+      &quot;kod&quot;: &quot;EDO&quot;,
+      &quot;nazwa&quot;: &quot;10-letnie&quot;,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;przedterminowy_wykup&quot;: true,
+      &quot;oplaty_wykupu&quot;: 300.0,
+      &quot;zwykle_konto_po_Belce&quot;: 10190.35,
+      &quot;podatek_Belki&quot;: 44.65000000000016,
+      &quot;OKI_25&quot;: 10235.0,
+      &quot;podatek_OKI&quot;: 0.0,
+      &quot;IKE&quot;: 10235.0,
+      &quot;srednio_rocznie_zwykle&quot;: 0.019035000000000135,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9893.543689320388
+    },
+    {
+      &quot;kod&quot;: &quot;COI&quot;,
+      &quot;nazwa&quot;: &quot;4-letnie&quot;,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;przedterminowy_wykup&quot;: true,
+      &quot;oplaty_wykupu&quot;: 200.0,
+      &quot;zwykle_konto_po_Belce&quot;: 10184.75,
+      &quot;podatek_Belki&quot;: 90.25,
+      &quot;OKI_25&quot;: 10275.0,
+      &quot;podatek_OKI&quot;: 0.0,
+      &quot;IKE&quot;: 10275.0,
+      &quot;srednio_rocznie_zwykle&quot;: 0.01847500000000002,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9888.106796116504
+    },
+    {
+      &quot;kod&quot;: &quot;OTS&quot;,
+      &quot;nazwa&quot;: &quot;3-miesięczne&quot;,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;przedterminowy_wykup&quot;: false,
+      &quot;oplaty_wykupu&quot;: 0.0,
+      &quot;zwykle_konto_po_Belce&quot;: 10162.405,
+      &quot;podatek_Belki&quot;: 38.095,
+      &quot;OKI_25&quot;: 10201.0,
+      &quot;podatek_OKI&quot;: 0.0,
+      &quot;IKE&quot;: 10201.0,
+      &quot;srednio_rocznie_zwykle&quot;: 0.016240500000000102,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9866.412621359224
+    }
+  ],
+  &quot;oferta_mf&quot;: [
+    {
+      &quot;kod&quot;: &quot;OTS&quot;,
+      &quot;okres_mies&quot;: 3,
+      &quot;oprocentowanie_1_okres&quot;: 0.02,
+      &quot;marza&quot;: 0,
+      &quot;typ&quot;: &quot;staly&quot;,
+      &quot;oplata_za_wczesniejszy_wykup_zl&quot;: 0,
+      &quot;url&quot;: &quot;https://www.obligacjeskarbowe.pl/oferta/obligacje-3-miesieczne-ots&quot;
+    },
+    {
+      &quot;kod&quot;: &quot;ROR&quot;,
+      &quot;okres_mies&quot;: 12,
+      &quot;oprocentowanie_1_okres&quot;: 0.04,
+      &quot;marza&quot;: 0,
+      &quot;typ&quot;: &quot;zmienny&quot;,
+      &quot;oplata_za_wczesniejszy_wykup_zl&quot;: 0.5,
+      &quot;url&quot;: &quot;https://www.obligacjeskarbowe.pl/oferta/obligacje-1-roczne-ror&quot;
+    },
+    {
+      &quot;kod&quot;: &quot;DOR&quot;,
+      &quot;okres_mies&quot;: 24,
+      &quot;oprocentowanie_1_okres&quot;: 0.0415,
+      &quot;marza&quot;: null,
+      &quot;typ&quot;: &quot;zmienny&quot;,
+      &quot;oplata_za_wczesniejszy_wykup_zl&quot;: 0.7,
+      &quot;url&quot;: &quot;https://www.obligacjeskarbowe.pl/oferta/obligacje-2-letnie-dor&quot;
+    },
+    {
+      &quot;kod&quot;: &quot;TOS&quot;,
+      &quot;okres_mies&quot;: 36,
+      &quot;oprocentowanie_1_okres&quot;: 0.044,
+      &quot;marza&quot;: 0,
+      &quot;typ&quot;: &quot;staly&quot;,
+      &quot;oplata_za_wczesniejszy_wykup_zl&quot;: 1,
+      &quot;url&quot;: &quot;https://www.obligacjeskarbowe.pl/oferta/obligacje-3-letnie-tos&quot;
+    },
+    {
+      &quot;kod&quot;: &quot;COI&quot;,
+      &quot;okres_mies&quot;: 48,
+      &quot;oprocentowanie_1_okres&quot;: 0.0475,
+      &quot;marza&quot;: 0.015,
+      &quot;typ&quot;: &quot;inflacja&quot;,
+      &quot;oplata_za_wczesniejszy_wykup_zl&quot;: 2,
+      &quot;url&quot;: &quot;https://www.obligacjeskarbowe.pl/oferta/obligacje-4-letnie-coi&quot;
+    },
+    {
+      &quot;kod&quot;: &quot;EDO&quot;,
+      &quot;okres_mies&quot;: 120,
+      &quot;oprocentowanie_1_okres&quot;: 0.0535,
+      &quot;marza&quot;: 0.02,
+      &quot;typ&quot;: &quot;inflacja&quot;,
+      &quot;oplata_za_wczesniejszy_wykup_zl&quot;: 3,
+      &quot;url&quot;: &quot;https://www.obligacjeskarbowe.pl/oferta/obligacje-10-letnie-edo&quot;
+    },
+    {
+      &quot;kod&quot;: &quot;ROS&quot;,
+      &quot;okres_mies&quot;: 72,
+      &quot;oprocentowanie_1_okres&quot;: 0.05,
+      &quot;marza&quot;: 0.02,
+      &quot;typ&quot;: &quot;inflacja&quot;,
+      &quot;oplata_za_wczesniejszy_wykup_zl&quot;: 2,
+      &quot;url&quot;: &quot;https://www.obligacjeskarbowe.pl/oferta/obligacje-6-letnie-ros&quot;
+    },
+    {
+      &quot;kod&quot;: &quot;ROD&quot;,
+      &quot;okres_mies&quot;: 144,
+      &quot;oprocentowanie_1_okres&quot;: 0.056,
+      &quot;marza&quot;: 0.025,
+      &quot;typ&quot;: &quot;inflacja&quot;,
+      &quot;oplata_za_wczesniejszy_wykup_zl&quot;: 3,
+      &quot;url&quot;: &quot;https://www.obligacjeskarbowe.pl/oferta/obligacje-12-letnie-rod&quot;
+    }
+  ],
+  &quot;miesiac_oferty&quot;: &quot;2026-12&quot;
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>https://www.obligacjeskarbowe.pl/ (strona główna i 8 stron /oferta/…), odczyt 18.12.2026 (oferta 2026-12)</li><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>Ustawa o PIT, art. 30a ust. 1: Belka 19%</li></ul></details>
+</article>
+<article class="karta" id="nadplata_kredytu_vs_etf" data-szukaj="nadplata_kredytu_vs_etf nadpłata kredytu czy etf liczy nadpłatę kredytu: skrócenie okresu vs niższa rata vs inwestowanie nadwyżki w etf po belce 19%, oraz próg zwrotu etf (oprocentowanie ÷ 0,81). nadplata">
+  <header>
+    <span class="nr">05</span>
+    <div>
+      <h3>Nadpłata kredytu czy ETF</h3>
+      <p class="nazwa"><code>nadplata_kredytu_vs_etf</code> · CLI: <code>finanse-pl nadplata</code></p>
+    </div>
+  </header>
+  <p>Liczy nadpłatę kredytu: skrócenie okresu vs niższa rata vs inwestowanie nadwyżki w ETF po Belce 19%, oraz próg zwrotu ETF (oprocentowanie ÷ 0,81).</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/nadplata-kredytu" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>saldo_kredytu</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>zł</td></tr><tr><td><code>oprocentowanie</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Nominalne roczne, %</td></tr><tr><td><code>lata_do_konca</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td></td></tr><tr><td><code>nadwyzka_miesieczna</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Ile co miesiąc ponad ratę, zł</td></tr><tr><td><code>stopa_etf</code></td><td>number</td><td>8</td><td>Nominalna roczna, %, założenie</td></tr><tr><td><code>podatek_etf</code></td><td>string: koniec | co_miesiac | ike</td><td>&quot;koniec&quot;</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl nadplata --saldo-kredytu 400000 --oprocentowanie 6.5 --lata-do-konca 25 --nadwyzka-miesieczna 1000</code></pre>
+    <pre><code>{&quot;saldo_kredytu&quot;: 400000, &quot;oprocentowanie&quot;: 6.5, &quot;lata_do_konca&quot;: 25, &quot;nadwyzka_miesieczna&quot;: 1000}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;rata_obecna&quot;: 2700.8286453905666,
+  &quot;bez_nadplaty&quot;: {
+    &quot;odsetki&quot;: 410248.59361715993,
+    &quot;miesiace&quot;: 300
+  },
+  &quot;skrocenie_okresu&quot;: {
+    &quot;odsetki&quot;: 203261.46670019114,
+    &quot;miesiace&quot;: 164,
+    &quot;krocej_o_miesiecy&quot;: 136,
+    &quot;oszczednosc_odsetek&quot;: 206987.1269169688
+  },
+  &quot;nizsza_rata&quot;: {
+    &quot;odsetki&quot;: 269585.913074126,
+    &quot;rata_po_roku&quot;: 2619.078022588751,
+    &quot;oszczednosc_odsetek&quot;: 140662.68054303393
+  },
+  &quot;majatek_po_okresie_kredytu&quot;: {
+    &quot;nadplata_potem_ETF&quot;: 764039.209447263,
+    &quot;rata_i_ETF&quot;: 827331.3795943313,
+    &quot;wygrywa&quot;: &quot;ETF&quot;,
+    &quot;roznica&quot;: 63292.17014706822
+  },
+  &quot;prog_zwrotu_ETF&quot;: {
+    &quot;wzor_oprocentowanie_przez_0_81&quot;: 0.08024691358024691,
+    &quot;numerycznie_dla_Twojego_wariantu_podatku&quot;: 0.07143018263708578
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Wzór annuitetowy; Belka 19% (ustawa o PIT, art. 30a ust. 1)</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); kwota 30 099 zł za czasopismo.legeartis.org (3.11.2026) i finwire.pl; równa limitowi OIPE z M.P. 2026 poz. 1146 (https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text/O/M20261146.pdf); odczyt 17.12.2026</li></ul></details>
+</article>
+<article class="karta" id="policz_rebalancing_bez_belki" data-szukaj="policz_rebalancing_bez_belki rebalancing dopłatą dzieli nową dopłatę między składniki portfela tak, żeby zbliżyć je do wag docelowych bez sprzedawania (bez belki). zwraca co do złotówki, ile wpłacić w każdy składnik. rebalancing">
+  <header>
+    <span class="nr">06</span>
+    <div>
+      <h3>Rebalancing dopłatą</h3>
+      <p class="nazwa"><code>policz_rebalancing_bez_belki</code> · CLI: <code>finanse-pl rebalancing</code></p>
+    </div>
+  </header>
+  <p>Dzieli nową dopłatę między składniki portfela tak, żeby zbliżyć je do wag docelowych bez sprzedawania (bez Belki). Zwraca co do złotówki, ile wpłacić w każdy składnik.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/rebalancing" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>portfel</code> <b class="wym">wymagany</b></td><td>lista (object)</td><td></td><td></td></tr><tr><td><code>doplata</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>zł</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl rebalancing --portfel &#x27;[{&quot;nazwa&quot;: &quot;akcje&quot;, &quot;wartosc&quot;: 60000, &quot;waga_docelowa&quot;: 60}, {&quot;nazwa&quot;: &quot;obligacje&quot;, &quot;wartosc&quot;: 30000, &quot;waga_docelowa&quot;: 40}]&#x27; --doplata 5000</code></pre>
+    <pre><code>{&quot;portfel&quot;: [{&quot;nazwa&quot;: &quot;akcje&quot;, &quot;wartosc&quot;: 60000, &quot;waga_docelowa&quot;: 60}, {&quot;nazwa&quot;: &quot;obligacje&quot;, &quot;wartosc&quot;: 30000, &quot;waga_docelowa&quot;: 40}], &quot;doplata&quot;: 5000}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;doplata_zl&quot;: 5000,
+  &quot;plan&quot;: [
+    {
+      &quot;nazwa&quot;: &quot;akcje&quot;,
+      &quot;wartosc_przed&quot;: 60000.0,
+      &quot;wplac_zl&quot;: 0,
+      &quot;wartosc_po&quot;: 60000.0,
+      &quot;waga_docelowa&quot;: 0.6,
+      &quot;udzial_przed&quot;: 0.6666666666666666,
+      &quot;udzial_po&quot;: 0.631578947368421,
+      &quot;pelny_rebalancing_ze_sprzedaza_zl&quot;: -3000
+    },
+    {
+      &quot;nazwa&quot;: &quot;obligacje&quot;,
+      &quot;wartosc_przed&quot;: 30000.0,
+      &quot;wplac_zl&quot;: 5000,
+      &quot;wartosc_po&quot;: 35000.0,
+      &quot;waga_docelowa&quot;: 0.4,
+      &quot;udzial_przed&quot;: 0.3333333333333333,
+      &quot;udzial_po&quot;: 0.3684210526315789,
+      &quot;pelny_rebalancing_ze_sprzedaza_zl&quot;: 8000
+    }
+  ],
+  &quot;max_odchylenie_pp_przed&quot;: 6.6666666666666705,
+  &quot;max_odchylenie_pp_po&quot;: 3.1578947368421098,
+  &quot;brakuje_do_pelnego_wyrownania_bez_sprzedazy_zl&quot;: 5000
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Algorytm deterministyczny (kalkulator #15, projekt „Finanse po inżyniersku”)</li></ul></details>
+</article>
+<article class="karta" id="wyciagnij_koszty_z_kid" data-szukaj="wyciagnij_koszty_z_kid koszty z kid funduszu z tekstu albo lokalnego pdf-a kid funduszu tfi/etf wyciąga koszty bieżące, transakcyjne, za wyniki i wejścia, i liczy, ile te opłaty zjedzą po 10 i 20 latach wobec etf-a z opłatą 0,07%. bez zewnętrznego ai (regex lokalnie). kid">
+  <header>
+    <span class="nr">07</span>
+    <div>
+      <h3>Koszty z KID funduszu</h3>
+      <p class="nazwa"><code>wyciagnij_koszty_z_kid</code> · CLI: <code>finanse-pl kid</code></p>
+    </div>
+  </header>
+  <p>Z tekstu albo lokalnego PDF-a KID funduszu TFI/ETF wyciąga koszty bieżące, transakcyjne, za wyniki i wejścia, i liczy, ile te opłaty zjedzą po 10 i 20 latach wobec ETF-a z opłatą 0,07%. Bez zewnętrznego AI (regex lokalnie).</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/audytor-kid" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>tekst</code></td><td>string</td><td></td><td>Tekst KID (sekcja „Jakie są koszty?”)</td></tr><tr><td><code>sciezka_pdf</code></td><td>string</td><td></td><td>Ścieżka do lokalnego PDF (wymaga pypdf)</td></tr><tr><td><code>kwota</code></td><td>number</td><td>10000</td><td></td></tr><tr><td><code>wplata_miesieczna</code></td><td>number</td><td></td><td></td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>8</td><td></td></tr><tr><td><code>oplata_roczna</code></td><td>number</td><td></td><td>Ręcznie, gdy nie ma jej w tekście, %</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl kid --tekst &#x27;Koszty bieżące 1,85% wartości inwestycji rocznie.&#x27;</code></pre>
+    <pre><code>{&quot;tekst&quot;: &quot;Koszty bieżące 1,85% wartości inwestycji rocznie.&quot;}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;wyciagniete&quot;: {
+    &quot;koszty_biezace&quot;: 0.018500000000000003
+  },
+  &quot;dowody_z_tekstu&quot;: {
+    &quot;koszty_biezace&quot;: &quot;Koszty bieżące 1,85%&quot;
+  },
+  &quot;koszt_roczny_liczony&quot;: 0.018500000000000003,
+  &quot;koszt_wejscia_liczony&quot;: 0.0,
+  &quot;stopa_zwrotu_brutto&quot;: 0.08,
+  &quot;porownanie_z_ETF_0_07&quot;: {
+    &quot;10 lat&quot;: {
+      &quot;jednorazowo&quot;: {
+        &quot;kwota&quot;: 10000.0,
+        &quot;fundusz&quot;: 17911.85621025335,
+        &quot;etf_0_07&quot;: 21438.600378355055,
+        &quot;zjada_zl&quot;: 3526.7441681017044
+      }
+    },
+    &quot;20 lat&quot;: {
+      &quot;jednorazowo&quot;: {
+        &quot;kwota&quot;: 10000.0,
+        &quot;fundusz&quot;: 32083.45928967916,
+        &quot;etf_0_07&quot;: 45961.35861828055,
+        &quot;zjada_zl&quot;: 13877.899328601394
+      }
+    }
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Rozporządzenie delegowane Komisji (UE) 2017/653 (format KID PRIIP)</li><li>Wzór kosztu: kalkulator #6 projektu „Finanse po inżyniersku”</li></ul></details>
+</article>
+<article class="karta" id="policz_zamiane_obligacji" data-szukaj="policz_zamiane_obligacji zerwać starą serię obligacji czy trzymać liczy, czy opłaca się przedterminowo wykupić starą serię obligacji skarbowych (np. edo, coi, tos kupioną lata temu) i kupić nową z oferty mf z grudnia 2026: koszt zerwania (opłata za wykup + belka 19%), wartość obu ścieżek na gotówkę do wykupu starej serii i miesiąc break-even, od którego zamiana wygrywa. użyj, gdy ktoś pyta, czy przenieść stare obligacje do nowych. zamiana">
+  <header>
+    <span class="nr">08</span>
+    <div>
+      <h3>Zerwać starą serię obligacji czy trzymać</h3>
+      <p class="nazwa"><code>policz_zamiane_obligacji</code> · CLI: <code>finanse-pl zamiana</code></p>
+    </div>
+  </header>
+  <p>Liczy, czy opłaca się przedterminowo wykupić starą serię obligacji skarbowych (np. EDO, COI, TOS kupioną lata temu) i kupić nową z oferty MF z grudnia 2026: koszt zerwania (opłata za wykup + Belka 19%), wartość obu ścieżek na gotówkę do wykupu starej serii i miesiąc break-even, od którego zamiana wygrywa. Użyj, gdy ktoś pyta, czy przenieść stare obligacje do nowych.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/obligacje-skarbowe" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>stara_kod</code> <b class="wym">wymagany</b></td><td>string: OTS | ROR | DOR | TOS | COI | EDO | ROS | ROD</td><td></td><td></td></tr><tr><td><code>kwota_nominalna</code></td><td>number</td><td></td><td>Wartość nominalna starej serii, zł (100 zł = 1 sztuka)</td></tr><tr><td><code>sztuk</code></td><td>integer</td><td></td><td>Zamiast kwoty: liczba obligacji</td></tr><tr><td><code>miesiace_od_zakupu</code> <b class="wym">wymagany</b></td><td>integer</td><td></td><td>Ile pełnych miesięcy minęło od zakupu starej serii</td></tr><tr><td><code>oprocentowanie_okresow</code></td><td>lista (number)</td><td></td><td>Oprocentowanie każdego rozpoczętego rocznego okresu starej serii w %, od roku 1 (z tabeli odsetkowej), np. [7.25, 6.8, 5.5]</td></tr><tr><td><code>marza_starej</code></td><td>number</td><td></td><td>Marża starej serii ponad inflację, % (np. 1,25 dla EDO z 2023)</td></tr><tr><td><code>oplata_wykupu_starej_zl</code></td><td>number</td><td></td><td>Opłata za wcześniejszy wykup starej serii, zł/szt. (z listu emisyjnego)</td></tr><tr><td><code>nowa_kod</code></td><td>string: OTS | ROR | DOR | TOS | COI | EDO | ROS | ROD</td><td></td><td>Nowa seria z bieżącej oferty (domyślnie ta sama co stara)</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji rocznej, %</td></tr><tr><td><code>konto</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Domyślnie do wykupu starej serii</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl zamiana --stara-kod EDO --kwota-nominalna 20000 --miesiace-od-zakupu 30 --oprocentowanie-okresow &#x27;[7.25, 6.25, 5.0]&#x27; --marza-starej 1.25 --oplata-wykupu-starej-zl 2</code></pre>
+    <pre><code>{&quot;stara_kod&quot;: &quot;EDO&quot;, &quot;kwota_nominalna&quot;: 20000, &quot;miesiace_od_zakupu&quot;: 30, &quot;oprocentowanie_okresow&quot;: [7.25, 6.25, 5.0], &quot;marza_starej&quot;: 1.25, &quot;oplata_wykupu_starej_zl&quot;: 2}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;stara&quot;: {
+    &quot;kod&quot;: &quot;EDO&quot;,
+    &quot;sztuk&quot;: 200,
+    &quot;miesiace_od_zakupu&quot;: 30,
+    &quot;oprocentowanie_okresow&quot;: [
+      0.0725,
+      0.0625,
+      0.05
+    ],
+    &quot;marza_dalej&quot;: 0.0125,
+    &quot;oplata_za_wykup_zl_szt&quot;: 2.0
+  },
+  &quot;nowa&quot;: {
+    &quot;kod&quot;: &quot;EDO&quot;,
+    &quot;oprocentowanie_1_okres&quot;: 0.0535,
+    &quot;marza&quot;: 0.02,
+    &quot;oplata_za_wykup_zl_szt&quot;: 3,
+    &quot;oferta&quot;: &quot;2026-12&quot;
+  },
+  &quot;inflacja_zalozona&quot;: 0.03,
+  &quot;konto&quot;: &quot;zwykle&quot;,
+  &quot;horyzont_miesiace&quot;: 90,
+  &quot;pozostalo_do_wykupu_starej&quot;: 90,
+  &quot;zerwanie_dzis&quot;: {
+    &quot;wartosc_przed_oplata&quot;: 23360.390624999996,
+    &quot;oplata_za_wykup&quot;: 400.0,
+    &quot;podatek_belki&quot;: 562.4742187499993,
+    &quot;koszt_zerwania&quot;: 962.4742187499993,
+    &quot;gotowka_na_nowa&quot;: 22397.91640625,
+    &quot;sztuk_nowej&quot;: 223,
+    &quot;reszta_w_gotowce&quot;: 97.91640624999854
+  },
+  &quot;trzymaj_stara&quot;: 29739.58351048773,
+  &quot;zamien_na_nowa&quot;: 29931.732268410182,
+  &quot;roznica_zamiana_minus_trzymanie&quot;: 192.1487579224522,
+  &quot;wygrywa&quot;: &quot;zamiana&quot;,
+  &quot;break_even_miesiac&quot;: 54,
+  &quot;co_12_miesiecy&quot;: [
+    {
+      &quot;miesiac&quot;: 12,
+      &quot;trzymaj&quot;: 23271.324376953125,
+      &quot;zamien&quot;: 22822.39690625
+    },
+    {
+      &quot;miesiac&quot;: 24,
+      &quot;trzymaj&quot;: 24112.625662973638,
+      &quot;zamien&quot;: 23773.86543125
+    },
+    {
+      &quot;miesiac&quot;: 36,
+      &quot;trzymaj&quot;: 24989.682253650015,
+      &quot;zamien&quot;: 24772.9073825
+    },
+    {
+      &quot;miesiac&quot;: 48,
+      &quot;trzymaj&quot;: 25904.01374943014,
+      &quot;zamien&quot;: 25821.901431312504
+    },
+    {
+      &quot;miesiac&quot;: 60,
+      &quot;trzymaj&quot;: 26857.204333780915,
+      &quot;zamien&quot;: 26923.34518256563
+    },
+    {
+      &quot;miesiac&quot;: 72,
+      &quot;trzymaj&quot;: 27850.905517966603,
+      &quot;zamien&quot;: 28079.861121381415
+    },
+    {
+      &quot;miesiac&quot;: 84,
+      &quot;trzymaj&quot;: 28886.83900248019,
+      &quot;zamien&quot;: 29294.202857137985
+    },
+    {
+      &quot;miesiac&quot;: 90,
+      &quot;trzymaj&quot;: 29739.58351048773,
+      &quot;zamien&quot;: 29931.732268410182
+    }
+  ]
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>https://www.obligacjeskarbowe.pl/ (strona główna i 8 stron /oferta/…), odczyt 18.12.2026 (oferta 2026-12)</li><li>Zasady przedterminowego wykupu i zamiany: listy emisyjne MF na obligacjeskarbowe.pl (przykład 101,75 zł ze strony EDO, odczyt 18.12.2026)</li><li>Ustawa o PIT, art. 30a ust. 1: Belka 19%</li></ul></details>
+</article>
+<article class="karta" id="policz_emeryture_swr_pln" data-szukaj="policz_emeryture_swr_pln emerytura z portfela i bezpieczna stopa wypłat dla miesięcznej wypłaty na rękę (dzisiejsze zł) liczy potrzebny kapitał, czas dojścia przy twoich wpłatach i historyczną przeżywalność 30-letnią wypłat: 69 okien ze startem 1928–1996 (usa, s&amp;p 500 + obligacje typu edo) i safemax dla portfeli 100/0, 80/20, 60/40, 50/50. ike albo zwykłe konto z belką. emerytura">
+  <header>
+    <span class="nr">09</span>
+    <div>
+      <h3>Emerytura z portfela i bezpieczna stopa wypłat</h3>
+      <p class="nazwa"><code>policz_emeryture_swr_pln</code> · CLI: <code>finanse-pl emerytura</code></p>
+    </div>
+  </header>
+  <p>Dla miesięcznej wypłaty na rękę (dzisiejsze zł) liczy potrzebny kapitał, czas dojścia przy Twoich wpłatach i historyczną przeżywalność 30-letnią wypłat: 69 okien ze startem 1928–1996 (USA, S&amp;P 500 + obligacje typu EDO) i SAFEMAX dla portfeli 100/0, 80/20, 60/40, 50/50. IKE albo zwykłe konto z Belką.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/emerytura-4-procent" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>wyplata_netto_mies</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Ile chcesz co miesiąc na rękę, dzisiejsze zł</td></tr><tr><td><code>zus_mies</code></td><td>number</td><td>0</td><td>Spodziewana emerytura z ZUS na rękę, zł/mies.</td></tr><tr><td><code>stopa_wyplaty</code></td><td>number</td><td>4</td><td>Roczna stopa wypłaty, %</td></tr><tr><td><code>portfel</code></td><td>string: 100/0 | 80/20 | 60/40 | 50/50</td><td>&quot;60/40&quot;</td><td></td></tr><tr><td><code>konto</code></td><td>string: ike | zwykle</td><td>&quot;ike&quot;</td><td></td></tr><tr><td><code>kapital_teraz</code></td><td>number</td><td>0</td><td></td></tr><tr><td><code>wplata_mies</code></td><td>number</td><td>0</td><td>Ile odkładasz co miesiąc, zł</td></tr><tr><td><code>zwrot_realny</code></td><td>number</td><td>5</td><td>Zwrot po inflacji w latach oszczędzania, %</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl emerytura --wyplata-netto-mies 5000 --zus-mies 2000</code></pre>
+    <pre><code>{&quot;wyplata_netto_mies&quot;: 5000, &quot;zus_mies&quot;: 2000}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;z_portfela_na_reke_mies&quot;: 3000.0,
+  &quot;z_portfela_przed_Belka_mies&quot;: 3000.0,
+  &quot;udzial_zysku_w_wyplacie&quot;: 0.0,
+  &quot;stopa_wyplaty&quot;: 0.04,
+  &quot;portfel&quot;: &quot;60/40&quot;,
+  &quot;konto&quot;: &quot;ike&quot;,
+  &quot;kapital_potrzebny&quot;: 900000.0,
+  &quot;miesiecy_do_celu&quot;: null,
+  &quot;lat_do_celu&quot;: null,
+  &quot;wplacisz_do_celu&quot;: null,
+  &quot;przezywalnosc_30_lat_USA_1928_2025&quot;: {
+    &quot;100/0&quot;: {
+      &quot;przetrwalo_okien&quot;: 64,
+      &quot;okien&quot;: 69,
+      &quot;sukces&quot;: 0.927536231884058,
+      &quot;lata_startu_porazek&quot;: [
+        1929,
+        1930,
+        1966,
+        1968,
+        1969
+      ],
+      &quot;najgorszy_start&quot;: 1929,
+      &quot;najgorszy_koniec_na_100_zl&quot;: 0.0,
+      &quot;SAFEMAX&quot;: 0.035183446583919004,
+      &quot;SAFEMAX_rok_startu&quot;: 1929,
+      &quot;kapital_przy_SAFEMAX&quot;: 1023208.4544114621
+    },
+    &quot;80/20&quot;: {
+      &quot;przetrwalo_okien&quot;: 68,
+      &quot;okien&quot;: 69,
+      &quot;sukces&quot;: 0.9855072463768116,
+      &quot;lata_startu_porazek&quot;: [
+        1929
+      ],
+      &quot;najgorszy_start&quot;: 1929,
+      &quot;najgorszy_koniec_na_100_zl&quot;: 0.0,
+      &quot;SAFEMAX&quot;: 0.03989743130376207,
+      &quot;SAFEMAX_rok_startu&quot;: 1929,
+      &quot;kapital_przy_SAFEMAX&quot;: 902313.7285684212
+    },
+    &quot;60/40&quot;: {
+      &quot;przetrwalo_okien&quot;: 69,
+      &quot;okien&quot;: 69,
+      &quot;sukces&quot;: 1.0,
+      &quot;lata_startu_porazek&quot;: [],
+      &quot;najgorszy_start&quot;: 1966,
+      &quot;najgorszy_koniec_na_100_zl&quot;: 15.451783830568408,
+      &quot;SAFEMAX&quot;: 0.042008596399866226,
+      &quot;SAFEMAX_rok_startu&quot;: 1966,
+      &quot;kapital_przy_SAFEMAX&quot;: 856967.4563112668
+    },
+    &quot;50/50&quot;: {
+      &quot;przetrwalo_okien&quot;: 69,
+      &quot;okien&quot;: 69,
+      &quot;sukces&quot;: 1.0,
+      &quot;lata_startu_porazek&quot;: [],
+      &quot;najgorszy_start&quot;: 1966,
+      &quot;najgorszy_koniec_na_100_zl&quot;: 16.365556305329438,
+      &quot;SAFEMAX&quot;: 0.042338624992535205,
+      &quot;SAFEMAX_rok_startu&quot;: 1966,
+      &quot;kapital_przy_SAFEMAX&quot;: 850287.4150104596
+    }
+  },
+  &quot;stopy_dla_portfela_60/40&quot;: {
+    &quot;3,0%&quot;: {
+      &quot;sukces&quot;: 1.0,
+      &quot;porazek&quot;: 0,
+      &quot;kapital&quot;: 1200000.0
+    },
+    &quot;3,5%&quot;: {
+      &quot;sukces&quot;: 1.0,
+      &quot;porazek&quot;: 0,
+      &quot;kapital&quot;: 1028571.4285714285
+    },
+    &quot;4,0%&quot;: {
+      &quot;sukces&quot;: 1.0,
+      &quot;porazek&quot;: 0,
+      &quot;kapital&quot;: 900000.0
+    },
+    &quot;5,0%&quot;: {
+      &quot;sukces&quot;: 0.7971014492753623,
+      &quot;porazek&quot;: 14,
+      &quot;kapital&quot;: 720000.0
+    }
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>A. Damodaran (NYU Stern), Historical Returns on Stocks, Bonds and Bills 1928–2025, S&amp;P 500 z dywidendami, pobrano 17.12.2026 (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html)</li><li>FRED, seria CPIAUCNS (CPI-U), inflacja roku = średnia 12 miesięcy / średnia roku poprzedniego − 1; pobrano 18.12.2026 (https://fred.stlouisfed.org/series/CPIAUCNS)</li><li>Model: kalkulator #13 „Emerytura i reguła 3–4% w PLN” (src/math/emerytura.ts), port 1:1 z ben_nick_pelny_pln.py; Bengen (1994) SAFEMAX, Trinity Study (1998)</li><li>Ustawa o PIT, art. 30a ust. 1: Belka 19%</li></ul></details>
+</article>
+<article class="karta" id="policz_ppk_zostac_czy_wypisac" data-szukaj="policz_ppk_zostac_czy_wypisac ppk: zostać czy się wypisać liczy ustawową matematykę ppk dla pensji brutto i horyzontu: wpłaty 2% + 1,5%, pit od wpłaty pracodawcy, wpłata powitalna 250 zł i dopłaty roczne 240 zł (z progiem z art. 32), i porównuje na rękę: trzymanie do 60. r.ż., zwrot przed 60. (30% wpłat pracodawcy do zus, dopłaty do funduszu pracy, belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty. ppk">
+  <header>
+    <span class="nr">10</span>
+    <div>
+      <h3>PPK: zostać czy się wypisać</h3>
+      <p class="nazwa"><code>policz_ppk_zostac_czy_wypisac</code> · CLI: <code>finanse-pl ppk</code></p>
+    </div>
+  </header>
+  <p>Liczy ustawową matematykę PPK dla pensji brutto i horyzontu: wpłaty 2% + 1,5%, PIT od wpłaty pracodawcy, wpłata powitalna 250 zł i dopłaty roczne 240 zł (z progiem z art. 32), i porównuje na rękę: trzymanie do 60. r.ż., zwrot przed 60. (30% wpłat pracodawcy do ZUS, dopłaty do Funduszu Pracy, Belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/rentgen-2027" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>pensja_brutto</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Miesięczne wynagrodzenie brutto, zł</td></tr><tr><td><code>horyzont_lat</code></td><td>integer</td><td>20</td><td></td></tr><tr><td><code>wplata_pracownika</code></td><td>number</td><td>2</td><td>% (0,5–4; poniżej 2 tylko przy pensji ≤ 1,2 × minimalnej)</td></tr><tr><td><code>wplata_pracodawcy</code></td><td>number</td><td>1.5</td><td>% (1,5–4)</td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>5</td><td>Roczna stopa zwrotu funduszu brutto, %, założenie</td></tr><tr><td><code>oplata_roczna</code></td><td>number</td><td>0.5</td><td>Opłata za zarządzanie, % (max 0,5)</td></tr><tr><td><code>prog_pit</code></td><td>number: 12 | 32</td><td>12</td><td></td></tr><tr><td><code>minimalne_wynagrodzenie</code></td><td>number</td><td>4950</td><td></td></tr><tr><td><code>alternatywa_stopa</code></td><td>number</td><td></td><td>Stopa zwrotu przy wypisaniu, % (domyślnie jak PPK)</td></tr><tr><td><code>alternatywa_oplata</code></td><td>number</td><td>0.1</td><td>Opłata roczna alternatywy (np. ETF), %</td></tr><tr><td><code>alternatywa_konto</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl ppk --pensja-brutto 7575</code></pre>
+    <pre><code>{&quot;pensja_brutto&quot;: 7575}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;pensja_brutto&quot;: 7575.0,
+  &quot;horyzont_lat&quot;: 20,
+  &quot;wplata_pracownika&quot;: 0.02,
+  &quot;wplata_pracodawcy&quot;: 0.015,
+  &quot;stopa_zwrotu&quot;: 0.05,
+  &quot;oplata_roczna&quot;: 0.005,
+  &quot;prog_pit&quot;: 0.12,
+  &quot;minimalne_wynagrodzenie&quot;: 4950.0,
+  &quot;miesiecznie&quot;: {
+    &quot;pracownik&quot;: 151.5,
+    &quot;pracodawca&quot;: 113.625,
+    &quot;pit_od_wplaty_pracodawcy&quot;: 13.635,
+    &quot;koszt_netto_pracownika&quot;: 165.135,
+    &quot;razem_na_rachunek&quot;: 265.125
+  },
+  &quot;pierwszy_rok&quot;: {
+    &quot;pracownik&quot;: 1818.0,
+    &quot;pracodawca&quot;: 1363.5,
+    &quot;powitalna&quot;: 250.0,
+    &quot;doplata_roczna&quot;: 240.0,
+    &quot;razem&quot;: 3671.5
+  },
+  &quot;prog_doplaty_rocznej_zl&quot;: 1039.5,
+  &quot;obnizona_wplata&quot;: false,
+  &quot;doplaty_roczne_w_horyzoncie&quot;: 19,
+  &quot;wplaty&quot;: {
+    &quot;pracownik&quot;: 36360.0,
+    &quot;pracodawca&quot;: 27270.0,
+    &quot;panstwo&quot;: 4810.0,
+    &quot;pit_zaplacony&quot;: 3272.4000000000183,
+    &quot;wlasne_pieniadze&quot;: 39632.400000000016
+  },
+  &quot;wartosci&quot;: {
+    &quot;z_wplat_pracownika&quot;: 58041.635447851426,
+    &quot;z_wplat_pracodawcy&quot;: 43531.226585888566,
+    &quot;z_doplat_panstwa&quot;: 7757.666625339674
+  },
+  &quot;zostac_do_60&quot;: {
+    &quot;do_reki&quot;: 109330.52865907966,
+    &quot;podatek&quot;: 0.0,
+    &quot;na_zlotowke_wlasna&quot;: 2.7586148872911966
+  },
+  &quot;zostac_zwrot_przed_60&quot;: {
+    &quot;do_reki&quot;: 82231.24018695847,
+    &quot;podatek_belki&quot;: 6282.253871014951,
+    &quot;do_zus&quot;: 13059.367975766569,
+    &quot;do_funduszu_pracy&quot;: 7757.666625339674,
+    &quot;na_zlotowke_wlasna&quot;: 2.0748488657502056
+  },
+  &quot;wypisac_i_inwestowac_samemu&quot;: {
+    &quot;wplaty&quot;: 39632.39999999994,
+    &quot;wartosc_brutto&quot;: 66243.0306232088,
+    &quot;podatek_belki&quot;: 5056.0198184096835,
+    &quot;do_reki&quot;: 61187.01080479912,
+    &quot;konto&quot;: &quot;zwykle&quot;,
+    &quot;na_zlotowke_wlasna&quot;: 1.5438633745319288
+  },
+  &quot;ranking_do_reki&quot;: [
+    &quot;zostac_do_60&quot;,
+    &quot;zwrot_przed_60&quot;,
+    &quot;wypisac&quot;
+  ],
+  &quot;przewaga_zostania_do_60_nad_wypisaniem&quot;: 48143.51785428054,
+  &quot;przewaga_zwrotu_nad_wypisaniem&quot;: 21044.22938215935
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa z 4.10.2018 o pracowniczych planach kapitałowych, tekst jednolity Dz.U. 2026 poz. 192 (https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf), odczyt art. 26, 27, 31, 32, 49, 99, 105: 18.12.2026</li><li>Rozporządzenie Rady Ministrów z 14.09.2026 w sprawie minimalnego wynagrodzenia w 2027 r., Dz.U. 2026 poz. 1213 (https://eli.gov.pl/eli/DU/2026/1213/ogl/pol): 4 950 zł; kwotę potwierdzają wyniki wyszukiwania z 18.12.2026, tekstu rozporządzenia nie otwierałem</li><li>Ustawa o PIT: wpłata pracodawcy do PPK jest przychodem pracownika ze stosunku pracy i podlega PIT wg skali (art. 12 ust. 1; reguła ogólna, tekstu nie otwierałem w tym repozytorium); Belka 19% (art. 30a ust. 1)</li></ul></details>
+</article>
+<article class="karta" id="refinansowanie_kredytu_pl" data-szukaj="refinansowanie_kredytu_pl refinansowanie kredytu: po ilu miesiącach się zwraca liczy przeniesienie kredytu hipotecznego do innego banku: różnicę raty, wszystkie koszty (opłaty sądowe 300 zł, pcc 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. użyj, gdy ktoś pyta, czy opłaca się refinansować kredyt. refinansowanie">
+  <header>
+    <span class="nr">11</span>
+    <div>
+      <h3>Refinansowanie kredytu: po ilu miesiącach się zwraca</h3>
+      <p class="nazwa"><code>refinansowanie_kredytu_pl</code> · CLI: <code>finanse-pl refinansowanie</code></p>
+    </div>
+  </header>
+  <p>Liczy przeniesienie kredytu hipotecznego do innego banku: różnicę raty, wszystkie koszty (opłaty sądowe 300 zł, PCC 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. Użyj, gdy ktoś pyta, czy opłaca się refinansować kredyt.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/refinansowanie-kredytu" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota_pozostala</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Kapitał do spłaty, zł</td></tr><tr><td><code>lata_pozostale</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Pozostały okres kredytu, lata</td></tr><tr><td><code>oprocentowanie_stare</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Obecne oprocentowanie nominalne, %</td></tr><tr><td><code>oprocentowanie_nowe</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Oprocentowanie w nowym banku, %</td></tr><tr><td><code>miesiecy_od_podpisania</code></td><td>integer</td><td>48</td><td>Ile miesięcy minęło od umowy</td></tr><tr><td><code>typ_stopy</code></td><td>string: zmienna | stala</td><td>&quot;zmienna&quot;</td><td></td></tr><tr><td><code>koszt_banku_stala</code></td><td>number</td><td></td><td>Przy stałej stopie: rekompensata = koszt banku, zł</td></tr><tr><td><code>oplaty_sadowe</code></td><td>number</td><td>300</td><td>Wpis 200 + wykreślenie 100, zł</td></tr><tr><td><code>pcc</code></td><td>number</td><td>19</td><td></td></tr><tr><td><code>wycena</code></td><td>number</td><td>700</td><td></td></tr><tr><td><code>prowizja_pct</code></td><td>number</td><td>0</td><td>Prowizja nowego banku, % kwoty</td></tr><tr><td><code>pomost_pp</code></td><td>number</td><td>1</td><td>Ubezpieczenie pomostowe, pp marży</td></tr><tr><td><code>pomost_miesiecy</code></td><td>integer</td><td>3</td><td></td></tr><tr><td><code>inne_koszty</code></td><td>number</td><td>0</td><td>Np. ubezpieczenia, konto, zł</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl refinansowanie --kwota-pozostala 400000 --lata-pozostale 20 --oprocentowanie-stare 7.02 --oprocentowanie-nowe 6.02</code></pre>
+    <pre><code>{&quot;kwota_pozostala&quot;: 400000, &quot;lata_pozostale&quot;: 20, &quot;oprocentowanie_stare&quot;: 7.02, &quot;oprocentowanie_nowe&quot;: 6.02}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;rata_stara&quot;: 3105.9995808768685,
+  &quot;rata_nowa&quot;: 2870.341394267315,
+  &quot;roznica_raty&quot;: 235.65818660955347,
+  &quot;koszty&quot;: {
+    &quot;oplaty_sadowe&quot;: 300.0,
+    &quot;pcc&quot;: 19.0,
+    &quot;wycena&quot;: 700.0,
+    &quot;prowizja&quot;: 0.0,
+    &quot;pomost&quot;: 1000.0,
+    &quot;rekompensata_dla_starego_banku&quot;: 0.0,
+    &quot;inne&quot;: 0.0
+  },
+  &quot;koszty_razem&quot;: 2019.0,
+  &quot;miesiac_zwrotu&quot;: 9,
+  &quot;oszczednosc_do_konca&quot;: 54538.96478629283,
+  &quot;miesiecy_pozostalo&quot;: 240,
+  &quot;oprocentowanie_stare&quot;: 0.0702,
+  &quot;oprocentowanie_nowe&quot;: 0.0602,
+  &quot;typ_stopy&quot;: &quot;zmienna&quot;,
+  &quot;miesiecy_od_podpisania&quot;: 48,
+  &quot;oplaca_sie&quot;: true,
+  &quot;werdykt&quot;: &quot;Koszty 2 019 zł wracają w 9. miesiącu; do końca kredytu zostaje 54 539 zł.&quot;
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa z 23.03.2017 o kredycie hipotecznym (Dz.U. 2017 poz. 819 z późn. zm.), art. 40: przy zmiennej stopie rekompensata tylko w 36 miesiącach od zawarcia umowy, nie więcej niż odsetki za rok od spłaconej kwoty i nie więcej niż 3% tej kwoty; przy stałej stopie w okresie stałej stopy do kosztów banku (ust. 7); dlajurysty.pl, stan „obowiązuje”, odczyt 18.12.2026</li><li>Ustawa o kosztach sądowych w sprawach cywilnych: wpis hipoteki 200 zł, wykreślenie 100 zł; ustawa o PCC: 19 zł od hipoteki na zabezpieczenie wierzytelności o nieustalonej wysokości; stawki powszechnie znane, tekstów ustaw w tym repozytorium nie otwierałem; stan 18.12.2026</li><li>Wzór annuitetowy</li></ul></details>
+</article>
+<article class="karta" id="ppk_zostac_czy_zwrot_pl" data-szukaj="ppk_zostac_czy_zwrot_pl ppk: zostać, wypisać się czy zrobić zwrot przed 60. dla pensji brutto i liczby lat liczy z ustawy o ppk: ile zostaje w kieszeni bez ppk (wpłata + pit od wpłaty pracodawcy), wartość konta ppk, ile dostajesz na rękę przy zwrocie przed 60. r.ż. (30% wpłat pracodawcy do zus, dopłaty 250 + 240 zł do funduszu pracy, belka 19% od zysku) i przewagę nad wypisaniem się. ppk-zwrot">
+  <header>
+    <span class="nr">12</span>
+    <div>
+      <h3>PPK: zostać, wypisać się czy zrobić zwrot przed 60.</h3>
+      <p class="nazwa"><code>ppk_zostac_czy_zwrot_pl</code> · CLI: <code>finanse-pl ppk-zwrot</code></p>
+    </div>
+  </header>
+  <p>Dla pensji brutto i liczby lat liczy z ustawy o PPK: ile zostaje w kieszeni bez PPK (wpłata + PIT od wpłaty pracodawcy), wartość konta PPK, ile dostajesz na rękę przy zwrocie przed 60. r.ż. (30% wpłat pracodawcy do ZUS, dopłaty 250 + 240 zł do Funduszu Pracy, Belka 19% od zysku) i przewagę nad wypisaniem się.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/kalkulator-ppk" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>pensja_brutto</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Miesięczne wynagrodzenie brutto, zł</td></tr><tr><td><code>wplata_pracownika_pct</code></td><td>number</td><td>2.0</td><td></td></tr><tr><td><code>wplata_pracodawcy_pct</code></td><td>number</td><td>1.5</td><td></td></tr><tr><td><code>lata</code></td><td>integer</td><td>10</td><td></td></tr><tr><td><code>roczna_stopa_zwrotu</code></td><td>number</td><td>5</td><td>Brutto, %, założenie</td></tr><tr><td><code>oplata_roczna_pct</code></td><td>number</td><td>0.5</td><td></td></tr><tr><td><code>prog_pit</code></td><td>number: 12 | 32</td><td>12</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl ppk-zwrot --pensja-brutto 7574.76 --lata 7</code></pre>
+    <pre><code>{&quot;pensja_brutto&quot;: 7574.76, &quot;lata&quot;: 7}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;pensja_brutto&quot;: 7574.76,
+  &quot;lata&quot;: 7,
+  &quot;wplata_pracownika&quot;: 0.02,
+  &quot;wplata_pracodawcy&quot;: 0.015,
+  &quot;roczna_stopa_zwrotu&quot;: 0.05,
+  &quot;oplata_roczna&quot;: 0.005,
+  &quot;prog_pit&quot;: 0.12,
+  &quot;bez_ppk_w_kieszeni&quot;: {
+    &quot;miesiecznie&quot;: 165.129768,
+    &quot;lacznie&quot;: 13870.900511999986,
+    &quot;opis&quot;: &quot;Twoja wpłata + PIT od wpłaty pracodawcy, który przestajesz płacić&quot;
+  },
+  &quot;wplaty&quot;: {
+    &quot;pracownik&quot;: 12725.596799999988,
+    &quot;pracodawca&quot;: 9544.1976,
+    &quot;panstwo&quot;: 1690.0,
+    &quot;pit_zaplacony&quot;: 1145.3037119999974,
+    &quot;wlasne_pieniadze&quot;: 13870.900511999986
+  },
+  &quot;wartosc_konta_ppk&quot;: 28006.183240961007,
+  &quot;koszyki&quot;: {
+    &quot;z_wplat_pracownika&quot;: 14863.704082370432,
+    &quot;z_wplat_pracodawcy&quot;: 11147.778061777835,
+    &quot;z_doplat_panstwa&quot;: 1994.7010968127381
+  },
+  &quot;zwrot_przed_60&quot;: {
+    &quot;do_reki&quot;: 22047.632140548078,
+    &quot;do_zus&quot;: 3344.3334185333506,
+    &quot;do_funduszu_pracy&quot;: 1994.7010968127381,
+    &quot;podatek_belki&quot;: 619.5165850668365
+  },
+  &quot;przewaga_nad_wypisaniem&quot;: {
+    &quot;konto_do_60&quot;: 14135.282728961021,
+    &quot;zwrot_przed_60&quot;: 8176.731628548092,
+    &quot;zwrot_przed_60_vs_inwestowanie_samemu&quot;: 6046.891465856816
+  },
+  &quot;wypisany_inwestuje_sam_do_reki&quot;: 16000.740674691262,
+  &quot;doplaty_roczne_w_horyzoncie&quot;: 6
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa z 4.10.2018 o pracowniczych planach kapitałowych, tekst jednolity Dz.U. 2026 poz. 192 (https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf), odczyt art. 26, 27, 31, 32, 49, 99, 105: 18.12.2026</li><li>Rozporządzenie Rady Ministrów z 14.09.2026 w sprawie minimalnego wynagrodzenia w 2027 r., Dz.U. 2026 poz. 1213 (https://eli.gov.pl/eli/DU/2026/1213/ogl/pol): 4 950 zł; kwotę potwierdzają wyniki wyszukiwania z 18.12.2026, tekstu rozporządzenia nie otwierałem</li><li>Ustawa o PIT: wpłata pracodawcy do PPK jest przychodem pracownika ze stosunku pracy i podlega PIT wg skali (art. 12 ust. 1; reguła ogólna, tekstu nie otwierałem w tym repozytorium); Belka 19% (art. 30a ust. 1)</li></ul></details>
+</article>
+<article class="karta" id="osiemset_plus_18_lat_pl" data-szukaj="osiemset_plus_18_lat_pl 800+ do 18 lat: konto, rod, ros czy etf liczy, ile dziecko będzie miało na 18. urodziny, gdy co miesiąc odkładasz 800+ (albo inną kwotę): konto 0%, obligacje rodzinne rod i ros z oferty mf z grudnia 2026 (transze, odnowienia, belka, opłata za przedterminowy wykup) i etf 80/20 po belce albo na ike, nominalnie, w dzisiejszych zł i realnie wobec wpłat. 800plus">
+  <header>
+    <span class="nr">13</span>
+    <div>
+      <h3>800+ do 18 lat: konto, ROD, ROS czy ETF</h3>
+      <p class="nazwa"><code>osiemset_plus_18_lat_pl</code> · CLI: <code>finanse-pl 800plus</code></p>
+    </div>
+  </header>
+  <p>Liczy, ile dziecko będzie miało na 18. urodziny, gdy co miesiąc odkładasz 800+ (albo inną kwotę): konto 0%, obligacje rodzinne ROD i ROS z oferty MF z grudnia 2026 (transze, odnowienia, Belka, opłata za przedterminowy wykup) i ETF 80/20 po Belce albo na IKE, nominalnie, w dzisiejszych zł i realnie wobec wpłat.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/800-plus-do-18-lat" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>wplata_miesieczna</code></td><td>number</td><td>800</td><td>zł/mies.</td></tr><tr><td><code>lata</code></td><td>integer</td><td>18</td><td>Ile lat do 18. urodzin (1–18)</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>2.5</td><td>Średnia inflacja roczna, %, założenie</td></tr><tr><td><code>zwrot_realny_etf</code></td><td>number</td><td>5.38</td><td>Realna stopa ETF 80/20, % (domyślnie historia 2002–2025)</td></tr><tr><td><code>konto_etf</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl 800plus</code></pre>
+    <pre><code>{}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;wplacono&quot;: 172800.0,
+  &quot;miesiecy&quot;: 216,
+  &quot;r_nom_etf&quot;: 0.08014682280333774,
+  &quot;nominalnie&quot;: {
+    &quot;konto_0&quot;: 172800.0,
+    &quot;ROD&quot;: 253130.0527910767,
+    &quot;ROS&quot;: 243177.01577566558,
+    &quot;ETF_80_20&quot;: 336972.79579927743
+  },
+  &quot;w_dzisiejszych_zl&quot;: {
+    &quot;konto_0&quot;: 110793.469134135,
+    &quot;ROD&quot;: 162298.36047934098,
+    &quot;ROS&quot;: 155916.81245064968,
+    &quot;ETF_80_20&quot;: 216055.4690418427
+  },
+  &quot;wplaty_w_cenach_koncowych&quot;: 217808.19426963665,
+  &quot;realnie_vs_wplaty&quot;: {
+    &quot;konto_0&quot;: -0.20664141870584785,
+    &quot;ROD&quot;: 0.16216955766922703,
+    &quot;ROS&quot;: 0.11647321897643348,
+    &quot;ETF_80_20&quot;: 0.5471079815395761
+  },
+  &quot;inflacja&quot;: 0.025,
+  &quot;zwrot_realny_etf&quot;: 0.053801778344719775,
+  &quot;konto_etf&quot;: &quot;zwykle&quot;,
+  &quot;ranking&quot;: [
+    &quot;ETF_80_20&quot;,
+    &quot;ROD&quot;,
+    &quot;ROS&quot;,
+    &quot;konto_0&quot;
+  ]
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Świadczenie wychowawcze 800 zł miesięcznie do 18. r.ż. (ustawa o pomocy państwa w wychowywaniu dzieci; kwota powszechnie znana, tekstu ustawy nie otwierałem); ROD/ROS tylko dla beneficjentów 800+</li><li>https://www.obligacjeskarbowe.pl/ (strona główna i 8 stron /oferta/…), odczyt 18.12.2026</li><li>Realna średnia geometryczna portfela 80/20 (80% S&amp;P 500 w PLN = Damodaran × kurs NBP, 20% EDO przybliżone jako CPI(r−1) + 2 pp), 2002–2025, coroczny rebalancing, bez podatków: 5,38% rocznie (portfele_pln.py, dane pobrane 17.12.2026); przeszłość, nie prognoza</li><li>Belka 19% (ustawa o PIT, art. 30a ust. 1)</li></ul></details>
+</article>
+<article class="karta" id="koszt_czekania_start_pl" data-szukaj="koszt_czekania_start_pl koszt czekania z inwestowaniem liczy, o ile wyższą miesięczną wpłatę wymusza każdy rok zwłoki (1–10 lat), żeby w wieku docelowym (domyślnie 60 lat) mieć ten sam kapitał, i ile mniej będziesz mieć, jeśli po zwłoce wpłacasz dalej tyle samo. realnie, w dzisiejszych złotych. czekanie">
+  <header>
+    <span class="nr">14</span>
+    <div>
+      <h3>Koszt czekania z inwestowaniem</h3>
+      <p class="nazwa"><code>koszt_czekania_start_pl</code> · CLI: <code>finanse-pl czekanie</code></p>
+    </div>
+  </header>
+  <p>Liczy, o ile wyższą miesięczną wpłatę wymusza każdy rok zwłoki (1–10 lat), żeby w wieku docelowym (domyślnie 60 lat) mieć ten sam kapitał, i ile mniej będziesz mieć, jeśli po zwłoce wpłacasz dalej tyle samo. Realnie, w dzisiejszych złotych.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/koszt-czekania" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>wiek</code></td><td>integer</td><td>40</td><td></td></tr><tr><td><code>wiek_docelowy</code></td><td>integer</td><td>60</td><td></td></tr><tr><td><code>wplata_miesieczna</code></td><td>number</td><td>1000</td><td>zł/mies.</td></tr><tr><td><code>zwloka_lat</code></td><td>integer</td><td>5</td><td>1–10</td></tr><tr><td><code>zwrot_realny</code></td><td>number</td><td>5.38</td><td>Stopa realna, % (domyślnie 80/20 z lat 2002–2025)</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl czekanie --wiek 40 --zwloka-lat 5</code></pre>
+    <pre><code>{&quot;wiek&quot;: 40, &quot;zwloka_lat&quot;: 5}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;wiek&quot;: 40,
+  &quot;wiek_docelowy&quot;: 60,
+  &quot;wplata_miesieczna&quot;: 1000.0,
+  &quot;zwrot_realny&quot;: 0.053801778344719775,
+  &quot;zwloka_lat&quot;: 5,
+  &quot;cel_kapital&quot;: 425057.2115808799,
+  &quot;potrzebna_wplata&quot;: 1550.2821550825686,
+  &quot;wzrost_wplaty&quot;: 0.5502821550825685,
+  &quot;strata_przy_tej_samej_wplacie&quot;: 150876.66309985763,
+  &quot;wplacone_bez_zwloki&quot;: 240000.0,
+  &quot;wplacone_ze_zwloka&quot;: 279050.78791486233,
+  &quot;zwloki_1_10_lat&quot;: {
+    &quot;1&quot;: {
+      &quot;potrzebna_wplata&quot;: 1085.328003011667,
+      &quot;wzrost_wplaty&quot;: 0.08532800301166699,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 33417.808191865275
+    },
+    &quot;2&quot;: {
+      &quot;potrzebna_wplata&quot;: 1180.95152268599,
+      &quot;wzrost_wplaty&quot;: 0.18095152268599013,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 65129.47245225124
+    },
+    &quot;3&quot;: {
+      &quot;potrzebna_wplata&quot;: 1288.6960679911922,
+      &quot;wzrost_wplaty&quot;: 0.2886960679911923,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 95222.09984390129
+    },
+    &quot;4&quot;: {
+      &quot;potrzebna_wplata&quot;: 1410.8431292213236,
+      &quot;wzrost_wplaty&quot;: 0.4108431292213235,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 123778.35018437682
+    },
+    &quot;5&quot;: {
+      &quot;potrzebna_wplata&quot;: 1550.2821550825686,
+      &quot;wzrost_wplaty&quot;: 0.5502821550825685,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 150876.66309985763
+    },
+    &quot;6&quot;: {
+      &quot;potrzebna_wplata&quot;: 1710.7276634648565,
+      &quot;wzrost_wplaty&quot;: 0.7107276634648565,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 176591.47348672777
+    },
+    &quot;7&quot;: {
+      &quot;potrzebna_wplata&quot;: 1897.0365579467973,
+      &quot;wzrost_wplaty&quot;: 0.8970365579467974,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 200993.4159727825
+    },
+    &quot;8&quot;: {
+      &quot;potrzebna_wplata&quot;: 2115.6841034454415,
+      &quot;wzrost_wplaty&quot;: 1.1156841034454414,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 224149.51893968447
+    },
+    &quot;9&quot;: {
+      &quot;potrzebna_wplata&quot;: 2375.4995259918246,
+      &quot;wzrost_wplaty&quot;: 1.3754995259918248,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 246123.388639615
+    },
+    &quot;10&quot;: {
+      &quot;potrzebna_wplata&quot;: 2688.8429735949235,
+      &quot;wzrost_wplaty&quot;: 1.6888429735949235,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 266975.3839118629
+    }
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Realna średnia geometryczna portfela 80/20 (80% S&amp;P 500 w PLN = Damodaran × kurs NBP, 20% EDO przybliżone jako CPI(r−1) + 2 pp), 2002–2025, coroczny rebalancing, bez podatków: 5,38% rocznie (portfele_pln.py, dane pobrane 17.12.2026); przeszłość, nie prognoza</li><li>Wzór na wartość przyszłą wpłat (renta płatna z góry)</li></ul></details>
+</article>
+<article class="karta" id="auto_nowe_vs_uzywane_pl" data-szukaj="auto_nowe_vs_uzywane_pl nowe czy używane auto: 10 lat kosztów porównuje całkowity koszt posiadania (tco) nowego i używanego auta przez 10 lat (utrata wartości, paliwo, oc/ac, serwis) i koszt alternatywny: ile więcej majątku ma ten, kto kupi tańsze i zainwestuje różnicę ceny i kosztów. wszystkie parametry auta do podmiany. auto">
+  <header>
+    <span class="nr">15</span>
+    <div>
+      <h3>Nowe czy używane auto: 10 lat kosztów</h3>
+      <p class="nazwa"><code>auto_nowe_vs_uzywane_pl</code> · CLI: <code>finanse-pl auto</code></p>
+    </div>
+  </header>
+  <p>Porównuje całkowity koszt posiadania (TCO) nowego i używanego auta przez 10 lat (utrata wartości, paliwo, OC/AC, serwis) i koszt alternatywny: ile więcej majątku ma ten, kto kupi tańsze i zainwestuje różnicę ceny i kosztów. Wszystkie parametry auta do podmiany.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/nowe-czy-uzywane-auto" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>cena_nowe</code></td><td>number</td><td>120000</td><td>zł</td></tr><tr><td><code>spadek_1_rok_nowe</code></td><td>number</td><td>20</td><td>Utrata wartości w 1. roku, %</td></tr><tr><td><code>spadek_roczny_nowe</code></td><td>number</td><td>11</td><td>Utrata wartości w kolejnych latach, %/rok</td></tr><tr><td><code>spalanie_nowe</code></td><td>number</td><td>6.5</td><td>l/100 km</td></tr><tr><td><code>ubezpieczenie_nowe</code></td><td>number</td><td>3200</td><td>OC + AC, zł/rok</td></tr><tr><td><code>serwis_nowe</code></td><td>number</td><td>1500</td><td>Serwis i części, zł/rok</td></tr><tr><td><code>cena_uzywane</code></td><td>number</td><td>66000</td><td>zł</td></tr><tr><td><code>spadek_1_rok_uzywane</code></td><td>number</td><td>9</td><td>Utrata wartości w 1. roku, %</td></tr><tr><td><code>spadek_roczny_uzywane</code></td><td>number</td><td>9</td><td>Utrata wartości w kolejnych latach, %/rok</td></tr><tr><td><code>spalanie_uzywane</code></td><td>number</td><td>7.0</td><td>l/100 km</td></tr><tr><td><code>ubezpieczenie_uzywane</code></td><td>number</td><td>2200</td><td>OC + AC, zł/rok</td></tr><tr><td><code>serwis_uzywane</code></td><td>number</td><td>3000</td><td>Serwis i części, zł/rok</td></tr><tr><td><code>lata</code></td><td>integer</td><td>10</td><td></td></tr><tr><td><code>km_rocznie</code></td><td>number</td><td>15000</td><td></td></tr><tr><td><code>cena_paliwa</code></td><td>number</td><td>5.85</td><td>zł/l (Pb95, e-petrol 16.12.2026)</td></tr><tr><td><code>zwrot_realny</code></td><td>number</td><td>5.38</td><td>Stopa realna inwestowania różnicy, %</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl auto</code></pre>
+    <pre><code>{}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;lata&quot;: 10,
+  &quot;km_rocznie&quot;: 15000.0,
+  &quot;cena_paliwa&quot;: 5.85,
+  &quot;zwrot_realny&quot;: 0.053801778344719775,
+  &quot;tco&quot;: {
+    &quot;nowe&quot;: {
+      &quot;cena&quot;: 120000.0,
+      &quot;utrata_wartosci&quot;: 86365.78524408142,
+      &quot;eksploatacja&quot;: 104037.5,
+      &quot;koszt_roczny&quot;: 10403.75,
+      &quot;razem&quot;: 190403.2852440814,
+      &quot;na_miesiac&quot;: 1586.6940437006783,
+      &quot;wartosc_koncowa&quot;: 33634.21475591858
+    },
+    &quot;uzywane&quot;: {
+      &quot;cena&quot;: 66000.0,
+      &quot;utrata_wartosci&quot;: 40298.5362042049,
+      &quot;eksploatacja&quot;: 113425.0,
+      &quot;koszt_roczny&quot;: 11342.5,
+      &quot;razem&quot;: 153723.5362042049,
+      &quot;na_miesiac&quot;: 1281.0294683683742,
+      &quot;wartosc_koncowa&quot;: 25701.463795795098
+    }
+  },
+  &quot;tansze&quot;: &quot;uzywane&quot;,
+  &quot;przewaga_tanszego_z_inwestowaniem&quot;: {
+    &quot;portfel&quot;: 78531.72485942376,
+    &quot;wplacone&quot;: 44612.5,
+    &quot;majatek_tanszy&quot;: 104233.18865521887,
+    &quot;majatek_drozszy&quot;: 33634.21475591858,
+    &quot;roznica&quot;: 70598.97389930028,
+    &quot;roznica_kosztow_roczna&quot;: -938.75
+  },
+  &quot;przewaga_tanszego_bez_inwestowania&quot;: 36679.74903987652
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>e-petrol.pl, średnia cena Pb95 16.12.2026: 5,85 zł/l (odczyt 18.12.2026); pozostałe parametry auta to ZAŁOŻENIA do podmiany na konkretny model</li><li>Realna średnia geometryczna portfela 80/20 (80% S&amp;P 500 w PLN = Damodaran × kurs NBP, 20% EDO przybliżone jako CPI(r−1) + 2 pp), 2002–2025, coroczny rebalancing, bez podatków: 5,38% rocznie (portfele_pln.py, dane pobrane 17.12.2026); przeszłość, nie prognoza</li></ul></details>
+</article>
+<article class="karta" id="pit38_fifo_pl" data-szukaj="pit38_fifo_pl pit-38: zysk z akcji i etf metodą fifo rozlicza listę transakcji kupna i sprzedaży akcji i etf (także w walutach, kurs nbp d−1, prowizje) metodą fifo z art. 24 ust. 10 ustawy o pit: przychód, koszty, dochód lub strata, odliczenie strat z 5 poprzednich lat (art. 9 ust. 3) i podatek 19% do pit-38 w pełnych złotych, z rozpisaniem, które partie zakupu poszły do każdej sprzedaży. pit38">
+  <header>
+    <span class="nr">16</span>
+    <div>
+      <h3>PIT-38: zysk z akcji i ETF metodą FIFO</h3>
+      <p class="nazwa"><code>pit38_fifo_pl</code> · CLI: <code>finanse-pl pit38</code></p>
+    </div>
+  </header>
+  <p>Rozlicza listę transakcji kupna i sprzedaży akcji i ETF (także w walutach, kurs NBP D−1, prowizje) metodą FIFO z art. 24 ust. 10 ustawy o PIT: przychód, koszty, dochód lub strata, odliczenie strat z 5 poprzednich lat (art. 9 ust. 3) i podatek 19% do PIT-38 w pełnych złotych, z rozpisaniem, które partie zakupu poszły do każdej sprzedaży.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/pit-38-etf-fifo-dywidendy" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>transakcje</code> <b class="wym">wymagany</b></td><td>lista (object)</td><td></td><td></td></tr><tr><td><code>straty_lat_ubieglych</code></td><td>lista (object)</td><td></td><td></td></tr><tr><td><code>rok_podatkowy</code></td><td>integer</td><td>2026</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl pit38 --transakcje &#x27;[{&quot;typ&quot;: &quot;kupno&quot;, &quot;data&quot;: &quot;2026-01-02&quot;, &quot;instrument&quot;: &quot;VWCE&quot;, &quot;ilosc&quot;: 10, &quot;cena&quot;: 100, &quot;kurs&quot;: 4.3}, {&quot;typ&quot;: &quot;sprzedaz&quot;, &quot;data&quot;: &quot;2026-06-01&quot;, &quot;instrument&quot;: &quot;VWCE&quot;, &quot;ilosc&quot;: 10, &quot;cena&quot;: 110, &quot;kurs&quot;: 4.3}]&#x27;</code></pre>
+    <pre><code>{&quot;transakcje&quot;: [{&quot;typ&quot;: &quot;kupno&quot;, &quot;data&quot;: &quot;2026-01-02&quot;, &quot;instrument&quot;: &quot;VWCE&quot;, &quot;ilosc&quot;: 10, &quot;cena&quot;: 100, &quot;kurs&quot;: 4.3}, {&quot;typ&quot;: &quot;sprzedaz&quot;, &quot;data&quot;: &quot;2026-06-01&quot;, &quot;instrument&quot;: &quot;VWCE&quot;, &quot;ilosc&quot;: 10, &quot;cena&quot;: 110, &quot;kurs&quot;: 4.3}]}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;sprzedaze&quot;: [
+    {
+      &quot;data&quot;: &quot;2026-06-01&quot;,
+      &quot;instrument&quot;: &quot;VWCE&quot;,
+      &quot;rachunek&quot;: &quot;&quot;,
+      &quot;ilosc&quot;: 10.0,
+      &quot;przychod&quot;: 4730.0,
+      &quot;koszt&quot;: 4300.0,
+      &quot;wynik&quot;: 430.0,
+      &quot;partie_fifo&quot;: [
+        {
+          &quot;data_zakupu&quot;: &quot;2026-01-02&quot;,
+          &quot;ilosc&quot;: 10.0,
+          &quot;koszt_pln&quot;: 4300.0
+        }
+      ]
+    }
+  ],
+  &quot;przychod&quot;: 4730.0,
+  &quot;koszty&quot;: 4300.0,
+  &quot;pozostale_sztuki&quot;: {},
+  &quot;dochod&quot;: 430.0,
+  &quot;strata_roku&quot;: 0.0,
+  &quot;odliczone_straty&quot;: {
+    &quot;odliczono&quot;: 0.0,
+    &quot;rozpisanie&quot;: []
+  },
+  &quot;podstawa_zl&quot;: 430,
+  &quot;podatek_zl&quot;: 82,
+  &quot;rok_podatkowy&quot;: 2026
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT: art. 30b ust. 1 (19% od dochodu ze zbycia papierów wartościowych), art. 24 ust. 10 (FIFO dla papierów wartościowych na rachunku, osobno dla każdego rachunku), art. 30a ust. 3 (FIFO dla jednostek funduszy), art. 11a ust. 1–2 i art. 22 ust. 1 (przychody i koszty w walucie po średnim kursie NBP z ostatniego dnia roboczego przed dniem przychodu / kosztu), art. 9 ust. 3 (strata: 5 lat, max 50% rocznie albo raz do 5 mln zł); FIFO potwierdzone w sii.org.pl i ksiegowosc.infor.pl (odczyt 21.12.2026), pozostałe reguły powszechnie znane, tekstu ustawy w tym repozytorium nie otwierałem</li><li>Ordynacja podatkowa, art. 63 § 1: podstawę i podatek zaokrągla się do pełnych złotych (końcówki &lt; 50 gr pomija się, ≥ 50 gr podwyższa); reguła ogólna, tekstu nie otwierałem w tym repozytorium</li></ul></details>
+</article>
+<article class="karta" id="dywidenda_zagraniczna_wht_pl" data-szukaj="dywidenda_zagraniczna_wht_pl dywidenda zagraniczna: dopłata w pit-38 liczy dopłatę polskiego podatku od dywidend zagranicznych: 19% od brutto w pln (kurs nbp d−1) minus podatek pobrany u źródła (np. usa 15% z w-8ben, 30% bez), z odliczeniem ograniczonym do stawki z umowy o unikaniu podwójnego opodatkowania (albo do 19%), nadwyżkę do odzyskania za granicą i kwotę do pit-38 w pełnych złotych. jedna dywidenda albo lista. wht">
+  <header>
+    <span class="nr">17</span>
+    <div>
+      <h3>Dywidenda zagraniczna: dopłata w PIT-38</h3>
+      <p class="nazwa"><code>dywidenda_zagraniczna_wht_pl</code> · CLI: <code>finanse-pl wht</code></p>
+    </div>
+  </header>
+  <p>Liczy dopłatę polskiego podatku od dywidend zagranicznych: 19% od brutto w PLN (kurs NBP D−1) minus podatek pobrany u źródła (np. USA 15% z W-8BEN, 30% bez), z odliczeniem ograniczonym do stawki z umowy o unikaniu podwójnego opodatkowania (albo do 19%), nadwyżkę do odzyskania za granicą i kwotę do PIT-38 w pełnych złotych. Jedna dywidenda albo lista.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/pit-38-etf-fifo-dywidendy" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>brutto</code></td><td>number</td><td></td><td>Dywidenda brutto w walucie</td></tr><tr><td><code>kurs</code></td><td>number</td><td></td><td>Średni kurs NBP z dnia roboczego przed wypłatą</td></tr><tr><td><code>stawka_pobrana_pct</code></td><td>number</td><td></td><td>Podatek pobrany u źródła, %</td></tr><tr><td><code>stawka_upo_pct</code></td><td>number</td><td></td><td>Stawka dywidend z umowy z krajem źródła, %</td></tr><tr><td><code>kraj</code></td><td>string</td><td></td><td>Np. USA (wtedy UPO 15%)</td></tr><tr><td><code>dywidendy</code></td><td>lista (object)</td><td></td><td>Zamiast pojedynczej: lista {brutto, kurs, stawka_pobrana_pct, stawka_upo_pct, kraj}</td></tr><tr><td><code>limit_odliczenia</code></td><td>string: upo | 19</td><td>&quot;upo&quot;</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl wht --brutto 100 --kurs 4.0 --stawka-pobrana-pct 15 --kraj USA</code></pre>
+    <pre><code>{&quot;brutto&quot;: 100, &quot;kurs&quot;: 4.0, &quot;stawka_pobrana_pct&quot;: 15, &quot;kraj&quot;: &quot;USA&quot;}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;limit_odliczenia&quot;: &quot;upo&quot;,
+  &quot;dywidendy&quot;: [
+    {
+      &quot;kraj&quot;: &quot;USA&quot;,
+      &quot;stawka_pobrana&quot;: 0.15,
+      &quot;stawka_upo&quot;: 0.15,
+      &quot;brutto_pln&quot;: 400.0,
+      &quot;podatek_19&quot;: 76.0,
+      &quot;pobrany_u_zrodla&quot;: 60.0,
+      &quot;odliczenie&quot;: 60.0,
+      &quot;doplata&quot;: 16.0,
+      &quot;nadwyzka_do_odzyskania_za_granica&quot;: 0.0,
+      &quot;netto_po_wszystkim&quot;: 324.0
+    }
+  ],
+  &quot;razem&quot;: {
+    &quot;brutto_pln&quot;: 400.0,
+    &quot;podatek_19&quot;: 76.0,
+    &quot;pobrany_u_zrodla&quot;: 60.0,
+    &quot;odliczenie&quot;: 60.0,
+    &quot;doplata&quot;: 16.0,
+    &quot;nadwyzka_do_odzyskania_za_granica&quot;: 0.0,
+    &quot;netto_po_wszystkim&quot;: 324.0
+  },
+  &quot;doplata_pit38_zl&quot;: 16
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT, art. 30a ust. 1 pkt 4 (19% od dywidend) i ust. 9 (odliczenie podatku zapłaconego za granicą, najwyżej do 19%; organy podatkowe ograniczają je do stawki z umowy o unikaniu podwójnego opodatkowania, NSA w części wyroków uznaje odliczenie do 19% bez tego limitu: spór otwarty); art. 30a ust. 11 (wykazanie w PIT-38); odczyt artykułów prasowych i broszur podatki.gov.pl przez wyszukiwarkę 21.12.2026</li><li>Ordynacja podatkowa, art. 63 § 1: podstawę i podatek zaokrągla się do pełnych złotych (końcówki &lt; 50 gr pomija się, ≥ 50 gr podwyższa); reguła ogólna, tekstu nie otwierałem w tym repozytorium</li></ul></details>
+</article>
+<article class="karta" id="cztery_piate_etatu_pl" data-szukaj="cztery_piate_etatu_pl 4/5 etatu: ile kosztuje wolny piątek dla pensji brutto liczy, ile netto kosztuje praca na 4/5 etatu (i każdy wolny dzień), o ile niższa będzie emerytura zus (składka 19,52%, tablica trwania życia gus 2026), ile ta różnica dałaby w etf po 20 latach i jaki kapitał przy wypłacie 4% oddaje ją na zawsze („finansowy piątek”). etat">
+  <header>
+    <span class="nr">18</span>
+    <div>
+      <h3>4/5 etatu: ile kosztuje wolny piątek</h3>
+      <p class="nazwa"><code>cztery_piate_etatu_pl</code> · CLI: <code>finanse-pl etat</code></p>
+    </div>
+  </header>
+  <p>Dla pensji brutto liczy, ile netto kosztuje praca na 4/5 etatu (i każdy wolny dzień), o ile niższa będzie emerytura ZUS (składka 19,52%, tablica trwania życia GUS 2026), ile ta różnica dałaby w ETF po 20 latach i jaki kapitał przy wypłacie 4% oddaje ją na zawsze („finansowy piątek”).</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/cztery-piate-etatu" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>pensja_brutto</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Miesięcznie na pełnym etacie, zł</td></tr><tr><td><code>wymiar_pct</code></td><td>number</td><td>80</td><td>Wymiar etatu, % (80 = 4/5)</td></tr><tr><td><code>lata</code></td><td>integer</td><td>20</td><td></td></tr><tr><td><code>zwrot_realny</code></td><td>number</td><td>5.38</td><td>Stopa realna inwestowania różnicy, %</td></tr><tr><td><code>stopa_wyplaty</code></td><td>number</td><td>4</td><td>Bezpieczna stopa wypłaty, %</td></tr><tr><td><code>wiek_emerytalny</code></td><td>integer: 60 | 65</td><td>65</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl etat --pensja-brutto 8000</code></pre>
+    <pre><code>{&quot;pensja_brutto&quot;: 8000}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;pensja_brutto&quot;: 8000.0,
+  &quot;wymiar&quot;: 0.8,
+  &quot;lata&quot;: 20,
+  &quot;zwrot_realny&quot;: 0.053801778344719775,
+  &quot;stopa_wyplaty&quot;: 0.04,
+  &quot;wiek_emerytalny&quot;: 65,
+  &quot;dalsze_trwanie_zycia_mies&quot;: 222.7,
+  &quot;netto_mies_pelny&quot;: 5783.527999999999,
+  &quot;netto_mies_czesc&quot;: 4692.8224,
+  &quot;roznica_netto_mies&quot;: 1090.7056,
+  &quot;udzial_roznicy&quot;: 0.1885882803714273,
+  &quot;koszt_jednego_dnia&quot;: 251.70129230769228,
+  &quot;etf_po_latach&quot;: 463612.28099165065,
+  &quot;emerytura_mniej_mies&quot;: {
+    &quot;waloryzacja_0&quot;: 336.58194881005835,
+    &quot;waloryzacja_2&quot;: 412.9715887236736
+  },
+  &quot;kapital_finansowego_piatku&quot;: 327211.68,
+  &quot;lat_odkladania_do_kapitalu&quot;: 16.0
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Składki 2026: emerytalna 19,52% (9,76% + 9,76%), rentowa 1,50% i chorobowa 2,45% po stronie pracownika, zdrowotna 9% od podstawy po składkach społecznych; KUP 250 zł/mies., kwota zmniejszająca 300 zł/mies., skala 12% / 32% z progiem 120 000 zł; stawki powszechnie znane, tekstów ustaw nie otwierałem; stan 18.12.2026</li><li>GUS, tablica średniego dalszego trwania życia (komunikat z 25.03.2026, obowiązuje 1.04.2026–31.03.2027): 60 lat = 268,9 mies., 65 lat = 222,7 mies. (analizy.pl 25.03.2026 i kadry.infor.pl; PDF M.P. 2026 poz. 319 nie dał się odczytać)</li><li>Realna średnia geometryczna portfela 80/20 (80% S&amp;P 500 w PLN = Damodaran × kurs NBP, 20% EDO przybliżone jako CPI(r−1) + 2 pp), 2002–2025, coroczny rebalancing, bez podatków: 5,38% rocznie (portfele_pln.py, dane pobrane 17.12.2026); przeszłość, nie prognoza</li></ul></details>
+</article>
+<article class="karta" id="oplata_tfi_vs_etf_i_acc_dist_pl" data-szukaj="oplata_tfi_vs_etf_i_acc_dist_pl opłata funduszu 2% vs etf 0,07% i acc vs dist liczy, ile opłata funduszu (np. tfi 2% rocznie) zabiera z portfela przy wpłatach co miesiąc po 10, 20 i 30 latach wobec etf 0,07%, oraz różnicę między etf akumulującym (acc) a dystrybuującym (dist) przy dywidendzie 2% i 4% na zwykłym koncie z belką 19% od dywidend. ter">
+  <header>
+    <span class="nr">19</span>
+    <div>
+      <h3>Opłata funduszu 2% vs ETF 0,07% i Acc vs Dist</h3>
+      <p class="nazwa"><code>oplata_tfi_vs_etf_i_acc_dist_pl</code> · CLI: <code>finanse-pl ter</code></p>
+    </div>
+  </header>
+  <p>Liczy, ile opłata funduszu (np. TFI 2% rocznie) zabiera z portfela przy wpłatach co miesiąc po 10, 20 i 30 latach wobec ETF 0,07%, oraz różnicę między ETF akumulującym (Acc) a dystrybuującym (Dist) przy dywidendzie 2% i 4% na zwykłym koncie z Belką 19% od dywidend.</p>
+  <a class="przycisk" href="https://kalkulatory.pages.dev/oplaty-ter" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>wplata_miesieczna</code></td><td>number</td><td>1000</td><td></td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>8</td><td>Roczna przed opłatami, %, założenie</td></tr><tr><td><code>oplata_funduszu_pct</code></td><td>number</td><td>2.0</td><td></td></tr><tr><td><code>oplata_etf_pct</code></td><td>number</td><td>0.07</td><td></td></tr><tr><td><code>lata</code></td><td>lista (integer)</td><td>[10, 20, 30]</td><td></td></tr><tr><td><code>dywidendy_pct</code></td><td>lista (number)</td><td>[2, 4]</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl ter</code></pre>
+    <pre><code>{}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;wplata_miesieczna&quot;: 1000.0,
+  &quot;stopa_zwrotu&quot;: 0.08,
+  &quot;oplata_funduszu&quot;: 0.02,
+  &quot;oplata_etf&quot;: 0.0007000000000000001,
+  &quot;oplaty&quot;: {
+    &quot;10 lat&quot;: {
+      &quot;wplacone&quot;: 120000.0,
+      &quot;bez_oplat&quot;: 181283.19819128848,
+      &quot;fundusz&quot;: 161909.00991416664,
+      &quot;etf&quot;: 180564.36868959502,
+      &quot;etf_minus_fundusz&quot;: 18655.35877542838,
+      &quot;fundusz_zabiera&quot;: 19374.188277121837,
+      &quot;fundusz_zabiera_proc&quot;: 0.10687249822610896,
+      &quot;fundusz_pobrane_oplaty&quot;: 14965.100509647978,
+      &quot;etf_pobrane_oplaty&quot;: 557.9019425088011
+    },
+    &quot;20 lat&quot;: {
+      &quot;wplacone&quot;: 240000.0,
+      &quot;bez_oplat&quot;: 572660.0263520171,
+      &quot;fundusz&quot;: 447516.32649795304,
+      &quot;etf&quot;: 567669.1029802103,
+      &quot;etf_minus_fundusz&quot;: 120152.7764822573,
+      &quot;fundusz_zabiera&quot;: 125143.69985406403,
+      &quot;fundusz_zabiera_proc&quot;: 0.21853053137174544,
+      &quot;fundusz_pobrane_oplaty&quot;: 74101.0749190958,
+      &quot;etf_pobrane_oplaty&quot;: 3018.395683932591
+    },
+    &quot;30 lat&quot;: {
+      &quot;wplacone&quot;: 360000.0,
+      &quot;bez_oplat&quot;: 1417613.2440215459,
+      &quot;fundusz&quot;: 951327.3208918718,
+      &quot;etf&quot;: 1397567.4732827835,
+      &quot;etf_minus_fundusz&quot;: 446240.1523909117,
+      &quot;fundusz_zabiera&quot;: 466285.92312967405,
+      &quot;fundusz_zabiera_proc&quot;: 0.32892322718916917,
+      &quot;fundusz_pobrane_oplaty&quot;: 211154.42262586986,
+      &quot;etf_pobrane_oplaty&quot;: 9557.779951363746
+    }
+  },
+  &quot;acc_vs_dist_zwykle_konto&quot;: {
+    &quot;dywidenda 2%&quot;: {
+      &quot;10 lat&quot;: {
+        &quot;acc_po_belce&quot;: 169639.39053494367,
+        &quot;dist_po_belce&quot;: 168957.1122735482,
+        &quot;przewaga_acc&quot;: 682.2782613954623,
+        &quot;belka_od_dywidend_po_drodze&quot;: 3247.5696396209037,
+        &quot;wplacone&quot;: 120000.0
+      },
+      &quot;20 lat&quot;: {
+        &quot;acc_po_belce&quot;: 509454.6213451338,
+        &quot;dist_po_belce&quot;: 501106.0560327536,
+        &quot;przewaga_acc&quot;: 8348.565312380204,
+        &quot;belka_od_dywidend_po_drodze&quot;: 16627.965417240168,
+        &quot;wplacone&quot;: 240000.0
+      },
+      &quot;30 lat&quot;: {
+        &quot;acc_po_belce&quot;: 1216666.7276574522,
+        &quot;dist_po_belce&quot;: 1172666.1921939622,
+        &quot;przewaga_acc&quot;: 44000.53546349006,
+        &quot;belka_od_dywidend_po_drodze&quot;: 51082.91235707539,
+        &quot;wplacone&quot;: 360000.0
+      }
+    },
+    &quot;dywidenda 4%&quot;: {
+      &quot;10 lat&quot;: {
+        &quot;acc_po_belce&quot;: 169639.39053494367,
+        &quot;dist_po_belce&quot;: 168311.45948989244,
+        &quot;przewaga_acc&quot;: 1327.9310450512276,
+        &quot;belka_od_dywidend_po_drodze&quot;: 6291.595556631643,
+        &quot;wplacone&quot;: 120000.0
+      },
+      &quot;20 lat&quot;: {
+        &quot;acc_po_belce&quot;: 509454.6213451338,
+        &quot;dist_po_belce&quot;: 493379.8532687381,
+        &quot;przewaga_acc&quot;: 16074.768076395732,
+        &quot;belka_od_dywidend_po_drodze&quot;: 31675.381827943565,
+        &quot;wplacone&quot;: 240000.0
+      },
+      &quot;30 lat&quot;: {
+        &quot;acc_po_belce&quot;: 1216666.7276574522,
+        &quot;dist_po_belce&quot;: 1132941.1736239127,
+        &quot;przewaga_acc&quot;: 83725.55403353949,
+        &quot;belka_od_dywidend_po_drodze&quot;: 95362.79377201367,
+        &quot;wplacone&quot;: 360000.0
+      }
+    }
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Model kosztów ETF (podatki_i_koszty_etf.py, projekt „Finanse po inżyniersku”, zlecenie 02)</li><li>Belka 19% (ustawa o PIT, art. 30a ust. 1)</li></ul></details>
+</article>
+  </div>
+</section>
+
+<section id="testy">
+  <h2>Metodologia testów</h2>
+  <div class="kroki">
+    <div class="blok"><h3>Złote testy z ustawy</h3><p>Przypadki policzone ręcznie z tekstu ustaw (OKI Dz.U. 2026 poz. 1098, PIT, PPK) i tabel MF
+      obligacji. Każdy przykład na tej stronie pochodzi z takiego testu i ma sprawdzony wynik.</p></div>
+    <div class="blok"><h3>Zero sieci</h3><p>Narzędzia liczą lokalnie z danych w paczce. Nic nie wysyłają i niczego nie pobierają w trakcie
+      wyliczenia, więc wynik jest powtarzalny co do grosza.</p></div>
+    <div class="blok"><h3>Zero danych osobowych</h3><p>Wejście to kwoty i stopy, nie imiona ani numery kont. Serwer nie zapisuje
+      zapytań, logi idą tylko na stderr.</p></div>
+    <div class="blok"><h3>Fuzzing 10 000 wejść</h3><p>Skrajne i złośliwe dane (NaN, nieskończoność, listy zamiast liczb): zawsze komunikat
+      walidacji, nigdy ujemny podatek ani NaN w odpowiedzi. CI na Pythonie 3.10–3.12.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p class="klauzula">Materiał edukacyjny i wyliczenie matematyczne, nie rekomendacja inwestycyjna ani doradztwo podatkowe (KNF/ESMA). Wynik zależy od założeń podanych w wejściu. Przepisy i oferty sprawdzaj u źródła.</p>
+  <p>Strona wygenerowana przez <code>python scripts/zbuduj_docs.py</code> z kodu narzędzi. <a href="https://github.com/gorgol1/polski-finanse-mcp">Kod źródłowy</a> · licencja MIT.</p>
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

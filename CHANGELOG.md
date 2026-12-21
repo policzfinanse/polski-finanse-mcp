@@ -15,6 +15,9 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
   `openai_tools.json`, `gemini_declarations.json` (sprawdzone typami `google-genai`), `openapi_3_1.yaml`
   (`openapi-spec-validator` PASS); serwer `finanse-pl http` (biblioteka standardowa); `examples/uzycie_python_i_agenci.py`
   (Claude, OpenAI, Gemini, tryb demo bez kluczy); `tests/test_eksport.py`: 9 testów.
+- Dokumentacja pod GitHub Pages (`docs/index.html`, `style.css`, `app.js`, `.nojekyll`) z `scripts/zbuduj_docs.py`:
+  start w 60 s, 19 kart z wyszukiwarką, parametrami, przykładem ze złotego testu, źródłami i linkiem do kalkulatora,
+  metodologia testów; bez zasobów z sieci. Zrzuty `docs/preview_docs.png` i `_mobile.png`; `tests/test_docs.py`: 4 testy.
 - `skill/finanse-pl-2027/reference.md`: WHT, oba warianty odliczenia z wyrokiem NSA II FSK 1171/22.
 
 ### Zmienione
