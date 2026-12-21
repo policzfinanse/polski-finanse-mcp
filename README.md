@@ -53,6 +53,25 @@ Stopy w wejściu podajesz w procentach (`8` = 8%). W wyniku stopy są ułamkami 
 
 ## Instalacja w 2 minuty
 
+### 0. Jedną komendą (PyPI, po pierwszym wydaniu paczki)
+
+```bash
+pip install polski-finanse-mcp      # albo bez instalacji: uvx polski-finanse-mcp
+```
+
+W kliencie MCP: `"command": "uvx", "args": ["polski-finanse-mcp"]`. Paczka nie ma zależności.
+Do czasu publikacji na PyPI działa wariant z gita poniżej.
+
+**CLI w terminalu** (te same 19 narzędzi, parametry ze schematów MCP):
+
+```bash
+finanse-pl lista                                    # narzędzia i ich aliasy
+finanse-pl pomoc obligacje                          # parametry jednego narzędzia
+finanse-pl oki --srednia-oki100 150000              # podatek OKI 2027: 425 zł
+finanse-pl obligacje --kwota 10000 --horyzont-lata 4 --json
+finanse-pl mcp                                      # serwer MCP po stdio
+```
+
 ### 1. Pobierz
 
 ```bash

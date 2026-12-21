@@ -10,7 +10,8 @@ __pycache__/
 .coverage
 htmlcov/
 build/
-dist/
+dist/*
+!dist/finanse-pl-2027.zip
 site/
 
 # Sekrety

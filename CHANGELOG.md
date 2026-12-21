@@ -5,6 +5,17 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+### Dodane
+- CLI `finanse-pl` (`src/finanse_pl_mcp/cli.py`): `lista`, `pomoc <alias>`, 19 narzędzi pod aliasami (`oki`,
+  `obligacje`, `wht` …) albo pełną nazwą, `--json`, `mcp` (serwer stdio). Parametry powstają ze schematów MCP.
+- Paczka PyPI `polski-finanse-mcp` (sdist + wheel, `twine check --strict` PASS), komendy `polski-finanse-mcp`,
+  `finanse-pl-mcp` i `finanse-pl`; `.github/workflows/release.yml` (tag `v*` → testy → paczka → PyPI przez Trusted
+  Publishing → GitHub Release). `tests/test_cli.py`: 12 testów.
+- `skill/finanse-pl-2027/reference.md`: WHT, oba warianty odliczenia z wyrokiem NSA II FSK 1171/22.
+
+### Zmienione
+- Nazwa dystrybucji `finanse-pl-mcp` → `polski-finanse-mcp` (import `finanse_pl_mcp` bez zmian), licencja jako SPDX.
+
 ## [2.0.0] – 2026-12-21
 
 Komplet 19 narzędzi (v1.1–v1.4 z tego samego dnia) gotowy do publikacji. Zmiana numeru głównego, bo walidacja

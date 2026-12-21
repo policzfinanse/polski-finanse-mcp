@@ -1,31 +1,51 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "finanse-pl-mcp"
+name = "polski-finanse-mcp"
 version = "2.0.0"
 description = "Deterministyczny serwer MCP z polską matematyką finansów osobistych 2027 (19 narzędzi): OKI (Dz.U. 2026 poz. 1098), IKE, IKZE, obligacje skarbowe, nadpłata i refinansowanie kredytu, rebalancing, koszty z KID, emerytura SWR, PPK, 800+, PIT-38 FIFO, dywidendy zagraniczne, 4/5 etatu, opłaty TFI vs ETF."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Michał Gorgolewski" }]
 keywords = ["mcp", "model-context-protocol", "claude", "oki", "ike", "ikze", "obligacje", "ppk", "emerytura", "swr", "finanse", "polska", "pit-38", "fifo", "800plus", "refinansowanie"]
 classifiers = [
-  "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Developers",
   "Natural Language :: Polish",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Office/Business :: Financial",
+  "Topic :: Office/Business :: Financial :: Investment",
 ]
 dependencies = []
 
 [project.optional-dependencies]
 pdf = ["pypdf>=4"]
-dev = ["pytest>=8", "pypdf>=4"]
+dev = ["pytest>=8", "pypdf>=4", "build>=1", "twine>=5"]
 sdk-test = ["mcp>=1.20,<2"]
+
+[project.urls]
+Homepage = "https://github.com/gorgol1/polski-finanse-mcp"
+Source = "https://github.com/gorgol1/polski-finanse-mcp"
+Issues = "https://github.com/gorgol1/polski-finanse-mcp/issues"
+Changelog = "https://github.com/gorgol1/polski-finanse-mcp/blob/main/CHANGELOG.md"
+Kalkulatory = "https://kalkulatory.pages.dev"
 
 [project.scripts]
 finanse-pl-mcp = "finanse_pl_mcp.server:main"
+polski-finanse-mcp = "finanse_pl_mcp.server:main"
+finanse-pl = "finanse_pl_mcp.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
