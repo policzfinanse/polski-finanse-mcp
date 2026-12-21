@@ -111,6 +111,20 @@ Częściowa sprzedaż: 10 szt. po 100 zł i 10 po 150 zł, sprzedaż 15 po 200 z
 FIFO: sii.org.pl i ksiegowosc.infor.pl; limit 19% i spór o limit z umowy: parkiet.com, pro.rp.pl, prawo.pl (NSA),
 broszury PIT-38 na podatki.gov.pl; odczyt przez wyszukiwarkę 21.12.2026, tekstu ustawy nie otwierałem.
 
+**WHT od dywidend: dwa warianty, oba jawne (stan 21.12.2026).** Interpretacja nie jest jednoznaczna, więc narzędzie
+`dywidenda_zagraniczna_wht_pl` nie wybiera za użytkownika:
+- `limit_odliczenia="upo"` (domyślnie): odliczenie najwyżej do stawki z umowy (USA 15%). Tak czytają art. 30a ust. 9
+  organy podatkowe (Dyrektor KIS w interpretacjach indywidualnych). Numeru konkretnej interpretacji nie zweryfikowałem,
+  więc go tu nie podaję; interpretacje MF/KIS: wyszukiwarka eureka.mf.gov.pl.
+- `limit_odliczenia="19"`: odliczenie do 19% bez limitu umowy. Wyrok NSA z 28.02.2023, sygn. II FSK 1171/22
+  (wcześniej WSA w Gliwicach, I SA/Gl 24/22); opis wyroku sprawdzony 21.12.2026:
+  https://ksiegowosc.infor.pl/podatki/pit/pit/rozliczenia/6267207,przelomowy-wyrok-nsa-w-sprawie-podatku-u-zrodla.html
+- Przykład USA bez W-8BEN (30% u źródła): wariant „upo” = dopłata 4% w Polsce i 15 pkt proc. do odzyskania w USA;
+  wariant „19” = dopłata 0%. Wybór wariantu to decyzja podatnika i jego doradcy.
+
+Kalkulator w przeglądarce: https://kalkulatory.pages.dev/pit-38-etf-fifo-dywidendy (adres z `kalkulatory/public/sitemap.xml`,
+ten sam co `PORTAL` + `SCIEZKI_PORTALU` w `narzedzia.py`; stan 21.12.2026).
+
 ## Przykłady v1.4 (narzędzia 18–19)
 
 **4/5 etatu.** 7 575 / 8 000 / 15 000 zł brutto: różnica netto 1 033 / 1 091 / 1 527 zł/mies., za piątek 238 / 252 /
