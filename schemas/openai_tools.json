@@ -1,0 +1,1027 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "policz_oki_2027",
+      "description": "Liczy podatek od wartości aktywów na Osobistym Koncie Inwestycyjnym (OKI, Dz.U. 2026 poz. 1098): średnią (art. 23, dzielnik 365/366), zwolnienia w koszykach OKI 25 / OKI 100 / OKI Ø (art. 26), podatek 2027 (0,85%, art. 43) i 2028+ (19% stopy NBP, w dół do 0,01 pp, art. 25), zaokrąglony do pełnych złotych, oraz próg opłacalności nadwyżki vs zwykłe konto z Belką 19%. Użyj zawsze, gdy ktoś pyta, ile zapłaci podatku na OKI.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "srednia_oki25": {
+            "type": "number",
+            "description": "Średnia wartość w koszyku 25 tys. (PLN w banku, obligacje detaliczne), zł"
+          },
+          "srednia_oki100": {
+            "type": "number",
+            "description": "Średnia w koszyku 100 tys. (akcje PL, fundusze z klauzulą 70%, gotówka PLN u brokera), zł"
+          },
+          "srednia_bez_zwolnienia": {
+            "type": "number",
+            "description": "Średnia aktywów bez zwolnienia (ETF zagraniczny, akcje zagraniczne, waluty, ETC), zł"
+          },
+          "wyceny_dzienne": {
+            "type": "object",
+            "description": "Opcjonalnie: {oszcz|inw|niekwal: {wyceny: [...], wplaty: [...], wyplaty: [...]}} na każdy dzień roku"
+          },
+          "dni_roku": {
+            "type": "integer",
+            "enum": [
+              365,
+              366
+            ],
+            "default": 365
+          },
+          "stopa_ref_nbp": {
+            "type": "number",
+            "description": "Stopa referencyjna NBP z 31.10 roku poprzedniego dla 2028+ (domyślnie 3,75)",
+            "default": 3.75
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "sprawdz_aktywo_w_oki",
+      "description": "Zwraca koszyk podatkowy aktywa na OKI (OKI 25 / OKI 100 / OKI Ø / niedozwolone) z artykułem ustawy Dz.U. 2026 poz. 1098 i statusem klauzuli 70% ze statutów BETA ETF (AgioFunds, stan 18.12.2026). Przykłady: VWCE, BETA ETF WIG20TR, BETA ETF S&P 500 PLN-Hedged, EDO, złoto ETC, gotówka u brokera, opcje.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "aktywo"
+        ],
+        "properties": {
+          "aktywo": {
+            "type": "string",
+            "description": "Nazwa, ticker albo kategoria aktywa"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "kolejnosc_kont_2027",
+      "description": "Porównuje majątek netto po 10 i 20 latach: wszystko na OKI vs kolejność IKZE (12 039,60 zł) → IKE (30 099 zł) → OKI (100 000 zł) → zwykłe konto, dla podanej kwoty i progu PIT 12% / 32%.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "kwota"
+        ],
+        "properties": {
+          "kwota": {
+            "type": "number",
+            "description": "Kapitał wpłacany na początku 2027, zł"
+          },
+          "prog_pit": {
+            "type": "number",
+            "enum": [
+              12,
+              32
+            ],
+            "default": 12
+          },
+          "stopa_zwrotu": {
+            "type": "number",
+            "default": 8,
+            "description": "Roczna stopa zwrotu w %, założenie"
+          },
+          "lata": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "default": [
+              10,
+              20
+            ]
+          },
+          "stawka_od_2028": {
+            "type": "string",
+            "enum": [
+              "0,85%",
+              "0,71%"
+            ],
+            "default": "0,85%"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "porownaj_obligacje_skarbowe",
+      "description": "Porównuje 8 detalicznych obligacji skarbowych z oferty MF z grudnia 2026 (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z Belką, OKI 25 i IKE, z opłatą za wcześniejszy wykup. Opcjonalnie dokłada lokatę do rankingu.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "kwota"
+        ],
+        "properties": {
+          "kwota": {
+            "type": "number",
+            "description": "zł"
+          },
+          "horyzont_lata": {
+            "type": "number",
+            "default": 1
+          },
+          "horyzont_miesiace": {
+            "type": "integer",
+            "description": "Zamiast lat, np. 18"
+          },
+          "inflacja": {
+            "type": "number",
+            "default": 3,
+            "description": "Prognoza średniej inflacji rocznej, %"
+          },
+          "lokata": {
+            "type": "number",
+            "description": "Opcjonalnie: oprocentowanie lokaty, %"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "nadplata_kredytu_vs_etf",
+      "description": "Liczy nadpłatę kredytu: skrócenie okresu vs niższa rata vs inwestowanie nadwyżki w ETF po Belce 19%, oraz próg zwrotu ETF (oprocentowanie ÷ 0,81).",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "saldo_kredytu",
+          "oprocentowanie",
+          "lata_do_konca",
+          "nadwyzka_miesieczna"
+        ],
+        "properties": {
+          "saldo_kredytu": {
+            "type": "number",
+            "description": "zł"
+          },
+          "oprocentowanie": {
+            "type": "number",
+            "description": "Nominalne roczne, %"
+          },
+          "lata_do_konca": {
+            "type": "number"
+          },
+          "nadwyzka_miesieczna": {
+            "type": "number",
+            "description": "Ile co miesiąc ponad ratę, zł"
+          },
+          "stopa_etf": {
+            "type": "number",
+            "default": 8,
+            "description": "Nominalna roczna, %, założenie"
+          },
+          "podatek_etf": {
+            "type": "string",
+            "enum": [
+              "koniec",
+              "co_miesiac",
+              "ike"
+            ],
+            "default": "koniec"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "policz_rebalancing_bez_belki",
+      "description": "Dzieli nową dopłatę między składniki portfela tak, żeby zbliżyć je do wag docelowych bez sprzedawania (bez Belki). Zwraca co do złotówki, ile wpłacić w każdy składnik.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "portfel",
+          "doplata"
+        ],
+        "properties": {
+          "portfel": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "nazwa",
+                "wartosc",
+                "waga_docelowa"
+              ],
+              "properties": {
+                "nazwa": {
+                  "type": "string"
+                },
+                "wartosc": {
+                  "type": "number"
+                },
+                "waga_docelowa": {
+                  "type": "number",
+                  "description": "np. 60 (%)"
+                }
+              }
+            }
+          },
+          "doplata": {
+            "type": "number",
+            "description": "zł"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "wyciagnij_koszty_z_kid",
+      "description": "Z tekstu albo lokalnego PDF-a KID funduszu TFI/ETF wyciąga koszty bieżące, transakcyjne, za wyniki i wejścia, i liczy, ile te opłaty zjedzą po 10 i 20 latach wobec ETF-a z opłatą 0,07%. Bez zewnętrznego AI (regex lokalnie).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tekst": {
+            "type": "string",
+            "description": "Tekst KID (sekcja „Jakie są koszty?”)"
+          },
+          "sciezka_pdf": {
+            "type": "string",
+            "description": "Ścieżka do lokalnego PDF (wymaga pypdf)"
+          },
+          "kwota": {
+            "type": "number",
+            "default": 10000
+          },
+          "wplata_miesieczna": {
+            "type": "number"
+          },
+          "stopa_zwrotu": {
+            "type": "number",
+            "default": 8
+          },
+          "oplata_roczna": {
+            "type": "number",
+            "description": "Ręcznie, gdy nie ma jej w tekście, %"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "policz_zamiane_obligacji",
+      "description": "Liczy, czy opłaca się przedterminowo wykupić starą serię obligacji skarbowych (np. EDO, COI, TOS kupioną lata temu) i kupić nową z oferty MF z grudnia 2026: koszt zerwania (opłata za wykup + Belka 19%), wartość obu ścieżek na gotówkę do wykupu starej serii i miesiąc break-even, od którego zamiana wygrywa. Użyj, gdy ktoś pyta, czy przenieść stare obligacje do nowych.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "stara_kod",
+          "miesiace_od_zakupu"
+        ],
+        "properties": {
+          "stara_kod": {
+            "type": "string",
+            "enum": [
+              "OTS",
+              "ROR",
+              "DOR",
+              "TOS",
+              "COI",
+              "EDO",
+              "ROS",
+              "ROD"
+            ]
+          },
+          "kwota_nominalna": {
+            "type": "number",
+            "description": "Wartość nominalna starej serii, zł (100 zł = 1 sztuka)"
+          },
+          "sztuk": {
+            "type": "integer",
+            "description": "Zamiast kwoty: liczba obligacji"
+          },
+          "miesiace_od_zakupu": {
+            "type": "integer",
+            "description": "Ile pełnych miesięcy minęło od zakupu starej serii"
+          },
+          "oprocentowanie_okresow": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Oprocentowanie każdego rozpoczętego rocznego okresu starej serii w %, od roku 1 (z tabeli odsetkowej), np. [7.25, 6.8, 5.5]"
+          },
+          "marza_starej": {
+            "type": "number",
+            "description": "Marża starej serii ponad inflację, % (np. 1,25 dla EDO z 2023)"
+          },
+          "oplata_wykupu_starej_zl": {
+            "type": "number",
+            "description": "Opłata za wcześniejszy wykup starej serii, zł/szt. (z listu emisyjnego)"
+          },
+          "nowa_kod": {
+            "type": "string",
+            "enum": [
+              "OTS",
+              "ROR",
+              "DOR",
+              "TOS",
+              "COI",
+              "EDO",
+              "ROS",
+              "ROD"
+            ],
+            "description": "Nowa seria z bieżącej oferty (domyślnie ta sama co stara)"
+          },
+          "inflacja": {
+            "type": "number",
+            "default": 3,
+            "description": "Prognoza średniej inflacji rocznej, %"
+          },
+          "konto": {
+            "type": "string",
+            "enum": [
+              "zwykle",
+              "ike"
+            ],
+            "default": "zwykle"
+          },
+          "horyzont_miesiace": {
+            "type": "integer",
+            "description": "Domyślnie do wykupu starej serii"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "policz_emeryture_swr_pln",
+      "description": "Dla miesięcznej wypłaty na rękę (dzisiejsze zł) liczy potrzebny kapitał, czas dojścia przy Twoich wpłatach i historyczną przeżywalność 30-letnią wypłat: 69 okien ze startem 1928–1996 (USA, S&P 500 + obligacje typu EDO) i SAFEMAX dla portfeli 100/0, 80/20, 60/40, 50/50. IKE albo zwykłe konto z Belką.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "wyplata_netto_mies"
+        ],
+        "properties": {
+          "wyplata_netto_mies": {
+            "type": "number",
+            "description": "Ile chcesz co miesiąc na rękę, dzisiejsze zł"
+          },
+          "zus_mies": {
+            "type": "number",
+            "default": 0,
+            "description": "Spodziewana emerytura z ZUS na rękę, zł/mies."
+          },
+          "stopa_wyplaty": {
+            "type": "number",
+            "default": 4,
+            "description": "Roczna stopa wypłaty, %"
+          },
+          "portfel": {
+            "type": "string",
+            "enum": [
+              "100/0",
+              "80/20",
+              "60/40",
+              "50/50"
+            ],
+            "default": "60/40"
+          },
+          "konto": {
+            "type": "string",
+            "enum": [
+              "ike",
+              "zwykle"
+            ],
+            "default": "ike"
+          },
+          "kapital_teraz": {
+            "type": "number",
+            "default": 0
+          },
+          "wplata_mies": {
+            "type": "number",
+            "default": 0,
+            "description": "Ile odkładasz co miesiąc, zł"
+          },
+          "zwrot_realny": {
+            "type": "number",
+            "default": 5,
+            "description": "Zwrot po inflacji w latach oszczędzania, %"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "policz_ppk_zostac_czy_wypisac",
+      "description": "Liczy ustawową matematykę PPK dla pensji brutto i horyzontu: wpłaty 2% + 1,5%, PIT od wpłaty pracodawcy, wpłata powitalna 250 zł i dopłaty roczne 240 zł (z progiem z art. 32), i porównuje na rękę: trzymanie do 60. r.ż., zwrot przed 60. (30% wpłat pracodawcy do ZUS, dopłaty do Funduszu Pracy, Belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "pensja_brutto"
+        ],
+        "properties": {
+          "pensja_brutto": {
+            "type": "number",
+            "description": "Miesięczne wynagrodzenie brutto, zł"
+          },
+          "horyzont_lat": {
+            "type": "integer",
+            "default": 20
+          },
+          "wplata_pracownika": {
+            "type": "number",
+            "default": 2,
+            "description": "% (0,5–4; poniżej 2 tylko przy pensji ≤ 1,2 × minimalnej)"
+          },
+          "wplata_pracodawcy": {
+            "type": "number",
+            "default": 1.5,
+            "description": "% (1,5–4)"
+          },
+          "stopa_zwrotu": {
+            "type": "number",
+            "default": 5,
+            "description": "Roczna stopa zwrotu funduszu brutto, %, założenie"
+          },
+          "oplata_roczna": {
+            "type": "number",
+            "default": 0.5,
+            "description": "Opłata za zarządzanie, % (max 0,5)"
+          },
+          "prog_pit": {
+            "type": "number",
+            "enum": [
+              12,
+              32
+            ],
+            "default": 12
+          },
+          "minimalne_wynagrodzenie": {
+            "type": "number",
+            "default": 4950
+          },
+          "alternatywa_stopa": {
+            "type": "number",
+            "description": "Stopa zwrotu przy wypisaniu, % (domyślnie jak PPK)"
+          },
+          "alternatywa_oplata": {
+            "type": "number",
+            "default": 0.1,
+            "description": "Opłata roczna alternatywy (np. ETF), %"
+          },
+          "alternatywa_konto": {
+            "type": "string",
+            "enum": [
+              "zwykle",
+              "ike"
+            ],
+            "default": "zwykle"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "refinansowanie_kredytu_pl",
+      "description": "Liczy przeniesienie kredytu hipotecznego do innego banku: różnicę raty, wszystkie koszty (opłaty sądowe 300 zł, PCC 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. Użyj, gdy ktoś pyta, czy opłaca się refinansować kredyt.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "kwota_pozostala",
+          "lata_pozostale",
+          "oprocentowanie_stare",
+          "oprocentowanie_nowe"
+        ],
+        "properties": {
+          "kwota_pozostala": {
+            "type": "number",
+            "description": "Kapitał do spłaty, zł"
+          },
+          "lata_pozostale": {
+            "type": "number",
+            "description": "Pozostały okres kredytu, lata"
+          },
+          "oprocentowanie_stare": {
+            "type": "number",
+            "description": "Obecne oprocentowanie nominalne, %"
+          },
+          "oprocentowanie_nowe": {
+            "type": "number",
+            "description": "Oprocentowanie w nowym banku, %"
+          },
+          "miesiecy_od_podpisania": {
+            "type": "integer",
+            "default": 48,
+            "description": "Ile miesięcy minęło od umowy"
+          },
+          "typ_stopy": {
+            "type": "string",
+            "enum": [
+              "zmienna",
+              "stala"
+            ],
+            "default": "zmienna"
+          },
+          "koszt_banku_stala": {
+            "type": "number",
+            "description": "Przy stałej stopie: rekompensata = koszt banku, zł"
+          },
+          "oplaty_sadowe": {
+            "type": "number",
+            "default": 300,
+            "description": "Wpis 200 + wykreślenie 100, zł"
+          },
+          "pcc": {
+            "type": "number",
+            "default": 19
+          },
+          "wycena": {
+            "type": "number",
+            "default": 700
+          },
+          "prowizja_pct": {
+            "type": "number",
+            "default": 0,
+            "description": "Prowizja nowego banku, % kwoty"
+          },
+          "pomost_pp": {
+            "type": "number",
+            "default": 1,
+            "description": "Ubezpieczenie pomostowe, pp marży"
+          },
+          "pomost_miesiecy": {
+            "type": "integer",
+            "default": 3
+          },
+          "inne_koszty": {
+            "type": "number",
+            "default": 0,
+            "description": "Np. ubezpieczenia, konto, zł"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ppk_zostac_czy_zwrot_pl",
+      "description": "Dla pensji brutto i liczby lat liczy z ustawy o PPK: ile zostaje w kieszeni bez PPK (wpłata + PIT od wpłaty pracodawcy), wartość konta PPK, ile dostajesz na rękę przy zwrocie przed 60. r.ż. (30% wpłat pracodawcy do ZUS, dopłaty 250 + 240 zł do Funduszu Pracy, Belka 19% od zysku) i przewagę nad wypisaniem się.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "pensja_brutto"
+        ],
+        "properties": {
+          "pensja_brutto": {
+            "type": "number",
+            "description": "Miesięczne wynagrodzenie brutto, zł"
+          },
+          "wplata_pracownika_pct": {
+            "type": "number",
+            "default": 2.0
+          },
+          "wplata_pracodawcy_pct": {
+            "type": "number",
+            "default": 1.5
+          },
+          "lata": {
+            "type": "integer",
+            "default": 10
+          },
+          "roczna_stopa_zwrotu": {
+            "type": "number",
+            "default": 5,
+            "description": "Brutto, %, założenie"
+          },
+          "oplata_roczna_pct": {
+            "type": "number",
+            "default": 0.5
+          },
+          "prog_pit": {
+            "type": "number",
+            "enum": [
+              12,
+              32
+            ],
+            "default": 12
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "osiemset_plus_18_lat_pl",
+      "description": "Liczy, ile dziecko będzie miało na 18. urodziny, gdy co miesiąc odkładasz 800+ (albo inną kwotę): konto 0%, obligacje rodzinne ROD i ROS z oferty MF z grudnia 2026 (transze, odnowienia, Belka, opłata za przedterminowy wykup) i ETF 80/20 po Belce albo na IKE, nominalnie, w dzisiejszych zł i realnie wobec wpłat.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "wplata_miesieczna": {
+            "type": "number",
+            "default": 800,
+            "description": "zł/mies."
+          },
+          "lata": {
+            "type": "integer",
+            "default": 18,
+            "description": "Ile lat do 18. urodzin (1–18)"
+          },
+          "inflacja": {
+            "type": "number",
+            "default": 2.5,
+            "description": "Średnia inflacja roczna, %, założenie"
+          },
+          "zwrot_realny_etf": {
+            "type": "number",
+            "default": 5.38,
+            "description": "Realna stopa ETF 80/20, % (domyślnie historia 2002–2025)"
+          },
+          "konto_etf": {
+            "type": "string",
+            "enum": [
+              "zwykle",
+              "ike"
+            ],
+            "default": "zwykle"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "koszt_czekania_start_pl",
+      "description": "Liczy, o ile wyższą miesięczną wpłatę wymusza każdy rok zwłoki (1–10 lat), żeby w wieku docelowym (domyślnie 60 lat) mieć ten sam kapitał, i ile mniej będziesz mieć, jeśli po zwłoce wpłacasz dalej tyle samo. Realnie, w dzisiejszych złotych.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "wiek": {
+            "type": "integer",
+            "default": 40
+          },
+          "wiek_docelowy": {
+            "type": "integer",
+            "default": 60
+          },
+          "wplata_miesieczna": {
+            "type": "number",
+            "default": 1000,
+            "description": "zł/mies."
+          },
+          "zwloka_lat": {
+            "type": "integer",
+            "default": 5,
+            "description": "1–10"
+          },
+          "zwrot_realny": {
+            "type": "number",
+            "default": 5.38,
+            "description": "Stopa realna, % (domyślnie 80/20 z lat 2002–2025)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "auto_nowe_vs_uzywane_pl",
+      "description": "Porównuje całkowity koszt posiadania (TCO) nowego i używanego auta przez 10 lat (utrata wartości, paliwo, OC/AC, serwis) i koszt alternatywny: ile więcej majątku ma ten, kto kupi tańsze i zainwestuje różnicę ceny i kosztów. Wszystkie parametry auta do podmiany.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cena_nowe": {
+            "type": "number",
+            "default": 120000,
+            "description": "zł"
+          },
+          "spadek_1_rok_nowe": {
+            "type": "number",
+            "default": 20,
+            "description": "Utrata wartości w 1. roku, %"
+          },
+          "spadek_roczny_nowe": {
+            "type": "number",
+            "default": 11,
+            "description": "Utrata wartości w kolejnych latach, %/rok"
+          },
+          "spalanie_nowe": {
+            "type": "number",
+            "default": 6.5,
+            "description": "l/100 km"
+          },
+          "ubezpieczenie_nowe": {
+            "type": "number",
+            "default": 3200,
+            "description": "OC + AC, zł/rok"
+          },
+          "serwis_nowe": {
+            "type": "number",
+            "default": 1500,
+            "description": "Serwis i części, zł/rok"
+          },
+          "cena_uzywane": {
+            "type": "number",
+            "default": 66000,
+            "description": "zł"
+          },
+          "spadek_1_rok_uzywane": {
+            "type": "number",
+            "default": 9,
+            "description": "Utrata wartości w 1. roku, %"
+          },
+          "spadek_roczny_uzywane": {
+            "type": "number",
+            "default": 9,
+            "description": "Utrata wartości w kolejnych latach, %/rok"
+          },
+          "spalanie_uzywane": {
+            "type": "number",
+            "default": 7.0,
+            "description": "l/100 km"
+          },
+          "ubezpieczenie_uzywane": {
+            "type": "number",
+            "default": 2200,
+            "description": "OC + AC, zł/rok"
+          },
+          "serwis_uzywane": {
+            "type": "number",
+            "default": 3000,
+            "description": "Serwis i części, zł/rok"
+          },
+          "lata": {
+            "type": "integer",
+            "default": 10
+          },
+          "km_rocznie": {
+            "type": "number",
+            "default": 15000
+          },
+          "cena_paliwa": {
+            "type": "number",
+            "default": 5.85,
+            "description": "zł/l (Pb95, e-petrol 16.12.2026)"
+          },
+          "zwrot_realny": {
+            "type": "number",
+            "default": 5.38,
+            "description": "Stopa realna inwestowania różnicy, %"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "pit38_fifo_pl",
+      "description": "Rozlicza listę transakcji kupna i sprzedaży akcji i ETF (także w walutach, kurs NBP D−1, prowizje) metodą FIFO z art. 24 ust. 10 ustawy o PIT: przychód, koszty, dochód lub strata, odliczenie strat z 5 poprzednich lat (art. 9 ust. 3) i podatek 19% do PIT-38 w pełnych złotych, z rozpisaniem, które partie zakupu poszły do każdej sprzedaży.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "transakcje"
+        ],
+        "properties": {
+          "transakcje": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "typ",
+                "instrument",
+                "ilosc",
+                "cena"
+              ],
+              "properties": {
+                "typ": {
+                  "type": "string",
+                  "enum": [
+                    "kupno",
+                    "sprzedaz"
+                  ]
+                },
+                "data": {
+                  "type": "string",
+                  "description": "RRRR-MM-DD"
+                },
+                "instrument": {
+                  "type": "string"
+                },
+                "ilosc": {
+                  "type": "number"
+                },
+                "cena": {
+                  "type": "number",
+                  "description": "Cena za sztukę w walucie transakcji"
+                },
+                "kurs": {
+                  "type": "number",
+                  "default": 1,
+                  "description": "Średni kurs NBP z dnia roboczego przed transakcją (PLN = 1)"
+                },
+                "prowizja": {
+                  "type": "number",
+                  "default": 0,
+                  "description": "W walucie transakcji"
+                },
+                "rachunek": {
+                  "type": "string",
+                  "description": "Nazwa rachunku: FIFO liczy się osobno dla każdego"
+                }
+              }
+            }
+          },
+          "straty_lat_ubieglych": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "rok",
+                "kwota"
+              ],
+              "properties": {
+                "rok": {
+                  "type": "integer"
+                },
+                "kwota": {
+                  "type": "number"
+                },
+                "odliczono_dotad": {
+                  "type": "number",
+                  "default": 0
+                },
+                "jednorazowo": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Jednorazowe odliczenie do 5 mln zł"
+                }
+              }
+            }
+          },
+          "rok_podatkowy": {
+            "type": "integer",
+            "default": 2026
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "dywidenda_zagraniczna_wht_pl",
+      "description": "Liczy dopłatę polskiego podatku od dywidend zagranicznych: 19% od brutto w PLN (kurs NBP D−1) minus podatek pobrany u źródła (np. USA 15% z W-8BEN, 30% bez), z odliczeniem ograniczonym do stawki z umowy o unikaniu podwójnego opodatkowania (albo do 19%), nadwyżkę do odzyskania za granicą i kwotę do PIT-38 w pełnych złotych. Jedna dywidenda albo lista.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "brutto": {
+            "type": "number",
+            "description": "Dywidenda brutto w walucie"
+          },
+          "kurs": {
+            "type": "number",
+            "description": "Średni kurs NBP z dnia roboczego przed wypłatą"
+          },
+          "stawka_pobrana_pct": {
+            "type": "number",
+            "description": "Podatek pobrany u źródła, %"
+          },
+          "stawka_upo_pct": {
+            "type": "number",
+            "description": "Stawka dywidend z umowy z krajem źródła, %"
+          },
+          "kraj": {
+            "type": "string",
+            "description": "Np. USA (wtedy UPO 15%)"
+          },
+          "dywidendy": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Zamiast pojedynczej: lista {brutto, kurs, stawka_pobrana_pct, stawka_upo_pct, kraj}"
+          },
+          "limit_odliczenia": {
+            "type": "string",
+            "enum": [
+              "upo",
+              "19"
+            ],
+            "default": "upo"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "cztery_piate_etatu_pl",
+      "description": "Dla pensji brutto liczy, ile netto kosztuje praca na 4/5 etatu (i każdy wolny dzień), o ile niższa będzie emerytura ZUS (składka 19,52%, tablica trwania życia GUS 2026), ile ta różnica dałaby w ETF po 20 latach i jaki kapitał przy wypłacie 4% oddaje ją na zawsze („finansowy piątek”).",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "pensja_brutto"
+        ],
+        "properties": {
+          "pensja_brutto": {
+            "type": "number",
+            "description": "Miesięcznie na pełnym etacie, zł"
+          },
+          "wymiar_pct": {
+            "type": "number",
+            "default": 80,
+            "description": "Wymiar etatu, % (80 = 4/5)"
+          },
+          "lata": {
+            "type": "integer",
+            "default": 20
+          },
+          "zwrot_realny": {
+            "type": "number",
+            "default": 5.38,
+            "description": "Stopa realna inwestowania różnicy, %"
+          },
+          "stopa_wyplaty": {
+            "type": "number",
+            "default": 4,
+            "description": "Bezpieczna stopa wypłaty, %"
+          },
+          "wiek_emerytalny": {
+            "type": "integer",
+            "enum": [
+              60,
+              65
+            ],
+            "default": 65
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "oplata_tfi_vs_etf_i_acc_dist_pl",
+      "description": "Liczy, ile opłata funduszu (np. TFI 2% rocznie) zabiera z portfela przy wpłatach co miesiąc po 10, 20 i 30 latach wobec ETF 0,07%, oraz różnicę między ETF akumulującym (Acc) a dystrybuującym (Dist) przy dywidendzie 2% i 4% na zwykłym koncie z Belką 19% od dywidend.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "wplata_miesieczna": {
+            "type": "number",
+            "default": 1000
+          },
+          "stopa_zwrotu": {
+            "type": "number",
+            "default": 8,
+            "description": "Roczna przed opłatami, %, założenie"
+          },
+          "oplata_funduszu_pct": {
+            "type": "number",
+            "default": 2.0
+          },
+          "oplata_etf_pct": {
+            "type": "number",
+            "default": 0.07
+          },
+          "lata": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "default": [
+              10,
+              20,
+              30
+            ]
+          },
+          "dywidendy_pct": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "default": [
+              2,
+              4
+            ]
+          }
+        }
+      }
+    }
+  }
+]

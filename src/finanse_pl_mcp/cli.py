@@ -5,6 +5,7 @@
     finanse-pl obligacje --kwota 10000 --horyzont-lata 4 --json
     finanse-pl pomoc obligacje             # parametry narzędzia ze schematu
     finanse-pl mcp                         # serwer MCP po stdio (to samo co `finanse-pl-mcp`)
+    finanse-pl http --port 8765            # serwer HTTP zgodny z OpenAPI 3.1 (schemas/openapi_3_1.yaml)
 
 Parametry powstają ze schematu `inputSchema` narzędzia (jedno źródło prawdy z serwerem MCP), więc CLI
 nie rozjedzie się z narzędziami. Tablice i obiekty podajesz jako JSON, np. `--lata "[10, 20]"`.
@@ -149,6 +150,13 @@ def main(argv: list[str] | None = None) -> int:
     if polecenie == "mcp":
         from .server import main as serwer
         return serwer()
+    if polecenie == "http":
+        p = argparse.ArgumentParser(prog="finanse-pl http", description="Serwer HTTP zgodny z OpenAPI 3.1")
+        p.add_argument("--host", default="127.0.0.1")
+        p.add_argument("--port", type=int, default=8765)
+        a = p.parse_args(reszta)
+        from .http_serwer import uruchom as http
+        return http(a.host, a.port)
     if polecenie == "pomoc":
         nazwa = _nazwa(reszta[0]) if reszta else None
         if not nazwa:

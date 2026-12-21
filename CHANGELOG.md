@@ -11,6 +11,10 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 - Paczka PyPI `polski-finanse-mcp` (sdist + wheel, `twine check --strict` PASS), komendy `polski-finanse-mcp`,
   `finanse-pl-mcp` i `finanse-pl`; `.github/workflows/release.yml` (tag `v*` → testy → paczka → PyPI przez Trusted
   Publishing → GitHub Release). `tests/test_cli.py`: 12 testów.
+- Eksport poza MCP (`src/finanse_pl_mcp/eksport.py`, `scripts/eksportuj_schematy.py` → `schemas/`):
+  `openai_tools.json`, `gemini_declarations.json` (sprawdzone typami `google-genai`), `openapi_3_1.yaml`
+  (`openapi-spec-validator` PASS); serwer `finanse-pl http` (biblioteka standardowa); `examples/uzycie_python_i_agenci.py`
+  (Claude, OpenAI, Gemini, tryb demo bez kluczy); `tests/test_eksport.py`: 9 testów.
 - `skill/finanse-pl-2027/reference.md`: WHT, oba warianty odliczenia z wyrokiem NSA II FSK 1171/22.
 
 ### Zmienione

@@ -135,6 +135,28 @@ obligacjach i zasadzie KNF/ESMA. Gdy MCP nie jest podpięty, Skill podaje dokła
   `finanse-pl-2027-skill` z ostatniego przebiegu CI; przebudowa: `python scripts/zbuduj_skill_zip.py`).
 - Claude Code: skopiuj folder do `~/.claude/skills/finanse-pl-2027/`.
 
+## Claude, ChatGPT, Gemini i inni agenci
+
+Te same 19 narzędzi poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
+
+| plik w `schemas/` | do czego |
+|---|---|
+| `openai_tools.json` | `tools=` w OpenAI (ChatGPT function calling, Chat Completions) |
+| `gemini_declarations.json` | `function_declarations` w Gemini API (podzbiór OpenAPI: liczbowe `enum` w opisie, obiekty jako tekst JSON) |
+| `openapi_3_1.yaml` | Custom GPT Actions i serwer HTTP `finanse-pl http` |
+
+```bash
+python examples/uzycie_python_i_agenci.py          # bez kluczy: wywołanie wprost i symulacja agenta
+python examples/uzycie_python_i_agenci.py claude   # pętla narzędzi w Claude (Messages API)
+python examples/uzycie_python_i_agenci.py openai   # to samo w OpenAI
+python examples/uzycie_python_i_agenci.py gemini   # to samo w Gemini
+finanse-pl http --port 8765                        # POST /narzedzia/<nazwa>, GET /openapi.json
+```
+
+W każdym wariancie liczy ten sam kod (`finanse_pl_mcp.eksport.wywolaj`), a model tylko wybiera narzędzie i parametry.
+Custom GPT potrzebuje publicznego adresu HTTPS: postaw `finanse-pl http` za własnym hostingiem albo tunelem i podmień
+`servers` w specyfikacji. W Claude najprościej zostać przy MCP (wyżej).
+
 ## Przykładowe prompty
 
 10 pytań z prawdziwymi wynikami: [examples/10_PRZYKLADOWYCH_PROMPTOW.md](examples/10_PRZYKLADOWYCH_PROMPTOW.md). Gotowy plik konfiguracji: [examples/claude_desktop_config.json](examples/claude_desktop_config.json).
