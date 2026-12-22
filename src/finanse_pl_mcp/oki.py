@@ -57,6 +57,19 @@ ZRODLA_OKI = {
     "GUS-TRWANIE": "GUS, tablica średniego dalszego trwania życia (komunikat z 25.03.2026, obowiązuje 1.04.2026–31.03.2027): "
                    "60 lat = 268,9 mies., 65 lat = 222,7 mies. (analizy.pl 25.03.2026 i kadry.infor.pl; PDF M.P. 2026 poz. 319 "
                    "nie dał się odczytać)",
+    "ZUS-2027": "Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca "
+                "minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł "
+                "(M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); "
+                "odczyt 22.12.2026",
+    "GUS-SREDNIA": "Przeciętne wynagrodzenie z IV kw. 2026 (zdrowotna na ryczałcie) to SZACUNEK 9 782,77 zł: IV kw. 2025 × "
+                   "(III kw. 2026 / III kw. 2025), M.P. 2026 poz. 117 i 1032, M.P. 2025 poz. 1118; GUS poda wartość pod "
+                   "koniec stycznia 2027",
+    "ZUS-MIN": "Najniższa emerytura 1 978,49 zł brutto od 1.03.2026: M.P. 2026 poz. 220; odczyt 22.12.2026",
+    "NAJEM": "Najem prywatny: ryczałt 8,5% do 100 000 zł przychodu rocznie i 12,5% od nadwyżki (ustawa o ryczałcie, art. 12 "
+             "ust. 1 pkt 4); PCC 2% od ceny na rynku wtórnym; PIT 19% przy "
+             "sprzedaży przed upływem 5 lat od końca roku zakupu (ustawa o PIT, art. 10 ust. 1 pkt 8 i art. 30e); reguły "
+             "powszechnie znane, tekstów tych ustaw nie otwierałem. Maksymalna taksa notarialna: § 3 rozporządzenia MS, Dz.U. 2024 poz. 1566 "
+             "(odczyt 22.12.2026) + 23% VAT",
     "ZLECENIE": "Profile 20/50/100/250/500 tys. zł i stopa 8% w przykładach: założenia porównania, nie dane rynkowe",
 }
 
@@ -98,6 +111,28 @@ PIT_PROG_KWOTA = 120_000.00     # PIT: próg skali
 KWOTA_ZMNIEJSZAJACA = 3600.00   # PIT: 300 zł/mies.
 TRWANIE_ZYCIA_65 = 222.7        # GUS-TRWANIE: tablica 1.04.2026–31.03.2027, 65 lat, miesiące
 TRWANIE_ZYCIA_60 = 268.9        # GUS-TRWANIE: 60 lat
+# UoP kontra JDG i emerytura z ZUS (v2.1, odczyt 22.12.2026)
+PLACA_MINIMALNA_2027 = 4950.00  # ZUS-2027: Dz.U. 2026 poz. 1213
+PROGNOZA_PLAC_2027 = 10_033.00  # ZUS-2027: prognozowane przeciętne wynagrodzenie, M.P. 2026 poz. 1098
+LIMIT_30_KROTNOSCI_2027 = 300_990.00  # ZUS-2027: M.P. 2026 poz. 1098 (30 × 10 033)
+LIMIT_ZDROWOTNEJ_LINIOWY_2027 = 15_100.00  # ZUS-2027: M.P. 2026 poz. 1163
+SREDNIA_IV_KW_2026 = 9228.64 * 9386.28 / 8854.61  # SZACUNEK (IV kw. 2025 × wzrost III kw. r/r); GUS poda w I 2027
+PODSTAWA_DUZY_ZUS = 0.6 * PROGNOZA_PLAC_2027
+PODSTAWA_MALY_ZUS = 0.3 * PLACA_MINIMALNA_2027
+SKLADKI_JDG = 0.1952 + 0.08 + 0.0245 + 0.0167  # emerytalna + rentowa + chorobowa + wypadkowa
+FUNDUSZ_PRACY = 0.0245
+FIRMA_DO_LIMITU = 0.0976 + 0.065  # pracodawca: emerytalna + rentowa (do 30-krotności)
+FIRMA_BEZ_LIMITU = 0.0167 + 0.0245 + 0.001  # pracodawca: wypadkowa, Fundusz Pracy, FGŚP
+STAWKI_RYCZALTU = (0.085, 0.12, 0.14, 0.15, 0.17)
+PIT_LINIOWY = 0.19
+ZDROWOTNA_LINIOWY = 0.049
+NAJNIZSZA_EMERYTURA = 1978.49   # M.P. 2026 poz. 220: brutto od 1.03.2026
+# najem prywatny i zakup mieszkania (v2.1)
+RYCZALT_NAJEM_1 = 0.085         # NAJEM: do 100 000 zł przychodu w roku
+RYCZALT_NAJEM_2 = 0.125         # NAJEM: od nadwyżki ponad 100 000 zł
+PROG_NAJMU = 100_000.00         # NAJEM
+PCC_MIESZKANIE = 0.02           # NAJEM: rynek wtórny, 2% ceny
+VAT_NOTARIUSZ = 0.23            # NAJEM: VAT od taksy notarialnej
 
 GRUPY = ("oszcz", "inw", "niekwal")  # art. 23 ust. 3: trzy grupy aktywów
 
@@ -167,7 +202,7 @@ def srednia_wartosc(wyceny_dzienne, wplaty_dzienne=None, wyplaty_dzienne=None, d
 def podatek_oki(srednie: dict, stawka_roku: float = STAWKA_2027) -> dict:
     """Podatek od sumy średnich wartości wszystkich OKI podatnika (art. 23 ust. 1, art. 26).
 
-    srednie: {"oszcz": …, "inw": …, "niekwal": …} — sumy średnich ze wszystkich OKI w danej grupie.
+    srednie: {"oszcz": …, "inw": …, "niekwal": …}: sumy średnich ze wszystkich OKI w danej grupie.
     Kolejność z art. 26 ust. 2: najpierw grupa 25 000 zł, potem 100 000 zł minus to, co zużyła grupa oszczędnościowa.
     """
     oszcz = float(srednie.get("oszcz", 0.0))

@@ -19,7 +19,7 @@ from finanse_pl_mcp import emerytura as E, narzedzia as N, obligacje as O, ppk, 
 from finanse_pl_mcp.narzedzia import FUNKCJE, NARZEDZIA
 
 SRC = str(Path(__file__).resolve().parents[1] / "src")
-LICZBA_NARZEDZI = 19   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist)
+LICZBA_NARZEDZI = 25   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6
 WZ_E = json.loads((Path(__file__).parent / "wzorce" / "wzorzec_emerytura_ts.json").read_text(encoding="utf-8"))
 
 
@@ -279,7 +279,20 @@ PRZYKLADY = {
     "cztery_piate_etatu_pl": ({"pensja_brutto": 8000}, lambda w: round(w["koszt_jednego_dnia"]) == 252),
     "oplata_tfi_vs_etf_i_acc_dist_pl": ({}, lambda w: round(
         w["acc_vs_dist_zwykle_konto"]["dywidenda 4%"]["30 lat"]["przewaga_acc"]) == 83_726),
+    "kalkulator_uop_vs_jdg_2027": ({"pensja_brutto": 12_000, "koszty_firmowe_mies": 500},
+                                   lambda w: w["faktura_rowna_etatowi_mies"]["najnizsza"] == 14_840),
+    "luka_emerytalna_zus": ({"wiek": 35, "zarobki_mies": 8000, "cel_netto_mies": 6000},
+                            lambda w: round(w["wplata_mies"]["od_dzis"], 2) == 651.22),
+    "porownaj_etf_pl": ({"etfy": ["VWCE", "SPYL", "ETFBW20TR"]}, lambda w: w["najtanszy"] == "SPYL"),
+    "optymalizuj_kolejnosc_kont": ({"kwota_miesieczna": 3000, "pensja_brutto": 10_000, "poduszka_cel": 12_000},
+                                   lambda w: [k["konto"] for k in w["kolejnosc_pierwszy_rok"]][:3] == ["poduszka", "PPK", "IKZE"]),
+    "zerwij_czy_trzymaj_obligacje": ({"seria": "EDO", "data_zakupu": "2026-07-01", "data_wyceny": "2026-12-22",
+                                      "oprocentowanie_okresow": [9.984], "oplata_zl": 2},
+                                     lambda w: round(w["zerwanie_dzis_na_1_obligacje"]["na_reke"], 2) == 101.75),
+    "wynajem_vs_etf": ({"cena_mieszkania": 500_000, "czynsz_mies": 2500},
+                       lambda w: round(w["koszty_zakupu"]["razem"], 2) == 38_407.10),
 }
+STAN = {n: N.STAN_21 if i >= 19 else N.STAN_DANYCH for i, n in enumerate(FUNKCJE)}
 
 
 def test_dziesiec_narzedzi_schematy_spojne():
@@ -294,7 +307,7 @@ def test_dziesiec_narzedzi_schematy_spojne():
 def test_kazde_narzedzie_ma_zrodla_date_i_klauzule(nazwa):
     args, sprawdz = PRZYKLADY[nazwa]
     d = FUNKCJE[nazwa](args)
-    assert d["stan_danych"] == N.STAN_DANYCH and "KNF/ESMA" in d["klauzula"] and d["zrodla"]
+    assert d["stan_danych"] == STAN[nazwa] and "KNF/ESMA" in d["klauzula"] and d["zrodla"]
     assert sprawdz(d["wynik"])
     assert d["serwer"].endswith(N.__version__)
 
@@ -320,7 +333,7 @@ def test_oficjalny_klient_sdk_mcp_kazde_narzedzie(nazwa):
     assert nazwa in [t.name for t in tools.tools] and len(tools.tools) == LICZBA_NARZEDZI
     assert not wynik.isError, wynik.content[0].text
     sc = wynik.structuredContent
-    assert sc["klauzula"] and sc["zrodla"] and sc["stan_danych"] == "18.12.2026"
+    assert sc["klauzula"] and sc["zrodla"] and sc["stan_danych"] == STAN[nazwa]
     assert sprawdz(sc["wynik"])
     assert json.loads(wynik.content[0].text)["wynik"] == sc["wynik"]
 

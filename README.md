@@ -1,8 +1,10 @@
-# finanse-pl-mcp
+# polski-finanse-mcp
+
+<!-- mcp-name: io.github.policzfinanse/polski-finanse-mcp -->
 
 > **W przeglądarce, bez instalacji.** Nie korzystasz z AI albo nie chcesz nic instalować? Te same wzory działają
-> jako darmowe kalkulatory: **[policzfinanse.pl](https://policzfinanse.pl)** (OKI 2027, obligacje
-> skarbowe, nadpłata kredytu, rebalancing, koszty z KID, emerytura 4%). Każda odpowiedź serwera kończy się linkiem
+> jako darmowe kalkulatory: **[policzfinanse.pl](https://policzfinanse.pl)** (OKI 2027, UoP kontra JDG,
+> luka emerytalna, porównywarka ETF, obligacje skarbowe, nadpłata kredytu, wynajem kontra ETF). Każda odpowiedź serwera kończy się linkiem
 > „Policz w przeglądarce” do właściwego kalkulatora. Autor: [@michal_gorgolewski](https://www.instagram.com/michal_gorgolewski/)
 > („Finanse po inżyniersku”). English: [README_EN.md](README_EN.md).
 
@@ -11,21 +13,22 @@
 
 **Polska matematyka finansów osobistych 2027 dla Twojego AI.** Serwer MCP (Model Context Protocol) i Claude Skill,
 które liczą OKI (osobiste konto inwestycyjne, Dz.U. 2026 poz. 1098), IKE, IKZE, 8 obligacji skarbowych i zerwanie
-starej serii, PPK, emeryturę z portfela (bezpieczna stopa wypłat), nadpłatę i refinansowanie kredytu, rebalancing, koszty funduszu z KID, PIT-38 metodą FIFO, dywidendy zagraniczne, 800+ dla dziecka, koszt czekania, auto nowe vs używane i 4/5 etatu. **Deterministycznie:** ten sam wsad daje zawsze ten sam wynik, każda
+starej serii, PPK, emeryturę z portfela (bezpieczna stopa wypłat), nadpłatę i refinansowanie kredytu, rebalancing, koszty funduszu z KID, PIT-38 metodą FIFO, dywidendy zagraniczne, 800+ dla dziecka, koszt czekania, auto nowe vs używane, 4/5 etatu, umowę o pracę kontra JDG, lukę
+emerytalną, porównanie ETF i mieszkanie na wynajem. **Deterministycznie:** ten sam wsad daje zawsze ten sam wynik, każda
 odpowiedź ma artykuł ustawy albo źródło, datę danych i klauzulę edukacyjną.
 
 Zwykły czat zgaduje: myli koszyki 25/100 tys. zł, zapomina, że stawka od 2028 jest zaokrąglana w dół, liczy średnią
-z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (361 testów, w tym 130 złotych przypadków
-policzonych ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
+z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (624 testy, w tym złote przypadki
+policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
 
 - Python 3.10+, **zero zależności** (biblioteka standardowa). PDF z KID: opcjonalnie `pypdf`.
 - Działa lokalnie po stdio: nic nie wysyła do sieci, nie potrzebuje klucza API. Płacisz tylko za swój czat.
-- Stan danych: **18.12.2026**.
+- Stan danych: **18.12.2026** (6 najnowszych narzędzi: **22.12.2026**).
 
 > **Nota edukacyjna (KNF / ESMA).** To narzędzie liczy mechanizmy i przepisy na założeniach, które podajesz. Nie jest
 > rekomendacją inwestycyjną, doradztwem podatkowym ani ofertą. Przepisy i oferty sprawdzaj u źródła.
 
-## 19 narzędzi
+## 25 narzędzi
 
 | narzędzie | co liczy |
 |---|---|
@@ -48,41 +51,22 @@ policzonych ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejś�
 | `dywidenda_zagraniczna_wht_pl` | dywidendy zagraniczne: 19% minus podatek u źródła z limitem stawki z umowy (USA 15%) albo 19%, nadwyżka do odzyskania, dopłata do PIT-38 |
 | `cztery_piate_etatu_pl` | 4/5 etatu: koszt netto miesięcznie i za wolny dzień, niższa emerytura ZUS (19,52%, tablica GUS 2026), różnica w ETF po 20 latach, kapitał „finansowego piątku” przy 4% |
 | `oplata_tfi_vs_etf_i_acc_dist_pl` | ile opłata 2% zabiera wobec ETF 0,07% po 10/20/30 latach i przewaga ETF Acc nad Dist przy dywidendzie 2%/4% na zwykłym koncie z Belką |
+| `kalkulator_uop_vs_jdg_2027` | umowa o pracę kontra JDG (skala, liniowy, ryczałt 8,5/12/14/15/17%) przy tym samym koszcie dla firmy: ZUS start/mały/duży, zdrowotna 2027, ulga na IKZE i faktura, od której JDG dogania etat |
+| `luka_emerytalna_zus` | emerytura z ZUS w dzisiejszych złotych (etat albo JDG), stopa zastąpienia, luka do Twojego celu i wpłata, która ją zamyka, od dziś, za 5 i za 10 lat |
+| `porownaj_etf_pl` | katalog 50 ETF-ów (41 UCITS, 9 BETA ETF): ISIN, TER, szacunek podatku u źródła, Acc/Dist, status na OKI i koszt w złotych po latach |
+| `optymalizuj_kolejnosc_kont` | comiesięczne wpłaty: poduszka → PPK → IKZE → IKE → OKI → zwykłe konto, ułożone według tego, ile zostaje na rękę ze złotówki, z oszczędnością podatkową w zł |
+| `zerwij_czy_trzymaj_obligacje` | na 1 obligację: odsetki, opłata z ochroną kapitału, Belka 19% albo 0% na IKE, kwota na rękę; ranking 8 nowych serii, lokata i próg oprocentowania, od którego zerwanie się opłaca |
+| `wynajem_vs_etf` | mieszkanie na wynajem (PCC, notariusz, remont, kredyt, ryczałt 8,5/12,5%, pustostany, remont co 5 lat) kontra ETF i EDO po 10, 20 i 30 latach oraz czynsz równowagi |
 
 Stopy w wejściu podajesz w procentach (`8` = 8%). W wyniku stopy są ułamkami (`0.0085` = 0,85%).
 
 ## Instalacja w 2 minuty
 
-### 0. Jedną komendą (PyPI, po pierwszym wydaniu paczki)
+Najprościej przez [`uv`](https://docs.astral.sh/uv/) (`uvx` pobiera i uruchamia serwer, niczego nie klonujesz).
+Paczka `polski-finanse-mcp` nie jest jeszcze na PyPI, więc poniższe wpisy biorą kod wprost z GitHuba. Po publikacji
+wystarczy `"args": ["polski-finanse-mcp"]`.
 
-```bash
-pip install polski-finanse-mcp      # albo bez instalacji: uvx polski-finanse-mcp
-```
-
-W kliencie MCP: `"command": "uvx", "args": ["polski-finanse-mcp"]`. Paczka nie ma zależności.
-Do czasu publikacji na PyPI działa wariant z gita poniżej.
-
-**CLI w terminalu** (te same 19 narzędzi, parametry ze schematów MCP):
-
-```bash
-finanse-pl lista                                    # narzędzia i ich aliasy
-finanse-pl pomoc obligacje                          # parametry jednego narzędzia
-finanse-pl oki --srednia-oki100 150000              # podatek OKI 2027: 425 zł
-finanse-pl obligacje --kwota 10000 --horyzont-lata 4 --json
-finanse-pl mcp                                      # serwer MCP po stdio
-```
-
-### 1. Pobierz
-
-```bash
-git clone https://github.com/policzfinanse/polski-finanse-mcp.git
-cd polski-finanse-mcp
-python -m pip install .          # albo: uv pip install .
-```
-
-Bez instalacji też działa: `PYTHONPATH=src python -m finanse_pl_mcp`.
-
-### 2a. Claude Desktop
+### Claude Desktop
 
 Ustawienia → Developer → Edit Config, plik `claude_desktop_config.json`:
 
@@ -90,43 +74,58 @@ Ustawienia → Developer → Edit Config, plik `claude_desktop_config.json`:
 {
   "mcpServers": {
     "finanse-pl": {
-      "command": "finanse-pl-mcp"
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/policzfinanse/polski-finanse-mcp", "polski-finanse-mcp"]
     }
   }
 }
 ```
 
-Bez instalacji pakietu (Windows, ścieżka do sklonowanego folderu):
+Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawi się 25 narzędzi `finanse-pl`.
 
-```json
-{
-  "mcpServers": {
-    "finanse-pl": {
-      "command": "python",
-      "args": ["-m", "finanse_pl_mcp"],
-      "env": { "PYTHONPATH": "C:\\Users\\Ty\\polski-finanse-mcp\\src" }
-    }
-  }
-}
-```
-
-Z `uv`, bez klonowania: `"command": "uvx", "args": ["--from", "git+https://github.com/policzfinanse/polski-finanse-mcp", "finanse-pl-mcp"]`.
-
-Zrestartuj Claude Desktop. W oknie czatu pojawi się 19 narzędzi `finanse-pl`.
-
-### 2b. Claude Code
+### Claude Code
 
 ```bash
-claude mcp add finanse-pl -- finanse-pl-mcp
+claude mcp add finanse-pl -- uvx --from git+https://github.com/policzfinanse/polski-finanse-mcp polski-finanse-mcp
 ```
 
-### 2c. Cursor
+### Cursor
 
-`~/.cursor/mcp.json` (albo `.cursor/mcp.json` w projekcie): ten sam blok `mcpServers` co w Claude Desktop.
+Ten sam blok `mcpServers` co wyżej wklej do `~/.cursor/mcp.json` (wszystkie projekty) albo `.cursor/mcp.json` w projekcie.
 
-Inne klienty MCP (ChatGPT z MCP, Windsurf, Zed, Antigravity): serwer stdio, komenda `finanse-pl-mcp`.
+### Google Antigravity
 
-### 3. Skill (opcjonalnie, także dla osób nietechnicznych)
+Panel agenta → menu „…” → MCP Servers → Manage MCP Servers → View raw config. Otworzy się `mcp_config.json`
+(globalnie `~/.gemini/config/mcp_config.json`): wklej ten sam
+blok `mcpServers`, zapisz i odśwież listę serwerów.
+
+Inne klienty MCP (Windsurf, Zed, VS Code): serwer stdio, ta sama komenda.
+
+### Bez uv: klon i pip
+
+```bash
+git clone https://github.com/policzfinanse/polski-finanse-mcp.git
+cd polski-finanse-mcp
+python -m pip install .
+```
+
+W konfiguracji klienta zostaje wtedy samo `"command": "polski-finanse-mcp"`. Bez instalacji pakietu też działa:
+`"command": "python"`, `"args": ["-m", "finanse_pl_mcp"]` i `"env": { "PYTHONPATH": "C:\\ścieżka\\polski-finanse-mcp\\src" }`.
+
+### CLI w terminalu
+
+Te same 25 narzędzi, parametry ze schematów MCP:
+
+```bash
+finanse-pl lista                                    # narzędzia i ich aliasy
+finanse-pl pomoc obligacje                          # parametry jednego narzędzia
+finanse-pl oki --srednia-oki100 150000              # podatek OKI 2027: 425 zł
+finanse-pl uop --pensja-brutto 12000                # etat kontra JDG
+finanse-pl obligacje --kwota 10000 --horyzont-lata 4 --json
+finanse-pl mcp                                      # serwer MCP po stdio
+```
+
+### Skill (opcjonalnie, także dla osób nietechnicznych)
 
 Folder [`skill/finanse-pl-2027/`](skill/finanse-pl-2027/) to Claude Skill z wiedzą o OKI 2027, limitach,
 obligacjach i zasadzie KNF/ESMA. Gdy MCP nie jest podpięty, Skill podaje dokładne wzory.
@@ -137,12 +136,12 @@ obligacjach i zasadzie KNF/ESMA. Gdy MCP nie jest podpięty, Skill podaje dokła
 
 ## Dokumentacja
 
-Strona z katalogiem 19 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
+Strona z katalogiem 25 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
 Settings → Pages → Deploy from a branch → `main` / `docs`.
 
 ## Claude, ChatGPT, Gemini i inni agenci
 
-Te same 19 narzędzi poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
+Te same 25 narzędzi poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
 
 | plik w `schemas/` | do czego |
 |---|---|
@@ -184,7 +183,7 @@ echo '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"policz_ppk
   | finanse-pl-mcp
 ```
 
-Prawdziwa odpowiedź (v0.2.0; od v1.0.0 dochodzi pole `policz_w_przegladarce`) (`result.structuredContent`, fragment; kwoty zaokrąglone do groszy, źródła skrócone):
+Prawdziwa odpowiedź (`result.structuredContent`, fragment; kwoty zaokrąglone do groszy, źródła skrócone):
 
 ```json
 {
@@ -199,8 +198,9 @@ Prawdziwa odpowiedź (v0.2.0; od v1.0.0 dochodzi pole `policz_w_przegladarce`) (
   "zrodla": ["Ustawa z 4.10.2018 o pracowniczych planach kapitałowych, tekst jednolity Dz.U. 2026 poz. 192 …",
              "Rozporządzenie Rady Ministrów z 14.09.2026 … Dz.U. 2026 poz. 1213 …", "Ustawa o PIT …"],
   "stan_danych": "18.12.2026",
-  "klauzula": "Materiał edukacyjny i wyliczenie matematyczne, nie rekomendacja inwestycyjna ani doradztwo podatkowe (KNF/ESMA). …",
-  "serwer": "finanse-pl-mcp 0.2.0"
+  "klauzula": "Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). …",
+  "policz_w_przegladarce": "Policz w przeglądarce: https://policzfinanse.pl/rentgen-2027",
+  "serwer": "finanse-pl-mcp 2.1.0"
 }
 ```
 
@@ -218,16 +218,17 @@ python -m pip install -e ".[dev,sdk-test]"
 python -m pytest
 ```
 
-361 testów sprawdza liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
+624 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
-prawdziwy proces po stdio, **każde z 19 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
+prawdziwy proces po stdio, **każde z 25 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
 **Złote testy** (`tests/test_zlote_ustawa_mf.py`, 26 przypadków) nie porównują kodu z kodem: każda liczba jest
 policzona ręcznie z artykułu ustawy OKI (art. 23, 25, 26, 43), ustawy o IKE/IKZE (art. 13, 13a, 34, 34a) albo ze
 strony oferty MF (opłaty EDO 3 zł, COI 2 zł, TOS 1 zł, ROR 0,50 zł i ich pułapy), z rachunkiem w komentarzu.
 Kolejne złote pliki: `test_zlote_refi_ppk.py` (art. 40 ustawy o kredycie hipotecznym, art. 105 ustawy o PPK),
 `test_zlote_13_15.py` (800+, koszt czekania, auto), `test_zlote_pit38_wht.py` (FIFO, straty, waluty, dywidendy),
-`test_zlote_18_19.py` (4/5 etatu, TER, Acc vs Dist). `test_fuzz_10k.py` puszcza 10 000 losowych i złośliwych wejść
+`test_zlote_18_19.py` (4/5 etatu, TER, Acc vs Dist), `test_zlote_v21.py` (UoP kontra JDG, luka ZUS, ETF, kolejność kont,
+zerwanie obligacji, najem: wzorce z osobnej implementacji i rachunki ręczne). `test_fuzz_10k.py` puszcza 10 000 losowych i złośliwych wejść
 (seed 2027) i pilnuje: tylko błąd walidacji z komunikatem, zero NaN/Infinity, podatek nigdy ujemny.
 `test_zlote_ustawa_mf.py` pilnuje też, żeby stałe prawne stały tylko w `oki.py` i żeby nie wróciły limity z 2025–2026 r.
 CI (`.github/workflows/ci.yml`) odpala je na Pythonie 3.10, 3.11 i 3.12 i buduje artefakt `.zip` Skilla.
@@ -250,20 +251,34 @@ Logi tylko na stderr.
 - Emerytura: historia USA 1928–2025 (S&P 500 + model „EDO”), nie Polski; pełnych 30-letnich okien w PLN nie ma.
 - PPK: pensja, minimalne wynagrodzenie (4 950 zł w 2027) i stopa zwrotu stałe w horyzoncie; dopłata roczna za
   ostatni rok wpływa po horyzoncie i nie jest liczona.
+- ETF: TER i ISIN odczytane 22.12.2026 z justETF i betaetf.pl; podatek u źródła to szacunek. Aktualne dane są w KID.
+- UoP kontra JDG: przeciętna płaca z IV kw. 2026 (zdrowotna na ryczałcie) to szacunek do publikacji GUS w styczniu 2027.
 - Zerwanie obligacji: marże i opłaty starej serii podajesz z jej listu emisyjnego; bez nich narzędzie bierze bieżącą ofertę.
 
 ---
 
 ## English summary
 
-**finanse-pl-mcp** is a deterministic, zero-dependency MCP server (stdio, JSON-RPC 2.0) plus a Claude Skill for Polish
-personal finance in 2027: the new OKI personal investment account (Journal of Laws 2026 item 1098), IKE/IKZE
-retirement accounts, 8 Polish retail treasury bonds (December 2026 offer) and whether to break an old bond series,
-the PPK employee capital plan (stay, opt out or early withdrawal), retirement capital with historical 30-year safe
-withdrawal rates (69 US windows 1928–1996, SAFEMAX), mortgage overpayment vs ETF, no-sell rebalancing and fund cost
-extraction from KID documents. Every answer cites the statute article or source, the data
-date (18 Dec 2026) and an educational disclaimer. No network calls, no API keys; 361 pytest tests (CI on Python 3.10–3.12),
-including 26 golden cases computed by hand from the statutes and the Ministry of Finance bond tables. Install with `pip install .` and point your MCP client at the `finanse-pl-mcp` command.
+**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 25 tools for Polish personal finance in
+2027: the new OKI investment account, IKE/IKZE retirement accounts, treasury bonds, employment vs sole trader, state pension
+gap, 50 ETFs, mortgage overpayment, buy-to-let vs ETF, PIT-38 and more. Every answer cites its statute or source, the data date and
+an educational disclaimer. No network calls, no API keys, 624 tests.
+
+Claude Desktop, Cursor and Google Antigravity use the same `mcpServers` entry:
+
+```json
+{
+  "mcpServers": {
+    "finanse-pl": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/policzfinanse/polski-finanse-mcp", "polski-finanse-mcp"]
+    }
+  }
+}
+```
+
+Claude Code: `claude mcp add finanse-pl -- uvx --from git+https://github.com/policzfinanse/polski-finanse-mcp polski-finanse-mcp`
+
 Educational tool, not investment or tax advice. Full English README: [README_EN.md](README_EN.md).
 
 Licencja: MIT.

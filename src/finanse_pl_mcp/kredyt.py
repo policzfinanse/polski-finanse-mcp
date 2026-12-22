@@ -129,7 +129,7 @@ def nadplata_czy_etf(kapital: float, r_roczna: float, n_mies: int, nadwyzka_mies
 
 
 def prog_belka_wzor(r_roczna: float) -> float:
-    """Próg z zlecenia: ETF z Belką płaconą na bieżąco bije nadpłatę, gdy stopa > r / (1 − 0,19)."""
+    """Próg opłacalności: ETF z Belką płaconą na bieżąco bije nadpłatę, gdy stopa > r / (1 − 0,19)."""
     return r_roczna / (1.0 - BELKA)
 
 

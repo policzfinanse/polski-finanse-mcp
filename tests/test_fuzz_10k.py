@@ -115,6 +115,8 @@ def _tablica(rnd, nazwa, prop, zly=True):
                  "stawka_upo_pct": rnd.choice([None, 0, 15, 19, 50])} for _ in range(rnd.randint(0, 4))]
     if nazwa == "oprocentowanie_okresow":
         return [rnd.choice([0, 5.5, 7.25, -3, 200]) for _ in range(rnd.randint(0, 12))]
+    if nazwa == "etfy":
+        return [rnd.choice(["VWCE", "sxr8", "IE00BK5BQT80", "XYZ", "", 5]) for _ in range(rnd.randint(0, 4))]
     if nazwa in ("lata", "dywidendy_pct"):
         return [rnd.choice([0, 1, 10, 20, 30, 60, -1, 2, 4, "x"]) for _ in range(rnd.randint(0, 4))]
     return [rnd.choice(BRZEG) for _ in range(rnd.randint(0, 3))]
@@ -136,6 +138,8 @@ def _wartosc(rnd, nazwa, prop, zly=True):
         return rnd.choice([{}, {"oszcz": {"wyceny": [1, 2, 3]}}, {"inw": {"wyceny": [0] * 365}}, "x"])
     if nazwa == "aktywo":
         return rnd.choice(["VWCE", "BETA ETF WIG20TR", "EDO", "złoto", "opcje", "", "xyz", "S&P 500"])
+    if nazwa in ("data_zakupu", "data_wyceny"):
+        return rnd.choice(["2024-02-29", "2026-12-22", "2025-01-31", "2026-13-01", "", 7, None])
     if nazwa == "tekst":
         return rnd.choice(["Koszty bieżące 1,85% wartości inwestycji rocznie.", "", "Opłata za wejście 4,00%",
                            "abc" * 50, "koszty 0%"])
@@ -192,7 +196,7 @@ PRZYPADKI = przypadki()
 
 def test_jest_10000_przypadkow_dla_wszystkich_narzedzi():
     assert len(PRZYPADKI) == LACZNIE
-    assert {n for n, _ in PRZYPADKI} == set(FUNKCJE) and len(FUNKCJE) == 19
+    assert {n for n, _ in PRZYPADKI} == set(FUNKCJE) and len(FUNKCJE) == 25
 
 
 @pytest.mark.parametrize("nazwa", sorted(FUNKCJE))
@@ -208,7 +212,7 @@ def test_fuzz_niezmienniki(nazwa):
                 bledy.append(f"#{i} pusty komunikat ValueError: {args}")
             odrzucone += 1
             continue
-        except Exception as e:  # noqa: BLE001 — każdy inny wyjątek to błąd
+        except Exception as e:  # noqa: BLE001: każdy inny wyjątek to błąd
             bledy.append(f"#{i} {type(e).__name__}: {e} ← {args}")
             continue
         ok += 1

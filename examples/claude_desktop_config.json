@@ -1,7 +1,8 @@
 {
   "mcpServers": {
     "finanse-pl": {
-      "command": "finanse-pl-mcp"
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/policzfinanse/polski-finanse-mcp", "polski-finanse-mcp"]
     }
   }
 }

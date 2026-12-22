@@ -136,4 +136,4 @@ kapitał 4%: 309 819 / 327 212 / 458 200 zł.
 +83 726 zł po 10 / 20 / 30 latach.
 
 Źródła v1.4: karta badań 06 (18.12.2026; składki 2026, GUS tablica trwania życia 2026/27 za analizy.pl i
-kadry.infor.pl); raport liczb zlecenia 02 §4 (model kosztów ETF, 18.12.2026).
+kadry.infor.pl); własny model kosztów ETF (18.12.2026).

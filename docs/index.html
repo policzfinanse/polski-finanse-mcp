@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>polski-finanse-mcp: 19 narzędzi polskich finansów osobistych 2027</title>
+<title>polski-finanse-mcp: 25 narzędzi polskich finansów osobistych 2027</title>
 <meta name="description" content="Deterministyczny serwer MCP i CLI: OKI, IKE, IKZE, obligacje skarbowe, PPK, PIT-38 i inne. Źródła w każdej odpowiedzi.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,10 +11,10 @@
 <div class="strona">
 <header class="naglowek">
   <h1>polski-finanse-mcp <span class="zakr">2027</span></h1>
-  <p class="lead">19 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
-  Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 2.0.0, stan danych 18.12.2026.</p>
+  <p class="lead">25 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
+  Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 2.1.0, stan danych 18.12.2026.</p>
   <ul class="tagi"><li>zero zależności</li><li>zero sieci</li><li>zero danych osobowych</li><li>MIT</li></ul>
-  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">19 narzędzi</a><a href="#testy">Metodologia testów</a>
+  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">25 narzędzi</a><a href="#testy">Metodologia testów</a>
   <a href="https://github.com/policzfinanse/polski-finanse-mcp">GitHub</a><a href="https://policzfinanse.pl">Kalkulatory w przeglądarce</a></nav>
 </header>
 
@@ -47,7 +47,7 @@ finanse-pl http --port 8765</code></pre>
 </section>
 
 <section id="katalog">
-  <h2>19 narzędzi</h2>
+  <h2>25 narzędzi</h2>
   <div class="szukaj"><label for="szukaj" class="male">Szukaj po nazwie, temacie albo słowie (np. „obligacje”, „PPK”, „dywidenda”):</label>
     <input id="szukaj" type="search" placeholder="Szukaj narzędzia…" autocomplete="off">
     <p class="licznik" id="licznik" aria-live="polite"></p></div>
@@ -1401,7 +1401,565 @@ finanse-pl http --port 8765</code></pre>
   }
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Model kosztów ETF (podatki_i_koszty_etf.py, projekt „Finanse po inżyniersku”, zlecenie 02)</li><li>Belka 19% (ustawa o PIT, art. 30a ust. 1)</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Model kosztów ETF (podatki_i_koszty_etf.py, projekt „Finanse po inżyniersku”)</li><li>Belka 19% (ustawa o PIT, art. 30a ust. 1)</li></ul></details>
+</article>
+<article class="karta" id="kalkulator_uop_vs_jdg_2027" data-szukaj="kalkulator_uop_vs_jdg_2027 umowa o pracę czy jdg w 2027 porównuje na rękę umowę o pracę i własną firmę (jdg na skali, liniowym i ryczałcie 8,5/12/14/15/17%) przy tym samym koszcie dla firmy, ze składkami zus 2027 (ulga na start, mały, duży), zdrowotną, ulgą na ikze i fakturą, od której jdg dogania etat. podaj pensję brutto albo kwotę faktury bez vat. uop">
+  <header>
+    <span class="nr">20</span>
+    <div>
+      <h3>Umowa o pracę czy JDG w 2027</h3>
+      <p class="nazwa"><code>kalkulator_uop_vs_jdg_2027</code> · CLI: <code>finanse-pl uop</code></p>
+    </div>
+  </header>
+  <p>Porównuje na rękę umowę o pracę i własną firmę (JDG na skali, liniowym i ryczałcie 8,5/12/14/15/17%) przy tym samym koszcie dla firmy, ze składkami ZUS 2027 (ulga na start, mały, duży), zdrowotną, ulgą na IKZE i fakturą, od której JDG dogania etat. Podaj pensję brutto albo kwotę faktury bez VAT.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/kalkulator-uop-vs-jdg-2027" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>pensja_brutto</code></td><td>number</td><td></td><td>Miesięczna pensja brutto na etacie, zł (albo `faktura_netto`)</td></tr><tr><td><code>faktura_netto</code></td><td>number</td><td></td><td>Miesięczna faktura bez VAT, zł (albo `pensja_brutto`)</td></tr><tr><td><code>koszty_firmowe_mies</code></td><td>number</td><td>0</td><td>Koszty prowadzenia firmy, zł/mies.</td></tr><tr><td><code>zus</code></td><td>string: start | maly | duzy</td><td>&quot;duzy&quot;</td><td></td></tr><tr><td><code>stawka_ryczaltu</code></td><td>number: 8.5 | 12 | 14 | 15 | 17</td><td>12</td><td>%</td></tr><tr><td><code>urlop_i_choroba_bez_faktury</code></td><td>boolean</td><td>true</td><td>Na JDG bez faktury za 26 dni urlopu i 5 dni choroby</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl uop --pensja-brutto 12000 --koszty-firmowe-mies 500</code></pre>
+    <pre><code>{&quot;pensja_brutto&quot;: 12000, &quot;koszty_firmowe_mies&quot;: 500}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;koszt_pracodawcy_i_faktura_mies&quot;: 14457.6,
+  &quot;pensja_brutto_mies&quot;: 12000.0,
+  &quot;zus&quot;: &quot;duzy&quot;,
+  &quot;stawka_ryczaltu&quot;: 0.12,
+  &quot;koszty_firmowe_mies&quot;: 500.0,
+  &quot;urlop_i_choroba_bez_faktury&quot;: true,
+  &quot;formy&quot;: [
+    {
+      &quot;forma&quot;: &quot;uop&quot;,
+      &quot;nazwa&quot;: &quot;umowa o pracę&quot;,
+      &quot;na_reke_mies&quot;: 8464.992032,
+      &quot;na_reke_rok&quot;: 101579.904382,
+      &quot;przychod_rok&quot;: 143426.294821,
+      &quot;koszty_firmowe_rok&quot;: 0.0,
+      &quot;skladki_spoleczne_i_FP_rok&quot;: 19663.74502,
+      &quot;zdrowotna_rok&quot;: 11138.629482,
+      &quot;podatek_dochodowy_rok&quot;: 11044.015936,
+      &quot;limit_IKZE_2027&quot;: 12039.6,
+      &quot;zwrot_podatku_za_pelny_limit_IKZE&quot;: 1597.26196
+    },
+    {
+      &quot;forma&quot;: &quot;skala&quot;,
+      &quot;nazwa&quot;: &quot;JDG skala 12/32%&quot;,
+      &quot;na_reke_mies&quot;: 8270.711606,
+      &quot;na_reke_rok&quot;: 99248.539274,
+      &quot;przychod_rok&quot;: 152064.0,
+      &quot;koszty_firmowe_rok&quot;: 6000.0,
+      &quot;skladki_spoleczne_i_FP_rok&quot;: 24625.79784,
+      &quot;zdrowotna_rok&quot;: 10929.438194,
+      &quot;podatek_dochodowy_rok&quot;: 11260.224691,
+      &quot;limit_IKZE_2027&quot;: 18059.4,
+      &quot;zwrot_podatku_za_pelny_limit_IKZE&quot;: 2454.768432
+    },
+    {
+      &quot;forma&quot;: &quot;liniowy&quot;,
+      &quot;nazwa&quot;: &quot;JDG liniowy 19%&quot;,
+      &quot;na_reke_mies&quot;: 7795.421792,
+      &quot;na_reke_rok&quot;: 93545.061506,
+      &quot;przychod_rok&quot;: 152064.0,
+      &quot;koszty_firmowe_rok&quot;: 6000.0,
+      &quot;skladki_spoleczne_i_FP_rok&quot;: 24625.79784,
+      &quot;zdrowotna_rok&quot;: 5950.471906,
+      &quot;podatek_dochodowy_rok&quot;: 21942.668748,
+      &quot;limit_IKZE_2027&quot;: 18059.4,
+      &quot;zwrot_podatku_za_pelny_limit_IKZE&quot;: 3431.286
+    },
+    {
+      &quot;forma&quot;: &quot;ryczalt&quot;,
+      &quot;nazwa&quot;: &quot;JDG ryczałt&quot;,
+      &quot;na_reke_mies&quot;: 8000.147738,
+      &quot;na_reke_rok&quot;: 96001.772859,
+      &quot;przychod_rok&quot;: 152064.0,
+      &quot;koszty_firmowe_rok&quot;: 6000.0,
+      &quot;skladki_spoleczne_i_FP_rok&quot;: 24625.79784,
+      &quot;zdrowotna_rok&quot;: 10565.389891,
+      &quot;podatek_dochodowy_rok&quot;: 14871.03941,
+      &quot;limit_IKZE_2027&quot;: 18059.4,
+      &quot;zwrot_podatku_za_pelny_limit_IKZE&quot;: 2167.128
+    }
+  ],
+  &quot;ranking&quot;: [
+    &quot;uop&quot;,
+    &quot;skala&quot;,
+    &quot;ryczalt&quot;,
+    &quot;liniowy&quot;
+  ],
+  &quot;najwiecej_na_reke&quot;: &quot;uop&quot;,
+  &quot;przewaga_najlepszej_nad_etatem_mies&quot;: 0.0,
+  &quot;ryczalt_na_reke_mies_przy_stawkach&quot;: {
+    &quot;8.5%&quot;: 8361.596613,
+    &quot;12%&quot;: 8000.147738,
+    &quot;14%&quot;: 7793.605524,
+    &quot;15%&quot;: 7690.334417,
+    &quot;17%&quot;: 7483.792203
+  },
+  &quot;faktura_rowna_etatowi_mies&quot;: {
+    &quot;najnizsza&quot;: 14840,
+    &quot;skala&quot;: 14840,
+    &quot;liniowy&quot;: 15450,
+    &quot;ryczalt&quot;: 15070
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li><li>Przeciętne wynagrodzenie z IV kw. 2026 (zdrowotna na ryczałcie) to SZACUNEK 9 782,77 zł: IV kw. 2025 × (III kw. 2026 / III kw. 2025), M.P. 2026 poz. 117 i 1032, M.P. 2025 poz. 1118; GUS poda wartość pod koniec stycznia 2027</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li><li>Skala PIT 12%/32%, próg 120 000 zł, kwota zmniejszająca 3 600 zł (ustawa o PIT, art. 27 ust. 1); liniowy 19% (art. 30c); stawki ryczałtu: ustawa o ryczałcie, art. 12</li></ul></details>
+</article>
+<article class="karta" id="luka_emerytalna_zus" data-szukaj="luka_emerytalna_zus luka emerytalna: ile da zus i ile dołożyć szacuje przyszłą emeryturę z zus w dzisiejszych złotych (etat albo jdg), stopę zastąpienia, lukę do kwoty, którą chcesz mieć na rękę, i miesięczną wpłatę, która ją zamyka, od dziś oraz ze startem za 5 i 10 lat. luka">
+  <header>
+    <span class="nr">21</span>
+    <div>
+      <h3>Luka emerytalna: ile da ZUS i ile dołożyć</h3>
+      <p class="nazwa"><code>luka_emerytalna_zus</code> · CLI: <code>finanse-pl luka</code></p>
+    </div>
+  </header>
+  <p>Szacuje przyszłą emeryturę z ZUS w dzisiejszych złotych (etat albo JDG), stopę zastąpienia, lukę do kwoty, którą chcesz mieć na rękę, i miesięczną wpłatę, która ją zamyka, od dziś oraz ze startem za 5 i 10 lat.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/kalkulator-emerytura-zus-luka" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>wiek</code> <b class="wym">wymagany</b></td><td>integer</td><td></td><td>18–64</td></tr><tr><td><code>wiek_emerytalny</code></td><td>integer: 60 | 65</td><td>65</td><td></td></tr><tr><td><code>forma</code></td><td>string: uop | jdg</td><td>&quot;uop&quot;</td><td></td></tr><tr><td><code>zarobki_mies</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>uop: brutto; jdg: na rękę, zł/mies.</td></tr><tr><td><code>kapital_w_zus</code></td><td>number</td><td></td><td>Konto + subkonto z PUE ZUS, zł (bez tego: szacunek)</td></tr><tr><td><code>cel_netto_mies</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Ile chcesz mieć na emeryturze na rękę, dzisiejsze zł</td></tr><tr><td><code>waloryzacja_realna</code></td><td>number</td><td>2</td><td>Waloryzacja konta ponad inflację, %</td></tr><tr><td><code>zysk_realny</code></td><td>number</td><td>4</td><td>Zysk z własnych inwestycji ponad inflację, %</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl luka --wiek 35 --zarobki-mies 8000 --cel-netto-mies 6000</code></pre>
+    <pre><code>{&quot;wiek&quot;: 35, &quot;zarobki_mies&quot;: 8000, &quot;cel_netto_mies&quot;: 6000}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;wiek&quot;: 35,
+  &quot;wiek_emerytalny&quot;: 65,
+  &quot;lat_do_emerytury&quot;: 30,
+  &quot;forma&quot;: &quot;uop&quot;,
+  &quot;na_reke_teraz&quot;: 5783.528,
+  &quot;emerytura_z_ZUS&quot;: {
+    &quot;zebrane_dzis&quot;: 207063.18597,
+    &quot;konto_na_emeryturze&quot;: 1142223.356796,
+    &quot;brutto_z_konta&quot;: 5128.977803,
+    &quot;brutto&quot;: 5128.977803,
+    &quot;netto&quot;: 4351.892465,
+    &quot;podniesiona_do_najnizszej&quot;: false
+  },
+  &quot;stopa_zastapienia_netto&quot;: 0.752463,
+  &quot;cel_netto_mies&quot;: 6000.0,
+  &quot;luka_mies&quot;: 1648.107535,
+  &quot;kapital_na_zamkniecie_luki&quot;: 447725.218263,
+  &quot;wplata_mies&quot;: {
+    &quot;od_dzis&quot;: 651.223455,
+    &quot;start_za_5_lat&quot;: 877.008774,
+    &quot;start_za_10_lat&quot;: 1226.534038
+  },
+  &quot;wplata_miesci_sie_w_IKE_i_IKZE&quot;: true,
+  &quot;etat_kontra_duzy_ZUS&quot;: {
+    &quot;etat_netto_mies&quot;: 4351.892465,
+    &quot;jdg_duzy_ZUS_netto_mies&quot;: 3348.947782,
+    &quot;roznica_mies&quot;: 1002.944682
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>GUS, tablica średniego dalszego trwania życia (komunikat z 25.03.2026, obowiązuje 1.04.2026–31.03.2027): 60 lat = 268,9 mies., 65 lat = 222,7 mies. (analizy.pl 25.03.2026 i kadry.infor.pl; PDF M.P. 2026 poz. 319 nie dał się odczytać)</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li><li>Najniższa emerytura 1 978,49 zł brutto od 1.03.2026: M.P. 2026 poz. 220; odczyt 22.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); kwota 30 099 zł za czasopismo.legeartis.org (3.11.2026) i finwire.pl; równa limitowi OIPE z M.P. 2026 poz. 1146 (https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text/O/M20261146.pdf); odczyt 17.12.2026</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li></ul></details>
+</article>
+<article class="karta" id="porownaj_etf_pl" data-szukaj="porownaj_etf_pl porównywarka etf dla polskiego inwestora katalog 50 etf-ów (41 ucits i 9 beta etf z gpw) z isin, ter, polityką dywidend, szacunkiem podatku u źródła i statusem na oki. porównuje podane tickery lub isin albo filtruje po rynku i koszcie, i liczy koszt w złotych po latach. etf">
+  <header>
+    <span class="nr">22</span>
+    <div>
+      <h3>Porównywarka ETF dla polskiego inwestora</h3>
+      <p class="nazwa"><code>porownaj_etf_pl</code> · CLI: <code>finanse-pl etf</code></p>
+    </div>
+  </header>
+  <p>Katalog 50 ETF-ów (41 UCITS i 9 BETA ETF z GPW) z ISIN, TER, polityką dywidend, szacunkiem podatku u źródła i statusem na OKI. Porównuje podane tickery lub ISIN albo filtruje po rynku i koszcie, i liczy koszt w złotych po latach.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/porownywarka-etf" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>etfy</code></td><td>lista (string)</td><td></td><td>Tickery albo ISIN, np. [&quot;VWCE&quot;, &quot;SXR8&quot;]</td></tr><tr><td><code>szukaj</code></td><td>string</td><td></td><td>Słowa z nazwy, indeksu lub rynku, np. S&amp;P 500</td></tr><tr><td><code>rynek</code></td><td>string: swiat | usa | europa | azja | wschodzace | pl | obligacje | krypto</td><td></td><td></td></tr><tr><td><code>polityka</code></td><td>string: Acc | Dist</td><td></td><td>Acc akumuluje, Dist wypłaca dywidendy</td></tr><tr><td><code>status_oki</code></td><td>string: zwolniony_100 | bez_zwolnienia</td><td></td><td></td></tr><tr><td><code>ter_max</code></td><td>number</td><td></td><td>Najwyższy TER, %</td></tr><tr><td><code>kwota</code></td><td>number</td><td>100000</td><td>zł</td></tr><tr><td><code>lata</code></td><td>integer</td><td>20</td><td></td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>7</td><td>Roczna stopa przed kosztami, %, założenie</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl etf --etfy &#x27;[&quot;VWCE&quot;, &quot;SPYL&quot;, &quot;ETFBW20TR&quot;]&#x27;</code></pre>
+    <pre><code>{&quot;etfy&quot;: [&quot;VWCE&quot;, &quot;SPYL&quot;, &quot;ETFBW20TR&quot;]}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;kwota&quot;: 100000.0,
+  &quot;lata&quot;: 20,
+  &quot;stopa_zwrotu&quot;: 0.07,
+  &quot;znaleziono&quot;: 3,
+  &quot;w_katalogu&quot;: 50,
+  &quot;nie_ma_w_katalogu&quot;: [],
+  &quot;fundusze&quot;: [
+    {
+      &quot;ticker&quot;: &quot;SPYL&quot;,
+      &quot;inne_tickery&quot;: [
+        &quot;SP5A&quot;
+      ],
+      &quot;nazwa&quot;: &quot;State Street SPDR S&amp;P 500 UCITS ETF USD Unhedged (Acc)&quot;,
+      &quot;isin&quot;: &quot;IE000XZSV718&quot;,
+      &quot;indeks&quot;: &quot;S&amp;P 500®&quot;,
+      &quot;rynek&quot;: &quot;USA&quot;,
+      &quot;ter&quot;: 0.0003,
+      &quot;wht_szacunek&quot;: 0.001782,
+      &quot;koszt_roczny&quot;: 0.002082,
+      &quot;polityka&quot;: &quot;Acc&quot;,
+      &quot;polityka_sprawdzona&quot;: true,
+      &quot;replikacja&quot;: &quot;fizyczna&quot;,
+      &quot;domicyl&quot;: &quot;IE&quot;,
+      &quot;waluta_funduszu&quot;: &quot;USD&quot;,
+      &quot;zabezpieczenie_walutowe&quot;: false,
+      &quot;status_oki_2027&quot;: &quot;OKI Ø&quot;,
+      &quot;belka_od_dywidend_rocznie_zwykle_konto&quot;: null,
+      &quot;koszt_w_zl_po_latach&quot;: 15801.231597,
+      &quot;zrodlo&quot;: &quot;https://www.justetf.com/en/etf-profile.html?isin=IE000XZSV718&quot;,
+      &quot;odczyt&quot;: &quot;22.12.2026&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;VWCE&quot;,
+      &quot;inne_tickery&quot;: [
+        &quot;VWRA&quot;
+      ],
+      &quot;nazwa&quot;: &quot;Vanguard FTSE All-World UCITS ETF (USD) Accumulating&quot;,
+      &quot;isin&quot;: &quot;IE00BK5BQT80&quot;,
+      &quot;indeks&quot;: &quot;FTSE All-World&quot;,
+      &quot;rynek&quot;: &quot;cały świat&quot;,
+      &quot;ter&quot;: 0.0014,
+      &quot;wht_szacunek&quot;: 0.0027,
+      &quot;koszt_roczny&quot;: 0.0041,
+      &quot;polityka&quot;: &quot;Acc&quot;,
+      &quot;polityka_sprawdzona&quot;: true,
+      &quot;replikacja&quot;: &quot;fizyczna&quot;,
+      &quot;domicyl&quot;: &quot;IE&quot;,
+      &quot;waluta_funduszu&quot;: &quot;USD&quot;,
+      &quot;zabezpieczenie_walutowe&quot;: false,
+      &quot;status_oki_2027&quot;: &quot;OKI Ø&quot;,
+      &quot;belka_od_dywidend_rocznie_zwykle_konto&quot;: null,
+      &quot;koszt_w_zl_po_latach&quot;: 30525.355248,
+      &quot;zrodlo&quot;: &quot;https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BQT80&quot;,
+      &quot;odczyt&quot;: &quot;22.12.2026&quot;
+    },
+    {
+      &quot;ticker&quot;: &quot;ETFBW20TR&quot;,
+      &quot;inne_tickery&quot;: [],
+      &quot;nazwa&quot;: &quot;BETA ETF WIG20 Total Return Portfelowy FIZ&quot;,
+      &quot;isin&quot;: &quot;PLBTETF00015&quot;,
+      &quot;indeks&quot;: &quot;WIG20TR&quot;,
+      &quot;rynek&quot;: &quot;Polska GPW&quot;,
+      &quot;ter&quot;: 0.0047,
+      &quot;wht_szacunek&quot;: null,
+      &quot;koszt_roczny&quot;: 0.0047,
+      &quot;polityka&quot;: &quot;Acc&quot;,
+      &quot;polityka_sprawdzona&quot;: false,
+      &quot;replikacja&quot;: &quot;fizyczna&quot;,
+      &quot;domicyl&quot;: &quot;PL&quot;,
+      &quot;waluta_funduszu&quot;: &quot;PLN&quot;,
+      &quot;zabezpieczenie_walutowe&quot;: false,
+      &quot;status_oki_2027&quot;: &quot;OKI 100&quot;,
+      &quot;belka_od_dywidend_rocznie_zwykle_konto&quot;: null,
+      &quot;koszt_w_zl_po_latach&quot;: 34795.788305,
+      &quot;zrodlo&quot;: &quot;https://betaetf.pl/nasze-fundusze&quot;,
+      &quot;odczyt&quot;: &quot;22.12.2026&quot;
+    }
+  ],
+  &quot;najtanszy&quot;: &quot;SPYL&quot;,
+  &quot;roznica_kosztu_najdrozszy_minus_najtanszy_zl&quot;: 18994.556707
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>https://betaetf.pl/nasze-fundusze (odczyt 22.12.2026)</li><li>https://www.justetf.com/en/etf-profile.html?isin=IE000XZSV718 (odczyt 22.12.2026)</li><li>https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BQT80 (odczyt 22.12.2026)</li><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>AgioFunds TFI, dokumenty BETA ETF (https://agiofunds.pl/dokumenty/dokumenty-beta-etf/), odczyt 18.12.2026</li></ul></details>
+</article>
+<article class="karta" id="optymalizuj_kolejnosc_kont" data-szukaj="optymalizuj_kolejnosc_kont gdzie wpłacać co miesiąc: poduszka, ppk, ikze, ike, oki układa kolejność comiesięcznych wpłat (poduszka, ppk, ikze, ike, oki, zwykłe konto) dla twoich zarobków, progu pit i kwoty, z limitami 2027, i podaje oszczędność podatkową w złotych wobec zwykłego konta. dla jednej kwoty wpłaconej raz użyj `kolejnosc_kont_2027`. plan">
+  <header>
+    <span class="nr">23</span>
+    <div>
+      <h3>Gdzie wpłacać co miesiąc: poduszka, PPK, IKZE, IKE, OKI</h3>
+      <p class="nazwa"><code>optymalizuj_kolejnosc_kont</code> · CLI: <code>finanse-pl plan</code></p>
+    </div>
+  </header>
+  <p>Układa kolejność comiesięcznych wpłat (poduszka, PPK, IKZE, IKE, OKI, zwykłe konto) dla Twoich zarobków, progu PIT i kwoty, z limitami 2027, i podaje oszczędność podatkową w złotych wobec zwykłego konta. Dla jednej kwoty wpłaconej raz użyj `kolejnosc_kont_2027`.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/rentgen-2027" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota_miesieczna</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Ile odkładasz co miesiąc, zł</td></tr><tr><td><code>forma</code></td><td>string: uop | jdg</td><td>&quot;uop&quot;</td><td></td></tr><tr><td><code>pensja_brutto</code></td><td>number</td><td></td><td>Etat: pensja brutto, zł/mies. (dokładny zwrot PIT i rachunek PPK)</td></tr><tr><td><code>prog_pit</code></td><td>number</td><td></td><td>Stawka PIT, %: 12, 32, 19 (liniowy) albo stawka ryczałtu; na JDG wymagana</td></tr><tr><td><code>poduszka_cel</code></td><td>number</td><td>0</td><td>Docelowa poduszka finansowa, zł</td></tr><tr><td><code>poduszka_teraz</code></td><td>number</td><td>0</td><td>Ile już masz, zł</td></tr><tr><td><code>ma_ppk</code></td><td>boolean</td><td>false</td><td>Czy już uczestniczysz w PPK</td></tr><tr><td><code>lata</code></td><td>integer</td><td>20</td><td></td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>7</td><td>%, założenie</td></tr><tr><td><code>aktywa</code></td><td>string: etf_gpw | etf_zagraniczny</td><td>&quot;etf_gpw&quot;</td><td></td></tr><tr><td><code>cel</code></td><td>string: emerytura | wczesniej</td><td>&quot;emerytura&quot;</td><td></td></tr><tr><td><code>stopa_ref_nbp</code></td><td>number</td><td>3.75</td><td>Do stawki OKI od 2028 r., %, założenie</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl plan --kwota-miesieczna 3000 --pensja-brutto 10000 --poduszka-cel 12000</code></pre>
+    <pre><code>{&quot;kwota_miesieczna&quot;: 3000, &quot;pensja_brutto&quot;: 10000, &quot;poduszka_cel&quot;: 12000}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;kwota_miesieczna&quot;: 3000.0,
+  &quot;lata&quot;: 20,
+  &quot;stopa_zwrotu&quot;: 0.07,
+  &quot;aktywa&quot;: &quot;etf_gpw&quot;,
+  &quot;cel&quot;: &quot;emerytura&quot;,
+  &quot;kolejnosc_pierwszy_rok&quot;: [
+    {
+      &quot;konto&quot;: &quot;poduszka&quot;,
+      &quot;ile_zl&quot;: 12000.0,
+      &quot;dlaczego&quot;: &quot;3–6 miesięcy wydatków na koncie oszczędnościowym albo w obligacjach, zanim zainwestujesz; brakuje 12000 zł&quot;,
+      &quot;krok&quot;: 1
+    },
+    {
+      &quot;konto&quot;: &quot;PPK&quot;,
+      &quot;ile_zl&quot;: 2616.0,
+      &quot;dlaczego&quot;: &quot;dopłata pracodawcy 1,5% i państwa; potrącane z pensji, poza `kwota_miesieczna`&quot;,
+      &quot;krok&quot;: 2
+    },
+    {
+      &quot;konto&quot;: &quot;IKZE&quot;,
+      &quot;ile_zl&quot;: 12039.6,
+      &quot;dlaczego&quot;: &quot;zwrot PIT teraz, 10% podatku przy wypłacie po 65. r.ż.&quot;,
+      &quot;krok&quot;: 3
+    },
+    {
+      &quot;konto&quot;: &quot;IKE&quot;,
+      &quot;ile_zl&quot;: 11960.4,
+      &quot;dlaczego&quot;: &quot;0% podatku po 60. r.ż.; limit roczny przepada z końcem roku&quot;,
+      &quot;krok&quot;: 4
+    },
+    {
+      &quot;konto&quot;: &quot;OKI&quot;,
+      &quot;ile_zl&quot;: 0.0,
+      &quot;dlaczego&quot;: &quot;zwolnienie do 100 000 zł średniej, wypłata w każdej chwili&quot;,
+      &quot;krok&quot;: 5
+    },
+    {
+      &quot;konto&quot;: &quot;zwykłe konto&quot;,
+      &quot;ile_zl&quot;: 0.0,
+      &quot;dlaczego&quot;: &quot;nadwyżka ponad limity, Belka 19% od zysku&quot;,
+      &quot;krok&quot;: 6
+    }
+  ],
+  &quot;na_reke_z_1_zl_po_latach&quot;: {
+    &quot;OKI&quot;: 3.869684,
+    &quot;zwykłe konto&quot;: 3.324444,
+    &quot;IKZE&quot;: 3.916699,
+    &quot;IKE&quot;: 3.869684
+  },
+  &quot;zwrot_PIT_za_pierwszy_rok&quot;: 1444.752,
+  &quot;na_reke_wg_kolejnosci&quot;: 1539126.551946,
+  &quot;na_reke_wszystko_na_zwyklym_koncie&quot;: 1376015.222038,
+  &quot;oszczednosc_podatkowa_zl&quot;: 163111.329908,
+  &quot;szczegoly_planu&quot;: {
+    &quot;konta_przed_podatkiem&quot;: {
+      &quot;ikze&quot;: 528119.182405,
+      &quot;ike&quot;: 1062374.535781,
+      &quot;oki&quot;: 0.0,
+      &quot;zwykle&quot;: 0.0
+    },
+    &quot;zwroty_pit&quot;: 28895.04,
+    &quot;belka&quot;: 0.0,
+    &quot;podatek_ikze_10&quot;: 52811.918241,
+    &quot;podatek_oki&quot;: 0.0
+  },
+  &quot;belka_na_zwyklym_koncie&quot;: 156694.928626,
+  &quot;PPK&quot;: {
+    &quot;juz_uczestniczysz&quot;: false,
+    &quot;na_reke_z_1_zl_PPK&quot;: 3.381609,
+    &quot;na_reke_z_1_zl_samodzielnie&quot;: 1.902935,
+    &quot;koszt_wlasny_mies&quot;: 218.0,
+    &quot;doplata_pracodawcy_mies&quot;: 150.0,
+    &quot;przewaga_PPK_po_latach_zl&quot;: 77364.218658,
+    &quot;warto&quot;: true
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); kwota 30 099 zł za czasopismo.legeartis.org (3.11.2026) i finwire.pl; równa limitowi OIPE z M.P. 2026 poz. 1146 (https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text/O/M20261146.pdf); odczyt 17.12.2026</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li><li>bank.pl, „Stopy NBP w listopadzie ’26 bez zmian” (4.11.2026): stopa referencyjna 3,75%, bez zmian od marca 2026, https://bank.pl/stopy-nbp-w-listopadzie-26-bez-zmian/; odczyt 17.12.2026</li><li>Ustawa z 4.10.2018 o pracowniczych planach kapitałowych, tekst jednolity Dz.U. 2026 poz. 192 (https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf), odczyt art. 26, 27, 31, 32, 49, 99, 105: 18.12.2026</li><li>Skala PIT 12%/32%, 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 pkt 14); Belka 19% (art. 30a ust. 1)</li></ul></details>
+</article>
+<article class="karta" id="zerwij_czy_trzymaj_obligacje" data-szukaj="zerwij_czy_trzymaj_obligacje zerwać obligacje przed terminem czy trzymać dla posiadanej serii obligacji skarbowych liczy na 1 sztukę: odsetki, opłatę za wcześniejszy wykup (z ochroną kapitału), belkę 19% albo 0% na ike i kwotę na rękę dziś, a potem porównuje trzymanie z każdą z 8 nowych serii mf i lokatą. podaje próg oprocentowania, od którego zerwanie się opłaca. zerwij">
+  <header>
+    <span class="nr">24</span>
+    <div>
+      <h3>Zerwać obligacje przed terminem czy trzymać</h3>
+      <p class="nazwa"><code>zerwij_czy_trzymaj_obligacje</code> · CLI: <code>finanse-pl zerwij</code></p>
+    </div>
+  </header>
+  <p>Dla posiadanej serii obligacji skarbowych liczy na 1 sztukę: odsetki, opłatę za wcześniejszy wykup (z ochroną kapitału), Belkę 19% albo 0% na IKE i kwotę na rękę dziś, a potem porównuje trzymanie z każdą z 8 nowych serii MF i lokatą. Podaje próg oprocentowania, od którego zerwanie się opłaca.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/zrywanie-obligacji-edo-tos-kiedy-sie-oplaca" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>seria</code> <b class="wym">wymagany</b></td><td>string: OTS | ROR | DOR | TOS | COI | EDO | ROS | ROD</td><td></td><td></td></tr><tr><td><code>sztuk</code></td><td>integer</td><td>100</td><td></td></tr><tr><td><code>data_zakupu</code></td><td>string</td><td></td><td>RRRR-MM-DD, razem z `data_wyceny`</td></tr><tr><td><code>data_wyceny</code></td><td>string</td><td></td><td>RRRR-MM-DD, zwykle dzisiejsza data</td></tr><tr><td><code>miesiace_od_zakupu</code></td><td>integer</td><td></td><td>Zamiast dat: pełne miesiące od zakupu</td></tr><tr><td><code>oprocentowanie_okresow</code></td><td>lista (number)</td><td></td><td>Oprocentowanie każdego rozpoczętego roku serii, %, np. [6.8, 5.5]</td></tr><tr><td><code>marza</code></td><td>number</td><td></td><td>Marża serii ponad inflację, % (z listu emisyjnego)</td></tr><tr><td><code>oplata_zl</code></td><td>number</td><td></td><td>Opłata za wcześniejszy wykup, zł/szt. (z listu emisyjnego)</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji, %</td></tr><tr><td><code>konto</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr><tr><td><code>lokata</code></td><td>number</td><td></td><td>Opcjonalnie: oprocentowanie lokaty do porównania, %</td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Domyślnie do wykupu serii</td></tr><tr><td><code>ma_800_plus</code></td><td>boolean</td><td>false</td><td>Czy możesz kupić ROS i ROD</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl zerwij --seria EDO --data-zakupu 2026-07-01 --data-wyceny 2026-12-22 --oprocentowanie-okresow &#x27;[9.984]&#x27; --oplata-zl 2</code></pre>
+    <pre><code>{&quot;seria&quot;: &quot;EDO&quot;, &quot;data_zakupu&quot;: &quot;2026-07-01&quot;, &quot;data_wyceny&quot;: &quot;2026-12-22&quot;, &quot;oprocentowanie_okresow&quot;: [9.984], &quot;oplata_zl&quot;: 2}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;seria&quot;: &quot;EDO&quot;,
+  &quot;sztuk&quot;: 100,
+  &quot;miesiace_od_zakupu&quot;: 5,
+  &quot;miesiecy_do_wykupu&quot;: 115,
+  &quot;horyzont_miesiace&quot;: 115,
+  &quot;konto&quot;: &quot;zwykle&quot;,
+  &quot;inflacja_zalozona&quot;: 0.03,
+  &quot;werdykt&quot;: &quot;trzymaj&quot;,
+  &quot;zerwanie_dzis_na_1_obligacje&quot;: {
+    &quot;nominal&quot;: 100.0,
+    &quot;narosle_odsetki&quot;: 4.16,
+    &quot;oplata_z_listu_emisyjnego&quot;: 2.0,
+    &quot;oplata_pobrana&quot;: 2.0,
+    &quot;oplata_ograniczona_do_odsetek&quot;: false,
+    &quot;podatek_belki&quot;: 0.4104,
+    &quot;na_reke&quot;: 101.7496
+  },
+  &quot;zerwanie_dzis_razem&quot;: {
+    &quot;na_reke&quot;: 10174.96,
+    &quot;oplata&quot;: 200.0,
+    &quot;podatek_belki&quot;: 41.04
+  },
+  &quot;trzymaj_do_horyzontu_na_reke&quot;: 15720.323883,
+  &quot;najlepsza_nowa_seria&quot;: {
+    &quot;seria&quot;: &quot;EDO&quot;,
+    &quot;na_reke&quot;: 14853.651047,
+    &quot;roznica_wobec_trzymania&quot;: -866.672836,
+    &quot;tylko_800_plus&quot;: false,
+    &quot;dostepna&quot;: true
+  },
+  &quot;przewaga_zerwania_zl&quot;: -866.672836,
+  &quot;lokata&quot;: null,
+  &quot;ranking_nowych_serii&quot;: [
+    {
+      &quot;seria&quot;: &quot;ROD&quot;,
+      &quot;na_reke&quot;: 15432.268081,
+      &quot;roznica_wobec_trzymania&quot;: -288.055802,
+      &quot;tylko_800_plus&quot;: true,
+      &quot;dostepna&quot;: false
+    },
+    {
+      &quot;seria&quot;: &quot;EDO&quot;,
+      &quot;na_reke&quot;: 14853.651047,
+      &quot;roznica_wobec_trzymania&quot;: -866.672836,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;dostepna&quot;: true
+    },
+    {
+      &quot;seria&quot;: &quot;ROS&quot;,
+      &quot;na_reke&quot;: 14748.12675,
+      &quot;roznica_wobec_trzymania&quot;: -972.197133,
+      &quot;tylko_800_plus&quot;: true,
+      &quot;dostepna&quot;: false
+    },
+    {
+      &quot;seria&quot;: &quot;TOS&quot;,
+      &quot;na_reke&quot;: 14137.759939,
+      &quot;roznica_wobec_trzymania&quot;: -1582.563944,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;dostepna&quot;: true
+    },
+    {
+      &quot;seria&quot;: &quot;COI&quot;,
+      &quot;na_reke&quot;: 13961.81125,
+      &quot;roznica_wobec_trzymania&quot;: -1758.512633,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;dostepna&quot;: true
+    },
+    {
+      &quot;seria&quot;: &quot;DOR&quot;,
+      &quot;na_reke&quot;: 13785.672125,
+      &quot;roznica_wobec_trzymania&quot;: -1934.651758,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;dostepna&quot;: true
+    },
+    {
+      &quot;seria&quot;: &quot;ROR&quot;,
+      &quot;na_reke&quot;: 13732.21,
+      &quot;roznica_wobec_trzymania&quot;: -1988.113883,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;dostepna&quot;: true
+    },
+    {
+      &quot;seria&quot;: &quot;OTS&quot;,
+      &quot;na_reke&quot;: 11855.71,
+      &quot;roznica_wobec_trzymania&quot;: -3864.613883,
+      &quot;tylko_800_plus&quot;: false,
+      &quot;dostepna&quot;: true
+    }
+  ],
+  &quot;prog_oplacalnosci&quot;: {
+    &quot;na_reke_rocznie&quot;: 0.04644,
+    &quot;lokata_brutto_rocznie&quot;: 0.057333,
+    &quot;opis&quot;: &quot;Tyle musi dawać nowa inwestycja (lokata odnawiana co rok), żeby zerwanie wyszło na zero.&quot;
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>https://www.obligacjeskarbowe.pl/ (strona główna i 8 stron /oferta/…), odczyt 18.12.2026 (oferta 2026-12)</li><li>Zasady przedterminowego wykupu: listy emisyjne MF na obligacjeskarbowe.pl (przykład 101,75 zł ze strony EDO, odczyt 18.12.2026)</li><li>Ustawa o PIT, art. 30a ust. 1: Belka 19%</li></ul></details>
+</article>
+<article class="karta" id="wynajem_vs_etf" data-szukaj="wynajem_vs_etf mieszkanie na wynajem czy etf i obligacje symuluje miesiąc po miesiącu zakup mieszkania na wynajem (pcc, notariusz, remont, kredyt, ryczałt 8,5/12,5%, pustostany, remont co 5 lat) i te same pieniądze w etf albo w obligacjach edo. pokazuje majątek po 10, 20 i 30 latach i czynsz, od którego najem wygrywa. najem">
+  <header>
+    <span class="nr">25</span>
+    <div>
+      <h3>Mieszkanie na wynajem czy ETF i obligacje</h3>
+      <p class="nazwa"><code>wynajem_vs_etf</code> · CLI: <code>finanse-pl najem</code></p>
+    </div>
+  </header>
+  <p>Symuluje miesiąc po miesiącu zakup mieszkania na wynajem (PCC, notariusz, remont, kredyt, ryczałt 8,5/12,5%, pustostany, remont co 5 lat) i te same pieniądze w ETF albo w obligacjach EDO. Pokazuje majątek po 10, 20 i 30 latach i czynsz, od którego najem wygrywa.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/mieszkanie-na-wynajem-vs-edo-i-etf-polska" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>cena_mieszkania</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>zł</td></tr><tr><td><code>czynsz_mies</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Czynsz dla właściciela, bez opłat administracyjnych, zł</td></tr><tr><td><code>lata</code></td><td>lista (integer)</td><td>[10, 20, 30]</td><td></td></tr><tr><td><code>wklad_wlasny</code></td><td>number</td><td>20</td><td>% ceny (100 = za gotówkę)</td></tr><tr><td><code>oprocentowanie_kredytu</code></td><td>number</td><td>6.5</td><td>%</td></tr><tr><td><code>okres_kredytu_lat</code></td><td>integer</td><td>25</td><td></td></tr><tr><td><code>rynek</code></td><td>string: wtorny | pierwotny</td><td>&quot;wtorny&quot;</td><td></td></tr><tr><td><code>remont_na_start</code></td><td>number</td><td>5</td><td>% ceny</td></tr><tr><td><code>remont_co_5_lat</code></td><td>number</td><td>2.5</td><td>% wartości mieszkania</td></tr><tr><td><code>koszty_wlasciciela</code></td><td>number</td><td>0.5</td><td>% wartości rocznie</td></tr><tr><td><code>pustostan_mies_w_roku</code></td><td>number</td><td>1</td><td></td></tr><tr><td><code>wzrost_cen</code></td><td>number</td><td>4</td><td>% rocznie, założenie</td></tr><tr><td><code>wzrost_czynszu</code></td><td>number</td><td>4</td><td>% rocznie, założenie</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>% (oprocentowanie EDO od 2. roku)</td></tr><tr><td><code>stopa_etf</code></td><td>number</td><td>7</td><td>% rocznie, założenie</td></tr><tr><td><code>konto_etf</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr><tr><td><code>koszty_sprzedazy</code></td><td>number</td><td>2</td><td>% ceny sprzedaży</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl najem --cena-mieszkania 500000 --czynsz-mies 2500</code></pre>
+    <pre><code>{&quot;cena_mieszkania&quot;: 500000, &quot;czynsz_mies&quot;: 2500}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;cena_mieszkania&quot;: 500000.0,
+  &quot;czynsz_mies&quot;: 2500.0,
+  &quot;koszty_zakupu&quot;: {
+    &quot;pcc&quot;: 10000.0,
+    &quot;notariusz&quot;: 3407.1,
+    &quot;remont_na_start&quot;: 25000.0,
+    &quot;razem&quot;: 38407.1
+  },
+  &quot;gotowka_na_start&quot;: 138407.1,
+  &quot;pierwszy_rok&quot;: {
+    &quot;czynsz_po_pustostanie&quot;: 27500.0,
+    &quot;ryczalt&quot;: 2337.5,
+    &quot;koszty_utrzymania&quot;: 2500.0,
+    &quot;dochod_netto&quot;: 22662.5,
+    &quot;rata_kredytu_mies&quot;: 2700.828645,
+    &quot;na_plus_minus_mies&quot;: -812.286979,
+    &quot;rentownosc_brutto&quot;: 0.06,
+    &quot;rentownosc_netto_od_ceny_z_kosztami&quot;: 0.042092
+  },
+  &quot;horyzonty&quot;: {
+    &quot;10 lat&quot;: {
+      &quot;najem_nadwyzki_w_ETF&quot;: 415274.261701,
+      &quot;ETF&quot;: 344808.818105,
+      &quot;roznica_najem_minus_ETF&quot;: 70465.443597,
+      &quot;najem_nadwyzki_w_EDO&quot;: 415274.261701,
+      &quot;obligacje_EDO&quot;: 297563.757775,
+      &quot;roznica_najem_minus_EDO&quot;: 117710.503927,
+      &quot;wygrywa&quot;: &quot;najem&quot;,
+      &quot;wartosc_mieszkania&quot;: 740122.142459,
+      &quot;saldo_kredytu&quot;: 310045.437909,
+      &quot;koszt_sprzedazy&quot;: 14802.442849,
+      &quot;podatek_od_sprzedazy&quot;: 0.0,
+      &quot;wlozone_z_kieszeni&quot;: 206172.679246,
+      &quot;ryczalt_razem&quot;: 28064.2754,
+      &quot;odsetki_kredytu_razem&quot;: 234144.875355
+    },
+    &quot;20 lat&quot;: {
+      &quot;najem_nadwyzki_w_ETF&quot;: 1029641.607377,
+      &quot;ETF&quot;: 702157.928954,
+      &quot;roznica_najem_minus_ETF&quot;: 327483.678423,
+      &quot;najem_nadwyzki_w_EDO&quot;: 1024285.76413,
+      &quot;obligacje_EDO&quot;: 505012.073753,
+      &quot;roznica_najem_minus_EDO&quot;: 519273.690376,
+      &quot;wygrywa&quot;: &quot;najem&quot;,
+      &quot;wartosc_mieszkania&quot;: 1095561.571517,
+      &quot;saldo_kredytu&quot;: 138035.785848,
+      &quot;koszt_sprzedazy&quot;: 21911.23143,
+      &quot;podatek_od_sprzedazy&quot;: 0.0,
+      &quot;wlozone_z_kieszeni&quot;: 246392.524059,
+      &quot;ryczalt_razem&quot;: 69606.258671,
+      &quot;odsetki_kredytu_razem&quot;: 386234.660742
+    },
+    &quot;30 lat&quot;: {
+      &quot;najem_nadwyzki_w_ETF&quot;: 2289361.27228,
+      &quot;ETF&quot;: 1419768.784972,
+      &quot;roznica_najem_minus_ETF&quot;: 869592.487308,
+      &quot;najem_nadwyzki_w_EDO&quot;: 2220089.163883,
+      &quot;obligacje_EDO&quot;: 838393.60754,
+      &quot;roznica_najem_minus_EDO&quot;: 1381695.556343,
+      &quot;wygrywa&quot;: &quot;najem&quot;,
+      &quot;wartosc_mieszkania&quot;: 1621698.755014,
+      &quot;saldo_kredytu&quot;: 0.0,
+      &quot;koszt_sprzedazy&quot;: 32433.9751,
+      &quot;podatek_od_sprzedazy&quot;: 0.0,
+      &quot;wlozone_z_kieszeni&quot;: 300632.775795,
+      &quot;ryczalt_razem&quot;: 131098.541992,
+      &quot;odsetki_kredytu_razem&quot;: 410248.593617
+    }
+  },
+  &quot;czynsz_rownowagi_z_ETF&quot;: {
+    &quot;lata&quot;: 30,
+    &quot;czynsz_mies&quot;: 1850.59607
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Najem prywatny: ryczałt 8,5% do 100 000 zł przychodu rocznie i 12,5% od nadwyżki (ustawa o ryczałcie, art. 12 ust. 1 pkt 4); PCC 2% od ceny na rynku wtórnym; PIT 19% przy sprzedaży przed upływem 5 lat od końca roku zakupu (ustawa o PIT, art. 10 ust. 1 pkt 8 i art. 30e); reguły powszechnie znane, tekstów tych ustaw nie otwierałem. Maksymalna taksa notarialna: § 3 rozporządzenia MS, Dz.U. 2024 poz. 1566 (odczyt 22.12.2026) + 23% VAT</li><li>https://www.obligacjeskarbowe.pl/ (strona główna i 8 stron /oferta/…), odczyt 18.12.2026 (oferta 2026-12)</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); kwota 30 099 zł za czasopismo.legeartis.org (3.11.2026) i finwire.pl; równa limitowi OIPE z M.P. 2026 poz. 1146 (https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text/O/M20261146.pdf); odczyt 17.12.2026</li></ul></details>
 </article>
   </div>
 </section>
@@ -1421,7 +1979,7 @@ finanse-pl http --port 8765</code></pre>
 </section>
 
 <footer>
-  <p class="klauzula">Materiał edukacyjny i wyliczenie matematyczne, nie rekomendacja inwestycyjna ani doradztwo podatkowe (KNF/ESMA). Wynik zależy od założeń podanych w wejściu. Przepisy i oferty sprawdzaj u źródła.</p>
+  <p class="klauzula">Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). Wynik zależy od założeń podanych w wejściu. Przepisy i oferty sprawdzaj u źródła.</p>
   <p>Strona wygenerowana przez <code>python scripts/zbuduj_docs.py</code> z kodu narzędzi. <a href="https://github.com/policzfinanse/polski-finanse-mcp">Kod źródłowy</a> · licencja MIT.</p>
 </footer>
 </div>

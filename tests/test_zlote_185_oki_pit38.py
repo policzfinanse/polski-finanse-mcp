@@ -1,4 +1,4 @@
-"""Złote testy zlecenia 185: stawka OKI od 2028 r. w obligacjach i rok podatkowy w PIT-38.
+"""Złote testy: stawka OKI od 2028 r. w obligacjach i rok podatkowy w PIT-38.
 
 Wzorce policzone kodem źródłowym kalkulatorów (obligacje.ts, pit38.ts), a proste przypadki ręcznie w komentarzu."""
 import json

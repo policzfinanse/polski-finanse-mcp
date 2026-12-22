@@ -891,6 +891,402 @@
           }
         }
       }
+    },
+    {
+      "name": "kalkulator_uop_vs_jdg_2027",
+      "description": "Porównuje na rękę umowę o pracę i własną firmę (JDG na skali, liniowym i ryczałcie 8,5/12/14/15/17%) przy tym samym koszcie dla firmy, ze składkami ZUS 2027 (ulga na start, mały, duży), zdrowotną, ulgą na IKZE i fakturą, od której JDG dogania etat. Podaj pensję brutto albo kwotę faktury bez VAT.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "pensja_brutto": {
+            "type": "NUMBER",
+            "description": "Miesięczna pensja brutto na etacie, zł (albo `faktura_netto`)"
+          },
+          "faktura_netto": {
+            "type": "NUMBER",
+            "description": "Miesięczna faktura bez VAT, zł (albo `pensja_brutto`)"
+          },
+          "koszty_firmowe_mies": {
+            "type": "NUMBER",
+            "description": "Koszty prowadzenia firmy, zł/mies. (domyślnie 0)"
+          },
+          "zus": {
+            "type": "STRING",
+            "enum": [
+              "start",
+              "maly",
+              "duzy"
+            ],
+            "description": "(domyślnie \"duzy\")"
+          },
+          "stawka_ryczaltu": {
+            "type": "NUMBER",
+            "description": "% (dozwolone: 8.5, 12, 14, 15, 17) (domyślnie 12)"
+          },
+          "urlop_i_choroba_bez_faktury": {
+            "type": "BOOLEAN",
+            "description": "Na JDG bez faktury za 26 dni urlopu i 5 dni choroby (domyślnie true)"
+          }
+        }
+      }
+    },
+    {
+      "name": "luka_emerytalna_zus",
+      "description": "Szacuje przyszłą emeryturę z ZUS w dzisiejszych złotych (etat albo JDG), stopę zastąpienia, lukę do kwoty, którą chcesz mieć na rękę, i miesięczną wpłatę, która ją zamyka, od dziś oraz ze startem za 5 i 10 lat.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "wiek": {
+            "type": "INTEGER",
+            "description": "18–64"
+          },
+          "wiek_emerytalny": {
+            "type": "INTEGER",
+            "description": "(dozwolone: 60, 65) (domyślnie 65)"
+          },
+          "forma": {
+            "type": "STRING",
+            "enum": [
+              "uop",
+              "jdg"
+            ],
+            "description": "(domyślnie \"uop\")"
+          },
+          "zarobki_mies": {
+            "type": "NUMBER",
+            "description": "uop: brutto; jdg: na rękę, zł/mies."
+          },
+          "kapital_w_zus": {
+            "type": "NUMBER",
+            "description": "Konto + subkonto z PUE ZUS, zł (bez tego: szacunek)"
+          },
+          "cel_netto_mies": {
+            "type": "NUMBER",
+            "description": "Ile chcesz mieć na emeryturze na rękę, dzisiejsze zł"
+          },
+          "waloryzacja_realna": {
+            "type": "NUMBER",
+            "description": "Waloryzacja konta ponad inflację, % (domyślnie 2)"
+          },
+          "zysk_realny": {
+            "type": "NUMBER",
+            "description": "Zysk z własnych inwestycji ponad inflację, % (domyślnie 4)"
+          }
+        },
+        "required": [
+          "wiek",
+          "zarobki_mies",
+          "cel_netto_mies"
+        ]
+      }
+    },
+    {
+      "name": "porownaj_etf_pl",
+      "description": "Katalog 50 ETF-ów (41 UCITS i 9 BETA ETF z GPW) z ISIN, TER, polityką dywidend, szacunkiem podatku u źródła i statusem na OKI. Porównuje podane tickery lub ISIN albo filtruje po rynku i koszcie, i liczy koszt w złotych po latach.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "etfy": {
+            "type": "ARRAY",
+            "description": "Tickery albo ISIN, np. [\"VWCE\", \"SXR8\"]",
+            "items": {
+              "type": "STRING"
+            }
+          },
+          "szukaj": {
+            "type": "STRING",
+            "description": "Słowa z nazwy, indeksu lub rynku, np. S&P 500"
+          },
+          "rynek": {
+            "type": "STRING",
+            "enum": [
+              "swiat",
+              "usa",
+              "europa",
+              "azja",
+              "wschodzace",
+              "pl",
+              "obligacje",
+              "krypto"
+            ]
+          },
+          "polityka": {
+            "type": "STRING",
+            "enum": [
+              "Acc",
+              "Dist"
+            ],
+            "description": "Acc akumuluje, Dist wypłaca dywidendy"
+          },
+          "status_oki": {
+            "type": "STRING",
+            "enum": [
+              "zwolniony_100",
+              "bez_zwolnienia"
+            ]
+          },
+          "ter_max": {
+            "type": "NUMBER",
+            "description": "Najwyższy TER, %"
+          },
+          "kwota": {
+            "type": "NUMBER",
+            "description": "zł (domyślnie 100000)"
+          },
+          "lata": {
+            "type": "INTEGER",
+            "description": "(domyślnie 20)"
+          },
+          "stopa_zwrotu": {
+            "type": "NUMBER",
+            "description": "Roczna stopa przed kosztami, %, założenie (domyślnie 7)"
+          }
+        }
+      }
+    },
+    {
+      "name": "optymalizuj_kolejnosc_kont",
+      "description": "Układa kolejność comiesięcznych wpłat (poduszka, PPK, IKZE, IKE, OKI, zwykłe konto) dla Twoich zarobków, progu PIT i kwoty, z limitami 2027, i podaje oszczędność podatkową w złotych wobec zwykłego konta. Dla jednej kwoty wpłaconej raz użyj `kolejnosc_kont_2027`.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "kwota_miesieczna": {
+            "type": "NUMBER",
+            "description": "Ile odkładasz co miesiąc, zł"
+          },
+          "forma": {
+            "type": "STRING",
+            "enum": [
+              "uop",
+              "jdg"
+            ],
+            "description": "(domyślnie \"uop\")"
+          },
+          "pensja_brutto": {
+            "type": "NUMBER",
+            "description": "Etat: pensja brutto, zł/mies. (dokładny zwrot PIT i rachunek PPK)"
+          },
+          "prog_pit": {
+            "type": "NUMBER",
+            "description": "Stawka PIT, %: 12, 32, 19 (liniowy) albo stawka ryczałtu; na JDG wymagana"
+          },
+          "poduszka_cel": {
+            "type": "NUMBER",
+            "description": "Docelowa poduszka finansowa, zł (domyślnie 0)"
+          },
+          "poduszka_teraz": {
+            "type": "NUMBER",
+            "description": "Ile już masz, zł (domyślnie 0)"
+          },
+          "ma_ppk": {
+            "type": "BOOLEAN",
+            "description": "Czy już uczestniczysz w PPK (domyślnie false)"
+          },
+          "lata": {
+            "type": "INTEGER",
+            "description": "(domyślnie 20)"
+          },
+          "stopa_zwrotu": {
+            "type": "NUMBER",
+            "description": "%, założenie (domyślnie 7)"
+          },
+          "aktywa": {
+            "type": "STRING",
+            "enum": [
+              "etf_gpw",
+              "etf_zagraniczny"
+            ],
+            "description": "(domyślnie \"etf_gpw\")"
+          },
+          "cel": {
+            "type": "STRING",
+            "enum": [
+              "emerytura",
+              "wczesniej"
+            ],
+            "description": "(domyślnie \"emerytura\")"
+          },
+          "stopa_ref_nbp": {
+            "type": "NUMBER",
+            "description": "Do stawki OKI od 2028 r., %, założenie (domyślnie 3.75)"
+          }
+        },
+        "required": [
+          "kwota_miesieczna"
+        ]
+      }
+    },
+    {
+      "name": "zerwij_czy_trzymaj_obligacje",
+      "description": "Dla posiadanej serii obligacji skarbowych liczy na 1 sztukę: odsetki, opłatę za wcześniejszy wykup (z ochroną kapitału), Belkę 19% albo 0% na IKE i kwotę na rękę dziś, a potem porównuje trzymanie z każdą z 8 nowych serii MF i lokatą. Podaje próg oprocentowania, od którego zerwanie się opłaca.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "seria": {
+            "type": "STRING",
+            "enum": [
+              "OTS",
+              "ROR",
+              "DOR",
+              "TOS",
+              "COI",
+              "EDO",
+              "ROS",
+              "ROD"
+            ]
+          },
+          "sztuk": {
+            "type": "INTEGER",
+            "description": "(domyślnie 100)"
+          },
+          "data_zakupu": {
+            "type": "STRING",
+            "description": "RRRR-MM-DD, razem z `data_wyceny`"
+          },
+          "data_wyceny": {
+            "type": "STRING",
+            "description": "RRRR-MM-DD, zwykle dzisiejsza data"
+          },
+          "miesiace_od_zakupu": {
+            "type": "INTEGER",
+            "description": "Zamiast dat: pełne miesiące od zakupu"
+          },
+          "oprocentowanie_okresow": {
+            "type": "ARRAY",
+            "description": "Oprocentowanie każdego rozpoczętego roku serii, %, np. [6.8, 5.5]",
+            "items": {
+              "type": "NUMBER"
+            }
+          },
+          "marza": {
+            "type": "NUMBER",
+            "description": "Marża serii ponad inflację, % (z listu emisyjnego)"
+          },
+          "oplata_zl": {
+            "type": "NUMBER",
+            "description": "Opłata za wcześniejszy wykup, zł/szt. (z listu emisyjnego)"
+          },
+          "inflacja": {
+            "type": "NUMBER",
+            "description": "Prognoza średniej inflacji, % (domyślnie 3)"
+          },
+          "konto": {
+            "type": "STRING",
+            "enum": [
+              "zwykle",
+              "ike"
+            ],
+            "description": "(domyślnie \"zwykle\")"
+          },
+          "lokata": {
+            "type": "NUMBER",
+            "description": "Opcjonalnie: oprocentowanie lokaty do porównania, %"
+          },
+          "horyzont_miesiace": {
+            "type": "INTEGER",
+            "description": "Domyślnie do wykupu serii"
+          },
+          "ma_800_plus": {
+            "type": "BOOLEAN",
+            "description": "Czy możesz kupić ROS i ROD (domyślnie false)"
+          }
+        },
+        "required": [
+          "seria"
+        ]
+      }
+    },
+    {
+      "name": "wynajem_vs_etf",
+      "description": "Symuluje miesiąc po miesiącu zakup mieszkania na wynajem (PCC, notariusz, remont, kredyt, ryczałt 8,5/12,5%, pustostany, remont co 5 lat) i te same pieniądze w ETF albo w obligacjach EDO. Pokazuje majątek po 10, 20 i 30 latach i czynsz, od którego najem wygrywa.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "cena_mieszkania": {
+            "type": "NUMBER",
+            "description": "zł"
+          },
+          "czynsz_mies": {
+            "type": "NUMBER",
+            "description": "Czynsz dla właściciela, bez opłat administracyjnych, zł"
+          },
+          "lata": {
+            "type": "ARRAY",
+            "description": "(domyślnie [10, 20, 30])",
+            "items": {
+              "type": "INTEGER"
+            }
+          },
+          "wklad_wlasny": {
+            "type": "NUMBER",
+            "description": "% ceny (100 = za gotówkę) (domyślnie 20)"
+          },
+          "oprocentowanie_kredytu": {
+            "type": "NUMBER",
+            "description": "% (domyślnie 6.5)"
+          },
+          "okres_kredytu_lat": {
+            "type": "INTEGER",
+            "description": "(domyślnie 25)"
+          },
+          "rynek": {
+            "type": "STRING",
+            "enum": [
+              "wtorny",
+              "pierwotny"
+            ],
+            "description": "(domyślnie \"wtorny\")"
+          },
+          "remont_na_start": {
+            "type": "NUMBER",
+            "description": "% ceny (domyślnie 5)"
+          },
+          "remont_co_5_lat": {
+            "type": "NUMBER",
+            "description": "% wartości mieszkania (domyślnie 2.5)"
+          },
+          "koszty_wlasciciela": {
+            "type": "NUMBER",
+            "description": "% wartości rocznie (domyślnie 0.5)"
+          },
+          "pustostan_mies_w_roku": {
+            "type": "NUMBER",
+            "description": "(domyślnie 1)"
+          },
+          "wzrost_cen": {
+            "type": "NUMBER",
+            "description": "% rocznie, założenie (domyślnie 4)"
+          },
+          "wzrost_czynszu": {
+            "type": "NUMBER",
+            "description": "% rocznie, założenie (domyślnie 4)"
+          },
+          "inflacja": {
+            "type": "NUMBER",
+            "description": "% (oprocentowanie EDO od 2. roku) (domyślnie 3)"
+          },
+          "stopa_etf": {
+            "type": "NUMBER",
+            "description": "% rocznie, założenie (domyślnie 7)"
+          },
+          "konto_etf": {
+            "type": "STRING",
+            "enum": [
+              "zwykle",
+              "ike"
+            ],
+            "description": "(domyślnie \"zwykle\")"
+          },
+          "koszty_sprzedazy": {
+            "type": "NUMBER",
+            "description": "% ceny sprzedaży (domyślnie 2)"
+          }
+        },
+        "required": [
+          "cena_mieszkania",
+          "czynsz_mies"
+        ]
+      }
     }
   ]
 }

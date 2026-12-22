@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.policzfinanse/polski-finanse-mcp",
+  "title": "Polskie finanse osobiste 2027",
+  "description": "Polish personal finance 2027: OKI, IKE/IKZE, bonds, ETFs, tax, pension. Sources cited.",
+  "version": "2.1.0",
+  "websiteUrl": "https://policzfinanse.pl",
+  "repository": {
+    "url": "https://github.com/policzfinanse/polski-finanse-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "polski-finanse-mcp",
+      "version": "2.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

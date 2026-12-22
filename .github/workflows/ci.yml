@@ -34,10 +34,10 @@ jobs:
         run: python scripts/zbuduj_docs.py --sprawdz
       - name: Testy
         run: python -m pytest -q
-      - name: Serwer odpowiada po stdio (tools/list = 19 narzędzi)
+      - name: Serwer odpowiada po stdio (tools/list = 25 narzędzi)
         run: |
           printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | finanse-pl-mcp \
-            | python -c "import json,sys; n=len(json.load(sys.stdin)['result']['tools']); print(n, 'narzędzi'); sys.exit(0 if n == 19 else 1)"
+            | python -c "import json,sys; n=len(json.load(sys.stdin)['result']['tools']); print(n, 'narzędzi'); sys.exit(0 if n == 25 else 1)"
 
   skill-zip:
     name: Artefakt Skilla (.zip)

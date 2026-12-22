@@ -1,6 +1,6 @@
 """Emerytura z portfela i bezpieczna stopa wypłat (SWR) w PLN.
 
-Port 1:1 z kalkulatora #13 projektu „Finanse po inżyniersku” (src/math/emerytura.ts, zlecenie 32), który z kolei jest
+Port 1:1 z kalkulatora #13 projektu „Finanse po inżyniersku” (src/math/emerytura.ts), który z kolei jest
 portem `ben_nick_pelny_pln.py` (symuluj_wyplaty, stopa_wyczerpujaca, okna_30_lat, safemax).
 
 - Wypłata = stopa × kapitał startowy, stała realnie (rośnie z inflacją), pobierana na POCZĄTKU roku, potem zwrot realny.

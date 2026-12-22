@@ -7,12 +7,13 @@ from __future__ import annotations
 
 import math
 
-from . import aktywa, emerytura, etat_koszty, kid, kredyt, obligacje, oki, pit38, ppk, rebalancing, refinansowanie, zamiana, zycie
+from . import (aktywa, emerytura, etat_koszty, etfy, kid, kredyt, luka_zus, najem, obligacje, oki, pit38, plan_kont, ppk,
+               rebalancing, refinansowanie, uop_jdg, zamiana, zycie)
 from . import __version__
 
 STAN_DANYCH = "18.12.2026"
-KLAUZULA = ("Materiał edukacyjny i wyliczenie matematyczne, nie rekomendacja inwestycyjna ani doradztwo podatkowe "
-            "(KNF/ESMA). Wynik zależy od założeń podanych w wejściu. Przepisy i oferty sprawdzaj u źródła.")
+KLAUZULA = ("Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). Wynik zależy od założeń "
+            "podanych w wejściu. Przepisy i oferty sprawdzaj u źródła.")
 USTAWA = "Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026"
 ZAOKR = ("Ordynacja podatkowa, art. 63 § 1: podstawę i podatek zaokrągla się do pełnych złotych (końcówki < 50 gr "
          "pomija się, ≥ 50 gr podwyższa); reguła ogólna, tekstu nie otwierałem w tym repozytorium")
@@ -41,6 +42,12 @@ SCIEZKI_PORTALU = {
     "dywidenda_zagraniczna_wht_pl": "pit-38-etf-fifo-dywidendy",
     "cztery_piate_etatu_pl": "cztery-piate-etatu",
     "oplata_tfi_vs_etf_i_acc_dist_pl": "oplaty-ter",
+    "kalkulator_uop_vs_jdg_2027": "kalkulator-uop-vs-jdg-2027",
+    "luka_emerytalna_zus": "kalkulator-emerytura-zus-luka",
+    "porownaj_etf_pl": "porownywarka-etf",
+    "optymalizuj_kolejnosc_kont": "rentgen-2027",
+    "zerwij_czy_trzymaj_obligacje": "zrywanie-obligacji-edo-tos-kiedy-sie-oplaca",
+    "wynajem_vs_etf": "mieszkanie-na-wynajem-vs-edo-i-etf-polska",
 }
 
 
@@ -62,8 +69,8 @@ def _z_portalem(f):
     return opak
 
 
-def _odp(wynik, zrodla, uwagi=None):
-    d = {"wynik": wynik, "zrodla": zrodla, "stan_danych": STAN_DANYCH, "klauzula": KLAUZULA,
+def _odp(wynik, zrodla, uwagi=None, stan=STAN_DANYCH):
+    d = {"wynik": wynik, "zrodla": zrodla, "stan_danych": stan, "klauzula": KLAUZULA,
          "serwer": f"finanse-pl-mcp {__version__}"}
     if uwagi:
         d["zalozenia_i_uwagi"] = uwagi
@@ -849,8 +856,430 @@ def oplata_tfi_vs_etf_i_acc_dist_pl(args: dict) -> dict:
              "Acc vs Dist: ten sam łączny zwrot; Dist raz w roku wypłaca dywidendę, płacisz od niej Belkę 19% i "
              "reinwestujesz resztę; Acc płaci Belkę raz, przy sprzedaży na końcu. Na IKE/IKZE/OKI tej różnicy nie ma.",
              "Stała stopa i dywidenda to założenia porównania, nie prognoza. Koszty transakcyjne i spread pominięte."]
-    return _odp(wynik, ["Model kosztów ETF (podatki_i_koszty_etf.py, projekt „Finanse po inżyniersku”, zlecenie 02)",
+    return _odp(wynik, ["Model kosztów ETF (podatki_i_koszty_etf.py, projekt „Finanse po inżyniersku”)",
                         "Belka 19% (ustawa o PIT, art. 30a ust. 1)"], uwagi)
+
+
+# ================================================================ 20. kalkulator_uop_vs_jdg_2027
+STAN_21 = "22.12.2026"     # narzędzia 20–25: dane odczytane 22.12.2026
+_NAZWY_UOP = {"uop": "umowa o pracę", "skala": "JDG skala 12/32%", "liniowy": "JDG liniowy 19%", "ryczalt": "JDG ryczałt"}
+
+
+def _wybor(args, klucz, dozwolone, domyslna=None):
+    v = args.get(klucz)
+    v = domyslna if v in (None, "") else v
+    if v is None:
+        raise ValueError(f"brak parametru `{klucz}` ({' | '.join(map(str, dozwolone))})")
+    if not isinstance(v, str) or v not in dozwolone:
+        raise ValueError(f"`{klucz}`: {' | '.join(map(str, dozwolone))}")
+    return v
+
+
+def _tak(args, klucz, domyslna=False):
+    v = args.get(klucz)
+    if v in (None, ""):
+        return domyslna
+    if not isinstance(v, bool):
+        raise ValueError(f"`{klucz}`: true albo false")
+    return v
+
+
+def _jest(args, klucz):
+    return args.get(klucz) not in (None, "")
+
+
+def _calkowita(args, klucz, domyslna=None, minimum=None, maksimum=None):
+    v = _liczba(args, klucz, domyslna, minimum, maksimum)
+    if v != int(v):
+        raise ValueError(f"`{klucz}` musi być liczbą całkowitą")
+    return int(v)
+
+
+@_z_portalem
+def kalkulator_uop_vs_jdg_2027(args: dict) -> dict:
+    if _jest(args, "pensja_brutto") == _jest(args, "faktura_netto"):
+        raise ValueError("podaj jedno z dwojga: `pensja_brutto` (etat) albo `faktura_netto` (kwota na fakturze bez VAT)")
+    if _jest(args, "pensja_brutto"):
+        brutto = _liczba(args, "pensja_brutto", minimum=1000, maksimum=300_000)
+        kwota = uop_jdg.rok_etatu(brutto)["koszt_firmy"] / 12
+    else:
+        kwota = _liczba(args, "faktura_netto", minimum=1000, maksimum=400_000)
+    koszty = _liczba(args, "koszty_firmowe_mies", 0, minimum=0, maksimum=400_000)
+    zus = _wybor(args, "zus", uop_jdg.ZUS, "duzy")
+    st = _stopa(_liczba(args, "stawka_ryczaltu", 12))
+    if round(st, 4) not in oki.STAWKI_RYCZALTU:
+        raise ValueError("`stawka_ryczaltu`: 8.5 | 12 | 14 | 15 | 17 (%)")
+    st = round(st, 4)
+    przerwy = _tak(args, "urlop_i_choroba_bez_faktury", True)
+    p = uop_jdg.porownaj(kwota, koszty, zus, st, przerwy)
+    tabela = [{"forma": f, "nazwa": _NAZWY_UOP[f], "na_reke_mies": w["netto"] / 12, "na_reke_rok": w["netto"],
+               "przychod_rok": w["przychod"], "koszty_firmowe_rok": w["koszty"], "skladki_spoleczne_i_FP_rok": w["spoleczne"],
+               "zdrowotna_rok": w["zdrowotna"], "podatek_dochodowy_rok": w["pit"], "limit_IKZE_2027": w["limit_ikze"],
+               "zwrot_podatku_za_pelny_limit_IKZE": w["ulga_ikze"]} for f, w in p["warianty"].items()]
+    ranking = sorted(tabela, key=lambda x: -x["na_reke_rok"])
+    rowna = {f: uop_jdg.faktura_rowna(p["brutto_mies"], koszty, zus, st, przerwy, (f,)) for f in uop_jdg.FORMY}
+    znane = [x for x in rowna.values() if x is not None]
+    wynik = {"koszt_pracodawcy_i_faktura_mies": kwota, "pensja_brutto_mies": p["brutto_mies"], "zus": zus,
+             "stawka_ryczaltu": st, "koszty_firmowe_mies": koszty, "urlop_i_choroba_bez_faktury": przerwy,
+             "formy": tabela, "ranking": [x["forma"] for x in ranking], "najwiecej_na_reke": ranking[0]["forma"],
+             "przewaga_najlepszej_nad_etatem_mies": ranking[0]["na_reke_mies"] - tabela[0]["na_reke_mies"],
+             "ryczalt_na_reke_mies_przy_stawkach": {f"{s * 100:g}%": x for s, x in p["ryczalt_stawki"].items()},
+             "faktura_rowna_etatowi_mies": {"najnizsza": min(znane) if znane else None, **rowna}}
+    uwagi = ["Porównanie przy tym samym koszcie dla firmy: faktura bez VAT = pełny koszt etatu (brutto + składki pracodawcy).",
+             f"Urlop i choroba (domyślnie włączone): na JDG bez faktury za {uop_jdg.DNI_URLOPU} dni urlopu i "
+             f"{uop_jdg.DNI_CHOROBY} dni choroby z {uop_jdg.DNI_PRACY} roboczych; na etacie urlop płatny, choroba 80%.",
+             "ZUS „start”: 6 miesięcy ulgi na start (tylko zdrowotna), potem 6 miesięcy małego ZUS-u. „duzy”: podstawa 60% "
+             "prognozowanej przeciętnej płacy, z dobrowolną chorobową.",
+             "Zdrowotna na ryczałcie liczona od przeciętnej płacy z IV kw. 2026: to SZACUNEK do publikacji GUS w styczniu "
+             "2027. Na skali 9%, na liniowym 4,9% dochodu, nie mniej niż od płacy minimalnej.",
+             "`faktura_rowna_etatowi_mies`: najniższa faktura (co 10 zł), przy której JDG daje na rękę tyle co etat; "
+             "None = powyżej 150 000 zł.",
+             "Bez PPK, ulg, wspólnego rozliczenia, daniny solidarnościowej i VAT. Stawkę ryczałtu wyznacza PKWiU usługi. "
+             "Ryczałt i liniowy są wykluczone przy usługach dla byłego pracodawcy w tym samym roku.",
+             "Pozorne samozatrudnienie (praca pod kierownictwem, w miejscu i czasie wskazanym przez firmę) PIP lub sąd może "
+             "uznać za etat. Na JDG emerytura z ZUS jest niższa: policz `luka_emerytalna_zus`."]
+    return _odp(wynik, [oki.ZRODLA_OKI["ZUS-2027"], oki.ZRODLA_OKI["GUS-SREDNIA"], oki.ZRODLA_OKI["MP-IKZE"],
+                        "Skala PIT 12%/32%, próg 120 000 zł, kwota zmniejszająca 3 600 zł (ustawa o PIT, art. 27 ust. 1); "
+                        "liniowy 19% (art. 30c); stawki ryczałtu: ustawa o ryczałcie, art. 12"], uwagi, STAN_21)
+
+
+# ================================================================ 21. luka_emerytalna_zus
+@_z_portalem
+def luka_emerytalna_zus(args: dict) -> dict:
+    em = _calkowita(args, "wiek_emerytalny", 65)
+    if em not in (60, 65):
+        raise ValueError("`wiek_emerytalny`: 60 (kobieta) albo 65 (mężczyzna)")
+    wiek = _calkowita(args, "wiek", minimum=18, maksimum=64)
+    if wiek >= em:
+        raise ValueError("`wiek` musi być niższy niż `wiek_emerytalny`")
+    forma = _wybor(args, "forma", ("uop", "jdg"), "uop")
+    pensja = _liczba(args, "zarobki_mies", minimum=500, maksimum=1_000_000)
+    kap = _liczba(args, "kapital_w_zus", minimum=0, maksimum=1e8) if _jest(args, "kapital_w_zus") else None
+    cel = _liczba(args, "cel_netto_mies", minimum=0, maksimum=1_000_000)
+    wal = _stopa(_liczba(args, "waloryzacja_realna", 2, minimum=-5, maksimum=10))
+    zysk = _stopa(_liczba(args, "zysk_realny", 4, minimum=-5, maksimum=20))
+    p = luka_zus.policz(wiek, em, forma, pensja, kap, cel, wal, zysk)
+    wynik = {"wiek": wiek, "wiek_emerytalny": em, "lat_do_emerytury": em - wiek, "forma": forma,
+             "na_reke_teraz": p["netto_teraz"], "emerytura_z_ZUS": p["moja"], "stopa_zastapienia_netto": p["stopa_zastapienia"],
+             "cel_netto_mies": cel, "luka_mies": p["luka_mies"], "kapital_na_zamkniecie_luki": p["kapital_na_luke"],
+             "wplata_mies": {"od_dzis": p["wplata_od_dzis"], "start_za_5_lat": p["wplata_za_5_lat"],
+                             "start_za_10_lat": p["wplata_za_10_lat"]},
+             "wplata_miesci_sie_w_IKE_i_IKZE": p["wplata_od_dzis"] * 12 <= oki.LIMIT_IKE_2027 + (
+                 oki.LIMIT_IKZE_JDG_2027 if forma == "jdg" else oki.LIMIT_IKZE_2027),
+             "etat_kontra_duzy_ZUS": {"etat_netto_mies": p["etat"]["netto"], "jdg_duzy_ZUS_netto_mies": p["jdg"]["netto"],
+                                      "roznica_mies": p["etat"]["netto"] - p["jdg"]["netto"]}}
+    uwagi = ["Wszystkie kwoty w dzisiejszych złotych, wszystkie stopy PONAD inflację (ZAŁOŻENIA).",
+             f"Emerytura = (konto + subkonto) / średnie dalsze trwanie życia GUS (268,9 mies. dla 60 lat, "
+             "222,7 dla 65). Tablica będzie inna, gdy przejdziesz na emeryturę.",
+             f"Bez `kapital_w_zus` zebrany kapitał szacujemy: praca od {luka_zus.START_PRACY} lat za dzisiejszą pensję. Dokładna "
+             "kwota (konto + subkonto) jest w PUE ZUS, zakładka „Informacja o stanie konta”.",
+             f"Kapitał na lukę starcza do {luka_zus.DO_WIEKU} lat przy zysku 2% ponad inflację w trakcie wypłat, bez podatku "
+             "(IKE). Wpłata na początku każdego miesiąca, co rok podnoszona o inflację.",
+             "`forma` uop: `zarobki_mies` to brutto; jdg: kwota na rękę, składka od najniższej podstawy dużego ZUS-u.",
+             f"Emerytura podniesiona do najniższej ({oki.NAJNIZSZA_EMERYTURA:.2f} zł brutto) wymaga stażu 20 lat (kobieta) albo "
+             "25 lat (mężczyzna); narzędzie zakłada, że go masz.",
+             "`start_za_…` = None, gdy do emerytury zostaje mniej lat."]
+    return _odp(wynik, [oki.ZRODLA_OKI["GUS-TRWANIE"], oki.ZRODLA_OKI["ZUS-2027"], oki.ZRODLA_OKI["ZUS-MIN"],
+                        oki.ZRODLA_OKI["MP-IKE"], oki.ZRODLA_OKI["MP-IKZE"]], uwagi, STAN_21)
+
+
+# ================================================================ 22. porownaj_etf_pl
+_OKI_FILTR = {"zwolniony_100": "OKI 100", "bez_zwolnienia": "OKI Ø"}
+
+
+@_z_portalem
+def porownaj_etf_pl(args: dict) -> dict:
+    lista = args.get("etfy")
+    if lista in (None, "", []):
+        lista = []
+    if not isinstance(lista, list) or not all(isinstance(x, str) and x.strip() for x in lista):
+        raise ValueError("`etfy`: lista tickerów albo ISIN, np. [\"VWCE\", \"IE00B5BMR087\"]")
+    if len(lista) > 20:
+        raise ValueError("`etfy`: najwyżej 20 pozycji")
+    szukaj = args.get("szukaj") or ""
+    if not isinstance(szukaj, str):
+        raise ValueError("`szukaj` to tekst, np. \"S&P 500\"")
+    rynek = _wybor(args, "rynek", etfy.RYNKI) if _jest(args, "rynek") else None
+    polityka = _wybor(args, "polityka", ("Acc", "Dist")) if _jest(args, "polityka") else None
+    status = _OKI_FILTR[_wybor(args, "status_oki", tuple(_OKI_FILTR))] if _jest(args, "status_oki") else None
+    ter = _stopa(_liczba(args, "ter_max", minimum=0, maksimum=5)) if _jest(args, "ter_max") else None
+    kwota = _liczba(args, "kwota", 100_000, minimum=1, maksimum=1e9)
+    lata = _calkowita(args, "lata", 20, minimum=1, maksimum=60)
+    stopa = _stopa(_liczba(args, "stopa_zwrotu", 7, minimum=-50, maksimum=50))
+    brak = []
+    if lista:
+        znal = []
+        for x in lista:
+            e = etfy.znajdz(x)
+            if e is None:
+                brak.append(x.strip())
+            elif e not in znal:
+                znal.append(e)
+        pasuje = {e["isin"] for e in etfy.filtruj(szukaj, rynek, polityka, status, ter)}
+        fundusze = [e for e in znal if e["isin"] in pasuje]
+    else:
+        fundusze = etfy.filtruj(szukaj, rynek, polityka, status, ter)
+    w = sorted((etfy.wiersz(e, kwota, lata, stopa) for e in fundusze), key=lambda x: (x["koszt_roczny"], x["ticker"]))
+    wynik = {"kwota": kwota, "lata": lata, "stopa_zwrotu": stopa, "znaleziono": len(w), "w_katalogu": len(etfy.ETFY),
+             "nie_ma_w_katalogu": brak, "fundusze": w,
+             "najtanszy": w[0]["ticker"] if w else None,
+             "roznica_kosztu_najdrozszy_minus_najtanszy_zl": max(x["koszt_w_zl_po_latach"] for x in w)
+             - min(x["koszt_w_zl_po_latach"] for x in w) if w else None}
+    uwagi = [etfy.DANE["opis"],
+             "`koszt_roczny` = TER + szacunek podatku u źródła (WHT) od dywidend, którego fundusz nie odzyska: 15% dla domicylu "
+             "Irlandia, 30% dla Luksemburga. Założenie: cała dywidenda jest z USA, więc dla funduszy na cały świat szacunek jest "
+             "zawyżony. `wht_szacunek` = None: nie szacujemy (Europa, rynki wschodzące, obligacje, swap, BETA ETF).",
+             "Kolejność według `koszt_roczny`: porównuj w obrębie tego samego indeksu. Najtańszy z listy to nie „najlepszy”: "
+             "to inne rynki i inne ryzyko.",
+             "OKI 100: zwolnienie do 100 000 zł średniej wartości; OKI Ø: podatek od aktywów od pierwszej złotówki (0,85% w 2027). "
+             "Zagraniczny ETF, np. VWCE, nie ma zwolnienia. Koszyk potwierdza instytucja prowadząca OKI.",
+             "Dist: od każdej dywidendy na zwykłym koncie co roku 19% (`belka_od_dywidend_rocznie_zwykle_konto`). Acc odkłada "
+             "podatek do sprzedaży; na IKE i IKZE nie ma różnicy podatkowej w Polsce.",
+             "`polityka_sprawdzona` = false: polityki dywidend BETA ETF nie potwierdziłem na stronie źródłowej. Dostępność u "
+             "brokera i aktualny TER sprawdź w KID."]
+    zrodla = sorted({x["zrodlo"] for x in w})[:20] or ["https://www.justetf.com", "https://betaetf.pl/nasze-fundusze"]
+    return _odp(wynik, [f"{z} (odczyt 22.12.2026)" for z in zrodla] + [USTAWA, aktywa.ZRODLO_AGIO], uwagi, STAN_21)
+
+
+# ================================================================ 23. optymalizuj_kolejnosc_kont
+@_z_portalem
+def optymalizuj_kolejnosc_kont(args: dict) -> dict:
+    mies = _liczba(args, "kwota_miesieczna", minimum=1, maksimum=1_000_000)
+    forma = _wybor(args, "forma", ("uop", "jdg"), "uop")
+    pensja = _liczba(args, "pensja_brutto", minimum=1000, maksimum=1_000_000) if _jest(args, "pensja_brutto") else None
+    pit = _liczba(args, "prog_pit", minimum=0, maksimum=32) if _jest(args, "prog_pit") else None
+    if pit is None and (forma == "jdg" or pensja is None):
+        raise ValueError("podaj `prog_pit` (np. 12, 19, 32) albo, na etacie, `pensja_brutto`")
+    if forma == "jdg":
+        pensja = None
+    pit = None if pit is None else _stopa(pit)
+    lata = _calkowita(args, "lata", 20, minimum=1, maksimum=50)
+    r = _stopa(_liczba(args, "stopa_zwrotu", 7, minimum=0, maksimum=30))
+    akt = _wybor(args, "aktywa", ("etf_gpw", "etf_zagraniczny"), "etf_gpw")
+    cel = _wybor(args, "cel", ("emerytura", "wczesniej"), "emerytura")
+    brakuje = max(_liczba(args, "poduszka_cel", 0, minimum=0, maksimum=1e8)
+                  - _liczba(args, "poduszka_teraz", 0, minimum=0, maksimum=1e8), 0.0)
+    ref = _stopa(_liczba(args, "stopa_ref_nbp", 3.75, minimum=0, maksimum=30))
+    chce_ppk = _tak(args, "ma_ppk", False)
+    rok = 12 * mies
+    limit_ikze = oki.LIMIT_IKZE_JDG_2027 if forma == "jdg" else oki.LIMIT_IKZE_2027
+    st = oki.stawki(lata, ref)
+    probna = min(limit_ikze, rok)
+    efekt = plan_kont.zwrot_pit(probna, pit, pensja) / probna
+    mn = plan_kont.mnozniki(lata, r, efekt, akt, cel, st)
+    kolej = plan_kont.kolejnosc(mn)
+    wsp = (limit_ikze, akt, st, pit, pensja)
+    plan = plan_kont.symuluj(rok, brakuje, lata, r, kolej, *wsp)
+    zwykle = plan_kont.symuluj(rok, brakuje, lata, r, ["zwykle"], *wsp)
+    kroki = []
+    if brakuje > 0:
+        kroki.append({"konto": "poduszka", "ile_zl": min(brakuje, rok), "dlaczego": "3–6 miesięcy wydatków na koncie "
+                      "oszczędnościowym albo w obligacjach, zanim zainwestujesz; brakuje " + f"{brakuje:.0f} zł"})
+    ppk_wynik = None
+    if forma == "uop" and pensja is not None:
+        doch = uop_jdg.rok_etatu(pensja)
+        prog = 0.32 if doch["brutto"] - doch["spoleczne"] - oki.KUP_ETAT_ROK > oki.PIT_PROG_KWOTA else 0.12
+        s = ppk.symuluj(pensja, lata, stopa=r, pit=prog, stopa_alt=r)
+        klucz = "zostac_do_60" if cel == "emerytura" else "zostac_zwrot_przed_60"
+        z_ppk, sam = s[klucz]["na_zlotowke_wlasna"], s["wypisac_i_inwestowac_samemu"]["na_zlotowke_wlasna"]
+        ppk_wynik = {"juz_uczestniczysz": chce_ppk, "na_reke_z_1_zl_PPK": z_ppk, "na_reke_z_1_zl_samodzielnie": sam,
+                     "koszt_wlasny_mies": s["miesiecznie"]["koszt_netto_pracownika"],
+                     "doplata_pracodawcy_mies": s["miesiecznie"]["pracodawca"],
+                     "przewaga_PPK_po_latach_zl": s[klucz]["do_reki"] - s["wypisac_i_inwestowac_samemu"]["do_reki"],
+                     "warto": z_ppk > sam}
+        if ppk_wynik["warto"]:
+            kroki.append({"konto": "PPK", "ile_zl": 12 * s["miesiecznie"]["koszt_netto_pracownika"],
+                          "dlaczego": "dopłata pracodawcy 1,5% i państwa; potrącane z pensji, poza `kwota_miesieczna`"})
+    powody = {"ikze": "zwrot PIT teraz, 10% podatku przy wypłacie po 65. r.ż.", "ike": "0% podatku po 60. r.ż.; limit roczny "
+              "przepada z końcem roku", "oki": "zwolnienie do 100 000 zł średniej, wypłata w każdej chwili" if akt == "etf_gpw"
+              else "podatek od aktywów zamiast Belki od zysku", "zwykle": "nadwyżka ponad limity, Belka 19% od zysku"}
+    for k in kolej:
+        kw = plan["pierwszy_rok"]["wplaty"].get(k, 0.0)
+        kroki.append({"konto": plan_kont.NAZWY[k], "ile_zl": kw, "dlaczego": powody[k]})
+    for i, k in enumerate(kroki, 1):
+        k["krok"] = i
+    wynik = {"kwota_miesieczna": mies, "lata": lata, "stopa_zwrotu": r, "aktywa": akt, "cel": cel,
+             "kolejnosc_pierwszy_rok": kroki,
+             "na_reke_z_1_zl_po_latach": {plan_kont.NAZWY[k]: v for k, v in mn.items()},
+             "zwrot_PIT_za_pierwszy_rok": plan["pierwszy_rok"]["zwrot_pit_w_kolejnym_roku"],
+             "na_reke_wg_kolejnosci": plan["na_reke"], "na_reke_wszystko_na_zwyklym_koncie": zwykle["na_reke"],
+             "oszczednosc_podatkowa_zl": plan["na_reke"] - zwykle["na_reke"],
+             "szczegoly_planu": {k: plan[k] for k in ("konta_przed_podatkiem", "zwroty_pit", "belka", "podatek_ikze_10",
+                                                      "podatek_oki")},
+             "belka_na_zwyklym_koncie": zwykle["belka"], "PPK": ppk_wynik}
+    uwagi = ["Kolejność wynika z rachunku, nie z listy: konta są ułożone według tego, ile zostaje na rękę ze złotówki wpłaconej "
+             "dziś po podanej liczbie lat. Konto gorsze od zwykłego wypada z planu. Remis IKE i OKI: pierwsze IKE, bo jego roczny "
+             "limit przepada.",
+             f"Limity 2027 ({oki.LIMIT_IKE_2027:.0f} zł IKE, {limit_ikze:.2f} zł IKZE) przyjęte bez wzrostu na wszystkie lata "
+             "(ZAŁOŻENIE). Wpłata na początku roku, zwrot PIT z IKZE inwestowany rok później.",
+             "`oszczednosc_podatkowa_zl` = plan minus te same wpłaty na zwykłe konto z ETF akumulującym i Belką 19% raz na końcu. "
+             "Pieniądze na poduszkę są takie same w obu wariantach, więc nie wchodzą do wyniku.",
+             "Cel „wczesniej” (pieniądze przed 60. r.ż.) wyklucza IKE i IKZE: zwrot przed terminem kasuje ulgę.",
+             "Aktywa „etf_gpw” są w koszyku OKI 100 (zwolnienie do 100 000 zł); „etf_zagraniczny”, np. VWCE, nie ma zwolnienia. "
+             "Stawka OKI: 0,85% w 2027, potem 19% stopy referencyjnej NBP (ZAŁOŻENIE, domyślnie 3,75% → 0,71%).",
+             "PPK liczone osobno, na złotówkę własną, bo wpłata schodzi z pensji. Zwrot PIT: z `pensja_brutto` dokładnie ze skali, "
+             "z `prog_pit` stałą stawką. IKZE na ryczałcie: wpisz swoją stawkę ryczałtu. Drogie długi spłać przed inwestowaniem."]
+    return _odp(wynik, [USTAWA, oki.ZRODLA_OKI["MP-IKE"], oki.ZRODLA_OKI["MP-IKZE"], oki.ZRODLA_OKI["NBP-REF"],
+                        ppk.ZRODLO_USTAWA, "Skala PIT 12%/32%, 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 pkt 14); "
+                        "Belka 19% (art. 30a ust. 1)"], uwagi, STAN_21)
+
+
+# ================================================================ 24. zerwij_czy_trzymaj_obligacje
+def _data(args, klucz):
+    import datetime
+    try:
+        return datetime.date.fromisoformat(args.get(klucz))
+    except (TypeError, ValueError):
+        raise ValueError(f"`{klucz}` to data w formacie RRRR-MM-DD") from None
+
+
+def _pelne_miesiace(od, do) -> int:
+    """Pełne miesiące między datami; zakup 31. dnia: w krótszym miesiącu liczy się jego ostatni dzień."""
+    import calendar
+    m = (do.year - od.year) * 12 + do.month - od.month
+    return m - (do.day < min(od.day, calendar.monthrange(do.year, do.month)[1]))
+
+
+@_z_portalem
+def zerwij_czy_trzymaj_obligacje(args: dict) -> dict:
+    stara = dict(obligacje.obligacja(_wybor(args, "seria", obligacje.KODY)))
+    n = _calkowita(args, "sztuk", 100, minimum=1, maksimum=1_000_000)
+    if _jest(args, "data_zakupu"):
+        if _jest(args, "miesiace_od_zakupu"):
+            raise ValueError("podaj `data_zakupu` z `data_wyceny` albo `miesiace_od_zakupu`, nie oba")
+        k = _pelne_miesiace(_data(args, "data_zakupu"), _data(args, "data_wyceny"))
+        if k < 0:
+            raise ValueError("`data_wyceny` jest przed `data_zakupu`")
+    else:
+        k = _calkowita(args, "miesiace_od_zakupu", minimum=0, maksimum=1200)
+    if k >= stara["miesiecy"]:
+        raise ValueError(f"{stara['kod']} trwa {stara['miesiecy']} mies., a minęło {k}: seria jest już wykupiona w terminie, "
+                         "nie ma czego zrywać")
+    potrzeba = 1 if stara["okresMies"] != 12 else k // 12 + 1
+    stopy = [_stopa(x) for x in _lista_liczb(args, "oprocentowanie_okresow", [], minimum=0, maksimum=50)]
+    if not stopy and k == 0:
+        stopy = [stara["pierwsza"]]
+    if len(stopy) < potrzeba:
+        raise ValueError(f"`oprocentowanie_okresow`: podaj oprocentowanie każdego rozpoczętego okresu ({potrzeba}), masz "
+                         f"{len(stopy)}; tabela odsetkowa serii jest na obligacjeskarbowe.pl")
+    zalozenia = []
+    if stara["typ"] == "inflacja":
+        if _jest(args, "marza"):
+            stara["marza"] = _stopa(_liczba(args, "marza", minimum=0, maksimum=10))
+        else:
+            zalozenia.append(f"Marża starej serii nie podana: przyjęto {stara['marza'] * 100:.2f}% z bieżącej oferty.")
+    if _jest(args, "oplata_zl"):
+        stara["oplata"] = _liczba(args, "oplata_zl", minimum=0, maksimum=10)
+    else:
+        zalozenia.append(f"Opłata za wykup nie podana: przyjęto {stara['oplata']:.2f} zł z bieżącej oferty. Starsze serie mają "
+                         "często niższą.")
+    infl = _stopa(_liczba(args, "inflacja", 3, minimum=-20, maksimum=50))
+    konto = _wybor(args, "konto", ("zwykle", "ike"), "zwykle")
+    do_konca = stara["miesiecy"] - k
+    H = _calkowita(args, "horyzont_miesiace", do_konca, minimum=1, maksimum=do_konca)
+    rodzina = _tak(args, "ma_800_plus", False)
+    szt = zamiana.stan_sztuki(stara, k, stopy, infl)
+    zerw = zamiana.wykup_teraz(stara, k, n, stopy, infl, konto)
+    trzymaj = zamiana.sciezka_starej(stara, k, n, stopy, infl, konto, H)["gotowka"]
+    ranking = []
+    for o in obligacje.OBLIGACJE:
+        s = obligacje.symuluj_obligacje(o, zerw["gotowka"], H, infl, konto)
+        ranking.append({"seria": o["kod"], "na_reke": s["koniec"], "roznica_wobec_trzymania": s["koniec"] - trzymaj,
+                        "tylko_800_plus": o["tylko800"], "dostepna": rodzina or not o["tylko800"]})
+    ranking.sort(key=lambda x: (-x["na_reke"], x["seria"]))
+    if _jest(args, "lokata"):
+        s = obligacje.symuluj_lokate(_stopa(_liczba(args, "lokata", minimum=0, maksimum=50)), zerw["gotowka"], H, infl, konto)
+        lok = {"na_reke": s["koniec"], "roznica_wobec_trzymania": s["koniec"] - trzymaj}
+    else:
+        lok = None
+    naj = next(x for x in ranking if x["dostepna"])
+    opcje = [(naj["na_reke"], f"zerwij i kup {naj['seria']}")] + ([(lok["na_reke"], "zerwij i załóż lokatę")] if lok else [])
+    best = max(opcje)
+    werdykt = best[1] if best[0] > trzymaj + 0.005 else "trzymaj"
+    na_reke_rocznie = (trzymaj / zerw["gotowka"]) ** (12 / H) - 1
+    wynik = {
+        "seria": stara["kod"], "sztuk": n, "miesiace_od_zakupu": k, "miesiecy_do_wykupu": do_konca, "horyzont_miesiace": H,
+        "konto": konto, "inflacja_zalozona": infl, "werdykt": werdykt,
+        "zerwanie_dzis_na_1_obligacje": {
+            "nominal": 100.0, "narosle_odsetki": szt["narosle"], "oplata_z_listu_emisyjnego": stara["oplata"],
+            "oplata_pobrana": szt["oplata"], "oplata_ograniczona_do_odsetek": szt["oplata"] < stara["oplata"] - 1e-9,
+            "podatek_belki": zerw["podatek"] / n, "na_reke": zerw["gotowka"] / n},
+        "zerwanie_dzis_razem": {"na_reke": zerw["gotowka"], "oplata": zerw["oplaty"], "podatek_belki": zerw["podatek"]},
+        "trzymaj_do_horyzontu_na_reke": trzymaj,
+        "najlepsza_nowa_seria": naj, "przewaga_zerwania_zl": best[0] - trzymaj, "lokata": lok,
+        "ranking_nowych_serii": ranking,
+        "prog_oplacalnosci": {"na_reke_rocznie": na_reke_rocznie,
+                              "lokata_brutto_rocznie": na_reke_rocznie / (1 - oki.BELKA) if konto == "zwykle" else na_reke_rocznie,
+                              "opis": "Tyle musi dawać nowa inwestycja (lokata odnawiana co rok), żeby zerwanie wyszło na zero."}}
+    uwagi = zalozenia + [
+        "Opłata za wcześniejszy wykup TOS, EDO, ROS i ROD nie przekracza narosłych odsetek: kapitał 100 zł jest chroniony. COI ma "
+        "tę ochronę w 1. roku, ROR i DOR w 1. miesiącu; OTS oddaje 100 zł bez odsetek.",
+        "Podatek przy zerwaniu: 19% od (odsetki minus opłata), na IKE 0%. Na IKE pieniądze z wykupu zostają na koncie IKE: "
+        "przelew na zwykłe konto to zwrot z IKE i Belka.",
+        "Obie ścieżki wycenione na gotówkę w tym samym dniu; nowa seria przed terminem też płaci opłatę. Nowe serie: oferta "
+        f"{obligacje.OFERTA['miesiac']}, pełne sztuki po 100 zł. Kupony (COI, ROR, DOR) leżą bez odsetek.",
+        "Liczymy pełne miesiące, bank liczy dni: różnica do kilkudziesięciu groszy na obligacji. Inflacja stała = Twoja prognoza.",
+        "Różnicę w czasie (miesiąc, od którego zamiana wygrywa) pokazuje `policz_zamiane_obligacji`."]
+    return _odp(wynik, [obligacje.OFERTA["zrodlo"] + f" (oferta {obligacje.OFERTA['miesiac']})",
+                        "Zasady przedterminowego wykupu: listy emisyjne MF na obligacjeskarbowe.pl (przykład 101,75 zł ze strony "
+                        "EDO, odczyt 18.12.2026)", "Ustawa o PIT, art. 30a ust. 1: Belka 19%"], uwagi, STAN_21)
+
+
+# ================================================================ 25. wynajem_vs_etf
+@_z_portalem
+def wynajem_vs_etf(args: dict) -> dict:
+    cena = _liczba(args, "cena_mieszkania", minimum=10_000, maksimum=1e8)
+    czynsz = _liczba(args, "czynsz_mies", minimum=0, maksimum=1e6)
+    lata = sorted(set(_lista_liczb(args, "lata", [10, 20, 30], minimum=1, maksimum=40, calkowite=True)))
+    if len(lata) > 10:
+        raise ValueError("`lata`: najwyżej 10 horyzontów")
+    kw = {"wklad": _stopa(_liczba(args, "wklad_wlasny", 20, minimum=10, maksimum=100)),
+          "stopa_kredytu": _stopa(_liczba(args, "oprocentowanie_kredytu", 6.5, minimum=0, maksimum=30)),
+          "okres_lat": _calkowita(args, "okres_kredytu_lat", 25, minimum=1, maksimum=40),
+          "rynek": _wybor(args, "rynek", ("wtorny", "pierwotny"), "wtorny"),
+          "remont_start": _stopa(_liczba(args, "remont_na_start", 5, minimum=0, maksimum=100)),
+          "remont_co_5": _stopa(_liczba(args, "remont_co_5_lat", 2.5, minimum=0, maksimum=50)),
+          "koszty": _stopa(_liczba(args, "koszty_wlasciciela", 0.5, minimum=0, maksimum=10)),
+          "pustostan": _liczba(args, "pustostan_mies_w_roku", 1, minimum=0, maksimum=12),
+          "wzrost_cen": _stopa(_liczba(args, "wzrost_cen", 4, minimum=-20, maksimum=20)),
+          "wzrost_czynszu": _stopa(_liczba(args, "wzrost_czynszu", 4, minimum=-20, maksimum=20)),
+          "inflacja": _stopa(_liczba(args, "inflacja", 3, minimum=-20, maksimum=20)),
+          "stopa_etf": _stopa(_liczba(args, "stopa_etf", 7, minimum=-20, maksimum=20)),
+          "konto": _wybor(args, "konto_etf", ("zwykle", "ike"), "zwykle"),
+          "sprzedaz": _stopa(_liczba(args, "koszty_sprzedazy", 2, minimum=0, maksimum=20))}
+    s = najem.symuluj(cena, czynsz, lata, **kw)
+    p1 = s["pierwszy_rok"]
+    hory = {}
+    for n in lata:
+        h = s["horyzonty"][n]
+        e, o = h["porownanie"]["etf"], h["porownanie"]["edo"]
+        wart = {"najem": max(e["wlasciciel"], o["wlasciciel"]), "ETF": e["inwestor"], "obligacje_EDO": o["inwestor"]}
+        hory[f"{n} lat"] = {
+            "najem_nadwyzki_w_ETF": e["wlasciciel"], "ETF": e["inwestor"], "roznica_najem_minus_ETF": e["roznica_najem_minus"],
+            "najem_nadwyzki_w_EDO": o["wlasciciel"], "obligacje_EDO": o["inwestor"],
+            "roznica_najem_minus_EDO": o["roznica_najem_minus"], "wygrywa": max(wart, key=wart.get),
+            **{k: h[k] for k in ("wartosc_mieszkania", "saldo_kredytu", "koszt_sprzedazy", "podatek_od_sprzedazy",
+                                 "wlozone_z_kieszeni", "ryczalt_razem", "odsetki_kredytu_razem")}}
+    n0 = lata[-1]
+    wynik = {"cena_mieszkania": cena, "czynsz_mies": czynsz, "koszty_zakupu": s["koszty_zakupu"], "gotowka_na_start": s["start"],
+             "pierwszy_rok": {**p1, "rentownosc_brutto": 12 * czynsz / cena,
+                              "rentownosc_netto_od_ceny_z_kosztami": p1["dochod_netto"] / (cena + s["koszty_zakupu"]["razem"])},
+             "horyzonty": hory,
+             "czynsz_rownowagi_z_ETF": {"lata": n0, "czynsz_mies": najem.czynsz_rownowagi(n0, cena, **kw)}}
+    uwagi = ["Obie strony wydają co miesiąc te same pieniądze: gdy najem wymaga dopłaty, inwestor wpłaca tyle samo w ETF albo EDO; "
+             "gdy najem daje nadwyżkę, właściciel ją inwestuje. Na końcu mieszkanie jest sprzedane, a kredyt spłacony.",
+             "Ryczałt 8,5% od przychodu do 100 000 zł rocznie i 12,5% od nadwyżki; limit dotyczy podatnika (małżonkowie: razem "
+             "200 000 zł). Kosztów, rat ani remontu nie odlicza się od ryczałtu.",
+             "Zakup: PCC 2% (rynek wtórny, zakup nie-pierwszego mieszkania lub bez zwolnienia; pierwotny bez PCC), maksymalna taksa "
+             "notarialna + 23% VAT, remont na start. Bez pośrednika, wpisów do księgi i prowizji banku.",
+             "Założenia do zmiany: koszty właściciela 0,5% wartości rocznie, remont 2,5% wartości co 5 lat, 1 miesiąc pustostanu, "
+             "sprzedaż 2%, ceny i czynsze +4%, ETF 7%, rata stała. To nie prognozy.",
+             "Sprzedaż w ciągu 5 lat od końca roku zakupu: PIT 19% od zysku. Zakup na początku 2027 r.",
+             "ETF: Belka 19% raz na końcu, na IKE 0% do rocznego limitu; EDO: oferta z grudnia 2026, potem inflacja + marża, "
+             "Belka co 10 lat. `czynsz_rownowagi_z_ETF` = None: nawet 5% ceny miesięcznie nie wystarcza.",
+             "Rachunek nie wycenia Twojego czasu, najemcy, który nie płaci, ani tego, że mieszkanie to jedno aktywo na kredyt."]
+    return _odp(wynik, [oki.ZRODLA_OKI["NAJEM"], obligacje.OFERTA["zrodlo"] + f" (oferta {obligacje.OFERTA['miesiac']})",
+                        oki.ZRODLA_OKI["MP-IKE"]], uwagi, STAN_21)
 
 
 # ================================================================ definicje dla tools/list
@@ -1181,6 +1610,126 @@ NARZEDZIA = [
             "dywidendy_pct": {"type": "array", "items": _LICZBA, "default": [2, 4]},
         }},
     },
+    {
+        "name": "kalkulator_uop_vs_jdg_2027",
+        "title": "Umowa o pracę czy JDG w 2027",
+        "description": "Porównuje na rękę umowę o pracę i własną firmę (JDG na skali, liniowym i ryczałcie 8,5/12/14/15/17%) przy tym "
+                       "samym koszcie dla firmy, ze składkami ZUS 2027 (ulga na start, mały, duży), zdrowotną, ulgą na IKZE i "
+                       "fakturą, od której JDG dogania etat. Podaj pensję brutto albo kwotę faktury bez VAT.",
+        "inputSchema": {"type": "object", "properties": {
+            "pensja_brutto": {**_LICZBA, "description": "Miesięczna pensja brutto na etacie, zł (albo `faktura_netto`)"},
+            "faktura_netto": {**_LICZBA, "description": "Miesięczna faktura bez VAT, zł (albo `pensja_brutto`)"},
+            "koszty_firmowe_mies": {**_LICZBA, "default": 0, "description": "Koszty prowadzenia firmy, zł/mies."},
+            "zus": {"type": "string", "enum": ["start", "maly", "duzy"], "default": "duzy"},
+            "stawka_ryczaltu": {"type": "number", "enum": [8.5, 12, 14, 15, 17], "default": 12, "description": "%"},
+            "urlop_i_choroba_bez_faktury": {"type": "boolean", "default": True,
+                                            "description": "Na JDG bez faktury za 26 dni urlopu i 5 dni choroby"},
+        }},
+    },
+    {
+        "name": "luka_emerytalna_zus",
+        "title": "Luka emerytalna: ile da ZUS i ile dołożyć",
+        "description": "Szacuje przyszłą emeryturę z ZUS w dzisiejszych złotych (etat albo JDG), stopę zastąpienia, lukę do kwoty, "
+                       "którą chcesz mieć na rękę, i miesięczną wpłatę, która ją zamyka, od dziś oraz ze startem za 5 i 10 lat.",
+        "inputSchema": {"type": "object", "required": ["wiek", "zarobki_mies", "cel_netto_mies"], "properties": {
+            "wiek": {"type": "integer", "description": "18–64"},
+            "wiek_emerytalny": {"type": "integer", "enum": [60, 65], "default": 65},
+            "forma": {"type": "string", "enum": ["uop", "jdg"], "default": "uop"},
+            "zarobki_mies": {**_LICZBA, "description": "uop: brutto; jdg: na rękę, zł/mies."},
+            "kapital_w_zus": {**_LICZBA, "description": "Konto + subkonto z PUE ZUS, zł (bez tego: szacunek)"},
+            "cel_netto_mies": {**_LICZBA, "description": "Ile chcesz mieć na emeryturze na rękę, dzisiejsze zł"},
+            "waloryzacja_realna": {**_LICZBA, "default": 2, "description": "Waloryzacja konta ponad inflację, %"},
+            "zysk_realny": {**_LICZBA, "default": 4, "description": "Zysk z własnych inwestycji ponad inflację, %"},
+        }},
+    },
+    {
+        "name": "porownaj_etf_pl",
+        "title": "Porównywarka ETF dla polskiego inwestora",
+        "description": "Katalog 50 ETF-ów (41 UCITS i 9 BETA ETF z GPW) z ISIN, TER, polityką dywidend, szacunkiem podatku u źródła i "
+                       "statusem na OKI. Porównuje podane tickery lub ISIN albo filtruje po rynku i koszcie, i liczy koszt w "
+                       "złotych po latach.",
+        "inputSchema": {"type": "object", "properties": {
+            "etfy": {"type": "array", "items": {"type": "string"}, "description": "Tickery albo ISIN, np. [\"VWCE\", \"SXR8\"]"},
+            "szukaj": {"type": "string", "description": "Słowa z nazwy, indeksu lub rynku, np. S&P 500"},
+            "rynek": {"type": "string", "enum": list(etfy.RYNKI)},
+            "polityka": {"type": "string", "enum": ["Acc", "Dist"], "description": "Acc akumuluje, Dist wypłaca dywidendy"},
+            "status_oki": {"type": "string", "enum": ["zwolniony_100", "bez_zwolnienia"]},
+            "ter_max": {**_LICZBA, "description": "Najwyższy TER, %"},
+            "kwota": {**_LICZBA, "default": 100000, "description": "zł"},
+            "lata": {"type": "integer", "default": 20},
+            "stopa_zwrotu": {**_LICZBA, "default": 7, "description": "Roczna stopa przed kosztami, %, założenie"},
+        }},
+    },
+    {
+        "name": "optymalizuj_kolejnosc_kont",
+        "title": "Gdzie wpłacać co miesiąc: poduszka, PPK, IKZE, IKE, OKI",
+        "description": "Układa kolejność comiesięcznych wpłat (poduszka, PPK, IKZE, IKE, OKI, zwykłe konto) dla Twoich zarobków, progu "
+                       "PIT i kwoty, z limitami 2027, i podaje oszczędność podatkową w złotych wobec zwykłego konta. Dla jednej "
+                       "kwoty wpłaconej raz użyj `kolejnosc_kont_2027`.",
+        "inputSchema": {"type": "object", "required": ["kwota_miesieczna"], "properties": {
+            "kwota_miesieczna": {**_LICZBA, "description": "Ile odkładasz co miesiąc, zł"},
+            "forma": {"type": "string", "enum": ["uop", "jdg"], "default": "uop"},
+            "pensja_brutto": {**_LICZBA, "description": "Etat: pensja brutto, zł/mies. (dokładny zwrot PIT i rachunek PPK)"},
+            "prog_pit": {**_LICZBA, "description": "Stawka PIT, %: 12, 32, 19 (liniowy) albo stawka ryczałtu; na JDG wymagana"},
+            "poduszka_cel": {**_LICZBA, "default": 0, "description": "Docelowa poduszka finansowa, zł"},
+            "poduszka_teraz": {**_LICZBA, "default": 0, "description": "Ile już masz, zł"},
+            "ma_ppk": {"type": "boolean", "default": False, "description": "Czy już uczestniczysz w PPK"},
+            "lata": {"type": "integer", "default": 20},
+            "stopa_zwrotu": {**_LICZBA, "default": 7, "description": "%, założenie"},
+            "aktywa": {"type": "string", "enum": ["etf_gpw", "etf_zagraniczny"], "default": "etf_gpw"},
+            "cel": {"type": "string", "enum": ["emerytura", "wczesniej"], "default": "emerytura"},
+            "stopa_ref_nbp": {**_LICZBA, "default": 3.75, "description": "Do stawki OKI od 2028 r., %, założenie"},
+        }},
+    },
+    {
+        "name": "zerwij_czy_trzymaj_obligacje",
+        "title": "Zerwać obligacje przed terminem czy trzymać",
+        "description": "Dla posiadanej serii obligacji skarbowych liczy na 1 sztukę: odsetki, opłatę za wcześniejszy wykup (z ochroną "
+                       "kapitału), Belkę 19% albo 0% na IKE i kwotę na rękę dziś, a potem porównuje trzymanie z każdą z 8 nowych "
+                       "serii MF i lokatą. Podaje próg oprocentowania, od którego zerwanie się opłaca.",
+        "inputSchema": {"type": "object", "required": ["seria"], "properties": {
+            "seria": {"type": "string", "enum": ["OTS", "ROR", "DOR", "TOS", "COI", "EDO", "ROS", "ROD"]},
+            "sztuk": {"type": "integer", "default": 100},
+            "data_zakupu": {"type": "string", "description": "RRRR-MM-DD, razem z `data_wyceny`"},
+            "data_wyceny": {"type": "string", "description": "RRRR-MM-DD, zwykle dzisiejsza data"},
+            "miesiace_od_zakupu": {"type": "integer", "description": "Zamiast dat: pełne miesiące od zakupu"},
+            "oprocentowanie_okresow": {"type": "array", "items": _LICZBA,
+                                       "description": "Oprocentowanie każdego rozpoczętego roku serii, %, np. [6.8, 5.5]"},
+            "marza": {**_LICZBA, "description": "Marża serii ponad inflację, % (z listu emisyjnego)"},
+            "oplata_zl": {**_LICZBA, "description": "Opłata za wcześniejszy wykup, zł/szt. (z listu emisyjnego)"},
+            "inflacja": {**_LICZBA, "default": 3, "description": "Prognoza średniej inflacji, %"},
+            "konto": {"type": "string", "enum": ["zwykle", "ike"], "default": "zwykle"},
+            "lokata": {**_LICZBA, "description": "Opcjonalnie: oprocentowanie lokaty do porównania, %"},
+            "horyzont_miesiace": {"type": "integer", "description": "Domyślnie do wykupu serii"},
+            "ma_800_plus": {"type": "boolean", "default": False, "description": "Czy możesz kupić ROS i ROD"},
+        }},
+    },
+    {
+        "name": "wynajem_vs_etf",
+        "title": "Mieszkanie na wynajem czy ETF i obligacje",
+        "description": "Symuluje miesiąc po miesiącu zakup mieszkania na wynajem (PCC, notariusz, remont, kredyt, ryczałt 8,5/12,5%, "
+                       "pustostany, remont co 5 lat) i te same pieniądze w ETF albo w obligacjach EDO. Pokazuje majątek po 10, 20 i "
+                       "30 latach i czynsz, od którego najem wygrywa.",
+        "inputSchema": {"type": "object", "required": ["cena_mieszkania", "czynsz_mies"], "properties": {
+            "cena_mieszkania": {**_LICZBA, "description": "zł"},
+            "czynsz_mies": {**_LICZBA, "description": "Czynsz dla właściciela, bez opłat administracyjnych, zł"},
+            "lata": {"type": "array", "items": {"type": "integer"}, "default": [10, 20, 30]},
+            "wklad_wlasny": {**_LICZBA, "default": 20, "description": "% ceny (100 = za gotówkę)"},
+            "oprocentowanie_kredytu": {**_LICZBA, "default": 6.5, "description": "%"},
+            "okres_kredytu_lat": {"type": "integer", "default": 25},
+            "rynek": {"type": "string", "enum": ["wtorny", "pierwotny"], "default": "wtorny"},
+            "remont_na_start": {**_LICZBA, "default": 5, "description": "% ceny"},
+            "remont_co_5_lat": {**_LICZBA, "default": 2.5, "description": "% wartości mieszkania"},
+            "koszty_wlasciciela": {**_LICZBA, "default": 0.5, "description": "% wartości rocznie"},
+            "pustostan_mies_w_roku": {**_LICZBA, "default": 1},
+            "wzrost_cen": {**_LICZBA, "default": 4, "description": "% rocznie, założenie"},
+            "wzrost_czynszu": {**_LICZBA, "default": 4, "description": "% rocznie, założenie"},
+            "inflacja": {**_LICZBA, "default": 3, "description": "% (oprocentowanie EDO od 2. roku)"},
+            "stopa_etf": {**_LICZBA, "default": 7, "description": "% rocznie, założenie"},
+            "konto_etf": {"type": "string", "enum": ["zwykle", "ike"], "default": "zwykle"},
+            "koszty_sprzedazy": {**_LICZBA, "default": 2, "description": "% ceny sprzedaży"},
+        }},
+    },
 ]
 
 FUNKCJE = {
@@ -1203,4 +1752,10 @@ FUNKCJE = {
     "dywidenda_zagraniczna_wht_pl": dywidenda_zagraniczna_wht_pl,
     "cztery_piate_etatu_pl": cztery_piate_etatu_pl,
     "oplata_tfi_vs_etf_i_acc_dist_pl": oplata_tfi_vs_etf_i_acc_dist_pl,
+    "kalkulator_uop_vs_jdg_2027": kalkulator_uop_vs_jdg_2027,
+    "luka_emerytalna_zus": luka_emerytalna_zus,
+    "porownaj_etf_pl": porownaj_etf_pl,
+    "optymalizuj_kolejnosc_kont": optymalizuj_kolejnosc_kont,
+    "zerwij_czy_trzymaj_obligacje": zerwij_czy_trzymaj_obligacje,
+    "wynajem_vs_etf": wynajem_vs_etf,
 }

@@ -1,4 +1,4 @@
-# finanse-pl-mcp
+# polski-finanse-mcp
 
 > **In your browser, no install.** Not using an AI client, or don't want to install anything? The same formulas run
 > as free calculators (in Polish): **[policzfinanse.pl](https://policzfinanse.pl)**: OKI 2027, treasury
@@ -12,11 +12,11 @@ Claude Skill that compute Poland's new OKI personal investment account (Journal 
 retirement accounts, the 8 retail treasury bonds and whether to break an old series, the PPK employee capital plan,
 retirement capital with historical safe withdrawal rates, mortgage overpayment vs ETF and refinancing, no-sell
 rebalancing, fund costs from a KID document, PIT-38 capital gains by FIFO, foreign dividend tax, 800+ child savings,
-cost of waiting, new vs used car and a 4-day work week (19 tools).
+cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, the state pension gap, 50 ETFs and buy-to-let vs ETF (25 tools).
 
 **Why:** a general chat model guesses. It mixes up the 25k / 100k PLN OKI exemption baskets, forgets that the tax rate
 from 2028 is rounded *down*, or divides the average by the days you held the account. This server does not guess:
-it runs code covered by 361 tests, including 130 *golden* cases computed by hand straight from the statute text, the Ministry of
+it runs code covered by 624 tests, including *golden* cases computed by hand straight from the statute text, the Ministry of
 Finance bond tables and our research cards (`tests/test_zlote_*.py`), so the tests do not just check the code
 against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unhandled errors, no NaN, no negative tax.
 
@@ -26,7 +26,7 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
   (educational disclaimer) and `zalozenia_i_uwagi` (model assumptions).
 - Educational tool. Not investment, tax or legal advice (KNF / ESMA rules).
 
-## 19 tools
+## 25 tools
 
 | tool | what it computes | browser calculator |
 |---|---|---|
@@ -49,6 +49,12 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
 | `dywidenda_zagraniczna_wht_pl` | foreign dividends: 19% minus withholding tax capped at the treaty rate (US 15%) or 19%, top-up for PIT-38 | `/pit-38-etf-fifo-dywidendy` |
 | `cztery_piate_etatu_pl` | 4-day week (80% FTE): net cost per month and per day off, lower state pension, the gap invested for 20 years, capital that replaces it at 4% | `/cztery-piate-etatu` |
 | `oplata_tfi_vs_etf_i_acc_dist_pl` | what a 2% fund fee takes vs a 0.07% ETF over 10/20/30 years and accumulating vs distributing ETF after 19% dividend tax | `/oplaty-ter` |
+| `kalkulator_uop_vs_jdg_2027` | employment contract vs sole trader (progressive, 19% flat, lump-sum 8.5/12/14/15/17%) at the same cost to the company: social and health contributions 2027, IKZE relief, invoice that matches the salary | `/kalkulator-uop-vs-jdg-2027` |
+| `luka_emerytalna_zus` | state pension estimate in today's money, replacement rate, gap to your target and the monthly payment that closes it | `/kalkulator-emerytura-zus-luka` |
+| `porownaj_etf_pl` | 50 ETFs for Polish investors (41 UCITS, 9 Warsaw-listed): ISIN, TER, withholding tax estimate, Acc/Dist, OKI status, cost in PLN | `/porownywarka-etf` |
+| `optymalizuj_kolejnosc_kont` | where each monthly contribution goes: cushion, PPK, IKZE, IKE, OKI, taxable, with tax savings in PLN | `/rentgen-2027` |
+| `zerwij_czy_trzymaj_obligacje` | redeem a treasury bond early or hold: accrued interest, capped fee, tax, 8 replacement series and the break-even deposit rate | `/zrywanie-obligacji-edo-tos-kiedy-sie-oplaca` |
+| `wynajem_vs_etf` | buy-to-let with a mortgage vs the same money in an ETF or EDO bonds after 10, 20 and 30 years, plus the break-even rent | `/mieszkanie-na-wynajem-vs-edo-i-etf-polska` |
 
 Rates in the input are percentages (`8` = 8%). Rates in the output are fractions (`0.0085` = 0.85%).
 
@@ -68,7 +74,8 @@ python -m pip install .          # or: uv pip install .
 
 **Claude Code:** `claude mcp add finanse-pl -- finanse-pl-mcp`
 **Cursor:** the same `mcpServers` block in `~/.cursor/mcp.json`.
-**No clone, with uv:** `"command": "uvx", "args": ["--from", "git+https://github.com/policzfinanse/polski-finanse-mcp", "finanse-pl-mcp"]`.
+**Google Antigravity:** agent panel → "…" → MCP Servers → Manage MCP Servers → View raw config, then the same `mcpServers` block.
+**No clone, with uv:** `"command": "uvx", "args": ["--from", "git+https://github.com/policzfinanse/polski-finanse-mcp", "polski-finanse-mcp"]` (the package is not on PyPI yet).
 
 The optional Claude Skill (`skill/finanse-pl-2027/`, ZIP in `dist/`) carries the same rules for chats without MCP.
 
@@ -100,7 +107,7 @@ stdio, JSON-RPC 2.0, one message per line. `initialize` for revisions 2024-11-05
 
 ## Limits
 
-- Law and offers as of 18 Dec 2026; the bond offer changes monthly (`src/finanse_pl_mcp/dane/`).
+- Law and offers as of 18 Dec 2026 (tools 20 to 25: 22 Dec 2026); the bond offer changes monthly (`src/finanse_pl_mcp/dane/`).
 - The OKI rate from 2028 depends on the NBP rate of 31 Oct 2027: 0.71% assumes 3.75% stays.
 - Models have explicit simplifications (constant return, one-off deposit); each answer lists them.
 - Retirement: US history 1928–2025, not Polish; there are no full 30-year PLN windows.

@@ -1,4 +1,4 @@
-"""Dokumentacja docs/ (GitHub Pages): aktualna względem kodu, 19 kart, poprawny HTML, linki działają."""
+"""Dokumentacja docs/ (GitHub Pages): aktualna względem kodu, 25 kart, poprawny HTML, linki działają."""
 import pathlib
 import subprocess
 import sys
@@ -48,7 +48,7 @@ def test_docs_aktualne():
     assert p.returncode == 0, p.stderr
 
 
-def test_html_domkniety_i_19_kart():
+def test_html_domkniety_i_25_kart():
     p = _parsuj()
     assert not p.bledy and not p.stos, (p.bledy, p.stos)
     assert {n["name"] for n in NARZEDZIA} <= p.idy
@@ -66,7 +66,7 @@ def test_linki_kotwice_pliki_i_portal():
         assert (DOCS / s).exists(), s
     portal = {h for h in p.hrefy if h.startswith(PORTAL + "/")}
     assert portal == {f"{PORTAL}/{s}" for s in SCIEZKI_PORTALU.values()}
-    assert sum(h.startswith(PORTAL + "/") for h in p.hrefy) == 19
+    assert sum(h.startswith(PORTAL + "/") for h in p.hrefy) == 25
 
 
 def test_strona_bez_zasobow_z_sieci():

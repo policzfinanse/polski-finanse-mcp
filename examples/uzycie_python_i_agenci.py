@@ -1,4 +1,4 @@
-"""19 narzędzi finanse-pl w Pythonie i w agentach: bezpośrednio, Claude, ChatGPT (OpenAI) i Gemini.
+"""25 narzędzi finanse-pl w Pythonie i w agentach: bezpośrednio, Claude, ChatGPT (OpenAI) i Gemini.
 
     python examples/uzycie_python_i_agenci.py           # bez kluczy API: wywołanie wprost + symulacja pętli agenta
     python examples/uzycie_python_i_agenci.py claude    # ANTHROPIC_API_KEY, pip install anthropic

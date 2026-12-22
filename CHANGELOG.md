@@ -5,6 +5,24 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+## [2.1.0] – 2026-12-22
+
+### Dodane
+- 6 narzędzi (razem 25): `kalkulator_uop_vs_jdg_2027`, `luka_emerytalna_zus`, `porownaj_etf_pl` (katalog 50 ETF-ów,
+  odczyt 22.12.2026), `optymalizuj_kolejnosc_kont`, `zerwij_czy_trzymaj_obligacje`, `wynajem_vs_etf`; aliasy CLI `uop`,
+  `luka`, `etf`, `plan`, `zerwij`, `najem`. Złote testy: `tests/test_zlote_v21.py`.
+- Stałe 2027 w `oki.py`: składki ZUS i zdrowotna, ryczałt, najem, taksa notarialna, najniższa emerytura.
+- `server.json` dla oficjalnego rejestru MCP; konfiguracja Claude Desktop, Claude Code, Cursor i Antigravity w README.
+- `kolejnosc_kont_2027` liczy jedną wpłatę, `optymalizuj_kolejnosc_kont` wpłaty co miesiąc. `policz_zamiane_obligacji`
+  pokazuje miesiąc break-even, `zerwij_czy_trzymaj_obligacje` rachunek na sztukę, ranking serii i próg lokaty.
+
+### Zmienione
+- Klauzula w każdej odpowiedzi: „Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA)”.
+- `stan_danych` jest osobny dla każdego narzędzia (nowe: 22.12.2026).
+- Usunięte robocze teksty premierowe z `docs/`.
+
+Poniższe zmiany były w repozytorium po 2.0.0 i też wchodzą do tego wydania:
+
 ### Dodane
 - CLI `finanse-pl` (`src/finanse_pl_mcp/cli.py`): `lista`, `pomoc <alias>`, 19 narzędzi pod aliasami (`oki`,
   `obligacje`, `wht` …) albo pełną nazwą, `--json`, `mcp` (serwer stdio). Parametry powstają ze schematów MCP.
