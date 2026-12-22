@@ -3,7 +3,7 @@ name: Release na PyPI
 # Uruchamia się przy tagu v* (np. git tag v2.0.0 && git push origin v2.0.0).
 # Publikacja przez Trusted Publishing (OIDC): bez tokenu w sekretach repo.
 # Przed pierwszym użyciem na pypi.org: Account → Publishing → dodaj "pending publisher"
-# (projekt polski-finanse-mcp, repo gorgol1/polski-finanse-mcp, workflow release.yml, środowisko pypi).
+# (projekt polski-finanse-mcp, repo policzfinanse/polski-finanse-mcp, workflow release.yml, środowisko pypi).
 
 on:
   push:

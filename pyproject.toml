@@ -36,10 +36,10 @@ dev = ["pytest>=8", "pypdf>=4", "build>=1", "twine>=5", "pyyaml>=6", "jsonschema
 sdk-test = ["mcp>=1.20,<2"]
 
 [project.urls]
-Homepage = "https://github.com/gorgol1/polski-finanse-mcp"
-Source = "https://github.com/gorgol1/polski-finanse-mcp"
-Issues = "https://github.com/gorgol1/polski-finanse-mcp/issues"
-Changelog = "https://github.com/gorgol1/polski-finanse-mcp/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/policzfinanse/polski-finanse-mcp"
+Source = "https://github.com/policzfinanse/polski-finanse-mcp"
+Issues = "https://github.com/policzfinanse/polski-finanse-mcp/issues"
+Changelog = "https://github.com/policzfinanse/polski-finanse-mcp/blob/main/CHANGELOG.md"
 Kalkulatory = "https://kalkulatory.pages.dev"
 
 [project.scripts]

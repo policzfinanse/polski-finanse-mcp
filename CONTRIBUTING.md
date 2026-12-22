@@ -13,7 +13,7 @@ datę i test.** Model językowy może zgadywać; ten serwer nie może.
 ## Zmiana w kodzie
 
 ```bash
-git clone https://github.com/gorgol1/polski-finanse-mcp.git
+git clone https://github.com/policzfinanse/polski-finanse-mcp.git
 cd polski-finanse-mcp
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 python -m pip install -e ".[dev,sdk-test]"

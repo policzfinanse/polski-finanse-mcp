@@ -55,7 +55,7 @@ Rates in the input are percentages (`8` = 8%). Rates in the output are fractions
 ## Install in 2 minutes
 
 ```bash
-git clone https://github.com/gorgol1/polski-finanse-mcp.git
+git clone https://github.com/policzfinanse/polski-finanse-mcp.git
 cd polski-finanse-mcp
 python -m pip install .          # or: uv pip install .
 ```
@@ -68,7 +68,7 @@ python -m pip install .          # or: uv pip install .
 
 **Claude Code:** `claude mcp add finanse-pl -- finanse-pl-mcp`
 **Cursor:** the same `mcpServers` block in `~/.cursor/mcp.json`.
-**No clone, with uv:** `"command": "uvx", "args": ["--from", "git+https://github.com/gorgol1/polski-finanse-mcp", "finanse-pl-mcp"]`.
+**No clone, with uv:** `"command": "uvx", "args": ["--from", "git+https://github.com/policzfinanse/polski-finanse-mcp", "finanse-pl-mcp"]`.
 
 The optional Claude Skill (`skill/finanse-pl-2027/`, ZIP in `dist/`) carries the same rules for chats without MCP.
 

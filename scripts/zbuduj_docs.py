@@ -22,7 +22,7 @@ from finanse_pl_mcp import __version__  # noqa: E402
 from finanse_pl_mcp.cli import _ALIAS_NARZEDZIA  # noqa: E402
 from finanse_pl_mcp.narzedzia import FUNKCJE, NARZEDZIA, PORTAL, STAN_DANYCH, SCIEZKI_PORTALU  # noqa: E402
 
-REPO_URL = "https://github.com/gorgol1/polski-finanse-mcp"
+REPO_URL = "https://github.com/policzfinanse/polski-finanse-mcp"
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 
 

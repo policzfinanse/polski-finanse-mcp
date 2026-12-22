@@ -14,7 +14,7 @@ często zmienia zasady. Nie sprawdzałem ich w tym zleceniu.
 **Linijka do listy:**
 
 ```markdown
-- [gorgol1/polski-finanse-mcp](https://github.com/gorgol1/polski-finanse-mcp) 🐍 🏠 🍎 🪟 🐧 - Deterministic Polish personal-finance math for 2027, 19 tools: OKI investment account tax (statute articles cited), IKE/IKZE, 8 treasury bonds, PPK, mortgage refinancing, PIT-38 FIFO and foreign dividends, 800+ savings, safe withdrawal rate, fund fees. Zero dependencies, 361 tests incl. 10k fuzz cases.
+- [policzfinanse/polski-finanse-mcp](https://github.com/policzfinanse/polski-finanse-mcp) 🐍 🏠 🍎 🪟 🐧 - Deterministic Polish personal-finance math for 2027, 19 tools: OKI investment account tax (statute articles cited), IKE/IKZE, 8 treasury bonds, PPK, mortgage refinancing, PIT-38 FIFO and foreign dividends, 800+ savings, safe withdrawal rate, fund fees. Zero dependencies, 361 tests incl. 10k fuzz cases.
 ```
 
 **Tytuł PR:** `Add polski-finanse-mcp (Polish personal finance 2027)`
@@ -51,7 +51,7 @@ MIT licensed, runs locally, no network calls and no API keys.
 **Instalacja (pole „Config”):**
 
 ```json
-{ "mcpServers": { "finanse-pl": { "command": "uvx", "args": ["--from", "git+https://github.com/gorgol1/polski-finanse-mcp", "finanse-pl-mcp"] } } }
+{ "mcpServers": { "finanse-pl": { "command": "uvx", "args": ["--from", "git+https://github.com/policzfinanse/polski-finanse-mcp", "finanse-pl-mcp"] } } }
 ```
 
 Smithery: serwer jest lokalny (stdio). Aktualnych wymagań Smithery dla serwerów stdio w Pythonie (plik
@@ -70,7 +70,7 @@ Na GitHubie profil pokazuje README z repozytorium o tej samej nazwie co login: u
 Inżynier, który buduje otwarte narzędzia do polskich finansów osobistych. Liczę z ustawy, nie z intuicji:
 każda liczba ma artykuł, datę i test.
 
-- **[polski-finanse-mcp](https://github.com/gorgol1/polski-finanse-mcp)**: serwer MCP dla Claude'a, Cursora
+- **[polski-finanse-mcp](https://github.com/policzfinanse/polski-finanse-mcp)**: serwer MCP dla Claude'a, Cursora
   i innych klientów AI. OKI 2027, IKE/IKZE, obligacje skarbowe, PPK, emerytura. Python, zero zależności.
 - **[Kalkulatory w przeglądarce](https://kalkulatory.pages.dev)**: te same wzory bez instalacji. OKI 2027,
   backtester portfela w PLN, porównywarka ETF, obligacje, nadpłata kredytu.
@@ -100,9 +100,7 @@ lokalnych ścieżek `C:\Users\Michał`, adresów e-mail.
 
 **Krok 2. Zero prywatnych kwot.** Przykłady w README i `examples/` to kwoty wymyślone do pokazu (20/75/200 tys. zł,
 pensja 7 575 zł). Przejrzyj wynik `git status --short` i upewnij się, że nie ma tam Twoich eksportów, wyciągów,
-CSV z rachunków ani notatek z prawdziwymi saldami. Pliki robocze (`RAPORT_KONCOWY.md`, `BUILD_IN_PUBLIC.md`,
-`LAUNCH_POSTY_GITHUB.md`, `RESEARCH_AI_SKILLS_MCP_FINANSE.md`) przeczytaj raz w całości albo przenieś poza repo,
-zanim zrobisz commit.
+CSV z rachunków ani notatek z prawdziwymi saldami. Notatki robocze trzymaj poza repo.
 
 **Krok 3. Testy lokalnie na czystym środowisku.**
 
@@ -117,8 +115,8 @@ python -m pytest -q          # oczekiwane: 361 passed (w tym 10 000 przypadków 
 ```powershell
 git commit -m "finanse-pl-mcp v2.0.0"
 git tag v2.0.0
-# na github.com: New repository → gorgol1/polski-finanse-mcp → Public, BEZ README/licencji (są w repo)
-git remote add origin https://github.com/gorgol1/polski-finanse-mcp.git
+# na github.com: New repository → policzfinanse/polski-finanse-mcp → Public, BEZ README/licencji (są w repo)
+git remote add origin https://github.com/policzfinanse/polski-finanse-mcp.git
 git push -u origin main --tags
 ```
 

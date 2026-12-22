@@ -6,7 +6,7 @@
 > „Policz w przeglądarce” do właściwego kalkulatora. Autor: [@michal_gorgolewski](https://www.instagram.com/michal_gorgolewski/)
 > („Finanse po inżyniersku”). English: [README_EN.md](README_EN.md).
 
-[![CI](https://github.com/gorgol1/polski-finanse-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/gorgol1/polski-finanse-mcp/actions/workflows/ci.yml)
+[![CI](https://github.com/policzfinanse/polski-finanse-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/policzfinanse/polski-finanse-mcp/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue) ![MIT](https://img.shields.io/badge/licencja-MIT-green) ![zero zależności](https://img.shields.io/badge/zale%C5%BCno%C5%9Bci-0-brightgreen)
 
 **Polska matematyka finansów osobistych 2027 dla Twojego AI.** Serwer MCP (Model Context Protocol) i Claude Skill,
@@ -75,7 +75,7 @@ finanse-pl mcp                                      # serwer MCP po stdio
 ### 1. Pobierz
 
 ```bash
-git clone https://github.com/gorgol1/polski-finanse-mcp.git
+git clone https://github.com/policzfinanse/polski-finanse-mcp.git
 cd polski-finanse-mcp
 python -m pip install .          # albo: uv pip install .
 ```
@@ -110,7 +110,7 @@ Bez instalacji pakietu (Windows, ścieżka do sklonowanego folderu):
 }
 ```
 
-Z `uv`, bez klonowania: `"command": "uvx", "args": ["--from", "git+https://github.com/gorgol1/polski-finanse-mcp", "finanse-pl-mcp"]`.
+Z `uv`, bez klonowania: `"command": "uvx", "args": ["--from", "git+https://github.com/policzfinanse/polski-finanse-mcp", "finanse-pl-mcp"]`.
 
 Zrestartuj Claude Desktop. W oknie czatu pojawi się 19 narzędzi `finanse-pl`.
 
