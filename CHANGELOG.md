@@ -21,7 +21,16 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 - `skill/finanse-pl-2027/reference.md`: WHT, oba warianty odliczenia z wyrokiem NSA II FSK 1171/22.
 
 ### Zmienione
+- `pit38_fifo_pl`: każda transakcja musi mieć `data` w formacie RRRR-MM-DD (bez niej nie wiadomo, do którego roku należy).
 - Nazwa dystrybucji `finanse-pl-mcp` → `polski-finanse-mcp` (import `finanse_pl_mcp` bez zmian), licencja jako SPDX.
+
+### Naprawione
+- `porownaj_obligacje_skarbowe`: podatek OKI liczony był stawką 0,85% we wszystkich latach. Teraz 0,85% w 2027 r.
+  (art. 43), a od 2028 r. 19% stopy referencyjnej NBP z 31.10, w dół do 0,01 pp (art. 25 ust. 1). Nowy parametr
+  `stopa_ref_nbp` (domyślnie 3,75%, co daje 0,71%). Wzorce przeliczone kalkulatorem źródłowym.
+- `pit38_fifo_pl` sumował sprzedaże ze wszystkich lat. Teraz do PIT-38 wchodzą tylko sprzedaże z `rok_podatkowy`;
+  wcześniejsze nadal zdejmują sztuki z kolejki FIFO, a późniejsze transakcje są pomijane.
+- Oferta MF: marża DOR 0,15 pp zamiast `null` (z polem `marzaZrodlo`).
 
 ## [2.0.0] – 2026-12-21
 

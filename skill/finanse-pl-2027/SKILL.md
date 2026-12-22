@@ -101,7 +101,7 @@ IKZE daje zwrot PIT dziś (12% albo 32% wpłaty), IKE zero podatku po 60 r.ż., 
 |---|---|---|---|---|---|
 | OTS | 3 mies. | 2,00% | stałe | przy wykupie | brak (bez odsetek) |
 | ROR | 1 rok | 4,00% | stopa ref. NBP | co miesiąc | 0,50 zł |
-| DOR | 2 lata | 4,15% | zmienne (NBP + marża) | co miesiąc | 0,70 zł |
+| DOR | 2 lata | 4,15% | stopa ref. NBP + 0,15 pp | co miesiąc | 0,70 zł |
 | TOS | 3 lata | 4,40% | stałe | kapitalizacja roczna | 1,00 zł (do wys. odsetek) |
 | COI | 4 lata | 4,75% | inflacja + 1,50 pp | co rok (wypłata) | 2,00 zł |
 | EDO | 10 lat | 5,35% | inflacja + 2,00 pp | kapitalizacja roczna | 3,00 zł (do wys. odsetek) |
@@ -174,7 +174,8 @@ z tych samych własnych pieniędzy (39 632 zł: wpłaty pracownika + PIT).
 
 - **FIFO** (ustawa o PIT, art. 24 ust. 10; jednostki funduszy art. 30a ust. 3): najpierw najstarsze sztuki, osobno dla
   każdego rachunku. Kwoty w walucie po średnim kursie NBP z dnia roboczego przed transakcją (art. 11a). Prowizje to
-  koszt. Podatek 19% (art. 30b) od dochodu roku, w pełnych złotych.
+  koszt. Podatek 19% (art. 30b) od dochodu roku, w pełnych złotych. Podaj całą historię z datami i `rok_podatkowy`:
+  liczą się tylko sprzedaże z tego roku, wcześniejsze zdejmują sztuki z kolejki.
 - **Strata** (art. 9 ust. 3): odliczasz przez 5 kolejnych lat, w roku max 50% straty albo raz do 5 mln zł.
 - **Dywidenda zagraniczna** (art. 30a ust. 1 pkt 4 i ust. 9): 19% od brutto w PLN minus podatek pobrany u źródła,
   najwyżej do stawki z umowy (USA 15%). Przykład: 100 USD × 4,00 = 400 zł, pobrane 15% (60 zł) → dopłata **16 zł**;

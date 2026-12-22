@@ -14,7 +14,7 @@ często zmienia zasady. Nie sprawdzałem ich w tym zleceniu.
 **Linijka do listy:**
 
 ```markdown
-- [gorgol1/polski-finanse-mcp](https://github.com/gorgol1/polski-finanse-mcp) 🐍 🏠 🍎 🪟 🐧 - Deterministic Polish personal-finance math for 2027, 19 tools: OKI investment account tax (statute articles cited), IKE/IKZE, 8 treasury bonds, PPK, mortgage refinancing, PIT-38 FIFO and foreign dividends, 800+ savings, safe withdrawal rate, fund fees. Zero dependencies, 319 tests incl. 10k fuzz cases.
+- [gorgol1/polski-finanse-mcp](https://github.com/gorgol1/polski-finanse-mcp) 🐍 🏠 🍎 🪟 🐧 - Deterministic Polish personal-finance math for 2027, 19 tools: OKI investment account tax (statute articles cited), IKE/IKZE, 8 treasury bonds, PPK, mortgage refinancing, PIT-38 FIFO and foreign dividends, 800+ savings, safe withdrawal rate, fund fees. Zero dependencies, 361 tests incl. 10k fuzz cases.
 ```
 
 **Tytuł PR:** `Add polski-finanse-mcp (Polish personal finance 2027)`
@@ -23,7 +23,7 @@ często zmienia zasady. Nie sprawdzałem ich w tym zleceniu.
 
 ```text
 Adds polski-finanse-mcp to Finance & Fintech: a zero-dependency Python stdio server with 19 tools for Polish personal finance (OKI 2027, IKE/IKZE, treasury bonds, PPK, mortgage refinancing, PIT-38 FIFO, foreign dividend tax, retirement SWR, fund costs).
-Every answer cites the statute article and data date; 115 golden tests are computed by hand from the law and the Ministry of Finance tables, plus 10,000 seeded fuzz cases.
+Every answer cites the statute article and data date; 130 golden tests are computed by hand from the law and the Ministry of Finance tables, plus 10,000 seeded fuzz cases.
 MIT licensed, runs locally, no network calls and no API keys.
 ```
 
@@ -109,7 +109,7 @@ zanim zrobisz commit.
 ```powershell
 python -m venv .venv; .venv\Scripts\activate
 python -m pip install -e ".[dev,sdk-test]"
-python -m pytest -q          # oczekiwane: 319 passed (w tym 10 000 przypadków fuzz)
+python -m pytest -q          # oczekiwane: 361 passed (w tym 10 000 przypadków fuzz)
 ```
 
 **Krok 4. Commit i utworzenie publicznego repo.**

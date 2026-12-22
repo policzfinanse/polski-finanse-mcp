@@ -242,8 +242,9 @@ def porownaj_obligacje_skarbowe(args: dict) -> dict:
     infl = _stopa(_liczba(args, "inflacja", 3, minimum=-20, maksimum=100))
     lok = args.get("lokata")
     lok = _stopa(_liczba(args, "lokata", minimum=-10, maksimum=100)) if lok not in (None, "") else None
+    stopa_ref = _stopa(_liczba(args, "stopa_ref_nbp", 3.75, minimum=0, maksimum=100))
     zwykle = obligacje.ranking(kwota, mies, infl, "zwykle", lok)
-    pozostale = {k: {x["kod"]: x for x in obligacje.ranking(kwota, mies, infl, k, lok)} for k in ("oki", "ike")}
+    pozostale = {k: {x["kod"]: x for x in obligacje.ranking(kwota, mies, infl, k, lok, stopa_ref)} for k in ("oki", "ike")}
     tabela = []
     for x in zwykle:
         o = pozostale["oki"][x["kod"]]
@@ -259,6 +260,8 @@ def porownaj_obligacje_skarbowe(args: dict) -> dict:
                "marza": o["marza"], "typ": o["typ"], "oplata_za_wczesniejszy_wykup_zl": o["oplata"],
                "url": o["url"]} for o in obligacje.OBLIGACJE]
     wynik = {"kwota": kwota, "horyzont_miesiace": mies, "inflacja_zalozona": infl, "lokata": lok,
+             "stawka_OKI": {"2027": obligacje.stawka_oki(0), "2028+": obligacje.stawka_oki(1, stopa_ref),
+                            "stopa_ref_nbp_zalozona": stopa_ref},
              "ranking_zwykle_konto": tabela, "oferta_mf": oferta, "miesiac_oferty": obligacje.OFERTA["miesiac"]}
     uwagi = ["Kwota dzielona na pełne obligacje po 100 zł; reszta zostaje w gotówce bez odsetek.",
              "Po wykupie w terminie pieniądze idą w nową serię na tych samych warunkach (ZAŁOŻENIE).",
@@ -267,8 +270,9 @@ def porownaj_obligacje_skarbowe(args: dict) -> dict:
              "Opłata za wcześniejszy wykup: TOS/EDO/ROS/ROD najwyżej do wysokości odsetek; COI w 1. roku do wysokości "
              "odsetek, potem pełna; ROR/DOR w 2. i dalszych miesiącach pełna (także z kapitału); OTS bez opłaty i bez "
              "odsetek.",
-             "OKI 25: zwolnienie do 25 000 zł średniej (art. 26 ust. 1 pkt 1 lit. b), nadwyżka 0,85% rocznie; średnia "
-             "przybliżona wartością na koniec roku, podatek płacony z innych pieniędzy. IKE: bez podatku po spełnieniu "
+             "OKI 25: zwolnienie do 25 000 zł średniej (art. 26 ust. 1 pkt 1 lit. b), nadwyżka 0,85% w 2027 r. "
+             "(art. 43), od 2028 r. 19% stopy ref. NBP z 31.10, w dół do 0,01 pp (art. 25 ust. 1; stopa to ZAŁOŻENIE, "
+             "domyślnie 3,75% → 0,71%). Horyzont liczony od początku 2027 r. Średnia przybliżona wartością na koniec roku, podatek płacony z innych pieniędzy. IKE: bez podatku po spełnieniu "
              "warunków wieku.",
              "ROS i ROD kupią tylko osoby uprawnione do 800+."]
     return _odp(wynik, [obligacje.OFERTA["zrodlo"] + f" (oferta {obligacje.OFERTA['miesiac']})", USTAWA,
@@ -734,7 +738,10 @@ def pit38_fifo_pl(args: dict) -> dict:
     rok = int(_liczba(args, "rok_podatkowy", 2026, minimum=2000, maksimum=2100))
     w = pit38.pit38(tr, straty, rok)
     w["rok_podatkowy"] = rok
-    uwagi = ["FIFO (art. 24 ust. 10 ustawy o PIT; jednostki funduszy: art. 30a ust. 3): najpierw najwcześniej kupione "
+    uwagi = [f"Wynik obejmuje tylko sprzedaże z {rok} r. (`rok_podatkowy`). Wcześniejsze sprzedaże zdejmują sztuki z "
+             "kolejki FIFO, późniejsze transakcje pomijamy. Straty z lat ubiegłych podaj w `straty_lat_ubieglych`: nie "
+             "odliczamy ich sami.",
+             "FIFO (art. 24 ust. 10 ustawy o PIT; jednostki funduszy: art. 30a ust. 3): najpierw najwcześniej kupione "
              "sztuki, osobno dla każdego `rachunek` i instrumentu. Brak pełnej historii zakupów = błąd, nie zgadujemy.",
              "Kurs: średni kurs NBP z ostatniego dnia roboczego przed dniem transakcji (D−1, art. 11a i art. 22 ust. 1), "
              "podajesz go w `kurs` (serwer nie łączy się z siecią). Prowizja w walucie transakcji, po tym samym kursie.",
@@ -900,6 +907,7 @@ NARZEDZIA = [
             "horyzont_miesiace": {"type": "integer", "description": "Zamiast lat, np. 18"},
             "inflacja": {**_LICZBA, "default": 3, "description": "Prognoza średniej inflacji rocznej, %"},
             "lokata": {**_LICZBA, "description": "Opcjonalnie: oprocentowanie lokaty, %"},
+            "stopa_ref_nbp": {**_LICZBA, "default": 3.75, "description": "Stopa referencyjna NBP z 31.10 dla podatku OKI od 2028 r., % (założenie)"},
         }},
     },
     {
@@ -1107,9 +1115,10 @@ NARZEDZIA = [
         "description": "Rozlicza listę transakcji kupna i sprzedaży akcji i ETF (także w walutach, kurs NBP D−1, prowizje) "
                        "metodą FIFO z art. 24 ust. 10 ustawy o PIT: przychód, koszty, dochód lub strata, odliczenie strat "
                        "z 5 poprzednich lat (art. 9 ust. 3) i podatek 19% do PIT-38 w pełnych złotych, z rozpisaniem, "
-                       "które partie zakupu poszły do każdej sprzedaży.",
+                       "które partie zakupu poszły do każdej sprzedaży. Podaj całą historię: do wyniku wchodzą tylko "
+                       "sprzedaże z `rok_podatkowy`, wcześniejsze zdejmują sztuki z kolejki.",
         "inputSchema": {"type": "object", "required": ["transakcje"], "properties": {
-            "transakcje": {"type": "array", "items": {"type": "object", "required": ["typ", "instrument", "ilosc", "cena"],
+            "transakcje": {"type": "array", "items": {"type": "object", "required": ["typ", "data", "instrument", "ilosc", "cena"],
                            "properties": {"typ": {"type": "string", "enum": ["kupno", "sprzedaz"]},
                                           "data": {"type": "string", "description": "RRRR-MM-DD"},
                                           "instrument": {"type": "string"}, "ilosc": _LICZBA,
@@ -1122,7 +1131,7 @@ NARZEDZIA = [
                                                     "odliczono_dotad": {**_LICZBA, "default": 0},
                                                     "jednorazowo": {"type": "boolean", "default": False,
                                                                     "description": "Jednorazowe odliczenie do 5 mln zł"}}}},
-            "rok_podatkowy": {"type": "integer", "default": 2026},
+            "rok_podatkowy": {"type": "integer", "default": 2026, "description": "Rok, za który składasz PIT-38"},
         }},
     },
     {

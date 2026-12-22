@@ -1,3 +1,4 @@
 * text=auto eol=lf
 *.zip binary
 *.pdf binary
+*.bat text eol=crlf

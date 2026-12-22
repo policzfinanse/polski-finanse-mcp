@@ -8,12 +8,16 @@ Reguły (ustawa o PIT, źródła w oki.ZRODLA_OKI["PIT-38"] i ["PIT-WHT"]):
   prowizja sprzedaży w koszt tej sprzedaży,
 - podatek 19% (art. 30b ust. 1) od dochodu z roku po odliczeniu strat z 5 poprzednich lat (art. 9 ust. 3);
   podstawa i podatek w pełnych złotych (Ordynacja, art. 63 § 1),
+- do PIT-38 za dany rok wchodzą tylko sprzedaże z tego roku; wcześniejsze zdejmują sztuki z kolejki FIFO,
+  a późniejsze transakcje nie mają na ten rok wpływu,
 - dywidenda zagraniczna (art. 30a ust. 1 pkt 4 i ust. 9): 19% od brutto w PLN minus podatek pobrany u źródła,
   najwyżej do stawki z umowy (UPO) albo, w wariancie „19”, do 19%.
 """
 from __future__ import annotations
 
 import math
+import re
+from datetime import date
 
 from .oki import BELKA, STRATA_CZESC_ROCZNA, STRATA_JEDNORAZOWO, STRATA_LAT
 
@@ -83,8 +87,29 @@ def odliczenie_strat(dochod: float, straty: list[dict], rok: int) -> dict:
     return {"odliczono": lacznie, "rozpisanie": rozp}
 
 
+def _rok_transakcji(nr: int, t: dict) -> int:
+    d = str(t.get("data") or "")
+    try:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+            raise ValueError
+        return date.fromisoformat(d).year
+    except ValueError:
+        raise ValueError(f"transakcja {nr}: `data` w formacie RRRR-MM-DD (z niej wynika kolejność FIFO i rok "
+                         "podatkowy)") from None
+
+
 def pit38(transakcje: list[dict], straty: list[dict] | None = None, rok: int = 2026) -> dict:
-    f = fifo(transakcje)
+    """Rozliczenie za `rok`: FIFO na całej historii do końca roku, do dochodu tylko sprzedaże z tego roku."""
+    for nr, t in enumerate(transakcje, 1):
+        if not isinstance(t, dict) or t.get("typ") not in ("kupno", "sprzedaz"):
+            raise ValueError(f"transakcja {nr}: `typ` to kupno albo sprzedaz")
+    lata = [_rok_transakcji(nr, t) for nr, t in enumerate(transakcje, 1)]
+    f = fifo([t for t, r in zip(transakcje, lata) if r <= rok])
+    z_roku = [s for s in f["sprzedaze"] if s["data"][:4] == f"{rok:04d}"]
+    f = {**f, "sprzedaze": z_roku, "przychod": sum(s["przychod"] for s in z_roku),
+         "koszty": sum(s["koszt"] for s in z_roku),
+         "sprzedaze_z_wczesniejszych_lat_pominiete": len(f["sprzedaze"]) - len(z_roku),
+         "transakcje_z_pozniejszych_lat_pominiete": sum(r > rok for r in lata)}
     dochod = f["przychod"] - f["koszty"]
     o = odliczenie_strat(dochod, straty or [], rok) if dochod > 0 else {"odliczono": 0.0, "rozpisanie": []}
     podstawa = _zl(max(dochod - o["odliczono"], 0.0))

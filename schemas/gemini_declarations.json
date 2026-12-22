@@ -113,6 +113,10 @@
           "lokata": {
             "type": "NUMBER",
             "description": "Opcjonalnie: oprocentowanie lokaty, %"
+          },
+          "stopa_ref_nbp": {
+            "type": "NUMBER",
+            "description": "Stopa referencyjna NBP z 31.10 dla podatku OKI od 2028 r., % (założenie) (domyślnie 3.75)"
           }
         },
         "required": [
@@ -684,7 +688,7 @@
     },
     {
       "name": "pit38_fifo_pl",
-      "description": "Rozlicza listę transakcji kupna i sprzedaży akcji i ETF (także w walutach, kurs NBP D−1, prowizje) metodą FIFO z art. 24 ust. 10 ustawy o PIT: przychód, koszty, dochód lub strata, odliczenie strat z 5 poprzednich lat (art. 9 ust. 3) i podatek 19% do PIT-38 w pełnych złotych, z rozpisaniem, które partie zakupu poszły do każdej sprzedaży.",
+      "description": "Rozlicza listę transakcji kupna i sprzedaży akcji i ETF (także w walutach, kurs NBP D−1, prowizje) metodą FIFO z art. 24 ust. 10 ustawy o PIT: przychód, koszty, dochód lub strata, odliczenie strat z 5 poprzednich lat (art. 9 ust. 3) i podatek 19% do PIT-38 w pełnych złotych, z rozpisaniem, które partie zakupu poszły do każdej sprzedaży. Podaj całą historię: do wyniku wchodzą tylko sprzedaże z `rok_podatkowy`, wcześniejsze zdejmują sztuki z kolejki.",
       "parameters": {
         "type": "OBJECT",
         "properties": {
@@ -729,6 +733,7 @@
               },
               "required": [
                 "typ",
+                "data",
                 "instrument",
                 "ilosc",
                 "cena"
@@ -763,7 +768,7 @@
           },
           "rok_podatkowy": {
             "type": "INTEGER",
-            "description": "(domyślnie 2026)"
+            "description": "Rok, za który składasz PIT-38 (domyślnie 2026)"
           }
         },
         "required": [

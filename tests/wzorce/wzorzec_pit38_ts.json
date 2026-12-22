@@ -1,0 +1,49 @@
+{
+ "2025": {
+  "przychod": 6395.999999999999,
+  "koszty": 4955.5599999999995,
+  "dochod": 1440.4399999999996,
+  "podstawa_zl": 1440,
+  "podatek_zl": 274
+ },
+ "2026": {
+  "przychod": 6435,
+  "koszty": 5272.0275,
+  "dochod": 1162.9724999999999,
+  "podstawa_zl": 1163,
+  "podatek_zl": 221
+ },
+ "opis": "kalkulatory/src/math/pit38.ts, fifo(); 2026 liczony na partiach pozostałych po sprzedaży z 2025",
+ "partie": [
+  {
+   "sztuk": 10,
+   "cena": 100,
+   "kurs": 4,
+   "prowizja": 5
+  },
+  {
+   "sztuk": 10,
+   "cena": 110,
+   "kurs": 4.2,
+   "prowizja": 4
+  },
+  {
+   "sztuk": 8,
+   "cena": 120,
+   "kurs": 4.3,
+   "prowizja": 3
+  }
+ ],
+ "sprzedaz_2025": {
+  "sztuk": 12,
+  "cena": 130,
+  "kurs": 4.1,
+  "prowizja": 2
+ },
+ "sprzedaz_2026": {
+  "sztuk": 11,
+  "cena": 150,
+  "kurs": 3.9,
+  "prowizja": 2.5
+ }
+}

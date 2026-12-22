@@ -14,8 +14,9 @@ Symulacja miesiąc po miesiącu na sztukach po 100 zł:
 - Od 2. okresu obligacje indeksowane: max(inflacja, 0) + marża (inflacja = prognoza użytkownika, stała).
 - Po wykupie w terminie pieniądze idą w nową serię tej samej obligacji na tych samych warunkach (pełne sztuki).
 - Zwykłe konto: Belka 19% od odsetek minus opłata, przy każdej wypłacie. IKE: 0%. OKI: zwolnienie do 25 000 zł
-  średniej wartości (art. 26 ust. 1 pkt 1 lit. b), nadwyżka 0,85% rocznie (art. 43); średnią przybliżamy wartością
-  na koniec każdego roku, podatek płacisz z innych pieniędzy.
+  średniej wartości (art. 26 ust. 1 pkt 1 lit. b); od nadwyżki w 1. roku (2027) 0,85% (art. 43), od 2. roku (2028+)
+  19% × stopa ref. NBP z 31.10, w dół do 0,01 pp (art. 25 ust. 1; przy ZAŁOŻENIU 3,75% daje 0,71%, parametr
+  `stopa_ref`). Średnią przybliżamy wartością na koniec każdego roku, podatek płacisz z innych pieniędzy.
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ import json
 import math
 from pathlib import Path
 
-from .oki import BELKA, LIMIT_OSZCZ as LIMIT_OKI_OSZCZ, STAWKA_2027 as STAWKA_OKI  # stałe prawne: tylko w oki.py
+from .oki import BELKA, LIMIT_OSZCZ as LIMIT_OKI_OSZCZ, STOPA_REF_31_10_2026, stawka  # stałe prawne: tylko w oki.py
 
 NOMINAL = 100.0
 
@@ -42,6 +43,11 @@ def obligacja(kod: str) -> dict:
     raise ValueError(f"nieznana obligacja: {kod} (znane: {', '.join(KODY)})")
 
 
+def stawka_oki(rok: int, stopa_ref: float = STOPA_REF_31_10_2026) -> float:
+    """Stawka OKI w roku horyzontu nr `rok` (0 = pierwszy rok, czyli 2027)."""
+    return stawka(2027 + max(0, rok), stopa_ref)
+
+
 def stopa_okresu(o: dict, p: int, inflacja: float) -> float:
     """Oprocentowanie roczne w okresie odsetkowym p (0 = pierwszy)."""
     if p == 0 or o["typ"] != "inflacja":
@@ -49,7 +55,8 @@ def stopa_okresu(o: dict, p: int, inflacja: float) -> float:
     return max(inflacja, 0.0) + (o["marza"] or 0.0)
 
 
-def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, konto: str) -> dict:
+def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, konto: str,
+                      stopa_ref: float = STOPA_REF_31_10_2026) -> dict:
     if konto not in KONTA:
         raise ValueError(f"konto musi być jednym z {KONTA}")
     zwykle = konto == "zwykle"
@@ -75,12 +82,12 @@ def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, kon
         czesc = (k % 12) / 12
         return V * (1 + r * czesc) if o["kapitalizacja"] else NOMINAL + NOMINAL * r * czesc
 
-    def oki_rok(ulamek):
+    def oki_rok(rok):
         nonlocal podatek_oki
         if konto != "oki":
             return
         wartosc = n * wartosc_sztuki() + gotowka
-        podatek_oki += STAWKA_OKI * max(0.0, wartosc - LIMIT_OKI_OSZCZ) * ulamek
+        podatek_oki += stawka_oki(rok, stopa_ref) * max(0.0, wartosc - LIMIT_OKI_OSZCZ)
 
     for t in range(1, miesiecy + 1):
         k += 1
@@ -110,13 +117,13 @@ def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, kon
             gotowka += n * NOMINAL + odsetki - pod
             n, V, k = 0, NOMINAL, 0
             if t % 12 == 0:
-                oki_rok(1)
+                oki_rok(t // 12 - 1)
             if t < miesiecy:
                 n = math.floor(gotowka / NOMINAL)
                 gotowka -= n * NOMINAL
             continue
         if t % 12 == 0:
-            oki_rok(1)
+            oki_rok(t // 12 - 1)
 
     if k > 0 and n > 0:
         przedterminowo = True
@@ -137,7 +144,8 @@ def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, kon
         gotowka += n * (NOMINAL + narosle - oplata) - pod
         n = 0
     if konto == "oki" and miesiecy % 12 != 0:
-        podatek_oki += STAWKA_OKI * max(0.0, gotowka - LIMIT_OKI_OSZCZ) * ((miesiecy % 12) / 12)
+        podatek_oki += (stawka_oki(miesiecy // 12, stopa_ref) * max(0.0, gotowka - LIMIT_OKI_OSZCZ)
+                        * ((miesiecy % 12) / 12))
     koniec = gotowka - podatek_oki
     podatek += podatek_oki
     lata = miesiecy / 12
@@ -149,25 +157,26 @@ def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, kon
     }
 
 
-def symuluj_lokate(stopa: float, kwota: float, miesiecy: int, inflacja: float, konto: str) -> dict:
+def symuluj_lokate(stopa: float, kwota: float, miesiecy: int, inflacja: float, konto: str,
+                   stopa_ref: float = STOPA_REF_31_10_2026) -> dict:
     """Lokata odnawiana co rok (kapitalizacja roczna, Belka przy każdej); ostatni niepełny rok proporcjonalnie."""
     zwykle = konto == "zwykle"
     v, podatek, podatek_oki = kwota, 0.0, 0.0
     pelne, reszta = divmod(miesiecy, 12)
 
-    def rok(ulamek):
+    def rok(nr, ulamek):
         nonlocal v, podatek, podatek_oki
         ods = v * stopa * ulamek
         pod = BELKA * ods if zwykle else 0.0
         podatek += pod
         v += ods - pod
         if konto == "oki":
-            podatek_oki += STAWKA_OKI * max(0.0, v - LIMIT_OKI_OSZCZ) * ulamek
+            podatek_oki += stawka_oki(nr, stopa_ref) * max(0.0, v - LIMIT_OKI_OSZCZ) * ulamek
 
-    for _ in range(pelne):
-        rok(1)
+    for i in range(pelne):
+        rok(i, 1)
     if reszta:
-        rok(reszta / 12)
+        rok(pelne, reszta / 12)
     koniec = v - podatek_oki
     lata = miesiecy / 12
     return {"kod": "LOKATA", "nazwa": "lokata", "konto": konto, "koniec": koniec, "zysk": koniec - kwota,
@@ -176,8 +185,9 @@ def symuluj_lokate(stopa: float, kwota: float, miesiecy: int, inflacja: float, k
             "realnie": koniec / (1 + inflacja) ** lata, "tylko_800_plus": False}
 
 
-def ranking(kwota: float, miesiecy: int, inflacja: float, konto: str, lokata: float | None = None) -> list:
-    lista = [symuluj_obligacje(o, kwota, miesiecy, inflacja, konto) for o in OBLIGACJE]
+def ranking(kwota: float, miesiecy: int, inflacja: float, konto: str, lokata: float | None = None,
+            stopa_ref: float = STOPA_REF_31_10_2026) -> list:
+    lista = [symuluj_obligacje(o, kwota, miesiecy, inflacja, konto, stopa_ref) for o in OBLIGACJE]
     if lokata is not None and lokata > 0:
-        lista.append(symuluj_lokate(lokata, kwota, miesiecy, inflacja, konto))
+        lista.append(symuluj_lokate(lokata, kwota, miesiecy, inflacja, konto, stopa_ref))
     return sorted(lista, key=lambda x: -x["koniec"])

@@ -159,7 +159,7 @@ def test_osiem_obligacji_z_oferty_grudzien_2026():
 @pytest.mark.parametrize("klucz", list(k for k in WZ_TS if "|" in k))
 def test_obligacje_1_do_1_z_kalkulatorem(klucz):
     kw, m, inf, konto = klucz.split("|")
-    lok = {"50000|18": 0.04, "40000|30": 0.035}.get(f"{kw}|{m}")
+    lok = {"50000|18": 0.04, "40000|30": 0.035, "200000|60": 0.045}.get(f"{kw}|{m}")
     wynik = obligacje.ranking(float(kw), int(m), float(inf), konto, lok)
     oczek = WZ_TS[klucz]
     assert [x["kod"] for x in wynik] == [x[0] for x in oczek]

@@ -15,7 +15,7 @@ starej serii, PPK, emeryturę z portfela (bezpieczna stopa wypłat), nadpłatę 
 odpowiedź ma artykuł ustawy albo źródło, datę danych i klauzulę edukacyjną.
 
 Zwykły czat zgaduje: myli koszyki 25/100 tys. zł, zapomina, że stawka od 2028 jest zaokrąglana w dół, liczy średnią
-z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (319 testów, w tym 115 złotych przypadków
+z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (361 testów, w tym 130 złotych przypadków
 policzonych ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
 
 - Python 3.10+, **zero zależności** (biblioteka standardowa). PDF z KID: opcjonalnie `pypdf`.
@@ -218,7 +218,7 @@ python -m pip install -e ".[dev,sdk-test]"
 python -m pytest
 ```
 
-319 testów sprawdza liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
+361 testów sprawdza liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
 prawdziwy proces po stdio, **każde z 19 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
@@ -262,7 +262,7 @@ retirement accounts, 8 Polish retail treasury bonds (December 2026 offer) and wh
 the PPK employee capital plan (stay, opt out or early withdrawal), retirement capital with historical 30-year safe
 withdrawal rates (69 US windows 1928–1996, SAFEMAX), mortgage overpayment vs ETF, no-sell rebalancing and fund cost
 extraction from KID documents. Every answer cites the statute article or source, the data
-date (18 Dec 2026) and an educational disclaimer. No network calls, no API keys; 319 pytest tests (CI on Python 3.10–3.12),
+date (18 Dec 2026) and an educational disclaimer. No network calls, no API keys; 361 pytest tests (CI on Python 3.10–3.12),
 including 26 golden cases computed by hand from the statutes and the Ministry of Finance bond tables. Install with `pip install .` and point your MCP client at the `finanse-pl-mcp` command.
 Educational tool, not investment or tax advice. Full English README: [README_EN.md](README_EN.md).
 

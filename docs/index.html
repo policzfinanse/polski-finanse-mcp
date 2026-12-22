@@ -220,7 +220,7 @@ finanse-pl http --port 8765</code></pre>
   </header>
   <p>Porównuje 8 detalicznych obligacji skarbowych z oferty MF z grudnia 2026 (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z Belką, OKI 25 i IKE, z opłatą za wcześniejszy wykup. Opcjonalnie dokłada lokatę do rankingu.</p>
   <a class="przycisk" href="https://kalkulatory.pages.dev/obligacje-skarbowe" rel="noopener">Policz w przeglądarce →</a>
-  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>zł</td></tr><tr><td><code>horyzont_lata</code></td><td>number</td><td>1</td><td></td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Zamiast lat, np. 18</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji rocznej, %</td></tr><tr><td><code>lokata</code></td><td>number</td><td></td><td>Opcjonalnie: oprocentowanie lokaty, %</td></tr></tbody></table></div></details>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>zł</td></tr><tr><td><code>horyzont_lata</code></td><td>number</td><td>1</td><td></td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Zamiast lat, np. 18</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji rocznej, %</td></tr><tr><td><code>lokata</code></td><td>number</td><td></td><td>Opcjonalnie: oprocentowanie lokaty, %</td></tr><tr><td><code>stopa_ref_nbp</code></td><td>number</td><td>3.75</td><td>Stopa referencyjna NBP z 31.10 dla podatku OKI od 2028 r., % (założenie)</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
     <pre><code>finanse-pl obligacje --kwota 10000 --horyzont-lata 1 --inflacja 3</code></pre>
@@ -231,6 +231,11 @@ finanse-pl http --port 8765</code></pre>
   &quot;horyzont_miesiace&quot;: 12,
   &quot;inflacja_zalozona&quot;: 0.03,
   &quot;lokata&quot;: null,
+  &quot;stawka_OKI&quot;: {
+    &quot;2027&quot;: 0.0085,
+    &quot;2028+&quot;: 0.0071,
+    &quot;stopa_ref_nbp_zalozona&quot;: 0.0375
+  },
   &quot;ranking_zwykle_konto&quot;: [
     {
       &quot;kod&quot;: &quot;ROR&quot;,
@@ -368,7 +373,7 @@ finanse-pl http --port 8765</code></pre>
       &quot;kod&quot;: &quot;DOR&quot;,
       &quot;okres_mies&quot;: 24,
       &quot;oprocentowanie_1_okres&quot;: 0.0415,
-      &quot;marza&quot;: null,
+      &quot;marza&quot;: 0.0015,
       &quot;typ&quot;: &quot;zmienny&quot;,
       &quot;oplata_za_wczesniejszy_wykup_zl&quot;: 0.7,
       &quot;url&quot;: &quot;https://www.obligacjeskarbowe.pl/oferta/obligacje-2-letnie-dor&quot;
@@ -1151,7 +1156,7 @@ finanse-pl http --port 8765</code></pre>
   </details>
   <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>e-petrol.pl, średnia cena Pb95 16.12.2026: 5,85 zł/l (odczyt 18.12.2026); pozostałe parametry auta to ZAŁOŻENIA do podmiany na konkretny model</li><li>Realna średnia geometryczna portfela 80/20 (80% S&amp;P 500 w PLN = Damodaran × kurs NBP, 20% EDO przybliżone jako CPI(r−1) + 2 pp), 2002–2025, coroczny rebalancing, bez podatków: 5,38% rocznie (portfele_pln.py, dane pobrane 17.12.2026); przeszłość, nie prognoza</li></ul></details>
 </article>
-<article class="karta" id="pit38_fifo_pl" data-szukaj="pit38_fifo_pl pit-38: zysk z akcji i etf metodą fifo rozlicza listę transakcji kupna i sprzedaży akcji i etf (także w walutach, kurs nbp d−1, prowizje) metodą fifo z art. 24 ust. 10 ustawy o pit: przychód, koszty, dochód lub strata, odliczenie strat z 5 poprzednich lat (art. 9 ust. 3) i podatek 19% do pit-38 w pełnych złotych, z rozpisaniem, które partie zakupu poszły do każdej sprzedaży. pit38">
+<article class="karta" id="pit38_fifo_pl" data-szukaj="pit38_fifo_pl pit-38: zysk z akcji i etf metodą fifo rozlicza listę transakcji kupna i sprzedaży akcji i etf (także w walutach, kurs nbp d−1, prowizje) metodą fifo z art. 24 ust. 10 ustawy o pit: przychód, koszty, dochód lub strata, odliczenie strat z 5 poprzednich lat (art. 9 ust. 3) i podatek 19% do pit-38 w pełnych złotych, z rozpisaniem, które partie zakupu poszły do każdej sprzedaży. podaj całą historię: do wyniku wchodzą tylko sprzedaże z `rok_podatkowy`, wcześniejsze zdejmują sztuki z kolejki. pit38">
   <header>
     <span class="nr">16</span>
     <div>
@@ -1159,9 +1164,9 @@ finanse-pl http --port 8765</code></pre>
       <p class="nazwa"><code>pit38_fifo_pl</code> · CLI: <code>finanse-pl pit38</code></p>
     </div>
   </header>
-  <p>Rozlicza listę transakcji kupna i sprzedaży akcji i ETF (także w walutach, kurs NBP D−1, prowizje) metodą FIFO z art. 24 ust. 10 ustawy o PIT: przychód, koszty, dochód lub strata, odliczenie strat z 5 poprzednich lat (art. 9 ust. 3) i podatek 19% do PIT-38 w pełnych złotych, z rozpisaniem, które partie zakupu poszły do każdej sprzedaży.</p>
+  <p>Rozlicza listę transakcji kupna i sprzedaży akcji i ETF (także w walutach, kurs NBP D−1, prowizje) metodą FIFO z art. 24 ust. 10 ustawy o PIT: przychód, koszty, dochód lub strata, odliczenie strat z 5 poprzednich lat (art. 9 ust. 3) i podatek 19% do PIT-38 w pełnych złotych, z rozpisaniem, które partie zakupu poszły do każdej sprzedaży. Podaj całą historię: do wyniku wchodzą tylko sprzedaże z `rok_podatkowy`, wcześniejsze zdejmują sztuki z kolejki.</p>
   <a class="przycisk" href="https://kalkulatory.pages.dev/pit-38-etf-fifo-dywidendy" rel="noopener">Policz w przeglądarce →</a>
-  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>transakcje</code> <b class="wym">wymagany</b></td><td>lista (object)</td><td></td><td></td></tr><tr><td><code>straty_lat_ubieglych</code></td><td>lista (object)</td><td></td><td></td></tr><tr><td><code>rok_podatkowy</code></td><td>integer</td><td>2026</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>transakcje</code> <b class="wym">wymagany</b></td><td>lista (object)</td><td></td><td></td></tr><tr><td><code>straty_lat_ubieglych</code></td><td>lista (object)</td><td></td><td></td></tr><tr><td><code>rok_podatkowy</code></td><td>integer</td><td>2026</td><td>Rok, za który składasz PIT-38</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
     <pre><code>finanse-pl pit38 --transakcje &#x27;[{&quot;typ&quot;: &quot;kupno&quot;, &quot;data&quot;: &quot;2026-01-02&quot;, &quot;instrument&quot;: &quot;VWCE&quot;, &quot;ilosc&quot;: 10, &quot;cena&quot;: 100, &quot;kurs&quot;: 4.3}, {&quot;typ&quot;: &quot;sprzedaz&quot;, &quot;data&quot;: &quot;2026-06-01&quot;, &quot;instrument&quot;: &quot;VWCE&quot;, &quot;ilosc&quot;: 10, &quot;cena&quot;: 110, &quot;kurs&quot;: 4.3}]&#x27;</code></pre>
@@ -1189,6 +1194,8 @@ finanse-pl http --port 8765</code></pre>
   &quot;przychod&quot;: 4730.0,
   &quot;koszty&quot;: 4300.0,
   &quot;pozostale_sztuki&quot;: {},
+  &quot;sprzedaze_z_wczesniejszych_lat_pominiete&quot;: 0,
+  &quot;transakcje_z_pozniejszych_lat_pominiete&quot;: 0,
   &quot;dochod&quot;: 430.0,
   &quot;strata_roku&quot;: 0.0,
   &quot;odliczone_straty&quot;: {
