@@ -711,7 +711,7 @@
           },
           "cena_paliwa": {
             "type": "NUMBER",
-            "description": "zł/l (Pb95, e-petrol 16.12.2026) (domyślnie 5.85)"
+            "description": "zł/l (Pb95, Komisja Europejska, 14.12.2026) (domyślnie 5.82)"
           },
           "zwrot_realny": {
             "type": "NUMBER",
@@ -1716,7 +1716,7 @@
               "bez_obnizki",
               "grudzien_2026"
             ],
-            "description": "Ceny bez obniżki VAT i akcyzy albo z obniżką z grudnia 2026 (domyślnie \"bez_obnizki\")"
+            "description": "Ceny bez obniżki VAT i akcyzy (wyliczone) albo z obniżką, z grudnia 2026 (domyślnie \"bez_obnizki\")"
           },
           "ladowanie_publiczne_pct": {
             "type": "NUMBER",

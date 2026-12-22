@@ -269,7 +269,7 @@ PRZYKLADY = {
                                 lambda w: round(w["bez_ppk_w_kieszeni"]["lacznie"]) == 13_871),
     "osiemset_plus_18_lat_pl": ({}, lambda w: round(w["nominalnie"]["ROD"]) == 253_130),
     "koszt_czekania_start_pl": ({"wiek": 40, "zwloka_lat": 5}, lambda w: round(w["potrzebna_wplata"]) == 1550),
-    "auto_nowe_vs_uzywane_pl": ({}, lambda w: round(w["przewaga_tanszego_z_inwestowaniem"]["roznica"]) == 70_599),
+    "auto_nowe_vs_uzywane_pl": ({}, lambda w: round(w["przewaga_tanszego_z_inwestowaniem"]["roznica"]) == 70_629),
     "pit38_fifo_pl": ({"transakcje": [{"typ": "kupno", "data": "2026-01-02", "instrument": "VWCE", "ilosc": 10,
                                        "cena": 100, "kurs": 4.3},
                                       {"typ": "sprzedaz", "data": "2026-06-01", "instrument": "VWCE", "ilosc": 10,
@@ -298,8 +298,8 @@ PRZYKLADY = {
                         lambda w: round(w["sprzedaz_pozniej"]["na_reke_po_podatkach"], 2) == 92_300),
     "policz_leasing_co2_2027": ({"cena_netto": 185_000}, lambda w: w["wartosc_do_limitu"] == 206_275 and w["limit"] == 100_000),
     "policz_luke_zus": ({"rok_urodzenia": 1985, "plec": "kobieta"}, lambda w: round(100 * w["podstawowy"]["stopa_zastapienia"], 1) == 30.4),
-    "koszt_brokera_ike_ikze_oki": ({"kwota": 500, "rynek": "etf_zagranica"}, lambda w: w["brokerzy"][0]["koszt_zakupu"] == 2.5),
-    "policz_koszt_auta_tco": ({}, lambda w: round(w["razem"]) == 177_923 and round(w["miesiecznie"]) == 2965),
+    "koszt_brokera_ike_ikze_oki": ({"kwota": 500, "rynek": "etf_zagranica"}, lambda w: w["brokerzy"][0]["koszt_zakupu"] == 0.5 and w["brokerzy"][3]["koszt_zakupu"] == 2.5),
+    "policz_koszt_auta_tco": ({}, lambda w: round(w["razem"]) == 177_362 and round(w["miesiecznie"]) == 2956),
 }
 STAN = {n: N.STAN_21 if i >= 19 else N.STAN_DANYCH for i, n in enumerate(FUNKCJE)}
 

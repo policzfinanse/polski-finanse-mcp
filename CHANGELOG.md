@@ -12,8 +12,8 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
   `koszty_transakcyjne_kid`, `typ_zrodla` i `data_dokumentu`.
 
 ### Dodane
-- `koszt_brokera_ike_ikze_oki` (razem 33 narzędzia): prowizja z jej minimum, przewalutowanie i opłata za prowadzenie u 8 brokerów, z ich
-  tabel opłat, plus własny cennik; alias CLI `broker`.
+- `koszt_brokera_ike_ikze_oki` (razem 33 narzędzia): prowizja z jej minimum, przewalutowanie i opłata za prowadzenie u 10 brokerów, z ich
+  tabel opłat, z datą końca promocji i kosztem po niej, plus własny cennik; alias CLI `broker`.
 - `refinansowanie_kredytu_pl`: stopa jako marża i wskaźnik (WIBOR 3M, WIBOR 6M, POLSTR).
 - `policz_ppk_zostac_czy_wypisac`: terminy autozapisu 2027 i pole `wiek` (ustawa o PPK, art. 23).
 - `etfy_kid_2026_12.json`: opłaty 78 ETF-ów i ETC z linkiem i datą dokumentu, stopy dywidend z kart wydawców.
@@ -22,6 +22,8 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ### Poprawione
 - Limit IKE 2027 cytowany wprost z M.P. 2026 poz. 1081, a stopa referencyjna wprost z NBP.
+- Ceny paliw z Komisji Europejskiej (14.12.2026) zamiast z portali: Pb95 5,82 zł, ON 6,77 zł. Ceny po końcu obniżki podatków (6,99 zł i 8,07 zł)
+  są wyliczone i tak opisane.
 
 ## [3.0.0] – 2026-12-22
 

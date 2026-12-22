@@ -4,8 +4,8 @@
  "zrodla": [
   "https://adrenalinemotorsport.pl/motoryzacja/samochody/koszt-utrzymania-auta-2026",
   "https://api.sejm.gov.pl/eli/acts/DU/2025/1223/text.pdf",
-  "https://ceo.com.pl/ceny-paliw-styczen-2027-vat-akcyza-cpn-33874",
   "https://direct.money.pl/kredyty-samochodowe",
+  "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
   "https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026",
   "https://kalkulato.pl/blog/auto/ile-kosztuje-utrzymanie-samochodu-rocznie/",
   "https://moneysimple.pl/oszczedzanie/ile-kosztuje-utrzymanie-samochodu/",
@@ -17,7 +17,6 @@
   "https://www.autocentrum.pl/spalanie/bmw/seria-3/g20-g21/",
   "https://www.autocentrum.pl/spalanie/skoda/octavia/iv/",
   "https://www.autocentrum.pl/spalanie/toyota/corolla/xii/",
-  "https://www.e-petrol.pl/notowania/rynek-krajowy/ceny-stacje-paliw",
   "https://www.fmleasing.pl/porady/kalkulator-utraty-wartosci-samochodu",
   "https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13572,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzila-taryfy-na-sprzedaz-przesyl-i-dys.html"
  ],
@@ -277,13 +276,13 @@
  },
  "paliwa_zl_l": {
   "bez_obnizki": {
-   "pb95": 7.1,
-   "on": 8.23,
+   "pb95": 6.99,
+   "on": 8.07,
    "lpg": 3.79
   },
   "grudzien_2026": {
-   "pb95": 5.85,
-   "on": 6.81,
+   "pb95": 5.82,
+   "on": 6.77,
    "lpg": 3.79
   }
  },

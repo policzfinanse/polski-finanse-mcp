@@ -752,7 +752,7 @@ def auto_nowe_vs_uzywane_pl(args: dict) -> dict:
                    "serwis": _liczba(args, f"serwis_{k}", dom["serwis"], minimum=0)}
     lat = int(_liczba(args, "lata", 10, minimum=1, maksimum=30))
     km = _liczba(args, "km_rocznie", 15_000, minimum=0, maksimum=200_000)
-    pal = _liczba(args, "cena_paliwa", 5.85, minimum=0, maksimum=50)
+    pal = _liczba(args, "cena_paliwa", zycie.CENA_PB95, minimum=0, maksimum=50)
     r = _stopa(_liczba(args, "zwrot_realny", zycie.ZWROT_REALNY_80_20 * 100, minimum=-10, maksimum=30))
     n, u = auta["nowe"], auta["uzywane"]
     drozsze, tansze = (n, u) if n["cena"] >= u["cena"] else (u, n)
@@ -1585,6 +1585,8 @@ def policz_koszt_auta_tco(args: dict) -> dict:
         uwagi.append("Prąd: 1,10 zł za kWh w domu (G11) i 2,55 zł na szybkiej stacji. `ladowanie_publiczne_pct` to udział stacji.")
     elif ceny == "bez_obnizki" and wlasne["cena_energii"] is None:
         uwagi.append("Ceny paliw bez obniżki VAT i akcyzy, która obowiązuje do 31.12.2026. Na 22.12.2026 nie było decyzji o przedłużeniu. "
+                     "To nasze wyliczenie, nie prognoza: cena bez podatków z 14.12.2026 (Komisja Europejska) plus pełna akcyza (Dz.U. 2026 poz. 412), opłata "
+                     "paliwowa na 2027 r. (M.P. 2026 poz. 1132), opłata emisyjna 80 zł za 1000 l i VAT 23%. Wychodzi 6,99 zł za Pb95 i 8,07 zł za ON. "
                      "Ceny z obniżką: `ceny_paliw` = `grudzien_2026`.")
     if fin == "gotowka":
         uwagi.append("Finansowanie gotówką to zysk, z którego rezygnujesz: domyślnie obligacje EDO 5,35% rocznie po podatku Belki.")
@@ -1594,7 +1596,7 @@ def policz_koszt_auta_tco(args: dict) -> dict:
         uwagi.append(f"Najem: środek widełek rat brutto, warunki: {auto_tco.D['najem']['warunki']}. Inny okres i przebieg zmieniają ratę.")
     uwagi.append("Auto na firmę z podatkami liczy `policz_leasing_co2_2027`.")
     return _odp(wynik, ["Utrata wartości: Auto Świat / Info-Ekspert (ranking 2026) i FmLeasing; odczyt 22.12.2026",
-                        "Paliwo: e-petrol.pl; prąd: URE i MOYA energia; spalanie: autocentrum.pl",
+                        "Paliwo: Komisja Europejska, Weekly Oil Bulletin, ceny z 14.12.2026; prąd: URE i MOYA energia; spalanie: autocentrum.pl",
                         "OC: średnia składka z danych KNF. Podaje je finwire.pl, w KNF nie sprawdzone: https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026; AC, serwis i opony: poradniki moneysimple.pl, kalkulato.pl, adrenalinemotorsport.pl",
                         "Badanie techniczne: Dz.U. 2025 poz. 1223; kredyt: direct.money.pl; najem: supermotoryzacja.pl"], uwagi, STAN_21)
 
@@ -1619,6 +1621,8 @@ def koszt_brokera_ike_ikze_oki(args: dict) -> dict:
              "bez_kompletu_danych": braki, "najtansi_z_policzonych": [x["broker"] for x in w if x["koszt_roczny"] - w[0]["koszt_roczny"] < 0.005]}
     uwagi = [broker.DANE["opis"], "Prowizja to większa z kwot: kwota × stawka albo minimum. `minimum_przestaje_dzialac_od_kwoty` mówi, od jakiego "
              "zakupu płacisz już tylko procent. Koszt sprzedaży i koszt samego ETF-u nie są tu liczone.",
+             "Przy zakupach co miesiąc przez lata liczy się też `koszt_roczny_po_promocji`. Pole puste przy podanej dacie `promocja_do` = broker nie podaje "
+             "stawki po promocji (szczegóły w `uwaga`).",
              "Kolejność według kosztu, nie jakości: sprawdź też ofertę ETF-ów, aplikację i warunki promocji."]
     if rynek.endswith("_zagranica"):
         uwagi.append("Przewalutowanie liczymy od całej kwoty przy zakupie. Broker w `bez_kompletu_danych` nie podaje jego kosztu w tabeli "
@@ -1890,7 +1894,7 @@ NARZEDZIA = [
             "serwis_uzywane": {**_LICZBA, "default": 3000, "description": "Serwis i części, zł/rok"},
             "lata": {"type": "integer", "default": 10},
             "km_rocznie": {**_LICZBA, "default": 15000},
-            "cena_paliwa": {**_LICZBA, "default": 5.85, "description": "zł/l (Pb95, e-petrol 16.12.2026)"},
+            "cena_paliwa": {**_LICZBA, "default": zycie.CENA_PB95, "description": "zł/l (Pb95, Komisja Europejska, 14.12.2026)"},
             "zwrot_realny": {**_LICZBA, "default": 5.38, "description": "Stopa realna inwestowania różnicy, %"},
         }},
     },
@@ -2207,7 +2211,7 @@ NARZEDZIA = [
             "km_rocznie": {**_LICZBA, "default": 15000},
             "paliwo": {"type": "string", "enum": ["pb95", "on", "lpg"], "default": "pb95", "description": "Przy elektrycznym bez znaczenia"},
             "ceny_paliw": {"type": "string", "enum": ["bez_obnizki", "grudzien_2026"], "default": "bez_obnizki",
-                           "description": "Ceny bez obniżki VAT i akcyzy albo z obniżką z grudnia 2026"},
+                           "description": "Ceny bez obniżki VAT i akcyzy (wyliczone) albo z obniżką, z grudnia 2026"},
             "ladowanie_publiczne_pct": {**_LICZBA, "default": 20, "description": "Elektryk: % prądu z szybkich stacji, reszta w domu"},
             "finansowanie": {"type": "string", "enum": ["gotowka", "kredyt", "najem"], "default": "gotowka"},
             "stopa_alternatywna": {**_LICZBA, "description": "Ile zarobiłyby te pieniądze, % rocznie brutto; bez pola 5,35 (EDO)"},

@@ -91,11 +91,11 @@ Belce 336 973 zł; wobec wpłat w cenach 2044: −20,7% / +16,2% / +11,6% / +54,
 1 410 zł; od 40. r.ż. = 1 085 / 1 289 / 1 550 zł; od 50. r.ż. = 1 143 / 1 554 / 2 300 zł.
 
 **Auto.** Nowe 120 000 zł (−20% w 1. roku, −11%/rok), 5-letnie 66 000 zł (−9%/rok), 15 000 km, spalanie 6,5 / 7,0 l,
-OC+AC 3 200 / 2 200 zł, serwis 1 500 / 3 000 zł, Pb95 5,85 zł: koszty roczne 10 403,75 / 11 342,50 zł, TCO 10 lat
-190 403 / 153 724 zł, przewaga używanego z inwestowaniem 70 599 zł (bez inwestowania 36 680 zł).
+OC+AC 3 200 / 2 200 zł, serwis 1 500 / 3 000 zł, Pb95 5,82 zł: koszty roczne 10 374,50 / 11 311,00 zł, TCO 10 lat
+190 111 / 153 409 zł, przewaga używanego z inwestowaniem 70 629 zł (bez inwestowania 36 702 zł).
 
 Źródła v1.2: karty badań PLN 2027 nr 07, 08, 10 (18.12.2026); oferta MF ROD1238 / ROS1232 (obligacjeskarbowe.pl,
-odczyt 18.12.2026); e-petrol.pl (Pb95 16.12.2026); portfel 80/20 2002–2025 (Damodaran, NBP, GUS CPI).
+odczyt 18.12.2026); Komisja Europejska, Weekly Oil Bulletin (Pb95 14.12.2026); portfel 80/20 2002–2025 (Damodaran, NBP, GUS CPI).
 
 ## Przykłady v1.3 (narzędzia 16–17)
 

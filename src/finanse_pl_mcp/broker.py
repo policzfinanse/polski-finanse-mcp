@@ -33,17 +33,24 @@ def policz(kwota: float, konto: str, rynek: str, zakupow: int = 12, fx_zalozone:
     zagranica = rynek.endswith("_zagranica")
     wiersze, braki = [], []
     for b in DANE["brokerzy"]:
-        s = b["rynki"][rynek]
+        oki = konto == "OKI"
+        s = (b.get("rynki_oki", b["rynki"]) if oki else b["rynki"])[rynek]
         if konto not in b["konta"] or s is None:
             continue
         znane = b["przewalutowanie_pct"]
         fx = 0.0 if not zagranica else znane / 100 if znane is not None else fx_zalozone
-        w = {"broker": b["nazwa"], **koszt(kwota, s["pct"] / 100, s["min_zl"], fx, b["prowadzenie_rok_zl"], zakupow),
+        prow = b.get("prowadzenie_oki_rok_zl", b["prowadzenie_rok_zl"]) if oki else b["prowadzenie_rok_zl"]
+        promocja = bool(b.get("promocja_do")) and not oki and (rynek.startswith("etf_") or rynek in b["po_promocji"])
+        po = b.get("po_promocji", {}).get(rynek) if promocja else None
+        w = {"broker": b["nazwa"], **koszt(kwota, s["pct"] / 100, s["min_zl"], fx, prow, zakupow),
+             "promocja_do": b["promocja_do"] if promocja else None,
+             "koszt_roczny_po_promocji": koszt(kwota, po["pct"] / 100, po["min_zl"], fx, prow, zakupow)["koszt_roczny"] if po else None,
              "przewalutowanie_z_tabeli_brokera": not zagranica or znane is not None, "uwaga": b["uwaga"],
-             "promocja_do": b.get("promocja_do"), "zrodla": b["zrodla"]}
+             "zrodla": b["zrodla"]}
         (wiersze if w["koszt_roczny"] is not None else braki).append(w)
     if wlasny:
         fx = (fx_zalozone or 0.0) if zagranica else 0.0
         wiersze.append({"broker": "Twój cennik", **koszt(kwota, wlasny["pct"], wlasny["min_zl"], fx, wlasny["prowadzenie"], zakupow),
-                        "przewalutowanie_z_tabeli_brokera": False, "uwaga": "Stawki podane przez Ciebie.", "promocja_do": None, "zrodla": []})
+                        "przewalutowanie_z_tabeli_brokera": False, "uwaga": "Stawki podane przez Ciebie.", "promocja_do": None, "koszt_roczny_po_promocji": None,
+                        "zrodla": []})
     return sorted(wiersze, key=lambda x: (x["koszt_roczny"], x["broker"])), sorted(braki, key=lambda x: (x["prowizja"], x["broker"]))

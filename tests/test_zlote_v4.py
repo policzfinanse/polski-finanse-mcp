@@ -12,39 +12,54 @@ def _wiersz(w, nazwa):
     return next(x for x in w["brokerzy"] + w["bez_kompletu_danych"] if x["broker"].startswith(nazwa))
 
 
-@pytest.mark.parametrize("nazwa,kwota,prowizja,rok", [
-    ("BM ING", 500, 6, 72),            # 0,37% × 500 = 1,85 zł, więc działa minimum 6 zł; 12 × 6
-    ("BM ING", 10_000, 37, 444),       # 0,37% × 10 000
-    ("BM PKO BP", 500, 5, 120),        # 12 × 5 zł + 60 zł za prowadzenie
-    ("BM Alior", 1000, 3.8, 45.6),     # 0,38% × 1000 = 3,80 zł, więcej niż minimum 3 zł
-    ("mBank", 500, 0, 0)])
-def test_broker_gpw_recznie(nazwa, kwota, prowizja, rok):
-    x = _wiersz(_b(kwota=kwota), nazwa)
+@pytest.mark.parametrize("nazwa,konto,rynek,kwota,prowizja,rok", [
+    ("BM ING", "OKI", "etf_gpw", 500, 6, 72),               # 0,37% × 500 = 1,85 zł, więc działa minimum 6 zł; 12 × 6
+    ("BM ING", "OKI", "akcje_gpw", 10_000, 37, 444),        # 0,37% × 10 000; na OKI promocji nie ma
+    ("BM ING", "IKE", "akcje_gpw", 10_000, 0, 0),
+    ("BM PKO BP", "IKE", "etf_gpw", 500, 5, 120),           # 12 × 5 zł + 60 zł za prowadzenie
+    ("BM Alior", "IKE", "akcje_gpw", 1000, 3.8, 45.6),      # 0,38% × 1000 = 3,80 zł, więcej niż minimum 3 zł
+    ("DM BDM", "IKZE", "etf_gpw", 500, 1, 12),              # 0,20% × 500, bez minimum
+    ("Millennium", "IKZE", "etf_gpw", 500, 4.9, 58.8),      # 0,38% × 500 = 1,90 zł, minimum 4,90 zł
+    ("mBank", "IKE", "etf_gpw", 500, 0, 0)])
+def test_broker_recznie(nazwa, konto, rynek, kwota, prowizja, rok):
+    x = _wiersz(_b(kwota=kwota, konto=konto, rynek=rynek), nazwa)
     assert x["prowizja"] == pytest.approx(prowizja) and x["koszt_roczny"] == pytest.approx(rok)
 
 
 def test_broker_minimum_i_prog():
-    x = _wiersz(_b(kwota=500), "DM BOŚ")
+    x = _wiersz(_b(kwota=500, rynek="akcje_gpw"), "DM BOŚ")
     assert x["dziala_minimum"] and x["minimum_przestaje_dzialac_od_kwoty"] == pytest.approx(5 / 0.0038)
-    assert not _wiersz(_b(kwota=2000), "DM BOŚ")["dziala_minimum"]
+    assert not _wiersz(_b(kwota=2000, rynek="akcje_gpw"), "DM BOŚ")["dziala_minimum"]
+
+
+@pytest.mark.parametrize("nazwa,rynek,do,po", [
+    ("DM BOŚ", "etf_gpw", "2028-02-29", 60),                # 12 × 5 zł
+    ("DM BOŚ", "etf_zagranica", "2028-02-29", 180),         # 12 × (14 zł + 0,1% × 1000)
+    ("Erste", "etf_zagranica", "2028-06-30", 312),          # 12 × (25 + 1)
+    ("BM ING", "akcje_gpw", "2027-12-31", 72),
+    ("Noble", "etf_gpw", "2027-03-31", None), ("DM BOŚ", "akcje_gpw", None, None), ("XTB", "etf_gpw", None, None)])
+def test_broker_koniec_promocji(nazwa, rynek, do, po):
+    x = _wiersz(_b(kwota=1000, rynek=rynek), nazwa)
+    assert x["promocja_do"] == do and x["koszt_roczny_po_promocji"] == (po if po is None else pytest.approx(po))
 
 
 def test_broker_zagranica_nie_zgaduje_przewalutowania():
     w = _b(kwota=1000, rynek="etf_zagranica")
-    assert [x["broker"] for x in w["brokerzy"]] == ["XTB"] and w["brokerzy"][0]["koszt_zakupu"] == pytest.approx(5)   # 0,5% × 1000
-    assert {x["koszt_roczny"] for x in w["bez_kompletu_danych"]} == {None}
-    z = _b(kwota=1000, rynek="etf_zagranica", przewalutowanie_pct=0.1)
-    assert z["bez_kompletu_danych"] == [] and _wiersz(z, "DM BOŚ")["koszt_zakupu"] == pytest.approx(15)   # 14 zł + 1 zł
+    assert {x["broker"].split()[0]: round(x["koszt_zakupu"], 2) for x in w["brokerzy"]} == {"DM": 1, "mBank": 1, "Erste": 1, "XTB": 5}   # 0,1% i 0,5% × 1000
+    assert {x["broker"] for x in w["bez_kompletu_danych"]} == {"BM Alior Banku", "DM BDM"} and {x["koszt_roczny"] for x in w["bez_kompletu_danych"]} == {None}
+    z = _b(kwota=1000, rynek="etf_zagranica", przewalutowanie_pct=0.3)
+    assert z["bez_kompletu_danych"] == [] and _wiersz(z, "DM BDM")["koszt_zakupu"] == pytest.approx(28)   # 25 zł + 3 zł
     assert _wiersz(z, "XTB")["koszt_zakupu"] == pytest.approx(5)   # stawka z tabeli wygrywa z założeniem
-    assert not _wiersz(z, "mBank")["przewalutowanie_z_tabeli_brokera"]
+    assert not _wiersz(z, "BM Alior")["przewalutowanie_z_tabeli_brokera"]
 
 
 def test_broker_oki_ike_i_wlasny_cennik():
     w = _b(kwota=2000, konto="oki", rynek="akcje_gpw", prowizja_pct=0.3, prowizja_min_zl=10)
-    assert {x["broker"] for x in w["brokerzy"]} == {"XTB", "BM ING", "Twój cennik"} and _wiersz(w, "Noble")["prowizja"] == 5
-    assert _wiersz(w, "Twój")["koszt_zakupu"] == 10
+    assert {x["broker"] for x in w["brokerzy"]} == {"XTB", "BM ING", "DM BDM", "Twój cennik"} and _wiersz(w, "Noble")["prowizja"] == 5
+    assert _wiersz(w, "Twój")["koszt_zakupu"] == 10 and not any(x["promocja_do"] for x in w["brokerzy"])
+    assert not any("Noble" in x["broker"] for x in _b(kwota=500, konto="OKI")["brokerzy"])   # na OKI tylko akcje i obligacje
     assert not any("PKO" in x["broker"] for x in _b(kwota=500, konto="IKZE")["brokerzy"])
-    assert set(_b(kwota=500)["najtansi_z_policzonych"]) == {"XTB", "mBank eMakler", "Erste Biuro Maklerskie"}
+    assert len(_b(kwota=500)["najtansi_z_policzonych"]) == 7
 
 
 @pytest.mark.parametrize("a", [{}, {"kwota": 0}, {"kwota": 500, "konto": "PPK"}, {"kwota": 500, "rynek": "krypto"}, {"kwota": 500, "zakupow_rocznie": 0}])
@@ -55,7 +70,7 @@ def test_broker_bledy(a):
 
 def test_broker_dane_tylko_od_brokerow():
     dozwolone = {"xtb": "xtb.com", "bossa": "bossa.pl", "mbank": "mbank.pl", "erste": "erste.pl", "alior": "aliorbank.pl", "ing": "ing.pl",
-                 "pko": "pkobp.pl", "noble": "noblesecurities.pl"}
+                 "pko": "pkobp.pl", "noble": "noblesecurities.pl", "bdm": "bdm.pl", "millennium": "millenniumbm.pl"}
     assert {b["id"] for b in broker.DANE["brokerzy"]} == set(dozwolone)
     for b in broker.DANE["brokerzy"]:
         assert b["zrodla"] and all(z.split("/")[2].endswith(dozwolone[b["id"]]) for z in b["zrodla"])

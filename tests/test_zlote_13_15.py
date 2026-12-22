@@ -15,7 +15,13 @@ def czekanie(**kw):
 
 
 def auto(**kw):
-    return N.auto_nowe_vs_uzywane_pl(kw)["wynik"]
+    return N.auto_nowe_vs_uzywane_pl({"cena_paliwa": 5.85, **kw})["wynik"]   # karta 07 liczona przy Pb95 za 5,85 zł
+
+
+def test_auto_domyslna_cena_paliwa_z_komisji_europejskiej():
+    # nowe: 150 × 6,5 l × 5,82 zł = 5 674,50 + 3 200 + 1 500; używane: 150 × 7 × 5,82 = 6 111 + 2 200 + 3 000
+    t = N.auto_nowe_vs_uzywane_pl({})["wynik"]["tco"]
+    assert t["nowe"]["koszt_roczny"] == pytest.approx(10_374.5) and t["uzywane"]["koszt_roczny"] == pytest.approx(11_311)
 
 
 # ================================================================ 13. 800+ (karta 08, od dziś 2027–2044)

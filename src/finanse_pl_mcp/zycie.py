@@ -22,7 +22,9 @@ ZRODLO_80_20 = ("Realna średnia geometryczna portfela 80/20 (80% S&P 500 w PLN 
                 "(portfele_pln.py, dane pobrane 17.12.2026); przeszłość, nie prognoza")
 ZRODLO_800 = ("Świadczenie wychowawcze 800 zł miesięcznie do 18. r.ż. (ustawa o pomocy państwa w wychowywaniu dzieci; "
               "kwota powszechnie znana, tekstu ustawy nie otwierałem); ROD/ROS tylko dla beneficjentów 800+")
-ZRODLO_PALIWO = ("e-petrol.pl, średnia cena Pb95 16.12.2026: 5,85 zł/l (odczyt 18.12.2026); pozostałe parametry auta "
+CENA_PB95 = 5.82
+ZRODLO_PALIWO = ("Komisja Europejska, Weekly Oil Bulletin: średnia cena Pb95 w Polsce 14.12.2026: 5,82 zł/l (odczyt 22.12.2026), "
+                 "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en; pozostałe parametry auta "
                  "to ZAŁOŻENIA do podmiany na konkretny model")
 
 
