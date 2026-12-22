@@ -72,7 +72,7 @@ finanse-pl http --port 8765</code></pre>
   &quot;srednie&quot;: {
     &quot;OKI 25&quot;: 0.0,
     &quot;OKI 100&quot;: 0.0,
-    &quot;OKI Ø&quot;: 92296.94070933053
+    &quot;OKI Ø&quot;: 92296.940709
   },
   &quot;sposob_sredniej&quot;: &quot;podane średnie&quot;,
   &quot;dzielnik_dni&quot;: 365,
@@ -84,30 +84,30 @@ finanse-pl http --port 8765</code></pre>
   &quot;podstawa_zl&quot;: 92297,
   &quot;podatek_2027&quot;: {
     &quot;stawka&quot;: 0.0085,
-    &quot;dokladnie&quot;: 784.5239960293096,
+    &quot;dokladnie&quot;: 784.523996,
     &quot;do_zaplaty_zl&quot;: 785,
     &quot;artykul&quot;: &quot;art. 43 (0,85% w 2027), art. 26 (zwolnienia), art. 23 (średnia)&quot;
   },
   &quot;podatek_2028_plus&quot;: {
     &quot;stawka&quot;: 0.0071,
     &quot;stopa_ref_nbp_zalozona&quot;: 0.0375,
-    &quot;dokladnie&quot;: 655.3082790362469,
+    &quot;dokladnie&quot;: 655.308279,
     &quot;do_zaplaty_zl&quot;: 655,
     &quot;artykul&quot;: &quot;art. 25 ust. 1: 19% stopy referencyjnej NBP z 31.10 roku poprzedniego, zaokrąglone w dół do 0,01 pp, min. 0,1%&quot;
   },
   &quot;prog_oplacalnosci_nadwyzki_vs_belka_19&quot;: {
     &quot;opis&quot;: &quot;Stopa zwrotu, od której pieniądze PONAD limit (albo w koszyku OKI Ø) dają na OKI więcej niż na zwykłym koncie z Belką 19%.&quot;,
     &quot;lokata_obligacje_odsetki_co_rok&quot;: {
-      &quot;2027 (0,85%)&quot;: 0.04473684210526316,
-      &quot;2028+&quot;: 0.03736842105263158
+      &quot;2027 (0,85%)&quot;: 0.044737,
+      &quot;2028+&quot;: 0.037368
     },
     &quot;etf_akumulujacy_10_lat&quot;: {
-      &quot;0,85%&quot;: 0.055903760813996395,
-      &quot;2028+&quot;: 0.04472989901725522
+      &quot;0,85%&quot;: 0.055904,
+      &quot;2028+&quot;: 0.04473
     },
     &quot;etf_akumulujacy_20_lat&quot;: {
-      &quot;0,85%&quot;: 0.08284789691005447,
-      &quot;2028+&quot;: 0.05874614986205573
+      &quot;0,85%&quot;: 0.082848,
+      &quot;2028+&quot;: 0.058746
     }
   }
 }</code></pre>
@@ -168,40 +168,40 @@ finanse-pl http --port 8765</code></pre>
   &quot;stawka_od_2028&quot;: &quot;0,85%&quot;,
   &quot;horyzonty&quot;: {
     &quot;10 lat&quot;: {
-      &quot;wszystko_na_OKI&quot;: 409541.32350826426,
-      &quot;IKZE_IKE_OKI_zwykle&quot;: 418197.6814709192,
-      &quot;roznica_optymalna_minus_wszystko_na_OKI&quot;: 8656.357962654962,
+      &quot;wszystko_na_OKI&quot;: 409541.323508,
+      &quot;IKZE_IKE_OKI_zwykle&quot;: 418197.681471,
+      &quot;roznica_optymalna_minus_wszystko_na_OKI&quot;: 8656.357963,
       &quot;czesci_optymalnej&quot;: {
-        &quot;ikze&quot;: 30363.564152768624,
-        &quot;ike&quot;: 64981.48349291365,
-        &quot;oki&quot;: 210675.0453271052,
-        &quot;zwykle&quot;: 112177.58849813175
+        &quot;ikze&quot;: 30363.564153,
+        &quot;ike&quot;: 64981.483493,
+        &quot;oki&quot;: 210675.045327,
+        &quot;zwykle&quot;: 112177.588498
       },
       &quot;wszystkie_strategie&quot;: {
-        &quot;tylko zwykłe konto&quot;: 387745.8495581917,
-        &quot;OKI do 100 tys. → zwykłe&quot;: 404547.9701062011,
-        &quot;wszystko na OKI&quot;: 409541.32350826426,
-        &quot;IKZE → IKE → OKI → zwykłe&quot;: 418197.6814709192,
-        &quot;IKZE → IKE → wszystko na OKI&quot;: 421086.9056563006
+        &quot;tylko zwykłe konto&quot;: 387745.849558,
+        &quot;OKI do 100 tys. → zwykłe&quot;: 404547.970106,
+        &quot;wszystko na OKI&quot;: 409541.323508,
+        &quot;IKZE → IKE → OKI → zwykłe&quot;: 418197.681471,
+        &quot;IKZE → IKE → wszystko na OKI&quot;: 421086.905656
       },
       &quot;najlepsza&quot;: &quot;IKZE → IKE → wszystko na OKI&quot;
     },
     &quot;20 lat&quot;: {
-      &quot;wszystko_na_OKI&quot;: 826248.3548206913,
-      &quot;IKZE_IKE_OKI_zwykle&quot;: 865207.01917764,
-      &quot;roznica_optymalna_minus_wszystko_na_OKI&quot;: 38958.66435694869,
+      &quot;wszystko_na_OKI&quot;: 826248.354821,
+      &quot;IKZE_IKE_OKI_zwykle&quot;: 865207.019178,
+      &quot;roznica_optymalna_minus_wszystko_na_OKI&quot;: 38958.664357,
       &quot;czesci_optymalnej&quot;: {
-        &quot;ikze&quot;: 64704.31565716048,
-        &quot;ike&quot;: 140290.14907272032,
-        &quot;oki&quot;: 430770.3888444301,
-        &quot;zwykle&quot;: 229442.16560332908
+        &quot;ikze&quot;: 64704.315657,
+        &quot;ike&quot;: 140290.149073,
+        &quot;oki&quot;: 430770.388844,
+        &quot;zwykle&quot;: 229442.165603
       },
       &quot;wszystkie_strategie&quot;: {
-        &quot;tylko zwykłe konto&quot;: 793075.0573035879,
-        &quot;OKI do 100 tys. → zwykłe&quot;: 827307.917496224,
-        &quot;wszystko na OKI&quot;: 826248.3548206913,
-        &quot;IKZE → IKE → OKI → zwykłe&quot;: 865207.01917764,
-        &quot;IKZE → IKE → wszystko na OKI&quot;: 864593.9413796992
+        &quot;tylko zwykłe konto&quot;: 793075.057304,
+        &quot;OKI do 100 tys. → zwykłe&quot;: 827307.917496,
+        &quot;wszystko na OKI&quot;: 826248.354821,
+        &quot;IKZE → IKE → OKI → zwykłe&quot;: 865207.019178,
+        &quot;IKZE → IKE → wszystko na OKI&quot;: 864593.94138
       },
       &quot;najlepsza&quot;: &quot;IKZE → IKE → OKI → zwykłe&quot;
     }
@@ -244,12 +244,12 @@ finanse-pl http --port 8765</code></pre>
       &quot;przedterminowy_wykup&quot;: false,
       &quot;oplaty_wykupu&quot;: 0.0,
       &quot;zwykle_konto_po_Belce&quot;: 10324.0,
-      &quot;podatek_Belki&quot;: 76.00000000000001,
+      &quot;podatek_Belki&quot;: 76.0,
       &quot;OKI_25&quot;: 10400.0,
       &quot;podatek_OKI&quot;: 0.0,
       &quot;IKE&quot;: 10400.0,
-      &quot;srednio_rocznie_zwykle&quot;: 0.032399999999999984,
-      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 10023.300970873786
+      &quot;srednio_rocznie_zwykle&quot;: 0.0324,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 10023.300971
     },
     {
       &quot;kod&quot;: &quot;TOS&quot;,
@@ -258,12 +258,12 @@ finanse-pl http --port 8765</code></pre>
       &quot;przedterminowy_wykup&quot;: true,
       &quot;oplaty_wykupu&quot;: 100.0,
       &quot;zwykle_konto_po_Belce&quot;: 10275.4,
-      &quot;podatek_Belki&quot;: 64.60000000000011,
+      &quot;podatek_Belki&quot;: 64.6,
       &quot;OKI_25&quot;: 10340.0,
       &quot;podatek_OKI&quot;: 0.0,
       &quot;IKE&quot;: 10340.0,
-      &quot;srednio_rocznie_zwykle&quot;: 0.027539999999999898,
-      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9976.116504854368
+      &quot;srednio_rocznie_zwykle&quot;: 0.02754,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9976.116505
     },
     {
       &quot;kod&quot;: &quot;DOR&quot;,
@@ -272,12 +272,12 @@ finanse-pl http --port 8765</code></pre>
       &quot;przedterminowy_wykup&quot;: true,
       &quot;oplaty_wykupu&quot;: 70.0,
       &quot;zwykle_konto_po_Belce&quot;: 10266.15,
-      &quot;podatek_Belki&quot;: 78.85000000000002,
+      &quot;podatek_Belki&quot;: 78.85,
       &quot;OKI_25&quot;: 10345.0,
       &quot;podatek_OKI&quot;: 0.0,
       &quot;IKE&quot;: 10345.0,
-      &quot;srednio_rocznie_zwykle&quot;: 0.026615000000000055,
-      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9967.135922330097
+      &quot;srednio_rocznie_zwykle&quot;: 0.026615,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9967.135922
     },
     {
       &quot;kod&quot;: &quot;ROS&quot;,
@@ -290,8 +290,8 @@ finanse-pl http --port 8765</code></pre>
       &quot;OKI_25&quot;: 10300.0,
       &quot;podatek_OKI&quot;: 0.0,
       &quot;IKE&quot;: 10300.0,
-      &quot;srednio_rocznie_zwykle&quot;: 0.02429999999999999,
-      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9944.660194174758
+      &quot;srednio_rocznie_zwykle&quot;: 0.0243,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9944.660194
     },
     {
       &quot;kod&quot;: &quot;ROD&quot;,
@@ -300,12 +300,12 @@ finanse-pl http --port 8765</code></pre>
       &quot;przedterminowy_wykup&quot;: true,
       &quot;oplaty_wykupu&quot;: 300.0,
       &quot;zwykle_konto_po_Belce&quot;: 10210.6,
-      &quot;podatek_Belki&quot;: 49.40000000000016,
+      &quot;podatek_Belki&quot;: 49.4,
       &quot;OKI_25&quot;: 10260.0,
       &quot;podatek_OKI&quot;: 0.0,
       &quot;IKE&quot;: 10260.0,
-      &quot;srednio_rocznie_zwykle&quot;: 0.02106000000000008,
-      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9913.203883495145
+      &quot;srednio_rocznie_zwykle&quot;: 0.02106,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9913.203883
     },
     {
       &quot;kod&quot;: &quot;EDO&quot;,
@@ -314,12 +314,12 @@ finanse-pl http --port 8765</code></pre>
       &quot;przedterminowy_wykup&quot;: true,
       &quot;oplaty_wykupu&quot;: 300.0,
       &quot;zwykle_konto_po_Belce&quot;: 10190.35,
-      &quot;podatek_Belki&quot;: 44.65000000000016,
+      &quot;podatek_Belki&quot;: 44.65,
       &quot;OKI_25&quot;: 10235.0,
       &quot;podatek_OKI&quot;: 0.0,
       &quot;IKE&quot;: 10235.0,
-      &quot;srednio_rocznie_zwykle&quot;: 0.019035000000000135,
-      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9893.543689320388
+      &quot;srednio_rocznie_zwykle&quot;: 0.019035,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9893.543689
     },
     {
       &quot;kod&quot;: &quot;COI&quot;,
@@ -332,8 +332,8 @@ finanse-pl http --port 8765</code></pre>
       &quot;OKI_25&quot;: 10275.0,
       &quot;podatek_OKI&quot;: 0.0,
       &quot;IKE&quot;: 10275.0,
-      &quot;srednio_rocznie_zwykle&quot;: 0.01847500000000002,
-      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9888.106796116504
+      &quot;srednio_rocznie_zwykle&quot;: 0.018475,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9888.106796
     },
     {
       &quot;kod&quot;: &quot;OTS&quot;,
@@ -346,8 +346,8 @@ finanse-pl http --port 8765</code></pre>
       &quot;OKI_25&quot;: 10201.0,
       &quot;podatek_OKI&quot;: 0.0,
       &quot;IKE&quot;: 10201.0,
-      &quot;srednio_rocznie_zwykle&quot;: 0.016240500000000102,
-      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9866.412621359224
+      &quot;srednio_rocznie_zwykle&quot;: 0.016241,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9866.412621
     }
   ],
   &quot;oferta_mf&quot;: [
@@ -446,31 +446,31 @@ finanse-pl http --port 8765</code></pre>
     <pre><code>{&quot;saldo_kredytu&quot;: 400000, &quot;oprocentowanie&quot;: 6.5, &quot;lata_do_konca&quot;: 25, &quot;nadwyzka_miesieczna&quot;: 1000}</code></pre>
     <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
     <pre class="wynik"><code>{
-  &quot;rata_obecna&quot;: 2700.8286453905666,
+  &quot;rata_obecna&quot;: 2700.828645,
   &quot;bez_nadplaty&quot;: {
-    &quot;odsetki&quot;: 410248.59361715993,
+    &quot;odsetki&quot;: 410248.593617,
     &quot;miesiace&quot;: 300
   },
   &quot;skrocenie_okresu&quot;: {
-    &quot;odsetki&quot;: 203261.46670019114,
+    &quot;odsetki&quot;: 203261.4667,
     &quot;miesiace&quot;: 164,
     &quot;krocej_o_miesiecy&quot;: 136,
-    &quot;oszczednosc_odsetek&quot;: 206987.1269169688
+    &quot;oszczednosc_odsetek&quot;: 206987.126917
   },
   &quot;nizsza_rata&quot;: {
-    &quot;odsetki&quot;: 269585.913074126,
-    &quot;rata_po_roku&quot;: 2619.078022588751,
-    &quot;oszczednosc_odsetek&quot;: 140662.68054303393
+    &quot;odsetki&quot;: 269585.913074,
+    &quot;rata_po_roku&quot;: 2619.078023,
+    &quot;oszczednosc_odsetek&quot;: 140662.680543
   },
   &quot;majatek_po_okresie_kredytu&quot;: {
-    &quot;nadplata_potem_ETF&quot;: 764039.209447263,
-    &quot;rata_i_ETF&quot;: 827331.3795943313,
+    &quot;nadplata_potem_ETF&quot;: 764039.209447,
+    &quot;rata_i_ETF&quot;: 827331.379594,
     &quot;wygrywa&quot;: &quot;ETF&quot;,
-    &quot;roznica&quot;: 63292.17014706822
+    &quot;roznica&quot;: 63292.170147
   },
   &quot;prog_zwrotu_ETF&quot;: {
-    &quot;wzor_oprocentowanie_przez_0_81&quot;: 0.08024691358024691,
-    &quot;numerycznie_dla_Twojego_wariantu_podatku&quot;: 0.07143018263708578
+    &quot;wzor_oprocentowanie_przez_0_81&quot;: 0.080247,
+    &quot;numerycznie_dla_Twojego_wariantu_podatku&quot;: 0.07143
   }
 }</code></pre>
   </details>
@@ -501,8 +501,8 @@ finanse-pl http --port 8765</code></pre>
       &quot;wplac_zl&quot;: 0,
       &quot;wartosc_po&quot;: 60000.0,
       &quot;waga_docelowa&quot;: 0.6,
-      &quot;udzial_przed&quot;: 0.6666666666666666,
-      &quot;udzial_po&quot;: 0.631578947368421,
+      &quot;udzial_przed&quot;: 0.666667,
+      &quot;udzial_po&quot;: 0.631579,
       &quot;pelny_rebalancing_ze_sprzedaza_zl&quot;: -3000
     },
     {
@@ -511,13 +511,13 @@ finanse-pl http --port 8765</code></pre>
       &quot;wplac_zl&quot;: 5000,
       &quot;wartosc_po&quot;: 35000.0,
       &quot;waga_docelowa&quot;: 0.4,
-      &quot;udzial_przed&quot;: 0.3333333333333333,
-      &quot;udzial_po&quot;: 0.3684210526315789,
+      &quot;udzial_przed&quot;: 0.333333,
+      &quot;udzial_po&quot;: 0.368421,
       &quot;pelny_rebalancing_ze_sprzedaza_zl&quot;: 8000
     }
   ],
-  &quot;max_odchylenie_pp_przed&quot;: 6.6666666666666705,
-  &quot;max_odchylenie_pp_po&quot;: 3.1578947368421098,
+  &quot;max_odchylenie_pp_przed&quot;: 6.666667,
+  &quot;max_odchylenie_pp_po&quot;: 3.157895,
   &quot;brakuje_do_pelnego_wyrownania_bez_sprzedazy_zl&quot;: 5000
 }</code></pre>
   </details>
@@ -541,29 +541,29 @@ finanse-pl http --port 8765</code></pre>
     <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
     <pre class="wynik"><code>{
   &quot;wyciagniete&quot;: {
-    &quot;koszty_biezace&quot;: 0.018500000000000003
+    &quot;koszty_biezace&quot;: 0.0185
   },
   &quot;dowody_z_tekstu&quot;: {
     &quot;koszty_biezace&quot;: &quot;Koszty bieżące 1,85%&quot;
   },
-  &quot;koszt_roczny_liczony&quot;: 0.018500000000000003,
+  &quot;koszt_roczny_liczony&quot;: 0.0185,
   &quot;koszt_wejscia_liczony&quot;: 0.0,
   &quot;stopa_zwrotu_brutto&quot;: 0.08,
   &quot;porownanie_z_ETF_0_07&quot;: {
     &quot;10 lat&quot;: {
       &quot;jednorazowo&quot;: {
         &quot;kwota&quot;: 10000.0,
-        &quot;fundusz&quot;: 17911.85621025335,
-        &quot;etf_0_07&quot;: 21438.600378355055,
-        &quot;zjada_zl&quot;: 3526.7441681017044
+        &quot;fundusz&quot;: 17911.85621,
+        &quot;etf_0_07&quot;: 21438.600378,
+        &quot;zjada_zl&quot;: 3526.744168
       }
     },
     &quot;20 lat&quot;: {
       &quot;jednorazowo&quot;: {
         &quot;kwota&quot;: 10000.0,
-        &quot;fundusz&quot;: 32083.45928967916,
-        &quot;etf_0_07&quot;: 45961.35861828055,
-        &quot;zjada_zl&quot;: 13877.899328601394
+        &quot;fundusz&quot;: 32083.45929,
+        &quot;etf_0_07&quot;: 45961.358618,
+        &quot;zjada_zl&quot;: 13877.899329
       }
     }
   }
@@ -612,59 +612,59 @@ finanse-pl http --port 8765</code></pre>
   &quot;horyzont_miesiace&quot;: 90,
   &quot;pozostalo_do_wykupu_starej&quot;: 90,
   &quot;zerwanie_dzis&quot;: {
-    &quot;wartosc_przed_oplata&quot;: 23360.390624999996,
+    &quot;wartosc_przed_oplata&quot;: 23360.390625,
     &quot;oplata_za_wykup&quot;: 400.0,
-    &quot;podatek_belki&quot;: 562.4742187499993,
-    &quot;koszt_zerwania&quot;: 962.4742187499993,
-    &quot;gotowka_na_nowa&quot;: 22397.91640625,
+    &quot;podatek_belki&quot;: 562.474219,
+    &quot;koszt_zerwania&quot;: 962.474219,
+    &quot;gotowka_na_nowa&quot;: 22397.916406,
     &quot;sztuk_nowej&quot;: 223,
-    &quot;reszta_w_gotowce&quot;: 97.91640624999854
+    &quot;reszta_w_gotowce&quot;: 97.916406
   },
-  &quot;trzymaj_stara&quot;: 29739.58351048773,
-  &quot;zamien_na_nowa&quot;: 29931.732268410182,
-  &quot;roznica_zamiana_minus_trzymanie&quot;: 192.1487579224522,
+  &quot;trzymaj_stara&quot;: 29739.58351,
+  &quot;zamien_na_nowa&quot;: 29931.732268,
+  &quot;roznica_zamiana_minus_trzymanie&quot;: 192.148758,
   &quot;wygrywa&quot;: &quot;zamiana&quot;,
   &quot;break_even_miesiac&quot;: 54,
   &quot;co_12_miesiecy&quot;: [
     {
       &quot;miesiac&quot;: 12,
-      &quot;trzymaj&quot;: 23271.324376953125,
-      &quot;zamien&quot;: 22822.39690625
+      &quot;trzymaj&quot;: 23271.324377,
+      &quot;zamien&quot;: 22822.396906
     },
     {
       &quot;miesiac&quot;: 24,
-      &quot;trzymaj&quot;: 24112.625662973638,
-      &quot;zamien&quot;: 23773.86543125
+      &quot;trzymaj&quot;: 24112.625663,
+      &quot;zamien&quot;: 23773.865431
     },
     {
       &quot;miesiac&quot;: 36,
-      &quot;trzymaj&quot;: 24989.682253650015,
-      &quot;zamien&quot;: 24772.9073825
+      &quot;trzymaj&quot;: 24989.682254,
+      &quot;zamien&quot;: 24772.907383
     },
     {
       &quot;miesiac&quot;: 48,
-      &quot;trzymaj&quot;: 25904.01374943014,
-      &quot;zamien&quot;: 25821.901431312504
+      &quot;trzymaj&quot;: 25904.013749,
+      &quot;zamien&quot;: 25821.901431
     },
     {
       &quot;miesiac&quot;: 60,
-      &quot;trzymaj&quot;: 26857.204333780915,
-      &quot;zamien&quot;: 26923.34518256563
+      &quot;trzymaj&quot;: 26857.204334,
+      &quot;zamien&quot;: 26923.345183
     },
     {
       &quot;miesiac&quot;: 72,
-      &quot;trzymaj&quot;: 27850.905517966603,
-      &quot;zamien&quot;: 28079.861121381415
+      &quot;trzymaj&quot;: 27850.905518,
+      &quot;zamien&quot;: 28079.861121
     },
     {
       &quot;miesiac&quot;: 84,
-      &quot;trzymaj&quot;: 28886.83900248019,
-      &quot;zamien&quot;: 29294.202857137985
+      &quot;trzymaj&quot;: 28886.839002,
+      &quot;zamien&quot;: 29294.202857
     },
     {
       &quot;miesiac&quot;: 90,
-      &quot;trzymaj&quot;: 29739.58351048773,
-      &quot;zamien&quot;: 29931.732268410182
+      &quot;trzymaj&quot;: 29739.58351,
+      &quot;zamien&quot;: 29931.732268
     }
   ]
 }</code></pre>
@@ -702,7 +702,7 @@ finanse-pl http --port 8765</code></pre>
     &quot;100/0&quot;: {
       &quot;przetrwalo_okien&quot;: 64,
       &quot;okien&quot;: 69,
-      &quot;sukces&quot;: 0.927536231884058,
+      &quot;sukces&quot;: 0.927536,
       &quot;lata_startu_porazek&quot;: [
         1929,
         1930,
@@ -712,22 +712,22 @@ finanse-pl http --port 8765</code></pre>
       ],
       &quot;najgorszy_start&quot;: 1929,
       &quot;najgorszy_koniec_na_100_zl&quot;: 0.0,
-      &quot;SAFEMAX&quot;: 0.035183446583919004,
+      &quot;SAFEMAX&quot;: 0.035183,
       &quot;SAFEMAX_rok_startu&quot;: 1929,
-      &quot;kapital_przy_SAFEMAX&quot;: 1023208.4544114621
+      &quot;kapital_przy_SAFEMAX&quot;: 1023208.454411
     },
     &quot;80/20&quot;: {
       &quot;przetrwalo_okien&quot;: 68,
       &quot;okien&quot;: 69,
-      &quot;sukces&quot;: 0.9855072463768116,
+      &quot;sukces&quot;: 0.985507,
       &quot;lata_startu_porazek&quot;: [
         1929
       ],
       &quot;najgorszy_start&quot;: 1929,
       &quot;najgorszy_koniec_na_100_zl&quot;: 0.0,
-      &quot;SAFEMAX&quot;: 0.03989743130376207,
+      &quot;SAFEMAX&quot;: 0.039897,
       &quot;SAFEMAX_rok_startu&quot;: 1929,
-      &quot;kapital_przy_SAFEMAX&quot;: 902313.7285684212
+      &quot;kapital_przy_SAFEMAX&quot;: 902313.728568
     },
     &quot;60/40&quot;: {
       &quot;przetrwalo_okien&quot;: 69,
@@ -735,10 +735,10 @@ finanse-pl http --port 8765</code></pre>
       &quot;sukces&quot;: 1.0,
       &quot;lata_startu_porazek&quot;: [],
       &quot;najgorszy_start&quot;: 1966,
-      &quot;najgorszy_koniec_na_100_zl&quot;: 15.451783830568408,
-      &quot;SAFEMAX&quot;: 0.042008596399866226,
+      &quot;najgorszy_koniec_na_100_zl&quot;: 15.451784,
+      &quot;SAFEMAX&quot;: 0.042009,
       &quot;SAFEMAX_rok_startu&quot;: 1966,
-      &quot;kapital_przy_SAFEMAX&quot;: 856967.4563112668
+      &quot;kapital_przy_SAFEMAX&quot;: 856967.456311
     },
     &quot;50/50&quot;: {
       &quot;przetrwalo_okien&quot;: 69,
@@ -746,10 +746,10 @@ finanse-pl http --port 8765</code></pre>
       &quot;sukces&quot;: 1.0,
       &quot;lata_startu_porazek&quot;: [],
       &quot;najgorszy_start&quot;: 1966,
-      &quot;najgorszy_koniec_na_100_zl&quot;: 16.365556305329438,
-      &quot;SAFEMAX&quot;: 0.042338624992535205,
+      &quot;najgorszy_koniec_na_100_zl&quot;: 16.365556,
+      &quot;SAFEMAX&quot;: 0.042339,
       &quot;SAFEMAX_rok_startu&quot;: 1966,
-      &quot;kapital_przy_SAFEMAX&quot;: 850287.4150104596
+      &quot;kapital_przy_SAFEMAX&quot;: 850287.41501
     }
   },
   &quot;stopy_dla_portfela_60/40&quot;: {
@@ -761,7 +761,7 @@ finanse-pl http --port 8765</code></pre>
     &quot;3,5%&quot;: {
       &quot;sukces&quot;: 1.0,
       &quot;porazek&quot;: 0,
-      &quot;kapital&quot;: 1028571.4285714285
+      &quot;kapital&quot;: 1028571.428571
     },
     &quot;4,0%&quot;: {
       &quot;sukces&quot;: 1.0,
@@ -769,7 +769,7 @@ finanse-pl http --port 8765</code></pre>
       &quot;kapital&quot;: 900000.0
     },
     &quot;5,0%&quot;: {
-      &quot;sukces&quot;: 0.7971014492753623,
+      &quot;sukces&quot;: 0.797101,
       &quot;porazek&quot;: 14,
       &quot;kapital&quot;: 720000.0
     }
@@ -824,41 +824,41 @@ finanse-pl http --port 8765</code></pre>
     &quot;pracownik&quot;: 36360.0,
     &quot;pracodawca&quot;: 27270.0,
     &quot;panstwo&quot;: 4810.0,
-    &quot;pit_zaplacony&quot;: 3272.4000000000183,
-    &quot;wlasne_pieniadze&quot;: 39632.400000000016
+    &quot;pit_zaplacony&quot;: 3272.4,
+    &quot;wlasne_pieniadze&quot;: 39632.4
   },
   &quot;wartosci&quot;: {
-    &quot;z_wplat_pracownika&quot;: 58041.635447851426,
-    &quot;z_wplat_pracodawcy&quot;: 43531.226585888566,
-    &quot;z_doplat_panstwa&quot;: 7757.666625339674
+    &quot;z_wplat_pracownika&quot;: 58041.635448,
+    &quot;z_wplat_pracodawcy&quot;: 43531.226586,
+    &quot;z_doplat_panstwa&quot;: 7757.666625
   },
   &quot;zostac_do_60&quot;: {
-    &quot;do_reki&quot;: 109330.52865907966,
+    &quot;do_reki&quot;: 109330.528659,
     &quot;podatek&quot;: 0.0,
-    &quot;na_zlotowke_wlasna&quot;: 2.7586148872911966
+    &quot;na_zlotowke_wlasna&quot;: 2.758615
   },
   &quot;zostac_zwrot_przed_60&quot;: {
-    &quot;do_reki&quot;: 82231.24018695847,
-    &quot;podatek_belki&quot;: 6282.253871014951,
-    &quot;do_zus&quot;: 13059.367975766569,
-    &quot;do_funduszu_pracy&quot;: 7757.666625339674,
-    &quot;na_zlotowke_wlasna&quot;: 2.0748488657502056
+    &quot;do_reki&quot;: 82231.240187,
+    &quot;podatek_belki&quot;: 6282.253871,
+    &quot;do_zus&quot;: 13059.367976,
+    &quot;do_funduszu_pracy&quot;: 7757.666625,
+    &quot;na_zlotowke_wlasna&quot;: 2.074849
   },
   &quot;wypisac_i_inwestowac_samemu&quot;: {
-    &quot;wplaty&quot;: 39632.39999999994,
-    &quot;wartosc_brutto&quot;: 66243.0306232088,
-    &quot;podatek_belki&quot;: 5056.0198184096835,
-    &quot;do_reki&quot;: 61187.01080479912,
+    &quot;wplaty&quot;: 39632.4,
+    &quot;wartosc_brutto&quot;: 66243.030623,
+    &quot;podatek_belki&quot;: 5056.019818,
+    &quot;do_reki&quot;: 61187.010805,
     &quot;konto&quot;: &quot;zwykle&quot;,
-    &quot;na_zlotowke_wlasna&quot;: 1.5438633745319288
+    &quot;na_zlotowke_wlasna&quot;: 1.543863
   },
   &quot;ranking_do_reki&quot;: [
     &quot;zostac_do_60&quot;,
     &quot;zwrot_przed_60&quot;,
     &quot;wypisac&quot;
   ],
-  &quot;przewaga_zostania_do_60_nad_wypisaniem&quot;: 48143.51785428054,
-  &quot;przewaga_zwrotu_nad_wypisaniem&quot;: 21044.22938215935
+  &quot;przewaga_zostania_do_60_nad_wypisaniem&quot;: 48143.517854,
+  &quot;przewaga_zwrotu_nad_wypisaniem&quot;: 21044.229382
 }</code></pre>
   </details>
   <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa z 4.10.2018 o pracowniczych planach kapitałowych, tekst jednolity Dz.U. 2026 poz. 192 (https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf), odczyt art. 26, 27, 31, 32, 49, 99, 105: 18.12.2026</li><li>Rozporządzenie Rady Ministrów z 14.09.2026 w sprawie minimalnego wynagrodzenia w 2027 r., Dz.U. 2026 poz. 1213 (https://eli.gov.pl/eli/DU/2026/1213/ogl/pol): 4 950 zł; kwotę potwierdzają wyniki wyszukiwania z 18.12.2026, tekstu rozporządzenia nie otwierałem</li><li>Ustawa o PIT: wpłata pracodawcy do PPK jest przychodem pracownika ze stosunku pracy i podlega PIT wg skali (art. 12 ust. 1; reguła ogólna, tekstu nie otwierałem w tym repozytorium); Belka 19% (art. 30a ust. 1)</li></ul></details>
@@ -880,9 +880,9 @@ finanse-pl http --port 8765</code></pre>
     <pre><code>{&quot;kwota_pozostala&quot;: 400000, &quot;lata_pozostale&quot;: 20, &quot;oprocentowanie_stare&quot;: 7.02, &quot;oprocentowanie_nowe&quot;: 6.02}</code></pre>
     <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
     <pre class="wynik"><code>{
-  &quot;rata_stara&quot;: 3105.9995808768685,
-  &quot;rata_nowa&quot;: 2870.341394267315,
-  &quot;roznica_raty&quot;: 235.65818660955347,
+  &quot;rata_stara&quot;: 3105.999581,
+  &quot;rata_nowa&quot;: 2870.341394,
+  &quot;roznica_raty&quot;: 235.658187,
   &quot;koszty&quot;: {
     &quot;oplaty_sadowe&quot;: 300.0,
     &quot;pcc&quot;: 19.0,
@@ -894,7 +894,7 @@ finanse-pl http --port 8765</code></pre>
   },
   &quot;koszty_razem&quot;: 2019.0,
   &quot;miesiac_zwrotu&quot;: 9,
-  &quot;oszczednosc_do_konca&quot;: 54538.96478629283,
+  &quot;oszczednosc_do_konca&quot;: 54538.964786,
   &quot;miesiecy_pozostalo&quot;: 240,
   &quot;oprocentowanie_stare&quot;: 0.0702,
   &quot;oprocentowanie_nowe&quot;: 0.0602,
@@ -932,34 +932,34 @@ finanse-pl http --port 8765</code></pre>
   &quot;prog_pit&quot;: 0.12,
   &quot;bez_ppk_w_kieszeni&quot;: {
     &quot;miesiecznie&quot;: 165.129768,
-    &quot;lacznie&quot;: 13870.900511999986,
+    &quot;lacznie&quot;: 13870.900512,
     &quot;opis&quot;: &quot;Twoja wpłata + PIT od wpłaty pracodawcy, który przestajesz płacić&quot;
   },
   &quot;wplaty&quot;: {
-    &quot;pracownik&quot;: 12725.596799999988,
+    &quot;pracownik&quot;: 12725.5968,
     &quot;pracodawca&quot;: 9544.1976,
     &quot;panstwo&quot;: 1690.0,
-    &quot;pit_zaplacony&quot;: 1145.3037119999974,
-    &quot;wlasne_pieniadze&quot;: 13870.900511999986
+    &quot;pit_zaplacony&quot;: 1145.303712,
+    &quot;wlasne_pieniadze&quot;: 13870.900512
   },
-  &quot;wartosc_konta_ppk&quot;: 28006.183240961007,
+  &quot;wartosc_konta_ppk&quot;: 28006.183241,
   &quot;koszyki&quot;: {
-    &quot;z_wplat_pracownika&quot;: 14863.704082370432,
-    &quot;z_wplat_pracodawcy&quot;: 11147.778061777835,
-    &quot;z_doplat_panstwa&quot;: 1994.7010968127381
+    &quot;z_wplat_pracownika&quot;: 14863.704082,
+    &quot;z_wplat_pracodawcy&quot;: 11147.778062,
+    &quot;z_doplat_panstwa&quot;: 1994.701097
   },
   &quot;zwrot_przed_60&quot;: {
-    &quot;do_reki&quot;: 22047.632140548078,
-    &quot;do_zus&quot;: 3344.3334185333506,
-    &quot;do_funduszu_pracy&quot;: 1994.7010968127381,
-    &quot;podatek_belki&quot;: 619.5165850668365
+    &quot;do_reki&quot;: 22047.632141,
+    &quot;do_zus&quot;: 3344.333419,
+    &quot;do_funduszu_pracy&quot;: 1994.701097,
+    &quot;podatek_belki&quot;: 619.516585
   },
   &quot;przewaga_nad_wypisaniem&quot;: {
-    &quot;konto_do_60&quot;: 14135.282728961021,
-    &quot;zwrot_przed_60&quot;: 8176.731628548092,
-    &quot;zwrot_przed_60_vs_inwestowanie_samemu&quot;: 6046.891465856816
+    &quot;konto_do_60&quot;: 14135.282729,
+    &quot;zwrot_przed_60&quot;: 8176.731629,
+    &quot;zwrot_przed_60_vs_inwestowanie_samemu&quot;: 6046.891466
   },
-  &quot;wypisany_inwestuje_sam_do_reki&quot;: 16000.740674691262,
+  &quot;wypisany_inwestuje_sam_do_reki&quot;: 16000.740675,
   &quot;doplaty_roczne_w_horyzoncie&quot;: 6
 }</code></pre>
   </details>
@@ -984,28 +984,28 @@ finanse-pl http --port 8765</code></pre>
     <pre class="wynik"><code>{
   &quot;wplacono&quot;: 172800.0,
   &quot;miesiecy&quot;: 216,
-  &quot;r_nom_etf&quot;: 0.08014682280333774,
+  &quot;r_nom_etf&quot;: 0.080147,
   &quot;nominalnie&quot;: {
     &quot;konto_0&quot;: 172800.0,
-    &quot;ROD&quot;: 253130.0527910767,
-    &quot;ROS&quot;: 243177.01577566558,
-    &quot;ETF_80_20&quot;: 336972.79579927743
+    &quot;ROD&quot;: 253130.052791,
+    &quot;ROS&quot;: 243177.015776,
+    &quot;ETF_80_20&quot;: 336972.795799
   },
   &quot;w_dzisiejszych_zl&quot;: {
-    &quot;konto_0&quot;: 110793.469134135,
-    &quot;ROD&quot;: 162298.36047934098,
-    &quot;ROS&quot;: 155916.81245064968,
-    &quot;ETF_80_20&quot;: 216055.4690418427
+    &quot;konto_0&quot;: 110793.469134,
+    &quot;ROD&quot;: 162298.360479,
+    &quot;ROS&quot;: 155916.812451,
+    &quot;ETF_80_20&quot;: 216055.469042
   },
-  &quot;wplaty_w_cenach_koncowych&quot;: 217808.19426963665,
+  &quot;wplaty_w_cenach_koncowych&quot;: 217808.19427,
   &quot;realnie_vs_wplaty&quot;: {
-    &quot;konto_0&quot;: -0.20664141870584785,
-    &quot;ROD&quot;: 0.16216955766922703,
-    &quot;ROS&quot;: 0.11647321897643348,
-    &quot;ETF_80_20&quot;: 0.5471079815395761
+    &quot;konto_0&quot;: -0.206641,
+    &quot;ROD&quot;: 0.16217,
+    &quot;ROS&quot;: 0.116473,
+    &quot;ETF_80_20&quot;: 0.547108
   },
   &quot;inflacja&quot;: 0.025,
-  &quot;zwrot_realny_etf&quot;: 0.053801778344719775,
+  &quot;zwrot_realny_etf&quot;: 0.053802,
   &quot;konto_etf&quot;: &quot;zwykle&quot;,
   &quot;ranking&quot;: [
     &quot;ETF_80_20&quot;,
@@ -1037,64 +1037,64 @@ finanse-pl http --port 8765</code></pre>
   &quot;wiek&quot;: 40,
   &quot;wiek_docelowy&quot;: 60,
   &quot;wplata_miesieczna&quot;: 1000.0,
-  &quot;zwrot_realny&quot;: 0.053801778344719775,
+  &quot;zwrot_realny&quot;: 0.053802,
   &quot;zwloka_lat&quot;: 5,
-  &quot;cel_kapital&quot;: 425057.2115808799,
-  &quot;potrzebna_wplata&quot;: 1550.2821550825686,
-  &quot;wzrost_wplaty&quot;: 0.5502821550825685,
-  &quot;strata_przy_tej_samej_wplacie&quot;: 150876.66309985763,
+  &quot;cel_kapital&quot;: 425057.211581,
+  &quot;potrzebna_wplata&quot;: 1550.282155,
+  &quot;wzrost_wplaty&quot;: 0.550282,
+  &quot;strata_przy_tej_samej_wplacie&quot;: 150876.6631,
   &quot;wplacone_bez_zwloki&quot;: 240000.0,
-  &quot;wplacone_ze_zwloka&quot;: 279050.78791486233,
+  &quot;wplacone_ze_zwloka&quot;: 279050.787915,
   &quot;zwloki_1_10_lat&quot;: {
     &quot;1&quot;: {
-      &quot;potrzebna_wplata&quot;: 1085.328003011667,
-      &quot;wzrost_wplaty&quot;: 0.08532800301166699,
-      &quot;strata_przy_tej_samej_wplacie&quot;: 33417.808191865275
+      &quot;potrzebna_wplata&quot;: 1085.328003,
+      &quot;wzrost_wplaty&quot;: 0.085328,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 33417.808192
     },
     &quot;2&quot;: {
-      &quot;potrzebna_wplata&quot;: 1180.95152268599,
-      &quot;wzrost_wplaty&quot;: 0.18095152268599013,
-      &quot;strata_przy_tej_samej_wplacie&quot;: 65129.47245225124
+      &quot;potrzebna_wplata&quot;: 1180.951523,
+      &quot;wzrost_wplaty&quot;: 0.180952,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 65129.472452
     },
     &quot;3&quot;: {
-      &quot;potrzebna_wplata&quot;: 1288.6960679911922,
-      &quot;wzrost_wplaty&quot;: 0.2886960679911923,
-      &quot;strata_przy_tej_samej_wplacie&quot;: 95222.09984390129
+      &quot;potrzebna_wplata&quot;: 1288.696068,
+      &quot;wzrost_wplaty&quot;: 0.288696,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 95222.099844
     },
     &quot;4&quot;: {
-      &quot;potrzebna_wplata&quot;: 1410.8431292213236,
-      &quot;wzrost_wplaty&quot;: 0.4108431292213235,
-      &quot;strata_przy_tej_samej_wplacie&quot;: 123778.35018437682
+      &quot;potrzebna_wplata&quot;: 1410.843129,
+      &quot;wzrost_wplaty&quot;: 0.410843,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 123778.350184
     },
     &quot;5&quot;: {
-      &quot;potrzebna_wplata&quot;: 1550.2821550825686,
-      &quot;wzrost_wplaty&quot;: 0.5502821550825685,
-      &quot;strata_przy_tej_samej_wplacie&quot;: 150876.66309985763
+      &quot;potrzebna_wplata&quot;: 1550.282155,
+      &quot;wzrost_wplaty&quot;: 0.550282,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 150876.6631
     },
     &quot;6&quot;: {
-      &quot;potrzebna_wplata&quot;: 1710.7276634648565,
-      &quot;wzrost_wplaty&quot;: 0.7107276634648565,
-      &quot;strata_przy_tej_samej_wplacie&quot;: 176591.47348672777
+      &quot;potrzebna_wplata&quot;: 1710.727663,
+      &quot;wzrost_wplaty&quot;: 0.710728,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 176591.473487
     },
     &quot;7&quot;: {
-      &quot;potrzebna_wplata&quot;: 1897.0365579467973,
-      &quot;wzrost_wplaty&quot;: 0.8970365579467974,
-      &quot;strata_przy_tej_samej_wplacie&quot;: 200993.4159727825
+      &quot;potrzebna_wplata&quot;: 1897.036558,
+      &quot;wzrost_wplaty&quot;: 0.897037,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 200993.415973
     },
     &quot;8&quot;: {
-      &quot;potrzebna_wplata&quot;: 2115.6841034454415,
-      &quot;wzrost_wplaty&quot;: 1.1156841034454414,
-      &quot;strata_przy_tej_samej_wplacie&quot;: 224149.51893968447
+      &quot;potrzebna_wplata&quot;: 2115.684103,
+      &quot;wzrost_wplaty&quot;: 1.115684,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 224149.51894
     },
     &quot;9&quot;: {
-      &quot;potrzebna_wplata&quot;: 2375.4995259918246,
-      &quot;wzrost_wplaty&quot;: 1.3754995259918248,
-      &quot;strata_przy_tej_samej_wplacie&quot;: 246123.388639615
+      &quot;potrzebna_wplata&quot;: 2375.499526,
+      &quot;wzrost_wplaty&quot;: 1.3755,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 246123.38864
     },
     &quot;10&quot;: {
-      &quot;potrzebna_wplata&quot;: 2688.8429735949235,
-      &quot;wzrost_wplaty&quot;: 1.6888429735949235,
-      &quot;strata_przy_tej_samej_wplacie&quot;: 266975.3839118629
+      &quot;potrzebna_wplata&quot;: 2688.842974,
+      &quot;wzrost_wplaty&quot;: 1.688843,
+      &quot;strata_przy_tej_samej_wplacie&quot;: 266975.383912
     }
   }
 }</code></pre>
@@ -1121,37 +1121,37 @@ finanse-pl http --port 8765</code></pre>
   &quot;lata&quot;: 10,
   &quot;km_rocznie&quot;: 15000.0,
   &quot;cena_paliwa&quot;: 5.85,
-  &quot;zwrot_realny&quot;: 0.053801778344719775,
+  &quot;zwrot_realny&quot;: 0.053802,
   &quot;tco&quot;: {
     &quot;nowe&quot;: {
       &quot;cena&quot;: 120000.0,
-      &quot;utrata_wartosci&quot;: 86365.78524408142,
+      &quot;utrata_wartosci&quot;: 86365.785244,
       &quot;eksploatacja&quot;: 104037.5,
       &quot;koszt_roczny&quot;: 10403.75,
-      &quot;razem&quot;: 190403.2852440814,
-      &quot;na_miesiac&quot;: 1586.6940437006783,
-      &quot;wartosc_koncowa&quot;: 33634.21475591858
+      &quot;razem&quot;: 190403.285244,
+      &quot;na_miesiac&quot;: 1586.694044,
+      &quot;wartosc_koncowa&quot;: 33634.214756
     },
     &quot;uzywane&quot;: {
       &quot;cena&quot;: 66000.0,
-      &quot;utrata_wartosci&quot;: 40298.5362042049,
+      &quot;utrata_wartosci&quot;: 40298.536204,
       &quot;eksploatacja&quot;: 113425.0,
       &quot;koszt_roczny&quot;: 11342.5,
-      &quot;razem&quot;: 153723.5362042049,
-      &quot;na_miesiac&quot;: 1281.0294683683742,
-      &quot;wartosc_koncowa&quot;: 25701.463795795098
+      &quot;razem&quot;: 153723.536204,
+      &quot;na_miesiac&quot;: 1281.029468,
+      &quot;wartosc_koncowa&quot;: 25701.463796
     }
   },
   &quot;tansze&quot;: &quot;uzywane&quot;,
   &quot;przewaga_tanszego_z_inwestowaniem&quot;: {
-    &quot;portfel&quot;: 78531.72485942376,
+    &quot;portfel&quot;: 78531.724859,
     &quot;wplacone&quot;: 44612.5,
-    &quot;majatek_tanszy&quot;: 104233.18865521887,
-    &quot;majatek_drozszy&quot;: 33634.21475591858,
-    &quot;roznica&quot;: 70598.97389930028,
+    &quot;majatek_tanszy&quot;: 104233.188655,
+    &quot;majatek_drozszy&quot;: 33634.214756,
+    &quot;roznica&quot;: 70598.973899,
     &quot;roznica_kosztow_roczna&quot;: -938.75
   },
-  &quot;przewaga_tanszego_bez_inwestowania&quot;: 36679.74903987652
+  &quot;przewaga_tanszego_bez_inwestowania&quot;: 36679.74904
 }</code></pre>
   </details>
   <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>e-petrol.pl, średnia cena Pb95 16.12.2026: 5,85 zł/l (odczyt 18.12.2026); pozostałe parametry auta to ZAŁOŻENIA do podmiany na konkretny model</li><li>Realna średnia geometryczna portfela 80/20 (80% S&amp;P 500 w PLN = Damodaran × kurs NBP, 20% EDO przybliżone jako CPI(r−1) + 2 pp), 2002–2025, coroczny rebalancing, bez podatków: 5,38% rocznie (portfele_pln.py, dane pobrane 17.12.2026); przeszłość, nie prognoza</li></ul></details>
@@ -1275,19 +1275,19 @@ finanse-pl http --port 8765</code></pre>
   &quot;pensja_brutto&quot;: 8000.0,
   &quot;wymiar&quot;: 0.8,
   &quot;lata&quot;: 20,
-  &quot;zwrot_realny&quot;: 0.053801778344719775,
+  &quot;zwrot_realny&quot;: 0.053802,
   &quot;stopa_wyplaty&quot;: 0.04,
   &quot;wiek_emerytalny&quot;: 65,
   &quot;dalsze_trwanie_zycia_mies&quot;: 222.7,
-  &quot;netto_mies_pelny&quot;: 5783.527999999999,
+  &quot;netto_mies_pelny&quot;: 5783.528,
   &quot;netto_mies_czesc&quot;: 4692.8224,
   &quot;roznica_netto_mies&quot;: 1090.7056,
-  &quot;udzial_roznicy&quot;: 0.1885882803714273,
-  &quot;koszt_jednego_dnia&quot;: 251.70129230769228,
-  &quot;etf_po_latach&quot;: 463612.28099165065,
+  &quot;udzial_roznicy&quot;: 0.188588,
+  &quot;koszt_jednego_dnia&quot;: 251.701292,
+  &quot;etf_po_latach&quot;: 463612.280992,
   &quot;emerytura_mniej_mies&quot;: {
-    &quot;waloryzacja_0&quot;: 336.58194881005835,
-    &quot;waloryzacja_2&quot;: 412.9715887236736
+    &quot;waloryzacja_0&quot;: 336.581949,
+    &quot;waloryzacja_2&quot;: 412.971589
   },
   &quot;kapital_finansowego_piatku&quot;: 327211.68,
   &quot;lat_odkladania_do_kapitalu&quot;: 16.0
@@ -1315,86 +1315,86 @@ finanse-pl http --port 8765</code></pre>
   &quot;wplata_miesieczna&quot;: 1000.0,
   &quot;stopa_zwrotu&quot;: 0.08,
   &quot;oplata_funduszu&quot;: 0.02,
-  &quot;oplata_etf&quot;: 0.0007000000000000001,
+  &quot;oplata_etf&quot;: 0.0007,
   &quot;oplaty&quot;: {
     &quot;10 lat&quot;: {
       &quot;wplacone&quot;: 120000.0,
-      &quot;bez_oplat&quot;: 181283.19819128848,
-      &quot;fundusz&quot;: 161909.00991416664,
-      &quot;etf&quot;: 180564.36868959502,
-      &quot;etf_minus_fundusz&quot;: 18655.35877542838,
-      &quot;fundusz_zabiera&quot;: 19374.188277121837,
-      &quot;fundusz_zabiera_proc&quot;: 0.10687249822610896,
-      &quot;fundusz_pobrane_oplaty&quot;: 14965.100509647978,
-      &quot;etf_pobrane_oplaty&quot;: 557.9019425088011
+      &quot;bez_oplat&quot;: 181283.198191,
+      &quot;fundusz&quot;: 161909.009914,
+      &quot;etf&quot;: 180564.36869,
+      &quot;etf_minus_fundusz&quot;: 18655.358775,
+      &quot;fundusz_zabiera&quot;: 19374.188277,
+      &quot;fundusz_zabiera_proc&quot;: 0.106872,
+      &quot;fundusz_pobrane_oplaty&quot;: 14965.10051,
+      &quot;etf_pobrane_oplaty&quot;: 557.901943
     },
     &quot;20 lat&quot;: {
       &quot;wplacone&quot;: 240000.0,
-      &quot;bez_oplat&quot;: 572660.0263520171,
-      &quot;fundusz&quot;: 447516.32649795304,
-      &quot;etf&quot;: 567669.1029802103,
-      &quot;etf_minus_fundusz&quot;: 120152.7764822573,
-      &quot;fundusz_zabiera&quot;: 125143.69985406403,
-      &quot;fundusz_zabiera_proc&quot;: 0.21853053137174544,
-      &quot;fundusz_pobrane_oplaty&quot;: 74101.0749190958,
-      &quot;etf_pobrane_oplaty&quot;: 3018.395683932591
+      &quot;bez_oplat&quot;: 572660.026352,
+      &quot;fundusz&quot;: 447516.326498,
+      &quot;etf&quot;: 567669.10298,
+      &quot;etf_minus_fundusz&quot;: 120152.776482,
+      &quot;fundusz_zabiera&quot;: 125143.699854,
+      &quot;fundusz_zabiera_proc&quot;: 0.218531,
+      &quot;fundusz_pobrane_oplaty&quot;: 74101.074919,
+      &quot;etf_pobrane_oplaty&quot;: 3018.395684
     },
     &quot;30 lat&quot;: {
       &quot;wplacone&quot;: 360000.0,
-      &quot;bez_oplat&quot;: 1417613.2440215459,
-      &quot;fundusz&quot;: 951327.3208918718,
-      &quot;etf&quot;: 1397567.4732827835,
-      &quot;etf_minus_fundusz&quot;: 446240.1523909117,
-      &quot;fundusz_zabiera&quot;: 466285.92312967405,
-      &quot;fundusz_zabiera_proc&quot;: 0.32892322718916917,
-      &quot;fundusz_pobrane_oplaty&quot;: 211154.42262586986,
-      &quot;etf_pobrane_oplaty&quot;: 9557.779951363746
+      &quot;bez_oplat&quot;: 1417613.244022,
+      &quot;fundusz&quot;: 951327.320892,
+      &quot;etf&quot;: 1397567.473283,
+      &quot;etf_minus_fundusz&quot;: 446240.152391,
+      &quot;fundusz_zabiera&quot;: 466285.92313,
+      &quot;fundusz_zabiera_proc&quot;: 0.328923,
+      &quot;fundusz_pobrane_oplaty&quot;: 211154.422626,
+      &quot;etf_pobrane_oplaty&quot;: 9557.779951
     }
   },
   &quot;acc_vs_dist_zwykle_konto&quot;: {
     &quot;dywidenda 2%&quot;: {
       &quot;10 lat&quot;: {
-        &quot;acc_po_belce&quot;: 169639.39053494367,
-        &quot;dist_po_belce&quot;: 168957.1122735482,
-        &quot;przewaga_acc&quot;: 682.2782613954623,
-        &quot;belka_od_dywidend_po_drodze&quot;: 3247.5696396209037,
+        &quot;acc_po_belce&quot;: 169639.390535,
+        &quot;dist_po_belce&quot;: 168957.112274,
+        &quot;przewaga_acc&quot;: 682.278261,
+        &quot;belka_od_dywidend_po_drodze&quot;: 3247.56964,
         &quot;wplacone&quot;: 120000.0
       },
       &quot;20 lat&quot;: {
-        &quot;acc_po_belce&quot;: 509454.6213451338,
-        &quot;dist_po_belce&quot;: 501106.0560327536,
-        &quot;przewaga_acc&quot;: 8348.565312380204,
-        &quot;belka_od_dywidend_po_drodze&quot;: 16627.965417240168,
+        &quot;acc_po_belce&quot;: 509454.621345,
+        &quot;dist_po_belce&quot;: 501106.056033,
+        &quot;przewaga_acc&quot;: 8348.565312,
+        &quot;belka_od_dywidend_po_drodze&quot;: 16627.965417,
         &quot;wplacone&quot;: 240000.0
       },
       &quot;30 lat&quot;: {
-        &quot;acc_po_belce&quot;: 1216666.7276574522,
-        &quot;dist_po_belce&quot;: 1172666.1921939622,
-        &quot;przewaga_acc&quot;: 44000.53546349006,
-        &quot;belka_od_dywidend_po_drodze&quot;: 51082.91235707539,
+        &quot;acc_po_belce&quot;: 1216666.727657,
+        &quot;dist_po_belce&quot;: 1172666.192194,
+        &quot;przewaga_acc&quot;: 44000.535463,
+        &quot;belka_od_dywidend_po_drodze&quot;: 51082.912357,
         &quot;wplacone&quot;: 360000.0
       }
     },
     &quot;dywidenda 4%&quot;: {
       &quot;10 lat&quot;: {
-        &quot;acc_po_belce&quot;: 169639.39053494367,
-        &quot;dist_po_belce&quot;: 168311.45948989244,
-        &quot;przewaga_acc&quot;: 1327.9310450512276,
-        &quot;belka_od_dywidend_po_drodze&quot;: 6291.595556631643,
+        &quot;acc_po_belce&quot;: 169639.390535,
+        &quot;dist_po_belce&quot;: 168311.45949,
+        &quot;przewaga_acc&quot;: 1327.931045,
+        &quot;belka_od_dywidend_po_drodze&quot;: 6291.595557,
         &quot;wplacone&quot;: 120000.0
       },
       &quot;20 lat&quot;: {
-        &quot;acc_po_belce&quot;: 509454.6213451338,
-        &quot;dist_po_belce&quot;: 493379.8532687381,
-        &quot;przewaga_acc&quot;: 16074.768076395732,
-        &quot;belka_od_dywidend_po_drodze&quot;: 31675.381827943565,
+        &quot;acc_po_belce&quot;: 509454.621345,
+        &quot;dist_po_belce&quot;: 493379.853269,
+        &quot;przewaga_acc&quot;: 16074.768076,
+        &quot;belka_od_dywidend_po_drodze&quot;: 31675.381828,
         &quot;wplacone&quot;: 240000.0
       },
       &quot;30 lat&quot;: {
-        &quot;acc_po_belce&quot;: 1216666.7276574522,
-        &quot;dist_po_belce&quot;: 1132941.1736239127,
-        &quot;przewaga_acc&quot;: 83725.55403353949,
-        &quot;belka_od_dywidend_po_drodze&quot;: 95362.79377201367,
+        &quot;acc_po_belce&quot;: 1216666.727657,
+        &quot;dist_po_belce&quot;: 1132941.173624,
+        &quot;przewaga_acc&quot;: 83725.554034,
+        &quot;belka_od_dywidend_po_drodze&quot;: 95362.793772,
         &quot;wplacone&quot;: 360000.0
       }
     }

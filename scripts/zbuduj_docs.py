@@ -66,11 +66,22 @@ def _parametry(schemat: dict) -> str:
             "</tr></thead><tbody>" + "".join(wiersze) + "</tbody></table></div>")
 
 
+def _zaokr(x):
+    """Do 6 miejsc: Python 3.12 sumuje ułamki dokładniej niż 3.10 i 3.11, a strona ma być identyczna na każdym."""
+    if isinstance(x, float):
+        return round(x, 6)
+    if isinstance(x, dict):
+        return {k: _zaokr(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_zaokr(v) for v in x]
+    return x
+
+
 def _karta(n: dict, nr: int, args: dict) -> str:
     nazwa = n["name"]
     odp = FUNKCJE[nazwa](args)
     link = f"{PORTAL}/{SCIEZKI_PORTALU[nazwa]}"
-    wynik = json.dumps(odp["wynik"], ensure_ascii=False, indent=2)
+    wynik = json.dumps(_zaokr(odp["wynik"]), ensure_ascii=False, indent=2)
     zrodla = "".join(f"<li>{e(z)}</li>" for z in odp["zrodla"])
     szukaj = " ".join([nazwa, n.get("title", ""), n["description"], _ALIAS_NARZEDZIA.get(nazwa, "")]).lower()
     return f"""
