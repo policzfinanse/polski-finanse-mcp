@@ -20,7 +20,7 @@ emerytalną, porównanie ETF i mieszkanie na wynajem. **Deterministycznie:** ten
 odpowiedź ma artykuł ustawy albo źródło, datę danych i klauzulę edukacyjną.
 
 Zwykły czat zgaduje: myli koszyki 25/100 tys. zł, zapomina, że stawka od 2028 jest zaokrąglana w dół, liczy średnią
-z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (785 testy, w tym złote przypadki
+z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (824 testy, w tym złote przypadki
 policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
 
 - Python 3.10+, **zero zależności** (biblioteka standardowa). PDF z KID: opcjonalnie `pypdf`.
@@ -30,7 +30,7 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 > **Nota edukacyjna (KNF / ESMA).** To narzędzie liczy mechanizmy i przepisy na założeniach, które podajesz. Nie jest
 > rekomendacją inwestycyjną, doradztwem podatkowym ani ofertą. Przepisy i oferty sprawdzaj u źródła.
 
-## 32 narzędzia
+## 33 narzędzia
 
 | narzędzie | co liczy |
 |---|---|
@@ -43,8 +43,8 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 | `wyciagnij_koszty_z_kid` | koszty z tekstu albo PDF-a KID i ile zjedzą po 10 i 20 latach wobec ETF 0,07% |
 | `policz_zamiane_obligacji` | czy zerwać starą serię (EDO, COI, TOS…) i kupić nową z oferty: opłata za wykup + Belka, obie ścieżki na gotówkę do wykupu starej serii, miesiąc break-even |
 | `policz_emeryture_swr_pln` | kapitał na wypłatę na rękę (IKE / zwykłe konto z Belką), czas dojścia, przeżywalność 30 lat w 69 oknach 1928–1996 i SAFEMAX dla 100/0, 80/20, 60/40, 50/50 |
-| `policz_ppk_zostac_czy_wypisac` | PPK z ustawy (Dz.U. 2026 poz. 192): 2% + 1,5%, PIT od wpłaty pracodawcy, 250 zł + 240 zł z progiem art. 32; do 60. r.ż. vs zwrot (30% do ZUS, art. 105) vs wypisanie i ETF |
-| `refinansowanie_kredytu_pl` | przeniesienie kredytu: różnica raty, koszty (sąd 300 zł, PCC 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. mies.), miesiąc zwrotu i oszczędność do końca |
+| `policz_ppk_zostac_czy_wypisac` | PPK z ustawy (Dz.U. 2026 poz. 192): 2% + 1,5%, PIT od wpłaty pracodawcy, 250 zł + 240 zł z progiem art. 32; do 60. r.ż. vs zwrot (30% do ZUS, art. 105) vs wypisanie i ETF, z terminami autozapisu 2027 |
+| `refinansowanie_kredytu_pl` | przeniesienie kredytu: różnica raty, koszty (sąd 300 zł, PCC 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. mies.), miesiąc zwrotu i oszczędność do końca; stopa wprost albo marża i WIBOR lub POLSTR |
 | `ppk_zostac_czy_zwrot_pl` | PPK prosto: ile w kieszeni bez PPK (wpłata + PIT), wartość konta, ile na rękę przy zwrocie przed 60. (art. 105) i przewaga nad wypisaniem |
 | `osiemset_plus_18_lat_pl` | 800+ do 18. urodzin: konto 0% vs ROD vs ROS (transze z oferty MF, odnowienia, Belka, opłata za wykup) vs ETF 80/20 po Belce albo na IKE, nominalnie i realnie |
 | `koszt_czekania_start_pl` | o ile wyższa wpłata po 1–10 latach zwłoki, żeby mieć ten sam kapitał w wieku docelowym, i ile mniej przy tej samej wpłacie |
@@ -66,6 +66,7 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 | `policz_leasing_co2_2027` | auto w JDG: leasing operacyjny, kredyt i gotówka przy limitach kosztów 100, 150 i 225 tys. zł zależnych od emisji CO2 |
 | `policz_luke_zus` | prognoza emerytury z ZUS dla roczników 1965–2005: stopa zastąpienia, luka co miesiąc, także przy dłuższym życiu |
 | `policz_koszt_auta_tco` | ile kosztuje prywatne auto razem, na miesiąc i na kilometr: utrata wartości, paliwo, polisy, serwis, koszt pieniędzy |
+| `koszt_brokera_ike_ikze_oki` | ile zapłacisz brokerowi za zakup na IKE, IKZE albo OKI: prowizja z minimum, przewalutowanie, opłata za prowadzenie, za zakup i za rok |
 
 Stopy w wejściu podajesz w procentach (`8` = 8%). W wyniku stopy są ułamkami (`0.0085` = 0,85%).
 
@@ -90,17 +91,35 @@ Ustawienia → Developer → Edit Config, plik `claude_desktop_config.json`:
 }
 ```
 
-Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawią się 32 narzędzia `finanse-pl`.
+Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawią się 33 narzędzia `finanse-pl`.
 
 ### Claude Code
 
 ```bash
-claude mcp add finanse-pl -- uvx --from git+https://github.com/policzfinanse/polski-finanse-mcp polski-finanse-mcp
+claude mcp add --transport stdio finanse-pl -- uvx --from git+https://github.com/policzfinanse/polski-finanse-mcp polski-finanse-mcp
 ```
 
 ### Cursor
 
 Ten sam blok `mcpServers` co wyżej wklej do `~/.cursor/mcp.json` (wszystkie projekty) albo `.cursor/mcp.json` w projekcie.
+
+### VS Code (Copilot)
+
+Plik `.vscode/mcp.json` w projekcie (tu klucz nazywa się `servers`):
+
+```json
+{
+  "servers": {
+    "finanse-pl": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/policzfinanse/polski-finanse-mcp", "polski-finanse-mcp"]
+    }
+  }
+}
+```
+
+Serwer jest w Pythonie, dlatego uruchamia go `uvx`, a nie `npx`.
 
 ### Google Antigravity
 
@@ -108,7 +127,7 @@ Panel agenta → menu „…” → MCP Servers → Manage MCP Servers → View 
 (globalnie `~/.gemini/config/mcp_config.json`): wklej ten sam
 blok `mcpServers`, zapisz i odśwież listę serwerów.
 
-Inne klienty MCP (Windsurf, Zed, VS Code): serwer stdio, ta sama komenda.
+Inne klienty MCP (Windsurf, Zed): serwer stdio, ta sama komenda.
 
 ### Bez uv: klon i pip
 
@@ -123,7 +142,7 @@ W konfiguracji klienta zostaje wtedy samo `"command": "polski-finanse-mcp"`. Bez
 
 ### CLI w terminalu
 
-Te same 32 narzędzia, parametry ze schematów MCP:
+Te same 33 narzędzia, parametry ze schematów MCP:
 
 ```bash
 finanse-pl lista                                    # narzędzia i ich aliasy
@@ -145,12 +164,12 @@ obligacjach i zasadzie KNF/ESMA. Gdy MCP nie jest podpięty, Skill podaje dokła
 
 ## Dokumentacja
 
-Strona z katalogiem 32 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
+Strona z katalogiem 33 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
 Settings → Pages → Deploy from a branch → `main` / `docs`.
 
 ## Claude, ChatGPT, Gemini i inni agenci
 
-Te same 32 narzędzia poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
+Te same 33 narzędzia poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
 
 | plik w `schemas/` | do czego |
 |---|---|
@@ -209,7 +228,7 @@ Prawdziwa odpowiedź (`result.structuredContent`, fragment; kwoty zaokrąglone d
   "stan_danych": "18.12.2026",
   "klauzula": "Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). …",
   "policz_w_przegladarce": "Policz w przeglądarce: https://policzfinanse.pl/rentgen-2027",
-  "serwer": "finanse-pl-mcp 3.0.0"
+  "serwer": "finanse-pl-mcp 4.0.0"
 }
 ```
 
@@ -227,10 +246,10 @@ python -m pip install -e ".[dev,sdk-test]"
 python -m pytest
 ```
 
-785 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
+824 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
-prawdziwy proces po stdio, **każde z 32 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
+prawdziwy proces po stdio, **każde z 33 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
 **Złote testy** (`tests/test_zlote_ustawa_mf.py`, 26 przypadków) nie porównują kodu z kodem: każda liczba jest
 policzona ręcznie z artykułu ustawy OKI (art. 23, 25, 26, 43), ustawy o IKE/IKZE (art. 13, 13a, 34, 34a) albo ze
 strony oferty MF (opłaty EDO 3 zł, COI 2 zł, TOS 1 zł, ROR 0,50 zł i ich pułapy), z rachunkiem w komentarzu.
@@ -281,9 +300,11 @@ Pakiet nie łączy się z siecią. Dane publiczne są w nim zapisane na dzień o
 | `dywidendy_gpw_2026.json` | średnie stopy dywidendy 50 spółek z GPW | BiznesRadar, kontrola Bankier.pl |
 | `etfy_2026_12.json` | cechy 50 ETF-ów (ISIN, indeks, domicyl, polityka dywidend, replikacja) | KID wydawców |
 | `etfy_kid_2026_12.json` | opłaty 78 ETF-ów i ETC oraz stopy dywidend, z linkiem i datą dokumentu | 73 dokumenty KID, 5 kart funduszy u wydawców (Xtrackers, Fidelity, iShares IUSA) |
+| `brokerzy_2027.json` | prowizje i przewalutowanie w 8 domach maklerskich | tabele opłat i strony brokerów |
+| `wskazniki_kredytowe_2026_11.json` | WIBOR 3M, WIBOR 6M i POLSTR, średnie z listopada 2026 | Eurostat, GPW Benchmark |
 | `obligacje_mf_2026_12.json` | oferta grudzień 2026 | obligacjeskarbowe.pl |
 | `zus_prognoza_2026.json` | waloryzacja kont, płace i limit składek 1999–2071 (od 2026 r. prognoza), tablica GUS | ZUS, GUS, Ministerstwo Finansów, Eurostat |
-| `auto_koszty_2026_12.json` | utrata wartości, spalanie, polisy, serwis i ceny paliw, kwoty orientacyjne | Auto Świat / Info-Ekspert, FmLeasing, e-petrol.pl, KNF i poradniki wymienione w pliku. Średnia składka OC: Źródło: [finwire.pl (źródło pierwotne)](https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026), CC BY 4.0 |
+| `auto_koszty_2026_12.json` | utrata wartości, spalanie, polisy, serwis i ceny paliw, kwoty orientacyjne | Auto Świat / Info-Ekspert, FmLeasing, e-petrol.pl, KNF i poradniki wymienione w pliku. Średnia składka OC: za [finwire.pl](https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026), CC BY 4.0 |
 
 ## Zastrzeżenie (licencja MIT / edukacja)
 
@@ -296,10 +317,10 @@ Biblioteka służy do nauki i do obliczeń. Dostajesz ją w stanie, w jakim jest
 
 ## English summary
 
-**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 32 tools for Polish personal finance in
+**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 33 tools for Polish personal finance in
 2027: the new OKI investment account, IKE/IKZE retirement accounts, treasury bonds, employment vs sole trader, state pension
 gap, 50 ETFs, mortgage overpayment, buy-to-let vs ETF, PIT-38 and more. Every answer cites its statute or source, the data date and
-an educational disclaimer. No network calls, no API keys, 785 tests.
+an educational disclaimer. No network calls, no API keys, 824 tests.
 
 Claude Desktop, Cursor and Google Antigravity use the same `mcpServers` entry:
 
@@ -314,7 +335,7 @@ Claude Desktop, Cursor and Google Antigravity use the same `mcpServers` entry:
 }
 ```
 
-Claude Code: `claude mcp add finanse-pl -- uvx --from git+https://github.com/policzfinanse/polski-finanse-mcp polski-finanse-mcp`
+Claude Code: `claude mcp add --transport stdio finanse-pl -- uvx --from git+https://github.com/policzfinanse/polski-finanse-mcp polski-finanse-mcp`
 
 Educational tool, not investment or tax advice. Full English README: [README_EN.md](README_EN.md).
 

@@ -5,6 +5,24 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+## [4.0.0] – 2026-12-22
+
+### Zmiany niezgodne z 3.x
+- `porownaj_etf_pl`: opłaty z dokumentów KID wydawców zamiast z portali, więc 6 z 9 BETA ETF ma inną opłatę niż w 3.0.0. Nowe pola
+  `koszty_transakcyjne_kid`, `typ_zrodla` i `data_dokumentu`.
+
+### Dodane
+- `koszt_brokera_ike_ikze_oki` (razem 33 narzędzia): prowizja z jej minimum, przewalutowanie i opłata za prowadzenie u 8 brokerów, z ich
+  tabel opłat, plus własny cennik; alias CLI `broker`.
+- `refinansowanie_kredytu_pl`: stopa jako marża i wskaźnik (WIBOR 3M, WIBOR 6M, POLSTR).
+- `policz_ppk_zostac_czy_wypisac`: terminy autozapisu 2027 i pole `wiek` (ustawa o PPK, art. 23).
+- `etfy_kid_2026_12.json`: opłaty 78 ETF-ów i ETC z linkiem i datą dokumentu, stopy dywidend z kart wydawców.
+- README: gotowe konfiguracje dla Claude Desktop, Claude Code, Cursor i VS Code; `docs/strona_mcp.json` z treścią strony policzfinanse.pl/mcp.
+- `tests/test_open_core.py`: pilnuje, że w repo nie ma sekretów, adresów wewnętrznych ani modułów spoza tego projektu.
+
+### Poprawione
+- Limit IKE 2027 cytowany wprost z M.P. 2026 poz. 1081, a stopa referencyjna wprost z NBP.
+
 ## [3.0.0] – 2026-12-22
 
 ### Zmiany niezgodne z 2.x

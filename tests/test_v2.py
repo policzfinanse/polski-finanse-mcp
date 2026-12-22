@@ -19,7 +19,7 @@ from finanse_pl_mcp import emerytura as E, narzedzia as N, obligacje as O, ppk, 
 from finanse_pl_mcp.narzedzia import FUNKCJE, NARZEDZIA
 
 SRC = str(Path(__file__).resolve().parents[1] / "src")
-LICZBA_NARZEDZI = 32   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6; v3.0: +7
+LICZBA_NARZEDZI = 33   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6; v3.0: +7
 WZ_E = json.loads((Path(__file__).parent / "wzorce" / "wzorzec_emerytura_ts.json").read_text(encoding="utf-8"))
 
 
@@ -298,6 +298,7 @@ PRZYKLADY = {
                         lambda w: round(w["sprzedaz_pozniej"]["na_reke_po_podatkach"], 2) == 92_300),
     "policz_leasing_co2_2027": ({"cena_netto": 185_000}, lambda w: w["wartosc_do_limitu"] == 206_275 and w["limit"] == 100_000),
     "policz_luke_zus": ({"rok_urodzenia": 1985, "plec": "kobieta"}, lambda w: round(100 * w["podstawowy"]["stopa_zastapienia"], 1) == 30.4),
+    "koszt_brokera_ike_ikze_oki": ({"kwota": 500, "rynek": "etf_zagranica"}, lambda w: w["brokerzy"][0]["koszt_zakupu"] == 2.5),
     "policz_koszt_auta_tco": ({}, lambda w: round(w["razem"]) == 177_923 and round(w["miesiecznie"]) == 2965),
 }
 STAN = {n: N.STAN_21 if i >= 19 else N.STAN_DANYCH for i, n in enumerate(FUNKCJE)}

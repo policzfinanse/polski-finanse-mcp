@@ -119,3 +119,19 @@ def symuluj(pensja: float, lat: int, wplata_prac: float = 0.02, wplata_firmy: fl
                                         "do_reki": alt_netto, "konto": konto_alt,
                                         "na_zlotowke_wlasna": alt_netto / alt_wpl if alt_wpl else None},
     }
+
+
+def autozapis(wiek: int | None = None) -> dict:
+    """Ponowny zapis po rezygnacji: co 4 lata od 1 kwietnia (art. 23 ust. 5–10). Przepis działa od 2023 r., więc kolejny jest w 2027."""
+    d = {"kogo_dotyczy": "osób, które wcześniej złożyły deklarację o rezygnacji", "firma_informuje_do": "2027-02-28",
+         "wplaty_ruszaja_od": "2027-04-01", "podstawa": "ustawa o PPK, Dz.U. 2026 poz. 192, art. 23 ust. 4–10",
+         "jak_zrezygnowac": "Złóż pracodawcy nową pisemną deklarację o rezygnacji. Stara przestaje działać 1 kwietnia 2027.",
+         "gdy_sie_spoznisz": "Zrezygnować możesz w każdym czasie. Wpłaty ustają od miesiąca, w którym złożysz deklarację, a pobrane w tym miesiącu wracają."}
+    if wiek is not None:
+        if wiek >= 70:
+            d["u_ciebie"] = "Po 70. urodzinach firma nie zapisuje ponownie i nie wpłaca, także na wniosek."
+        elif wiek >= 55:
+            d["u_ciebie"] = "Po 55. urodzinach firma zapisuje ponownie tylko na Twój wniosek, złożony do końca lutego 2027."
+        else:
+            d["u_ciebie"] = "Zapis jest automatyczny. Nic nie robisz: wracasz do PPK. Nie chcesz: składasz nową deklarację o rezygnacji."
+    return d

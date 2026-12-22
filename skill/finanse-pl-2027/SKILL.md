@@ -3,7 +3,7 @@ name: finanse-pl-2027
 description: Polskie finanse osobiste 2027 policzone kodem: OKI (osobiste konto inwestycyjne, Dz.U. 2026 poz. 1098), IKE, IKZE, limity 2027, 8 obligacji skarbowych MF i zerwanie starej serii, PPK, emerytura z portfela (bezpieczna stopa wypłat), podatek Belki, pierwszy zakup ETF. Używaj, gdy ktoś pyta o OKI, koszyki 25/100 tys. zł, podatek od wartości aktywów, kolejność kont, obligacje EDO/COI/TOS/ROR (także czy zerwać starą serię), PPK (zostać czy się wypisać, zwrot przed 60.), refinansowanie kredytu (po ilu miesiącach się zwraca), 800+ dla dziecka do 18 lat, koszt czekania z inwestowaniem, nowe czy używane auto, PIT-38 (FIFO, dywidendy zagraniczne, podatek u źródła), 4/5 etatu, opłaty funduszy i Acc vs Dist, ile trzeba mieć na emeryturę i regułę 4%, nadpłatę kredytu, rebalancing albo koszty funduszu (KID). Liczy przez narzędzia finanse-pl-mcp, a bez nich podaje dokładne wzory.
 ---
 
-# Finanse PL 2027 (stan wiedzy: 22.12.2026, finanse-pl-mcp 3.0.0, 32 narzędzia)
+# Finanse PL 2027 (stan wiedzy: 22.12.2026, finanse-pl-mcp 4.0.0, 33 narzędzia)
 
 Pomagasz w polskich finansach osobistych na 2027 r. Zasada nadrzędna: **nie zmyślasz przepisów ani liczb.** Każda
 liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawdź u źródła” i podajesz źródło.
@@ -27,9 +27,9 @@ liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawd�
 | ile kosztuje mnie fundusz (wklejony KID / PDF) | `wyciagnij_koszty_z_kid` |
 | zerwać stare EDO/COI/TOS i kupić nową serię? | `policz_zamiane_obligacji` |
 | ile muszę mieć na emeryturę, czy 4% wystarczy | `policz_emeryture_swr_pln` |
-| PPK: zostać, wypisać się, wypłacić przed 60.? | `policz_ppk_zostac_czy_wypisac` |
+| PPK: zostać, wypisać się, wypłacić przed 60.? Co z autozapisem 1 kwietnia 2027? | `policz_ppk_zostac_czy_wypisac` |
 | PPK: ile mam w kieszeni bez PPK, ile dostanę przy zwrocie przed 60.? | `ppk_zostac_czy_zwrot_pl` |
-| przenieść kredyt do innego banku, po ilu miesiącach się zwróci? | `refinansowanie_kredytu_pl` |
+| przenieść kredyt do innego banku, po ilu miesiącach się zwróci? | `refinansowanie_kredytu_pl` (stopa albo marża + WIBOR lub POLSTR) |
 | ile dziecko będzie miało z 800+ na 18. urodziny (konto, ROD, ROS, ETF)? | `osiemset_plus_18_lat_pl` |
 | ile kosztuje odkładanie startu inwestowania o rok, 3, 5 lat? | `koszt_czekania_start_pl` |
 | nowe auto czy kilkuletnie, ile to kosztuje przez 10 lat? | `auto_nowe_vs_uzywane_pl` |
@@ -50,6 +50,7 @@ liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawd�
 | auto na firmę: leasing, kredyt czy gotówka, jaki limit przy tej emisji CO2? | `policz_leasing_co2_2027` |
 | jaką emeryturę dostanie rocznik 1985? ile procent pensji? | `policz_luke_zus` |
 | ile naprawdę kosztuje mnie auto, na miesiąc i na km? | `policz_koszt_auta_tco` |
+| ile zapłacę brokerowi za zakup na IKE, IKZE albo OKI? | `koszt_brokera_ike_ikze_oki` |
 
 ## 2. OKI: osobiste konto inwestycyjne
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>polski-finanse-mcp: 32 narzędzia polskich finansów osobistych 2027</title>
+<title>polski-finanse-mcp: 33 narzędzia polskich finansów osobistych 2027</title>
 <meta name="description" content="Deterministyczny serwer MCP i CLI: OKI, IKE, IKZE, obligacje skarbowe, PPK, PIT-38 i inne. Źródła w każdej odpowiedzi.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,10 +11,10 @@
 <div class="strona">
 <header class="naglowek">
   <h1>polski-finanse-mcp <span class="zakr">2027</span></h1>
-  <p class="lead">32 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
-  Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 3.0.0, stan danych 18.12.2026.</p>
+  <p class="lead">33 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
+  Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 4.0.0, stan danych 18.12.2026.</p>
   <ul class="tagi"><li>zero zależności</li><li>zero sieci</li><li>zero danych osobowych</li><li>MIT</li></ul>
-  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">32 narzędzia</a><a href="#testy">Metodologia testów</a>
+  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">33 narzędzia</a><a href="#testy">Metodologia testów</a>
   <a href="https://github.com/policzfinanse/polski-finanse-mcp">GitHub</a><a href="https://policzfinanse.pl">Kalkulatory w przeglądarce</a></nav>
 </header>
 
@@ -47,7 +47,7 @@ finanse-pl http --port 8765</code></pre>
 </section>
 
 <section id="katalog">
-  <h2>32 narzędzia</h2>
+  <h2>33 narzędzia</h2>
   <div class="szukaj"><label for="szukaj" class="male">Szukaj po nazwie, temacie albo słowie (np. „obligacje”, „PPK”, „dywidenda”):</label>
     <input id="szukaj" type="search" placeholder="Szukaj narzędzia…" autocomplete="off">
     <p class="licznik" id="licznik" aria-live="polite"></p></div>
@@ -112,7 +112,7 @@ finanse-pl http --port 8765</code></pre>
   }
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>bank.pl, „Stopy NBP w listopadzie ’26 bez zmian” (4.11.2026): stopa referencyjna 3,75%, bez zmian od marca 2026, https://bank.pl/stopy-nbp-w-listopadzie-26-bez-zmian/; odczyt 17.12.2026</li><li>Ordynacja podatkowa, art. 63 § 1: podstawę i podatek zaokrągla się do pełnych złotych (końcówki &lt; 50 gr pomija się, ≥ 50 gr podwyższa); reguła ogólna, tekstu nie otwierałem w tym repozytorium</li><li>Ustawa o PIT, art. 30a ust. 1: Belka 19%</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>NBP, podstawowe stopy procentowe: stopa referencyjna 3,75%, obowiązuje od 5.03.2026, https://static.nbp.pl/dane/stopy/stopy_procentowe.xml; odczyt 22.12.2026</li><li>Ordynacja podatkowa, art. 63 § 1: podstawę i podatek zaokrągla się do pełnych złotych (końcówki &lt; 50 gr pomija się, ≥ 50 gr podwyższa); reguła ogólna, tekstu nie otwierałem w tym repozytorium</li><li>Ustawa o PIT, art. 30a ust. 1: Belka 19%</li></ul></details>
 </article>
 <article class="karta" id="sprawdz_aktywo_w_oki" data-szukaj="sprawdz_aktywo_w_oki koszyk aktywa na oki zwraca koszyk podatkowy aktywa na oki (limit 25 tys. zł / limit 100 tys. zł / bez zwolnienia / niedozwolone) z artykułem ustawy dz.u. 2026 poz. 1098 i statusem klauzuli 70% ze statutów beta etf (agiofunds, stan 18.12.2026). przykłady: vwce, beta etf wig20tr, beta etf s&amp;p 500 pln-hedged, edo, złoto etc, gotówka u brokera, opcje. aktywo">
   <header>
@@ -208,7 +208,7 @@ finanse-pl http --port 8765</code></pre>
   }
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); kwota 30 099 zł za czasopismo.legeartis.org (3.11.2026) i finwire.pl; równa limitowi OIPE z M.P. 2026 poz. 1146 (https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text/O/M20261146.pdf); odczyt 17.12.2026</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li><li>Skala PIT 12%/32%, 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 pkt 14)</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); 30 099 zł, https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf; odczyt 22.12.2026</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li><li>Skala PIT 12%/32%, 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 pkt 14)</li></ul></details>
 </article>
 <article class="karta" id="porownaj_obligacje_skarbowe" data-szukaj="porownaj_obligacje_skarbowe 8 obligacji skarbowych mf porównuje 8 detalicznych obligacji skarbowych z oferty mf z grudnia 2026 (ots, ror, dor, tos, coi, edo, ros, rod) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z belką, oki (limit 25 tys. zł) i ike, z opłatą za wcześniejszy wykup. opcjonalnie dokłada lokatę do rankingu. obligacje">
   <header>
@@ -474,7 +474,7 @@ finanse-pl http --port 8765</code></pre>
   }
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Wzór annuitetowy; Belka 19% (ustawa o PIT, art. 30a ust. 1)</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); kwota 30 099 zł za czasopismo.legeartis.org (3.11.2026) i finwire.pl; równa limitowi OIPE z M.P. 2026 poz. 1146 (https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text/O/M20261146.pdf); odczyt 17.12.2026</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Wzór annuitetowy; Belka 19% (ustawa o PIT, art. 30a ust. 1)</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); 30 099 zł, https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf; odczyt 22.12.2026</li></ul></details>
 </article>
 <article class="karta" id="policz_rebalancing_bez_belki" data-szukaj="policz_rebalancing_bez_belki rebalancing dopłatą dzieli nową dopłatę między składniki portfela tak, żeby zbliżyć je do wag docelowych bez sprzedawania (bez belki). zwraca co do złotówki, ile wpłacić w każdy składnik. rebalancing">
   <header>
@@ -778,7 +778,7 @@ finanse-pl http --port 8765</code></pre>
   </details>
   <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>A. Damodaran (NYU Stern), Historical Returns on Stocks, Bonds and Bills 1928–2025, S&amp;P 500 z dywidendami, pobrano 17.12.2026 (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html)</li><li>FRED, seria CPIAUCNS (CPI-U), inflacja roku = średnia 12 miesięcy / średnia roku poprzedniego − 1; pobrano 18.12.2026 (https://fred.stlouisfed.org/series/CPIAUCNS)</li><li>Model: kalkulator #13 „Emerytura i reguła 3–4% w PLN” (src/math/emerytura.ts), port 1:1 z ben_nick_pelny_pln.py; Bengen (1994) SAFEMAX, Trinity Study (1998)</li><li>Ustawa o PIT, art. 30a ust. 1: Belka 19%</li></ul></details>
 </article>
-<article class="karta" id="policz_ppk_zostac_czy_wypisac" data-szukaj="policz_ppk_zostac_czy_wypisac ppk: zostać czy się wypisać liczy ustawową matematykę ppk dla pensji brutto i horyzontu: wpłaty 2% + 1,5%, pit od wpłaty pracodawcy, wpłata powitalna 250 zł i dopłaty roczne 240 zł (z progiem z art. 32), i porównuje na rękę: trzymanie do 60. r.ż., zwrot przed 60. (30% wpłat pracodawcy do zus, dopłaty do funduszu pracy, belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty. ppk">
+<article class="karta" id="policz_ppk_zostac_czy_wypisac" data-szukaj="policz_ppk_zostac_czy_wypisac ppk: zostać czy się wypisać liczy ustawową matematykę ppk dla pensji brutto i horyzontu: wpłaty 2% + 1,5%, pit od wpłaty pracodawcy, wpłata powitalna 250 zł i dopłaty roczne 240 zł (z progiem z art. 32), i porównuje na rękę: trzymanie do 60. r.ż., zwrot przed 60. (30% wpłat pracodawcy do zus, dopłaty do funduszu pracy, belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty. podaje też terminy autozapisu 2027. ppk">
   <header>
     <span class="nr">10</span>
     <div>
@@ -786,9 +786,9 @@ finanse-pl http --port 8765</code></pre>
       <p class="nazwa"><code>policz_ppk_zostac_czy_wypisac</code> · CLI: <code>finanse-pl ppk</code></p>
     </div>
   </header>
-  <p>Liczy ustawową matematykę PPK dla pensji brutto i horyzontu: wpłaty 2% + 1,5%, PIT od wpłaty pracodawcy, wpłata powitalna 250 zł i dopłaty roczne 240 zł (z progiem z art. 32), i porównuje na rękę: trzymanie do 60. r.ż., zwrot przed 60. (30% wpłat pracodawcy do ZUS, dopłaty do Funduszu Pracy, Belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty.</p>
+  <p>Liczy ustawową matematykę PPK dla pensji brutto i horyzontu: wpłaty 2% + 1,5%, PIT od wpłaty pracodawcy, wpłata powitalna 250 zł i dopłaty roczne 240 zł (z progiem z art. 32), i porównuje na rękę: trzymanie do 60. r.ż., zwrot przed 60. (30% wpłat pracodawcy do ZUS, dopłaty do Funduszu Pracy, Belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty. Podaje też terminy autozapisu 2027.</p>
   <a class="przycisk" href="https://policzfinanse.pl/rentgen-2027" rel="noopener">Policz w przeglądarce →</a>
-  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>pensja_brutto</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Miesięczne wynagrodzenie brutto, zł</td></tr><tr><td><code>horyzont_lat</code></td><td>integer</td><td>20</td><td></td></tr><tr><td><code>wplata_pracownika</code></td><td>number</td><td>2</td><td>% (0,5–4; poniżej 2 tylko przy pensji ≤ 1,2 × minimalnej)</td></tr><tr><td><code>wplata_pracodawcy</code></td><td>number</td><td>1.5</td><td>% (1,5–4)</td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>5</td><td>Roczna stopa zwrotu funduszu brutto, %, założenie</td></tr><tr><td><code>oplata_roczna</code></td><td>number</td><td>0.5</td><td>Opłata za zarządzanie, % (max 0,5)</td></tr><tr><td><code>prog_pit</code></td><td>number: 12 | 32</td><td>12</td><td></td></tr><tr><td><code>minimalne_wynagrodzenie</code></td><td>number</td><td>4950</td><td></td></tr><tr><td><code>alternatywa_stopa</code></td><td>number</td><td></td><td>Stopa zwrotu przy wypisaniu, % (domyślnie jak PPK)</td></tr><tr><td><code>alternatywa_oplata</code></td><td>number</td><td>0.1</td><td>Opłata roczna alternatywy (np. ETF), %</td></tr><tr><td><code>alternatywa_konto</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>pensja_brutto</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Miesięczne wynagrodzenie brutto, zł</td></tr><tr><td><code>wiek</code></td><td>integer</td><td></td><td>Twój wiek: co zrobi z Tobą autozapis 1 kwietnia 2027</td></tr><tr><td><code>horyzont_lat</code></td><td>integer</td><td>20</td><td></td></tr><tr><td><code>wplata_pracownika</code></td><td>number</td><td>2</td><td>% (0,5–4; poniżej 2 tylko przy pensji ≤ 1,2 × minimalnej)</td></tr><tr><td><code>wplata_pracodawcy</code></td><td>number</td><td>1.5</td><td>% (1,5–4)</td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>5</td><td>Roczna stopa zwrotu funduszu brutto, %, założenie</td></tr><tr><td><code>oplata_roczna</code></td><td>number</td><td>0.5</td><td>Opłata za zarządzanie, % (max 0,5)</td></tr><tr><td><code>prog_pit</code></td><td>number: 12 | 32</td><td>12</td><td></td></tr><tr><td><code>minimalne_wynagrodzenie</code></td><td>number</td><td>4950</td><td></td></tr><tr><td><code>alternatywa_stopa</code></td><td>number</td><td></td><td>Stopa zwrotu przy wypisaniu, % (domyślnie jak PPK)</td></tr><tr><td><code>alternatywa_oplata</code></td><td>number</td><td>0.1</td><td>Opłata roczna alternatywy (np. ETF), %</td></tr><tr><td><code>alternatywa_konto</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
     <pre><code>finanse-pl ppk --pensja-brutto 7575</code></pre>
@@ -858,12 +858,20 @@ finanse-pl http --port 8765</code></pre>
     &quot;wypisac&quot;
   ],
   &quot;przewaga_zostania_do_60_nad_wypisaniem&quot;: 48143.517854,
-  &quot;przewaga_zwrotu_nad_wypisaniem&quot;: 21044.229382
+  &quot;przewaga_zwrotu_nad_wypisaniem&quot;: 21044.229382,
+  &quot;autozapis_2027&quot;: {
+    &quot;kogo_dotyczy&quot;: &quot;osób, które wcześniej złożyły deklarację o rezygnacji&quot;,
+    &quot;firma_informuje_do&quot;: &quot;2027-02-28&quot;,
+    &quot;wplaty_ruszaja_od&quot;: &quot;2027-04-01&quot;,
+    &quot;podstawa&quot;: &quot;ustawa o PPK, Dz.U. 2026 poz. 192, art. 23 ust. 4–10&quot;,
+    &quot;jak_zrezygnowac&quot;: &quot;Złóż pracodawcy nową pisemną deklarację o rezygnacji. Stara przestaje działać 1 kwietnia 2027.&quot;,
+    &quot;gdy_sie_spoznisz&quot;: &quot;Zrezygnować możesz w każdym czasie. Wpłaty ustają od miesiąca, w którym złożysz deklarację, a pobrane w tym miesiącu wracają.&quot;
+  }
 }</code></pre>
   </details>
   <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa z 4.10.2018 o pracowniczych planach kapitałowych, tekst jednolity Dz.U. 2026 poz. 192 (https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf), odczyt art. 26, 27, 31, 32, 49, 99, 105: 18.12.2026</li><li>Rozporządzenie Rady Ministrów z 14.09.2026 w sprawie minimalnego wynagrodzenia w 2027 r., Dz.U. 2026 poz. 1213 (https://eli.gov.pl/eli/DU/2026/1213/ogl/pol): 4 950 zł; kwotę potwierdzają wyniki wyszukiwania z 18.12.2026, tekstu rozporządzenia nie otwierałem</li><li>Ustawa o PIT: wpłata pracodawcy do PPK jest przychodem pracownika ze stosunku pracy i podlega PIT wg skali (art. 12 ust. 1; reguła ogólna, tekstu nie otwierałem w tym repozytorium); Belka 19% (art. 30a ust. 1)</li></ul></details>
 </article>
-<article class="karta" id="refinansowanie_kredytu_pl" data-szukaj="refinansowanie_kredytu_pl refinansowanie kredytu: po ilu miesiącach się zwraca liczy przeniesienie kredytu hipotecznego do innego banku: różnicę raty, wszystkie koszty (opłaty sądowe 300 zł, pcc 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. użyj, gdy ktoś pyta, czy opłaca się refinansować kredyt. refinansowanie">
+<article class="karta" id="refinansowanie_kredytu_pl" data-szukaj="refinansowanie_kredytu_pl refinansowanie kredytu: po ilu miesiącach się zwraca liczy przeniesienie kredytu hipotecznego do innego banku: różnicę raty, wszystkie koszty (opłaty sądowe 300 zł, pcc 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. stopę podajesz wprost albo jako marżę i wskaźnik (wibor 3m, wibor 6m, polstr). użyj, gdy ktoś pyta, czy opłaca się refinansować kredyt. refinansowanie">
   <header>
     <span class="nr">11</span>
     <div>
@@ -871,9 +879,9 @@ finanse-pl http --port 8765</code></pre>
       <p class="nazwa"><code>refinansowanie_kredytu_pl</code> · CLI: <code>finanse-pl refinansowanie</code></p>
     </div>
   </header>
-  <p>Liczy przeniesienie kredytu hipotecznego do innego banku: różnicę raty, wszystkie koszty (opłaty sądowe 300 zł, PCC 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. Użyj, gdy ktoś pyta, czy opłaca się refinansować kredyt.</p>
+  <p>Liczy przeniesienie kredytu hipotecznego do innego banku: różnicę raty, wszystkie koszty (opłaty sądowe 300 zł, PCC 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. Stopę podajesz wprost albo jako marżę i wskaźnik (WIBOR 3M, WIBOR 6M, POLSTR). Użyj, gdy ktoś pyta, czy opłaca się refinansować kredyt.</p>
   <a class="przycisk" href="https://policzfinanse.pl/refinansowanie-kredytu" rel="noopener">Policz w przeglądarce →</a>
-  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota_pozostala</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Kapitał do spłaty, zł</td></tr><tr><td><code>lata_pozostale</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Pozostały okres kredytu, lata</td></tr><tr><td><code>oprocentowanie_stare</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Obecne oprocentowanie nominalne, %</td></tr><tr><td><code>oprocentowanie_nowe</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Oprocentowanie w nowym banku, %</td></tr><tr><td><code>miesiecy_od_podpisania</code></td><td>integer</td><td>48</td><td>Ile miesięcy minęło od umowy</td></tr><tr><td><code>typ_stopy</code></td><td>string: zmienna | stala</td><td>&quot;zmienna&quot;</td><td></td></tr><tr><td><code>koszt_banku_stala</code></td><td>number</td><td></td><td>Przy stałej stopie: rekompensata = koszt banku, zł</td></tr><tr><td><code>oplaty_sadowe</code></td><td>number</td><td>300</td><td>Wpis 200 + wykreślenie 100, zł</td></tr><tr><td><code>pcc</code></td><td>number</td><td>19</td><td></td></tr><tr><td><code>wycena</code></td><td>number</td><td>700</td><td></td></tr><tr><td><code>prowizja_pct</code></td><td>number</td><td>0</td><td>Prowizja nowego banku, % kwoty</td></tr><tr><td><code>pomost_pp</code></td><td>number</td><td>1</td><td>Ubezpieczenie pomostowe, pp marży</td></tr><tr><td><code>pomost_miesiecy</code></td><td>integer</td><td>3</td><td></td></tr><tr><td><code>inne_koszty</code></td><td>number</td><td>0</td><td>Np. ubezpieczenia, konto, zł</td></tr></tbody></table></div></details>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota_pozostala</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Kapitał do spłaty, zł</td></tr><tr><td><code>lata_pozostale</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Pozostały okres kredytu, lata</td></tr><tr><td><code>oprocentowanie_stare</code></td><td>number</td><td></td><td>Obecne oprocentowanie nominalne, %</td></tr><tr><td><code>oprocentowanie_nowe</code></td><td>number</td><td></td><td>Oprocentowanie w nowym banku, %</td></tr><tr><td><code>marza_stara</code></td><td>number</td><td></td><td>Zamiast oprocentowania: obecna marża, %</td></tr><tr><td><code>wskaznik_stary</code></td><td>string: wibor3m | wibor6m | polstr</td><td></td><td></td></tr><tr><td><code>wartosc_wskaznika_stary</code></td><td>number</td><td></td><td>Własna wartość wskaźnika, % (domyślnie ostatnia średnia miesięczna)</td></tr><tr><td><code>marza_nowa</code></td><td>number</td><td></td><td>Zamiast oprocentowania: marża w nowym banku, %</td></tr><tr><td><code>wskaznik_nowy</code></td><td>string: wibor3m | wibor6m | polstr</td><td></td><td></td></tr><tr><td><code>wartosc_wskaznika_nowy</code></td><td>number</td><td></td><td>Własna wartość wskaźnika, %</td></tr><tr><td><code>miesiecy_od_podpisania</code></td><td>integer</td><td>48</td><td>Ile miesięcy minęło od umowy</td></tr><tr><td><code>typ_stopy</code></td><td>string: zmienna | stala</td><td>&quot;zmienna&quot;</td><td></td></tr><tr><td><code>koszt_banku_stala</code></td><td>number</td><td></td><td>Przy stałej stopie: rekompensata = koszt banku, zł</td></tr><tr><td><code>oplaty_sadowe</code></td><td>number</td><td>300</td><td>Wpis 200 + wykreślenie 100, zł</td></tr><tr><td><code>pcc</code></td><td>number</td><td>19</td><td></td></tr><tr><td><code>wycena</code></td><td>number</td><td>700</td><td></td></tr><tr><td><code>prowizja_pct</code></td><td>number</td><td>0</td><td>Prowizja nowego banku, % kwoty</td></tr><tr><td><code>pomost_pp</code></td><td>number</td><td>1</td><td>Ubezpieczenie pomostowe, pp marży</td></tr><tr><td><code>pomost_miesiecy</code></td><td>integer</td><td>3</td><td></td></tr><tr><td><code>inne_koszty</code></td><td>number</td><td>0</td><td>Np. ubezpieczenia, konto, zł</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
     <pre><code>finanse-pl refinansowanie --kwota-pozostala 400000 --lata-pozostale 20 --oprocentowanie-stare 7.02 --oprocentowanie-nowe 6.02</code></pre>
@@ -900,6 +908,10 @@ finanse-pl http --port 8765</code></pre>
   &quot;oprocentowanie_nowe&quot;: 0.0602,
   &quot;typ_stopy&quot;: &quot;zmienna&quot;,
   &quot;miesiecy_od_podpisania&quot;: 48,
+  &quot;skladniki_oprocentowania&quot;: {
+    &quot;stare&quot;: null,
+    &quot;nowe&quot;: null
+  },
   &quot;oplaca_sie&quot;: true,
   &quot;werdykt&quot;: &quot;Koszty 2 019 zł wracają w 9. miesiącu; do końca kredytu zostaje 54 539 zł.&quot;
 }</code></pre>
@@ -1552,9 +1564,9 @@ finanse-pl http --port 8765</code></pre>
   }
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>GUS, tablica średniego dalszego trwania życia (komunikat z 25.03.2026, obowiązuje 1.04.2026–31.03.2027): 60 lat = 268,9 mies., 65 lat = 222,7 mies. (analizy.pl 25.03.2026 i kadry.infor.pl; PDF M.P. 2026 poz. 319 nie dał się odczytać)</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li><li>Najniższa emerytura 1 978,49 zł brutto od 1.03.2026: M.P. 2026 poz. 220; odczyt 22.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); kwota 30 099 zł za czasopismo.legeartis.org (3.11.2026) i finwire.pl; równa limitowi OIPE z M.P. 2026 poz. 1146 (https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text/O/M20261146.pdf); odczyt 17.12.2026</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>GUS, tablica średniego dalszego trwania życia (komunikat z 25.03.2026, obowiązuje 1.04.2026–31.03.2027): 60 lat = 268,9 mies., 65 lat = 222,7 mies. (analizy.pl 25.03.2026 i kadry.infor.pl; PDF M.P. 2026 poz. 319 nie dał się odczytać)</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li><li>Najniższa emerytura 1 978,49 zł brutto od 1.03.2026: M.P. 2026 poz. 220; odczyt 22.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); 30 099 zł, https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf; odczyt 22.12.2026</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li></ul></details>
 </article>
-<article class="karta" id="porownaj_etf_pl" data-szukaj="porownaj_etf_pl porównywarka etf dla polskiego inwestora katalog 50 etf-ów (41 ucits i 9 beta etf z gpw) z isin, ter, polityką dywidend, szacunkiem podatku u źródła i statusem na oki. porównuje podane tickery lub isin albo filtruje po rynku i koszcie, i liczy koszt w złotych po latach. etf">
+<article class="karta" id="porownaj_etf_pl" data-szukaj="porownaj_etf_pl porównywarka etf dla polskiego inwestora katalog 50 etf-ów (41 ucits i 9 beta etf z gpw) z isin, ter, polityką dywidend, szacunkiem podatku u źródła i statusem na oki. opłaty z dokumentów kid wydawców. porównuje podane tickery lub isin albo filtruje po rynku i koszcie, i liczy koszt w złotych po latach. etf">
   <header>
     <span class="nr">22</span>
     <div>
@@ -1562,7 +1574,7 @@ finanse-pl http --port 8765</code></pre>
       <p class="nazwa"><code>porownaj_etf_pl</code> · CLI: <code>finanse-pl etf</code></p>
     </div>
   </header>
-  <p>Katalog 50 ETF-ów (41 UCITS i 9 BETA ETF z GPW) z ISIN, TER, polityką dywidend, szacunkiem podatku u źródła i statusem na OKI. Porównuje podane tickery lub ISIN albo filtruje po rynku i koszcie, i liczy koszt w złotych po latach.</p>
+  <p>Katalog 50 ETF-ów (41 UCITS i 9 BETA ETF z GPW) z ISIN, TER, polityką dywidend, szacunkiem podatku u źródła i statusem na OKI. Opłaty z dokumentów KID wydawców. Porównuje podane tickery lub ISIN albo filtruje po rynku i koszcie, i liczy koszt w złotych po latach.</p>
   <a class="przycisk" href="https://policzfinanse.pl/porownywarka-etf" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>etfy</code></td><td>lista (string)</td><td></td><td>Tickery albo ISIN, np. [&quot;VWCE&quot;, &quot;SXR8&quot;]</td></tr><tr><td><code>szukaj</code></td><td>string</td><td></td><td>Słowa z nazwy, indeksu lub rynku, np. S&amp;P 500</td></tr><tr><td><code>rynek</code></td><td>string: swiat | usa | europa | azja | wschodzace | pl | obligacje | krypto</td><td></td><td></td></tr><tr><td><code>polityka</code></td><td>string: Acc | Dist</td><td></td><td>Acc akumuluje, Dist wypłaca dywidendy</td></tr><tr><td><code>status_oki</code></td><td>string: zwolniony_100 | bez_zwolnienia</td><td></td><td></td></tr><tr><td><code>ter_max</code></td><td>number</td><td></td><td>Najwyższy TER, %</td></tr><tr><td><code>kwota</code></td><td>number</td><td>100000</td><td>zł</td></tr><tr><td><code>lata</code></td><td>integer</td><td>20</td><td></td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>7</td><td>Roczna stopa przed kosztami, %, założenie</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
@@ -1588,8 +1600,8 @@ finanse-pl http --port 8765</code></pre>
       &quot;indeks&quot;: &quot;S&amp;P 500®&quot;,
       &quot;rynek&quot;: &quot;USA&quot;,
       &quot;ter&quot;: 0.0003,
-      &quot;wht_szacunek&quot;: 0.001782,
-      &quot;koszt_roczny&quot;: 0.002082,
+      &quot;wht_szacunek&quot;: 0.001535,
+      &quot;koszt_roczny&quot;: 0.001835,
       &quot;polityka&quot;: &quot;Acc&quot;,
       &quot;polityka_sprawdzona&quot;: true,
       &quot;replikacja&quot;: &quot;fizyczna&quot;,
@@ -1598,9 +1610,12 @@ finanse-pl http --port 8765</code></pre>
       &quot;zabezpieczenie_walutowe&quot;: false,
       &quot;status_oki_2027&quot;: &quot;bez zwolnienia&quot;,
       &quot;belka_od_dywidend_rocznie_zwykle_konto&quot;: null,
-      &quot;koszt_w_zl_po_latach&quot;: 15801.231597,
-      &quot;zrodlo&quot;: &quot;https://www.justetf.com/en/etf-profile.html?isin=IE000XZSV718&quot;,
-      &quot;odczyt&quot;: &quot;22.12.2026&quot;
+      &quot;koszt_w_zl_po_latach&quot;: 13959.072957,
+      &quot;koszty_transakcyjne_kid&quot;: 0.0,
+      &quot;zrodlo&quot;: &quot;https://www.ssga.com/library-content/kids?isin=IE000XZSV718&amp;documentType=kid&amp;country=pl&amp;language=en&amp;ticker=spyl-gy&quot;,
+      &quot;typ_zrodla&quot;: &quot;dokument KID ze strony wydawcy&quot;,
+      &quot;data_dokumentu&quot;: &quot;2026-02-19&quot;,
+      &quot;odczyt&quot;: &quot;2026-12-22&quot;
     },
     {
       &quot;ticker&quot;: &quot;VWCE&quot;,
@@ -1612,8 +1627,8 @@ finanse-pl http --port 8765</code></pre>
       &quot;indeks&quot;: &quot;FTSE All-World&quot;,
       &quot;rynek&quot;: &quot;cały świat&quot;,
       &quot;ter&quot;: 0.0014,
-      &quot;wht_szacunek&quot;: 0.0027,
-      &quot;koszt_roczny&quot;: 0.0041,
+      &quot;wht_szacunek&quot;: 0.002453,
+      &quot;koszt_roczny&quot;: 0.003853,
       &quot;polityka&quot;: &quot;Acc&quot;,
       &quot;polityka_sprawdzona&quot;: true,
       &quot;replikacja&quot;: &quot;fizyczna&quot;,
@@ -1622,9 +1637,12 @@ finanse-pl http --port 8765</code></pre>
       &quot;zabezpieczenie_walutowe&quot;: false,
       &quot;status_oki_2027&quot;: &quot;bez zwolnienia&quot;,
       &quot;belka_od_dywidend_rocznie_zwykle_konto&quot;: null,
-      &quot;koszt_w_zl_po_latach&quot;: 30525.355248,
-      &quot;zrodlo&quot;: &quot;https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BQT80&quot;,
-      &quot;odczyt&quot;: &quot;22.12.2026&quot;
+      &quot;koszt_w_zl_po_latach&quot;: 28752.682118,
+      &quot;koszty_transakcyjne_kid&quot;: 0.0002,
+      &quot;zrodlo&quot;: &quot;https://fund-docs.vanguard.com/ie00bk5bqt80_priipskid_en.pdf&quot;,
+      &quot;typ_zrodla&quot;: &quot;dokument KID ze strony wydawcy&quot;,
+      &quot;data_dokumentu&quot;: &quot;2026-09-29&quot;,
+      &quot;odczyt&quot;: &quot;2026-12-22&quot;
     },
     {
       &quot;ticker&quot;: &quot;ETFBW20TR&quot;,
@@ -1633,27 +1651,30 @@ finanse-pl http --port 8765</code></pre>
       &quot;isin&quot;: &quot;PLBTETF00015&quot;,
       &quot;indeks&quot;: &quot;WIG20TR&quot;,
       &quot;rynek&quot;: &quot;Polska GPW&quot;,
-      &quot;ter&quot;: 0.0047,
+      &quot;ter&quot;: 0.0046,
       &quot;wht_szacunek&quot;: null,
-      &quot;koszt_roczny&quot;: 0.0047,
+      &quot;koszt_roczny&quot;: 0.0046,
       &quot;polityka&quot;: &quot;Acc&quot;,
-      &quot;polityka_sprawdzona&quot;: false,
+      &quot;polityka_sprawdzona&quot;: true,
       &quot;replikacja&quot;: &quot;fizyczna&quot;,
       &quot;domicyl&quot;: &quot;PL&quot;,
       &quot;waluta_funduszu&quot;: &quot;PLN&quot;,
       &quot;zabezpieczenie_walutowe&quot;: false,
       &quot;status_oki_2027&quot;: &quot;limit 100 tys. zł&quot;,
       &quot;belka_od_dywidend_rocznie_zwykle_konto&quot;: null,
-      &quot;koszt_w_zl_po_latach&quot;: 34795.788305,
-      &quot;zrodlo&quot;: &quot;https://betaetf.pl/nasze-fundusze&quot;,
-      &quot;odczyt&quot;: &quot;22.12.2026&quot;
+      &quot;koszt_w_zl_po_latach&quot;: 34087.441064,
+      &quot;koszty_transakcyjne_kid&quot;: 0.0015,
+      &quot;zrodlo&quot;: &quot;https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-WIG20TR-1.pdf&quot;,
+      &quot;typ_zrodla&quot;: &quot;dokument KID ze strony wydawcy&quot;,
+      &quot;data_dokumentu&quot;: &quot;2026-11-20&quot;,
+      &quot;odczyt&quot;: &quot;2026-12-22&quot;
     }
   ],
   &quot;najtanszy&quot;: &quot;SPYL&quot;,
-  &quot;roznica_kosztu_najdrozszy_minus_najtanszy_zl&quot;: 18994.556707
+  &quot;roznica_kosztu_najdrozszy_minus_najtanszy_zl&quot;: 20128.368107
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>https://betaetf.pl/nasze-fundusze (odczyt 22.12.2026)</li><li>https://www.justetf.com/en/etf-profile.html?isin=IE000XZSV718 (odczyt 22.12.2026)</li><li>https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BQT80 (odczyt 22.12.2026)</li><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>AgioFunds TFI, dokumenty BETA ETF (https://agiofunds.pl/dokumenty/dokumenty-beta-etf/), odczyt 18.12.2026</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-WIG20TR-1.pdf (dokument z 2026-11-20, odczyt 2026-12-22)</li><li>https://fund-docs.vanguard.com/ie00bk5bqt80_priipskid_en.pdf (dokument z 2026-09-29, odczyt 2026-12-22)</li><li>https://www.ssga.com/library-content/kids?isin=IE000XZSV718&amp;documentType=kid&amp;country=pl&amp;language=en&amp;ticker=spyl-gy (dokument z 2026-02-19, odczyt 2026-12-22)</li><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>AgioFunds TFI, dokumenty BETA ETF (https://agiofunds.pl/dokumenty/dokumenty-beta-etf/), odczyt 18.12.2026</li></ul></details>
 </article>
 <article class="karta" id="optymalizuj_kolejnosc_kont" data-szukaj="optymalizuj_kolejnosc_kont gdzie wpłacać co miesiąc: poduszka, ppk, ikze, ike, oki układa kolejność comiesięcznych wpłat (poduszka, ppk, ikze, ike, oki, zwykłe konto) dla twoich zarobków, progu pit i kwoty, z limitami 2027, i podaje oszczędność podatkową w złotych wobec zwykłego konta. dla jednej kwoty wpłaconej raz użyj `kolejnosc_kont_2027`. plan">
   <header>
@@ -1749,7 +1770,7 @@ finanse-pl http --port 8765</code></pre>
   }
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); kwota 30 099 zł za czasopismo.legeartis.org (3.11.2026) i finwire.pl; równa limitowi OIPE z M.P. 2026 poz. 1146 (https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text/O/M20261146.pdf); odczyt 17.12.2026</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li><li>bank.pl, „Stopy NBP w listopadzie ’26 bez zmian” (4.11.2026): stopa referencyjna 3,75%, bez zmian od marca 2026, https://bank.pl/stopy-nbp-w-listopadzie-26-bez-zmian/; odczyt 17.12.2026</li><li>Ustawa z 4.10.2018 o pracowniczych planach kapitałowych, tekst jednolity Dz.U. 2026 poz. 192 (https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf), odczyt art. 26, 27, 31, 32, 49, 99, 105: 18.12.2026</li><li>Skala PIT 12%/32%, 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 pkt 14); Belka 19% (art. 30a ust. 1)</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); 30 099 zł, https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf; odczyt 22.12.2026</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li><li>NBP, podstawowe stopy procentowe: stopa referencyjna 3,75%, obowiązuje od 5.03.2026, https://static.nbp.pl/dane/stopy/stopy_procentowe.xml; odczyt 22.12.2026</li><li>Ustawa z 4.10.2018 o pracowniczych planach kapitałowych, tekst jednolity Dz.U. 2026 poz. 192 (https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf), odczyt art. 26, 27, 31, 32, 49, 99, 105: 18.12.2026</li><li>Skala PIT 12%/32%, 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 pkt 14); Belka 19% (art. 30a ust. 1)</li></ul></details>
 </article>
 <article class="karta" id="zerwij_czy_trzymaj_obligacje" data-szukaj="zerwij_czy_trzymaj_obligacje zerwać obligacje przed terminem czy trzymać dla posiadanej serii obligacji skarbowych liczy na 1 sztukę: odsetki, opłatę za wcześniejszy wykup (z ochroną kapitału), belkę 19% albo 0% na ike i kwotę na rękę dziś, a potem porównuje trzymanie z każdą z 8 nowych serii mf i lokatą. podaje próg oprocentowania, od którego zerwanie się opłaca. zerwij">
   <header>
@@ -1959,7 +1980,7 @@ finanse-pl http --port 8765</code></pre>
   }
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Najem prywatny: ryczałt 8,5% do 100 000 zł przychodu rocznie i 12,5% od nadwyżki (ustawa o ryczałcie, art. 12 ust. 1 pkt 4); PCC 2% od ceny na rynku wtórnym; PIT 19% przy sprzedaży przed upływem 5 lat od końca roku zakupu (ustawa o PIT, art. 10 ust. 1 pkt 8 i art. 30e); reguły powszechnie znane, tekstów tych ustaw nie otwierałem. Maksymalna taksa notarialna: § 3 rozporządzenia MS, Dz.U. 2024 poz. 1566 (odczyt 22.12.2026) + 23% VAT</li><li>https://www.obligacjeskarbowe.pl/ (strona główna i 8 stron /oferta/…), odczyt 18.12.2026 (oferta 2026-12)</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); kwota 30 099 zł za czasopismo.legeartis.org (3.11.2026) i finwire.pl; równa limitowi OIPE z M.P. 2026 poz. 1146 (https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text/O/M20261146.pdf); odczyt 17.12.2026</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Najem prywatny: ryczałt 8,5% do 100 000 zł przychodu rocznie i 12,5% od nadwyżki (ustawa o ryczałcie, art. 12 ust. 1 pkt 4); PCC 2% od ceny na rynku wtórnym; PIT 19% przy sprzedaży przed upływem 5 lat od końca roku zakupu (ustawa o PIT, art. 10 ust. 1 pkt 8 i art. 30e); reguły powszechnie znane, tekstów tych ustaw nie otwierałem. Maksymalna taksa notarialna: § 3 rozporządzenia MS, Dz.U. 2024 poz. 1566 (odczyt 22.12.2026) + 23% VAT</li><li>https://www.obligacjeskarbowe.pl/ (strona główna i 8 stron /oferta/…), odczyt 18.12.2026 (oferta 2026-12)</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); 30 099 zł, https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf; odczyt 22.12.2026</li></ul></details>
 </article>
 <article class="karta" id="sprawdz_fundusz_tfi" data-szukaj="sprawdz_fundusz_tfi fundusz tfi kontra prosty indeks porównuje wynik i opłatę twojego funduszu z prostym indeksem i z typowym funduszem z tej samej kategorii po 3, 5 i 10 latach. zwrot i opłatę przepisujesz z karty funduszu. bez nich pokazuje, ile funduszy z kategorii przegrało z indeksem. dane zbiorcze z 22.12.2026, wyniki do listopada 2026. tfi">
   <header>
@@ -2445,7 +2466,115 @@ finanse-pl http --port 8765</code></pre>
   &quot;cena_za_litr_lub_kwh&quot;: 7.1
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Utrata wartości: Auto Świat / Info-Ekspert (ranking 2026) i FmLeasing; odczyt 22.12.2026</li><li>Paliwo: e-petrol.pl; prąd: URE i MOYA energia; spalanie: autocentrum.pl</li><li>OC: średnia składka z danych KNF. Źródło: finwire.pl (źródło pierwotne), https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026; AC, serwis i opony: poradniki moneysimple.pl, kalkulato.pl, adrenalinemotorsport.pl</li><li>Badanie techniczne: Dz.U. 2025 poz. 1223; kredyt: direct.money.pl; najem: supermotoryzacja.pl</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Utrata wartości: Auto Świat / Info-Ekspert (ranking 2026) i FmLeasing; odczyt 22.12.2026</li><li>Paliwo: e-petrol.pl; prąd: URE i MOYA energia; spalanie: autocentrum.pl</li><li>OC: średnia składka z danych KNF. Podaje je finwire.pl, w KNF nie sprawdzone: https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026; AC, serwis i opony: poradniki moneysimple.pl, kalkulato.pl, adrenalinemotorsport.pl</li><li>Badanie techniczne: Dz.U. 2025 poz. 1223; kredyt: direct.money.pl; najem: supermotoryzacja.pl</li></ul></details>
+</article>
+<article class="karta" id="koszt_brokera_ike_ikze_oki" data-szukaj="koszt_brokera_ike_ikze_oki ile zapłacisz brokerowi na ike, ikze i oki dla kwoty jednego zakupu liczy koszt u brokerów na ike, ikze albo oki: prowizję z jej minimum, przewalutowanie i opłatę za prowadzenie, razem za zakup i za rok. stawki z tabel opłat brokerów; możesz dodać własny cennik. użyj, gdy ktoś pyta, gdzie najtaniej kupić etf albo akcje na koncie emerytalnym lub na oki. broker">
+  <header>
+    <span class="nr">33</span>
+    <div>
+      <h3>Ile zapłacisz brokerowi na IKE, IKZE i OKI</h3>
+      <p class="nazwa"><code>koszt_brokera_ike_ikze_oki</code> · CLI: <code>finanse-pl broker</code></p>
+    </div>
+  </header>
+  <p>Dla kwoty jednego zakupu liczy koszt u brokerów na IKE, IKZE albo OKI: prowizję z jej minimum, przewalutowanie i opłatę za prowadzenie, razem za zakup i za rok. Stawki z tabel opłat brokerów; możesz dodać własny cennik. Użyj, gdy ktoś pyta, gdzie najtaniej kupić ETF albo akcje na koncie emerytalnym lub na OKI.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/porownywarka-brokerow" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Kwota jednego zakupu, zł</td></tr><tr><td><code>konto</code></td><td>string: IKE | IKZE | OKI</td><td>&quot;IKE&quot;</td><td></td></tr><tr><td><code>rynek</code></td><td>string: etf_gpw | akcje_gpw | etf_zagranica | akcje_zagranica</td><td>&quot;etf_gpw&quot;</td><td></td></tr><tr><td><code>zakupow_rocznie</code></td><td>integer</td><td>12</td><td></td></tr><tr><td><code>przewalutowanie_pct</code></td><td>number</td><td></td><td>Koszt przewalutowania, %, dla brokerów, którzy nie podają go w tabeli opłat</td></tr><tr><td><code>prowizja_pct</code></td><td>number</td><td></td><td>Własny cennik: prowizja, %</td></tr><tr><td><code>prowizja_min_zl</code></td><td>number</td><td></td><td>Własny cennik: minimum prowizji, zł</td></tr><tr><td><code>prowadzenie_rok_zl</code></td><td>number</td><td></td><td>Własny cennik: opłata za prowadzenie, zł rocznie</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl broker --kwota 500 --rynek etf_zagranica</code></pre>
+    <pre><code>{&quot;kwota&quot;: 500, &quot;rynek&quot;: &quot;etf_zagranica&quot;}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;kwota_zakupu&quot;: 500.0,
+  &quot;konto&quot;: &quot;IKE&quot;,
+  &quot;rynek&quot;: &quot;ETF z giełdy zagranicznej&quot;,
+  &quot;zakupow_rocznie&quot;: 12,
+  &quot;brokerzy&quot;: [
+    {
+      &quot;broker&quot;: &quot;XTB&quot;,
+      &quot;prowizja&quot;: 0.0,
+      &quot;dziala_minimum&quot;: false,
+      &quot;przewalutowanie&quot;: 2.5,
+      &quot;koszt_zakupu&quot;: 2.5,
+      &quot;koszt_zakupu_ulamek&quot;: 0.005,
+      &quot;minimum_przestaje_dzialac_od_kwoty&quot;: null,
+      &quot;oplata_za_prowadzenie_rocznie&quot;: 0,
+      &quot;koszt_roczny&quot;: 30.0,
+      &quot;koszt_roczny_ulamek_wplat&quot;: 0.005,
+      &quot;przewalutowanie_z_tabeli_brokera&quot;: true,
+      &quot;uwaga&quot;: &quot;0% do 100 000 EUR obrotu miesięcznie, potem 0,2%, min. 10 EUR. Przewalutowanie 0,5% dotyczy zakupu w obcej walucie.&quot;,
+      &quot;promocja_do&quot;: null,
+      &quot;zrodla&quot;: [
+        &quot;https://www.xtb.com/pl/ike&quot;,
+        &quot;https://www.xtb.com/pl/oki&quot;,
+        &quot;https://xas-new-cdn.xtb.com/file/0104/37/3186d493-08e0-4942-93f4-2c029ad7a088/06-tabela-oplat-i-prowizji-pl-clean.pdf&quot;
+      ]
+    }
+  ],
+  &quot;bez_kompletu_danych&quot;: [
+    {
+      &quot;broker&quot;: &quot;Erste Biuro Maklerskie&quot;,
+      &quot;prowizja&quot;: 0.0,
+      &quot;dziala_minimum&quot;: false,
+      &quot;przewalutowanie&quot;: null,
+      &quot;koszt_zakupu&quot;: null,
+      &quot;koszt_zakupu_ulamek&quot;: null,
+      &quot;minimum_przestaje_dzialac_od_kwoty&quot;: null,
+      &quot;oplata_za_prowadzenie_rocznie&quot;: 0,
+      &quot;koszt_roczny&quot;: null,
+      &quot;koszt_roczny_ulamek_wplat&quot;: null,
+      &quot;przewalutowanie_z_tabeli_brokera&quot;: false,
+      &quot;uwaga&quot;: &quot;0 zł za ETF-y to promocja do 30.06.2028. Potem według tabeli: GPW 0,39%, min. 5 zł; zagranica 0,29%, min. 25 zł.&quot;,
+      &quot;promocja_do&quot;: &quot;2028-06-30&quot;,
+      &quot;zrodla&quot;: [
+        &quot;https://www.erste.pl/klient-indywidualny/oszczednosci-i-inwestycje/ike-erste-biuro-maklerskie&quot;,
+        &quot;https://www.erste.pl/regulation_file_server/time20251125101136/download?id=168840&amp;lang=pl_PL&quot;
+      ]
+    },
+    {
+      &quot;broker&quot;: &quot;mBank eMakler&quot;,
+      &quot;prowizja&quot;: 0.0,
+      &quot;dziala_minimum&quot;: false,
+      &quot;przewalutowanie&quot;: null,
+      &quot;koszt_zakupu&quot;: null,
+      &quot;koszt_zakupu_ulamek&quot;: null,
+      &quot;minimum_przestaje_dzialac_od_kwoty&quot;: null,
+      &quot;oplata_za_prowadzenie_rocznie&quot;: 0,
+      &quot;koszt_roczny&quot;: null,
+      &quot;koszt_roczny_ulamek_wplat&quot;: null,
+      &quot;przewalutowanie_z_tabeli_brokera&quot;: false,
+      &quot;uwaga&quot;: &quot;0% za ETF-y jest w taryfie (pkt 2.1 i 6.1). Nie dotyczy ETF-ów na kryptowaluty, surowce i metale, z dźwignią i na spadki.&quot;,
+      &quot;promocja_do&quot;: null,
+      &quot;zrodla&quot;: [
+        &quot;https://pdf.mbank.pl/mbankpl/of/gielda/emakler/taryfa_oplat_i_prowizji_biura_maklerskiego_mbanku_w_ramach_uslugi_emakler_obowiazujaca_od_20.03.2026r.pdf&quot;
+      ]
+    },
+    {
+      &quot;broker&quot;: &quot;DM BOŚ (bossa)&quot;,
+      &quot;prowizja&quot;: 14,
+      &quot;dziala_minimum&quot;: true,
+      &quot;przewalutowanie&quot;: null,
+      &quot;koszt_zakupu&quot;: null,
+      &quot;koszt_zakupu_ulamek&quot;: null,
+      &quot;minimum_przestaje_dzialac_od_kwoty&quot;: 4827.586207,
+      &quot;oplata_za_prowadzenie_rocznie&quot;: 0,
+      &quot;koszt_roczny&quot;: null,
+      &quot;koszt_roczny_ulamek_wplat&quot;: null,
+      &quot;przewalutowanie_z_tabeli_brokera&quot;: false,
+      &quot;uwaga&quot;: &quot;Stawki z tabeli opłat, bez promocji. Konto z pełnym dostępem przez internet prowadzą za 0 zł, bez niego za 5 zł miesięcznie. Zagranica: USA, Niemcy i Wielka Brytania. Promocji na ETF-y na IKE i IKZE nie potwierdziliśmy na stronie brokera, więc sprawdź ją przed zakupem.&quot;,
+      &quot;promocja_do&quot;: null,
+      &quot;zrodla&quot;: [
+        &quot;https://bossa.pl/sites/b30/files/2026-05/document/Tabela_oplat_i_prowizji_maklerskich_-_rynek_kasowy_0.pdf&quot;,
+        &quot;https://bossa.pl/oferta/oplaty-i-prowizje&quot;
+      ]
+    }
+  ],
+  &quot;najtansi_z_policzonych&quot;: [
+    &quot;XTB&quot;
+  ]
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>https://www.xtb.com/pl/ike (odczyt 2026-12-22)</li><li>https://www.xtb.com/pl/oki (odczyt 2026-12-22)</li><li>https://xas-new-cdn.xtb.com/file/0104/37/3186d493-08e0-4942-93f4-2c029ad7a088/06-tabela-oplat-i-prowizji-pl-clean.pdf (odczyt 2026-12-22)</li><li>https://www.erste.pl/klient-indywidualny/oszczednosci-i-inwestycje/ike-erste-biuro-maklerskie (odczyt 2026-12-22)</li><li>https://www.erste.pl/regulation_file_server/time20251125101136/download?id=168840&amp;lang=pl_PL (odczyt 2026-12-22)</li><li>https://pdf.mbank.pl/mbankpl/of/gielda/emakler/taryfa_oplat_i_prowizji_biura_maklerskiego_mbanku_w_ramach_uslugi_emakler_obowiazujaca_od_20.03.2026r.pdf (odczyt 2026-12-22)</li><li>https://bossa.pl/sites/b30/files/2026-05/document/Tabela_oplat_i_prowizji_maklerskich_-_rynek_kasowy_0.pdf (odczyt 2026-12-22)</li><li>https://bossa.pl/oferta/oplaty-i-prowizje (odczyt 2026-12-22)</li></ul></details>
 </article>
   </div>
 </section>

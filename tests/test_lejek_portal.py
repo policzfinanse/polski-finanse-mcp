@@ -18,7 +18,7 @@ def test_portal_to_czysty_adres_dla_podmien_domene():
 def test_kazde_narzedzie_ma_sciezke():
     assert set(N.SCIEZKI_PORTALU) == set(N.FUNKCJE) and len(N.FUNKCJE) == LICZBA_NARZEDZI
     znane = {"kalkulator-oki-2027", "porownywarka-etf", "rentgen-2027", "obligacje-skarbowe", "nadplata-kredytu",
-             "rebalancing", "audytor-kid", "emerytura-4-procent", "refinansowanie-kredytu", "kalkulator-ppk",
+             "rebalancing", "porownywarka-brokerow", "audytor-kid", "emerytura-4-procent", "refinansowanie-kredytu", "kalkulator-ppk",
              "800-plus-do-18-lat", "koszt-czekania", "nowe-czy-uzywane-auto", "cztery-piate-etatu",
              "pit-38-etf-fifo-dywidendy", "oplaty-ter", "kalkulator-uop-vs-jdg-2027", "kalkulator-emerytura-zus-luka",
              "zrywanie-obligacji-edo-tos-kiedy-sie-oplaca",

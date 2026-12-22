@@ -23,8 +23,8 @@ ZRODLA_OKI = {
              "(suma dziennych wycen na koniec dnia + suma wpłat) / „liczba dni roku podatkowego, w którym podatnik "
              "posiadał to OKI” (365/366); art. 23 ust. 4: sumę wpłat pomniejsza się o wpłaty z dni bez wypłat i o "
              "nadwyżkę wpłat nad wypłatami, więc zostaje min(wpłaty, wypłaty) z każdego dnia; odczyt 18.12.2026",
-    "NBP-REF": "bank.pl, „Stopy NBP w listopadzie ’26 bez zmian” (4.11.2026): stopa referencyjna 3,75%, bez zmian od "
-               "marca 2026, https://bank.pl/stopy-nbp-w-listopadzie-26-bez-zmian/; odczyt 17.12.2026",
+    "NBP-REF": "NBP, podstawowe stopy procentowe: stopa referencyjna 3,75%, obowiązuje od 5.03.2026, "
+               "https://static.nbp.pl/dane/stopy/stopy_procentowe.xml; odczyt 22.12.2026",
     "MP-IKE": "Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); 30 099 zł, "
               "https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf; odczyt 22.12.2026",
     "MP-IKZE": "Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), "

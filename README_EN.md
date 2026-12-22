@@ -12,11 +12,11 @@ Claude Skill that compute Poland's new OKI personal investment account (Journal 
 retirement accounts, the 8 retail treasury bonds and whether to break an old series, the PPK employee capital plan,
 retirement capital with historical safe withdrawal rates, mortgage overpayment vs ETF and refinancing, no-sell
 rebalancing, fund costs from a KID document, PIT-38 capital gains by FIFO, foreign dividend tax, 800+ child savings,
-cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, the state pension gap, 50 ETFs, mutual funds vs index, home prices, RSU/ESPP, company cars and buy-to-let vs ETF (32 tools).
+cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, the state pension gap, 50 ETFs, mutual funds vs index, home prices, RSU/ESPP, company cars and buy-to-let vs ETF (33 tools).
 
 **Why:** a general chat model guesses. It mixes up the 25k / 100k PLN OKI exemption baskets, forgets that the tax rate
 from 2028 is rounded *down*, or divides the average by the days you held the account. This server does not guess:
-it runs code covered by 785 tests, including *golden* cases computed by hand straight from the statute text, the Ministry of
+it runs code covered by 824 tests, including *golden* cases computed by hand straight from the statute text, the Ministry of
 Finance bond tables and our research cards (`tests/test_zlote_*.py`), so the tests do not just check the code
 against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unhandled errors, no NaN, no negative tax.
 
@@ -26,7 +26,7 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
   (educational disclaimer) and `zalozenia_i_uwagi` (model assumptions).
 - Educational tool. Not investment, tax or legal advice (KNF / ESMA rules).
 
-## 32 tools
+## 33 tools
 
 | tool | what it computes | browser calculator |
 |---|---|---|
@@ -62,6 +62,7 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
 | `policz_leasing_co2_2027` | company car: operating lease vs loan vs cash with the CO2-based cost limits of PLN 100k, 150k and 225k | `/nowe-czy-uzywane-auto` |
 | `policz_luke_zus` | state pension forecast for birth years 1965–2005: replacement rate and the monthly gap, also with longer life expectancy | `/kalkulator-emerytura-zus-luka` |
 | `policz_koszt_auta_tco` | total cost of owning a private car: depreciation, fuel, insurance, service and cost of money, per month and per km | `/nowe-czy-uzywane-auto` |
+| `koszt_brokera_ike_ikze_oki` | what a Polish broker charges per purchase and per year on IKE, IKZE and OKI: commission with its minimum, currency conversion, account fee | `/porownywarka-brokerow` |
 
 Rates in the input are percentages (`8` = 8%). Rates in the output are fractions (`0.0085` = 0.85%).
 

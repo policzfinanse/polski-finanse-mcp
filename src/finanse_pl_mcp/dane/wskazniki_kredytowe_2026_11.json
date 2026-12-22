@@ -1,0 +1,22 @@
+{
+ "opis": "Średnie miesięczne wskaźników kredytów o zmiennej stopie, % rocznie. POLSTR to stawka dzienna; umowy kredytu używają stawki składanej za poprzedni okres, więc wartość w umowie może się trochę różnić.",
+ "miesiac": "2026-11",
+ "odczyt": "2026-12-22",
+ "wskazniki": {
+  "wibor3m": {
+   "nazwa": "WIBOR 3M",
+   "pct": 3.9,
+   "zrodlo": "Eurostat, irt_st_m, https://ec.europa.eu/eurostat/databrowser/view/irt_st_m"
+  },
+  "wibor6m": {
+   "nazwa": "WIBOR 6M",
+   "pct": 3.98,
+   "zrodlo": "Eurostat, irt_st_m, https://ec.europa.eu/eurostat/databrowser/view/irt_st_m"
+  },
+  "polstr": {
+   "nazwa": "POLSTR",
+   "pct": 3.62,
+   "zrodlo": "GPW Benchmark, https://gpwbenchmark.pl"
+  }
+ }
+}

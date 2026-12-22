@@ -9,10 +9,14 @@ górna granica, chyba że podasz koszt banku.
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from .kredyt import rata_annuitetowa
 from .oki import (PCC_HIPOTEKA, REKOMPENSATA_LIMIT, REKOMPENSATA_MIESIACE, WPIS_HIPOTEKI,
                   WYKRESLENIE_HIPOTEKI)
 
+WSKAZNIKI = json.loads((Path(__file__).resolve().parent / "dane" / "wskazniki_kredytowe_2026_11.json").read_text(encoding="utf-8"))
 OPLATY_SADOWE = WPIS_HIPOTEKI + WYKRESLENIE_HIPOTEKI
 WYCENA_ZALOZENIE = 700.0        # Z-REFI: ZAŁOŻENIE, cena operatu szacunkowego
 POMOST_PP_ZALOZENIE = 1.0       # Z-REFI: ubezpieczenie pomostowe +1 pp marży

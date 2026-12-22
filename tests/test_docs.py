@@ -1,4 +1,4 @@
-"""Dokumentacja docs/ (GitHub Pages): aktualna względem kodu, 32 kart, poprawny HTML, linki działają."""
+"""Dokumentacja docs/ (GitHub Pages): aktualna względem kodu, 33 karty, poprawny HTML, linki działają."""
 import pathlib
 import subprocess
 import sys
@@ -66,11 +66,11 @@ def test_linki_kotwice_pliki_i_portal():
         assert (DOCS / s).exists(), s
     portal = {h for h in p.hrefy if h.startswith(PORTAL + "/")}
     assert portal == {f"{PORTAL}/{s}" for s in SCIEZKI_PORTALU.values()}
-    assert sum(h.startswith(PORTAL + "/") for h in p.hrefy) == 32
+    assert sum(h.startswith(PORTAL + "/") for h in p.hrefy) == 33
 
 
 def test_strona_bez_zasobow_z_sieci():
     tresc = (DOCS / "index.html").read_text(encoding="utf-8") + (DOCS / "style.css").read_text(encoding="utf-8")
-    for zakazane in ("<script src=\"http", "@import", "fonts.googleapis", "cdn."):
+    for zakazane in ("<script src=\"http", "@import", "fonts.googleapis", "//cdn.", " src=\"http"):
         assert zakazane not in tresc
     assert (DOCS / ".nojekyll").exists()

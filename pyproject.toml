@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "polski-finanse-mcp"
-version = "3.0.0"
-description = "Deterministyczny serwer MCP z polską matematyką finansów osobistych 2027 (32 narzędzia): OKI (Dz.U. 2026 poz. 1098), IKE, IKZE, obligacje skarbowe, nadpłata i refinansowanie kredytu, rebalancing, koszty z KID, emerytura SWR, PPK, 800+, PIT-38 FIFO, dywidendy zagraniczne, 4/5 etatu, opłaty TFI vs ETF, UoP vs JDG, luka emerytalna ZUS, porównywarka ETF, najem vs ETF, fundusze TFI, ceny mieszkań, dywidendy, RSU i ESPP, leasing i limity CO2."
+version = "4.0.0"
+description = "Deterministyczny serwer MCP z polską matematyką finansów osobistych 2027 (33 narzędzia): OKI (Dz.U. 2026 poz. 1098), IKE, IKZE, obligacje skarbowe, nadpłata i refinansowanie kredytu, rebalancing, koszty z KID, emerytura SWR, PPK, 800+, PIT-38 FIFO, dywidendy zagraniczne, 4/5 etatu, opłaty TFI vs ETF, UoP vs JDG, luka emerytalna ZUS, porównywarka ETF, najem vs ETF, fundusze TFI, ceny mieszkań, dywidendy, RSU i ESPP, leasing i limity CO2."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

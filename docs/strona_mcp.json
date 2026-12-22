@@ -1,0 +1,303 @@
+{
+ "adres": "https://policzfinanse.pl/mcp",
+ "wersja": "4.0.0",
+ "liczba_narzedzi": 33,
+ "seo": {
+  "title": "Polskie finanse w Twoim AI: darmowy serwer MCP",
+  "description": "33 narzędzi do polskich finansów dla Claude, Cursor i VS Code: OKI, IKE, IKZE, PPK, obligacje, kredyt, PIT-38. Otwarty kod MIT, działa na Twoim komputerze."
+ },
+ "naglowek": "Policz polskie finanse prosto w swoim AI",
+ "wstep": "To darmowy dodatek do Claude, Cursor i VS Code. Pytasz zwykłym zdaniem, a odpowiedź liczy kod, nie model. 33 narzędzi zna polskie przepisy na 2027 rok i przy każdym wyniku podaje źródło.",
+ "zalety": [
+  "Przy każdym wyniku dostajesz źródło danych i datę, z której pochodzą.",
+  "Serwer liczy na Twoim komputerze i niczego nie wysyła. Samo pytanie widzi jednak Twój asystent AI, tak jak każdą rozmowę.",
+  "Nie potrzebuje konta ani klucza. Kod jest otwarty (licencja MIT)."
+ ],
+ "wymagania": {
+  "tekst": "Potrzebujesz programu uv. Instaluje się jednym poleceniem i sam pobiera Pythona.",
+  "link": "https://docs.astral.sh/uv/getting-started/installation/"
+ },
+ "konfiguracje": [
+  {
+   "id": "claude-desktop",
+   "nazwa": "Claude Desktop",
+   "przycisk": "Skopiuj konfigurację dla Claude",
+   "jezyk": "json",
+   "tresc": "{\n  \"mcpServers\": {\n    \"finanse-pl\": {\n      \"command\": \"uvx\",\n      \"args\": [\"--from\", \"git+https://github.com/policzfinanse/polski-finanse-mcp\", \"polski-finanse-mcp\"]\n    }\n  }\n}",
+   "gdzie": "Ustawienia → Developer → Edit Config, plik claude_desktop_config.json. Zapisz i uruchom Claude Desktop od nowa."
+  },
+  {
+   "id": "claude-code",
+   "nazwa": "Claude Code",
+   "przycisk": "Skopiuj polecenie dla Claude Code",
+   "jezyk": "bash",
+   "tresc": "claude mcp add --transport stdio finanse-pl -- uvx --from git+https://github.com/policzfinanse/polski-finanse-mcp polski-finanse-mcp",
+   "gdzie": "Wklej w terminalu. Sprawdzenie: /mcp w Claude Code."
+  },
+  {
+   "id": "cursor",
+   "nazwa": "Cursor",
+   "przycisk": "Skopiuj konfigurację dla Cursor",
+   "jezyk": "json",
+   "tresc": "{\n  \"mcpServers\": {\n    \"finanse-pl\": {\n      \"command\": \"uvx\",\n      \"args\": [\"--from\", \"git+https://github.com/policzfinanse/polski-finanse-mcp\", \"polski-finanse-mcp\"]\n    }\n  }\n}",
+   "gdzie": "Plik ~/.cursor/mcp.json (wszystkie projekty) albo .cursor/mcp.json w projekcie.",
+   "link_instalacji": "cursor://anysphere.cursor-deeplink/mcp/install?name=finanse-pl&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJnaXQraHR0cHM6Ly9naXRodWIuY29tL3BvbGljemZpbmFuc2UvcG9sc2tpLWZpbmFuc2UtbWNwIiwicG9sc2tpLWZpbmFuc2UtbWNwIl19"
+  },
+  {
+   "id": "vscode",
+   "nazwa": "VS Code (Copilot)",
+   "przycisk": "Skopiuj konfigurację dla VS Code",
+   "jezyk": "json",
+   "tresc": "{\n  \"servers\": {\n    \"finanse-pl\": {\n      \"type\": \"stdio\",\n      \"command\": \"uvx\",\n      \"args\": [\"--from\", \"git+https://github.com/policzfinanse/polski-finanse-mcp\", \"polski-finanse-mcp\"]\n    }\n  }\n}",
+   "gdzie": "Plik .vscode/mcp.json w projekcie.",
+   "link_instalacji": "vscode:mcp/install?%7B%22name%22%3A%22finanse-pl%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Fpoliczfinanse%2Fpolski-finanse-mcp%22%2C%22polski-finanse-mcp%22%5D%7D"
+  }
+ ],
+ "przykladowe_pytania": [
+  "Mam średnio 30 tys. zł na koncie oszczędnościowym OKI i 90 tys. zł w polskich akcjach. Ile podatku zapłacę za 2027 rok?",
+  "Zrezygnowałem z PPK, mam 41 lat i zarabiam 8000 zł brutto. Co się stanie 1 kwietnia 2027 i czy warto zostać?",
+  "Kredyt 400 tys. zł na 25 lat, marża 2,2% i WIBOR 3M. Nowy bank daje 1,9% i POLSTR. Kiedy zwrócą się koszty?",
+  "Kupuję co miesiąc ETF za 500 zł na IKE. Ile zapłacę u różnych brokerów?"
+ ],
+ "grupy_narzedzi": [
+  {
+   "nazwa": "OKI, IKE, IKZE i inwestowanie",
+   "narzedzia": [
+    {
+     "nazwa": "policz_oki_2027",
+     "tytul": "Podatek OKI 2027 i 2028+",
+     "opis": "Podatek na OKI za 2027 rok i kolejne lata.",
+     "kalkulator": "/kalkulator-oki-2027"
+    },
+    {
+     "nazwa": "sprawdz_aktywo_w_oki",
+     "tytul": "Koszyk aktywa na OKI",
+     "opis": "Czy dany ETF, akcja albo obligacja jest na OKI zwolniona z podatku i do jakiego limitu.",
+     "kalkulator": "/porownywarka-etf"
+    },
+    {
+     "nazwa": "kolejnosc_kont_2027",
+     "tytul": "Kolejność kont IKZE → IKE → OKI",
+     "opis": "Czy lepiej wpłacać tylko na OKI, czy najpierw na IKZE i IKE. Wynik po 10 i 20 latach.",
+     "kalkulator": "/rentgen-2027"
+    },
+    {
+     "nazwa": "optymalizuj_kolejnosc_kont",
+     "tytul": "Gdzie wpłacać co miesiąc: poduszka, PPK, IKZE, IKE, OKI",
+     "opis": "Gdzie wpłacać co miesiąc: poduszka, PPK, IKZE, IKE, OKI czy zwykłe konto.",
+     "kalkulator": "/rentgen-2027"
+    },
+    {
+     "nazwa": "koszt_brokera_ike_ikze_oki",
+     "tytul": "Ile zapłacisz brokerowi na IKE, IKZE i OKI",
+     "opis": "Ile zapłacisz brokerowi za zakup na IKE, IKZE albo OKI.",
+     "kalkulator": "/porownywarka-brokerow"
+    },
+    {
+     "nazwa": "porownaj_etf_pl",
+     "tytul": "Porównywarka ETF dla polskiego inwestora",
+     "opis": "50 ETF-ów: opłata z dokumentu KID, dywidendy, podatek i miejsce na OKI.",
+     "kalkulator": "/porownywarka-etf"
+    },
+    {
+     "nazwa": "policz_dywidendy_vs_etf",
+     "tytul": "Spółki dywidendowe czy ETF akumulujący",
+     "opis": "Spółki dywidendowe czy ETF, który sam reinwestuje dywidendy.",
+     "kalkulator": "/dywidendy-czy-etf-akumulujacy"
+    },
+    {
+     "nazwa": "policz_rebalancing_bez_belki",
+     "tytul": "Rebalancing dopłatą",
+     "opis": "Jak podzielić nową wpłatę, żeby wyrównać portfel bez sprzedawania.",
+     "kalkulator": "/rebalancing"
+    },
+    {
+     "nazwa": "policz_emeryture_swr_pln",
+     "tytul": "Emerytura z portfela i bezpieczna stopa wypłat",
+     "opis": "Ile trzeba mieć, żeby wypłacać co miesiąc wybraną kwotę.",
+     "kalkulator": "/emerytura-4-procent"
+    },
+    {
+     "nazwa": "koszt_czekania_start_pl",
+     "tytul": "Koszt czekania z inwestowaniem",
+     "opis": "Ile kosztuje każdy rok odkładania startu na później.",
+     "kalkulator": "/koszt-czekania"
+    }
+   ]
+  },
+  {
+   "nazwa": "Fundusze i opłaty",
+   "narzedzia": [
+    {
+     "nazwa": "wyciagnij_koszty_z_kid",
+     "tytul": "Koszty z KID funduszu",
+     "opis": "Czyta KID funduszu i pokazuje, ile zjedzą jego opłaty.",
+     "kalkulator": "/audytor-kid"
+    },
+    {
+     "nazwa": "oplata_tfi_vs_etf_i_acc_dist_pl",
+     "tytul": "Opłata funduszu 2% vs ETF 0,07% i Acc vs Dist",
+     "opis": "Ile kosztuje droższy fundusz w porównaniu z tanim ETF-em.",
+     "kalkulator": "/oplaty-ter"
+    },
+    {
+     "nazwa": "sprawdz_fundusz_tfi",
+     "tytul": "Fundusz TFI kontra prosty indeks",
+     "opis": "Twój fundusz obok prostego indeksu i podobnych funduszy.",
+     "kalkulator": "/audytor-tfi"
+    }
+   ]
+  },
+  {
+   "nazwa": "Obligacje skarbowe",
+   "narzedzia": [
+    {
+     "nazwa": "porownaj_obligacje_skarbowe",
+     "tytul": "8 obligacji skarbowych MF",
+     "opis": "8 obligacji z oferty Ministerstwa Finansów dla Twojej kwoty i liczby lat.",
+     "kalkulator": "/obligacje-skarbowe"
+    },
+    {
+     "nazwa": "policz_zamiane_obligacji",
+     "tytul": "Zerwać starą serię obligacji czy trzymać",
+     "opis": "Czy zamienić starą serię na nową i kiedy to się zwróci.",
+     "kalkulator": "/obligacje-skarbowe"
+    },
+    {
+     "nazwa": "zerwij_czy_trzymaj_obligacje",
+     "tytul": "Zerwać obligacje przed terminem czy trzymać",
+     "opis": "Ile dostaniesz dziś za jedną obligację i czy lepiej ją trzymać.",
+     "kalkulator": "/zrywanie-obligacji-edo-tos-kiedy-sie-oplaca"
+    }
+   ]
+  },
+  {
+   "nazwa": "Kredyt i mieszkanie",
+   "narzedzia": [
+    {
+     "nazwa": "refinansowanie_kredytu_pl",
+     "tytul": "Refinansowanie kredytu: po ilu miesiącach się zwraca",
+     "opis": "Czy opłaca się przenieść kredyt do innego banku. Możesz podać marżę i WIBOR albo POLSTR.",
+     "kalkulator": "/refinansowanie-kredytu"
+    },
+    {
+     "nazwa": "nadplata_kredytu_vs_etf",
+     "tytul": "Nadpłata kredytu czy ETF",
+     "opis": "Nadpłacać kredyt czy inwestować.",
+     "kalkulator": "/nadplata-kredytu"
+    },
+    {
+     "nazwa": "wynajem_vs_etf",
+     "tytul": "Mieszkanie na wynajem czy ETF i obligacje",
+     "opis": "Mieszkanie na wynajem czy te same pieniądze w ETF albo obligacjach.",
+     "kalkulator": "/mieszkanie-na-wynajem-vs-edo-i-etf-polska"
+    },
+    {
+     "nazwa": "ceny_mieszkan_miasto",
+     "tytul": "Ceny mieszkań w 17 miastach",
+     "opis": "Ceny mieszkań w miastach z danych NBP i ile to pensji.",
+     "kalkulator": "/ceny-mieszkan-17-miast"
+    }
+   ]
+  },
+  {
+   "nazwa": "Praca, PPK i emerytura",
+   "narzedzia": [
+    {
+     "nazwa": "policz_ppk_zostac_czy_wypisac",
+     "tytul": "PPK: zostać czy się wypisać",
+     "opis": "PPK: zostać czy się wypisać, razem z ponownym zapisem 1 kwietnia 2027.",
+     "kalkulator": "/rentgen-2027"
+    },
+    {
+     "nazwa": "ppk_zostac_czy_zwrot_pl",
+     "tytul": "PPK: zostać, wypisać się czy zrobić zwrot przed 60.",
+     "opis": "Ile dostaniesz z PPK, gdy wypłacisz pieniądze przed 60. urodzinami.",
+     "kalkulator": "/kalkulator-ppk"
+    },
+    {
+     "nazwa": "kalkulator_uop_vs_jdg_2027",
+     "tytul": "Umowa o pracę czy JDG w 2027",
+     "opis": "Umowa o pracę czy własna firma: ile zostaje na rękę.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "cztery_piate_etatu_pl",
+     "tytul": "4/5 etatu: ile kosztuje wolny piątek",
+     "opis": "Ile kosztuje czterodniowy tydzień pracy, dziś i na emeryturze.",
+     "kalkulator": "/cztery-piate-etatu"
+    },
+    {
+     "nazwa": "luka_emerytalna_zus",
+     "tytul": "Luka emerytalna: ile da ZUS i ile dołożyć",
+     "opis": "Ile zabraknie Ci do emerytury, którą chcesz mieć.",
+     "kalkulator": "/kalkulator-emerytura-zus-luka"
+    },
+    {
+     "nazwa": "policz_luke_zus",
+     "tytul": "Prognoza emerytury z ZUS według rocznika",
+     "opis": "Prognoza emerytury z ZUS dla roczników 1965–2005.",
+     "kalkulator": "/kalkulator-emerytura-zus-luka"
+    }
+   ]
+  },
+  {
+   "nazwa": "Podatki",
+   "narzedzia": [
+    {
+     "nazwa": "pit38_fifo_pl",
+     "tytul": "PIT-38: zysk z akcji i ETF metodą FIFO",
+     "opis": "PIT-38 z listy transakcji, także w obcych walutach.",
+     "kalkulator": "/pit-38-etf-fifo-dywidendy"
+    },
+    {
+     "nazwa": "dywidenda_zagraniczna_wht_pl",
+     "tytul": "Dywidenda zagraniczna: dopłata w PIT-38",
+     "opis": "Ile dopłacić w Polsce od dywidendy z zagranicy.",
+     "kalkulator": "/pit-38-etf-fifo-dywidendy"
+    },
+    {
+     "nazwa": "policz_rsu_espp",
+     "tytul": "Podatek od akcji pracowniczych RSU i ESPP",
+     "opis": "Podatek od akcji, które dostajesz od pracodawcy.",
+     "kalkulator": "/kalkulator-rsu-espp"
+    },
+    {
+     "nazwa": "policz_leasing_co2_2027",
+     "tytul": "Auto w firmie 2027: leasing, kredyt czy gotówka",
+     "opis": "Auto w firmie: leasing, kredyt czy gotówka przy nowych limitach.",
+     "kalkulator": "/nowe-czy-uzywane-auto"
+    }
+   ]
+  },
+  {
+   "nazwa": "Rodzina i auto",
+   "narzedzia": [
+    {
+     "nazwa": "osiemset_plus_18_lat_pl",
+     "tytul": "800+ do 18 lat: konto, ROD, ROS czy ETF",
+     "opis": "Ile uzbiera dziecko do 18. urodzin, jeśli odkładasz 800+.",
+     "kalkulator": "/800-plus-do-18-lat"
+    },
+    {
+     "nazwa": "auto_nowe_vs_uzywane_pl",
+     "tytul": "Nowe czy używane auto: 10 lat kosztów",
+     "opis": "Nowe czy używane auto po 10 latach.",
+     "kalkulator": "/nowe-czy-uzywane-auto"
+    },
+    {
+     "nazwa": "policz_koszt_auta_tco",
+     "tytul": "Ile naprawdę kosztuje auto",
+     "opis": "Ile naprawdę kosztuje auto na miesiąc i na kilometr.",
+     "kalkulator": "/nowe-czy-uzywane-auto"
+    }
+   ]
+  }
+ ],
+ "linki": {
+  "github": "https://github.com/policzfinanse/polski-finanse-mcp",
+  "licencja": "https://github.com/policzfinanse/polski-finanse-mcp/blob/main/LICENSE",
+  "zgloszenia": "https://github.com/policzfinanse/polski-finanse-mcp/issues"
+ },
+ "zastrzezenie": "Obliczenia edukacyjne, nie porada inwestycyjna ani podatkowa. Wynik zależy od danych, które podasz. Przepisy i oferty sprawdź u źródła."
+}

@@ -1,0 +1,241 @@
+{
+ "opis": "Prowizje i przewalutowanie w 8 domach maklerskich, przepisane z ich własnych tabel opłat i stron. Pole `null` = broker nie podaje tego w dokumencie, który otworzyliśmy.",
+ "odczyt": "2026-12-22",
+ "brokerzy": [
+  {
+   "id": "xtb",
+   "nazwa": "XTB",
+   "konta": [
+    "IKE",
+    "IKZE",
+    "OKI"
+   ],
+   "rynki": {
+    "etf_gpw": {
+     "pct": 0,
+     "min_zl": 0
+    },
+    "akcje_gpw": {
+     "pct": 0,
+     "min_zl": 0
+    },
+    "etf_zagranica": {
+     "pct": 0,
+     "min_zl": 0
+    },
+    "akcje_zagranica": {
+     "pct": 0,
+     "min_zl": 0
+    }
+   },
+   "przewalutowanie_pct": 0.5,
+   "prowadzenie_rok_zl": 0,
+   "uwaga": "0% do 100 000 EUR obrotu miesięcznie, potem 0,2%, min. 10 EUR. Przewalutowanie 0,5% dotyczy zakupu w obcej walucie.",
+   "zrodla": [
+    "https://www.xtb.com/pl/ike",
+    "https://www.xtb.com/pl/oki",
+    "https://xas-new-cdn.xtb.com/file/0104/37/3186d493-08e0-4942-93f4-2c029ad7a088/06-tabela-oplat-i-prowizji-pl-clean.pdf"
+   ]
+  },
+  {
+   "id": "bossa",
+   "nazwa": "DM BOŚ (bossa)",
+   "konta": [
+    "IKE",
+    "IKZE"
+   ],
+   "rynki": {
+    "etf_gpw": {
+     "pct": 0.38,
+     "min_zl": 5
+    },
+    "akcje_gpw": {
+     "pct": 0.38,
+     "min_zl": 5
+    },
+    "etf_zagranica": {
+     "pct": 0.29,
+     "min_zl": 14
+    },
+    "akcje_zagranica": {
+     "pct": 0.29,
+     "min_zl": 14
+    }
+   },
+   "przewalutowanie_pct": null,
+   "prowadzenie_rok_zl": 0,
+   "uwaga": "Stawki z tabeli opłat, bez promocji. Konto z pełnym dostępem przez internet prowadzą za 0 zł, bez niego za 5 zł miesięcznie. Zagranica: USA, Niemcy i Wielka Brytania. Promocji na ETF-y na IKE i IKZE nie potwierdziliśmy na stronie brokera, więc sprawdź ją przed zakupem.",
+   "zrodla": [
+    "https://bossa.pl/sites/b30/files/2026-05/document/Tabela_oplat_i_prowizji_maklerskich_-_rynek_kasowy_0.pdf",
+    "https://bossa.pl/oferta/oplaty-i-prowizje"
+   ]
+  },
+  {
+   "id": "mbank",
+   "nazwa": "mBank eMakler",
+   "konta": [
+    "IKE",
+    "IKZE"
+   ],
+   "rynki": {
+    "etf_gpw": {
+     "pct": 0,
+     "min_zl": 0
+    },
+    "akcje_gpw": {
+     "pct": 0.39,
+     "min_zl": 5
+    },
+    "etf_zagranica": {
+     "pct": 0,
+     "min_zl": 0
+    },
+    "akcje_zagranica": {
+     "pct": 0.29,
+     "min_zl": 14
+    }
+   },
+   "przewalutowanie_pct": null,
+   "prowadzenie_rok_zl": 0,
+   "uwaga": "0% za ETF-y jest w taryfie (pkt 2.1 i 6.1). Nie dotyczy ETF-ów na kryptowaluty, surowce i metale, z dźwignią i na spadki.",
+   "zrodla": [
+    "https://pdf.mbank.pl/mbankpl/of/gielda/emakler/taryfa_oplat_i_prowizji_biura_maklerskiego_mbanku_w_ramach_uslugi_emakler_obowiazujaca_od_20.03.2026r.pdf"
+   ]
+  },
+  {
+   "id": "erste",
+   "nazwa": "Erste Biuro Maklerskie",
+   "konta": [
+    "IKE",
+    "IKZE"
+   ],
+   "rynki": {
+    "etf_gpw": {
+     "pct": 0,
+     "min_zl": 0
+    },
+    "akcje_gpw": {
+     "pct": 0.39,
+     "min_zl": 5
+    },
+    "etf_zagranica": {
+     "pct": 0,
+     "min_zl": 0
+    },
+    "akcje_zagranica": {
+     "pct": 0.29,
+     "min_zl": 25
+    }
+   },
+   "przewalutowanie_pct": null,
+   "prowadzenie_rok_zl": 0,
+   "uwaga": "0 zł za ETF-y to promocja do 30.06.2028. Potem według tabeli: GPW 0,39%, min. 5 zł; zagranica 0,29%, min. 25 zł.",
+   "promocja_do": "2028-06-30",
+   "zrodla": [
+    "https://www.erste.pl/klient-indywidualny/oszczednosci-i-inwestycje/ike-erste-biuro-maklerskie",
+    "https://www.erste.pl/regulation_file_server/time20251125101136/download?id=168840&lang=pl_PL"
+   ]
+  },
+  {
+   "id": "alior",
+   "nazwa": "BM Alior Banku",
+   "konta": [
+    "IKE",
+    "IKZE"
+   ],
+   "rynki": {
+    "etf_gpw": {
+     "pct": 0.38,
+     "min_zl": 3
+    },
+    "akcje_gpw": {
+     "pct": 0.38,
+     "min_zl": 3
+    },
+    "etf_zagranica": null,
+    "akcje_zagranica": null
+   },
+   "przewalutowanie_pct": null,
+   "prowadzenie_rok_zl": 0,
+   "uwaga": "Stawki z taryfy, bez promocji. Promocji na IKE i IKZE nie potwierdziliśmy na stronie banku.",
+   "zrodla": [
+    "https://www.aliorbank.pl/dam/jcr:ca1b9ef9-7529-4aed-9ac1-3fd5ff8a63ff/Taryfa-oplat-i-prowizji-Biura-Maklerskiego-Alior-Banku-S.A-z-dnia-12.11.2025.pdf"
+   ]
+  },
+  {
+   "id": "ing",
+   "nazwa": "BM ING",
+   "konta": [
+    "IKE",
+    "IKZE",
+    "OKI"
+   ],
+   "rynki": {
+    "etf_gpw": {
+     "pct": 0.37,
+     "min_zl": 6
+    },
+    "akcje_gpw": {
+     "pct": 0.37,
+     "min_zl": 6
+    },
+    "etf_zagranica": null,
+    "akcje_zagranica": null
+   },
+   "przewalutowanie_pct": null,
+   "prowadzenie_rok_zl": 0,
+   "uwaga": "Tylko GPW. Tabela od 1.01.2027: IKE, IKZE i OKI Maklerskie Elastyczne. Wariant OKI Aktywne ma stawki od obrotu (0,17–0,30%).",
+   "zrodla": [
+    "https://www.ing.pl/_fileserver/item/gfd4qlj"
+   ]
+  },
+  {
+   "id": "pko",
+   "nazwa": "BM PKO BP (SUPER IKE)",
+   "konta": [
+    "IKE"
+   ],
+   "rynki": {
+    "etf_gpw": {
+     "pct": 0.39,
+     "min_zl": 5
+    },
+    "akcje_gpw": {
+     "pct": 0.39,
+     "min_zl": 5
+    },
+    "etf_zagranica": null,
+    "akcje_zagranica": null
+   },
+   "przewalutowanie_pct": null,
+   "prowadzenie_rok_zl": 60,
+   "uwaga": "Tylko GPW. Do 60 zł rocznie dochodzi 0,1% wartości detalicznych obligacji skarbowych na koncie (razem do 200 zł).",
+   "zrodla": [
+    "https://www.bm.pkobp.pl/api/default/9eaf7796-f0e5-458a-b5e6-6a20d94ab130.pdf"
+   ]
+  },
+  {
+   "id": "noble",
+   "nazwa": "Noble Securities",
+   "konta": [
+    "OKI"
+   ],
+   "rynki": {
+    "etf_gpw": null,
+    "akcje_gpw": {
+     "pct": 0.19,
+     "min_zl": 5
+    },
+    "etf_zagranica": null,
+    "akcje_zagranica": null
+   },
+   "przewalutowanie_pct": null,
+   "prowadzenie_rok_zl": null,
+   "uwaga": "Stawki OKI na 2027 r. dla akcji z GPW. Opłaty za prowadzenie konta strona nie podaje.",
+   "zrodla": [
+    "https://noblesecurities.pl/oki-w-noble-securities-poznaj-obnizone-prowizje-maklerskie/"
+   ]
+  }
+ ],
+ "bez_cennika_oki": "Inni brokerzy zapowiadają OKI, ale nie znaleźliśmy na ich stronach stawek na 2027 r."
+}

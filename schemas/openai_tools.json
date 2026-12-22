@@ -427,7 +427,7 @@
     "type": "function",
     "function": {
       "name": "policz_ppk_zostac_czy_wypisac",
-      "description": "Liczy ustawową matematykę PPK dla pensji brutto i horyzontu: wpłaty 2% + 1,5%, PIT od wpłaty pracodawcy, wpłata powitalna 250 zł i dopłaty roczne 240 zł (z progiem z art. 32), i porównuje na rękę: trzymanie do 60. r.ż., zwrot przed 60. (30% wpłat pracodawcy do ZUS, dopłaty do Funduszu Pracy, Belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty.",
+      "description": "Liczy ustawową matematykę PPK dla pensji brutto i horyzontu: wpłaty 2% + 1,5%, PIT od wpłaty pracodawcy, wpłata powitalna 250 zł i dopłaty roczne 240 zł (z progiem z art. 32), i porównuje na rękę: trzymanie do 60. r.ż., zwrot przed 60. (30% wpłat pracodawcy do ZUS, dopłaty do Funduszu Pracy, Belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty. Podaje też terminy autozapisu 2027.",
       "parameters": {
         "type": "object",
         "required": [
@@ -437,6 +437,10 @@
           "pensja_brutto": {
             "type": "number",
             "description": "Miesięczne wynagrodzenie brutto, zł"
+          },
+          "wiek": {
+            "type": "integer",
+            "description": "Twój wiek: co zrobi z Tobą autozapis 1 kwietnia 2027"
           },
           "horyzont_lat": {
             "type": "integer",
@@ -499,14 +503,12 @@
     "type": "function",
     "function": {
       "name": "refinansowanie_kredytu_pl",
-      "description": "Liczy przeniesienie kredytu hipotecznego do innego banku: różnicę raty, wszystkie koszty (opłaty sądowe 300 zł, PCC 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. Użyj, gdy ktoś pyta, czy opłaca się refinansować kredyt.",
+      "description": "Liczy przeniesienie kredytu hipotecznego do innego banku: różnicę raty, wszystkie koszty (opłaty sądowe 300 zł, PCC 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. Stopę podajesz wprost albo jako marżę i wskaźnik (WIBOR 3M, WIBOR 6M, POLSTR). Użyj, gdy ktoś pyta, czy opłaca się refinansować kredyt.",
       "parameters": {
         "type": "object",
         "required": [
           "kwota_pozostala",
-          "lata_pozostale",
-          "oprocentowanie_stare",
-          "oprocentowanie_nowe"
+          "lata_pozostale"
         ],
         "properties": {
           "kwota_pozostala": {
@@ -524,6 +526,38 @@
           "oprocentowanie_nowe": {
             "type": "number",
             "description": "Oprocentowanie w nowym banku, %"
+          },
+          "marza_stara": {
+            "type": "number",
+            "description": "Zamiast oprocentowania: obecna marża, %"
+          },
+          "wskaznik_stary": {
+            "type": "string",
+            "enum": [
+              "wibor3m",
+              "wibor6m",
+              "polstr"
+            ]
+          },
+          "wartosc_wskaznika_stary": {
+            "type": "number",
+            "description": "Własna wartość wskaźnika, % (domyślnie ostatnia średnia miesięczna)"
+          },
+          "marza_nowa": {
+            "type": "number",
+            "description": "Zamiast oprocentowania: marża w nowym banku, %"
+          },
+          "wskaznik_nowy": {
+            "type": "string",
+            "enum": [
+              "wibor3m",
+              "wibor6m",
+              "polstr"
+            ]
+          },
+          "wartosc_wskaznika_nowy": {
+            "type": "number",
+            "description": "Własna wartość wskaźnika, %"
           },
           "miesiecy_od_podpisania": {
             "type": "integer",
@@ -1145,7 +1179,7 @@
     "type": "function",
     "function": {
       "name": "porownaj_etf_pl",
-      "description": "Katalog 50 ETF-ów (41 UCITS i 9 BETA ETF z GPW) z ISIN, TER, polityką dywidend, szacunkiem podatku u źródła i statusem na OKI. Porównuje podane tickery lub ISIN albo filtruje po rynku i koszcie, i liczy koszt w złotych po latach.",
+      "description": "Katalog 50 ETF-ów (41 UCITS i 9 BETA ETF z GPW) z ISIN, TER, polityką dywidend, szacunkiem podatku u źródła i statusem na OKI. Opłaty z dokumentów KID wydawców. Porównuje podane tickery lub ISIN albo filtruje po rynku i koszcie, i liczy koszt w złotych po latach.",
       "parameters": {
         "type": "object",
         "properties": {
@@ -1983,6 +2017,64 @@
           "opony_rocznie": {
             "type": "number",
             "description": "Własna kwota za rok, zł"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "koszt_brokera_ike_ikze_oki",
+      "description": "Dla kwoty jednego zakupu liczy koszt u brokerów na IKE, IKZE albo OKI: prowizję z jej minimum, przewalutowanie i opłatę za prowadzenie, razem za zakup i za rok. Stawki z tabel opłat brokerów; możesz dodać własny cennik. Użyj, gdy ktoś pyta, gdzie najtaniej kupić ETF albo akcje na koncie emerytalnym lub na OKI.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "kwota"
+        ],
+        "properties": {
+          "kwota": {
+            "type": "number",
+            "description": "Kwota jednego zakupu, zł"
+          },
+          "konto": {
+            "type": "string",
+            "enum": [
+              "IKE",
+              "IKZE",
+              "OKI"
+            ],
+            "default": "IKE"
+          },
+          "rynek": {
+            "type": "string",
+            "enum": [
+              "etf_gpw",
+              "akcje_gpw",
+              "etf_zagranica",
+              "akcje_zagranica"
+            ],
+            "default": "etf_gpw"
+          },
+          "zakupow_rocznie": {
+            "type": "integer",
+            "default": 12
+          },
+          "przewalutowanie_pct": {
+            "type": "number",
+            "description": "Koszt przewalutowania, %, dla brokerów, którzy nie podają go w tabeli opłat"
+          },
+          "prowizja_pct": {
+            "type": "number",
+            "description": "Własny cennik: prowizja, %"
+          },
+          "prowizja_min_zl": {
+            "type": "number",
+            "description": "Własny cennik: minimum prowizji, zł"
+          },
+          "prowadzenie_rok_zl": {
+            "type": "number",
+            "description": "Własny cennik: opłata za prowadzenie, zł rocznie"
           }
         }
       }

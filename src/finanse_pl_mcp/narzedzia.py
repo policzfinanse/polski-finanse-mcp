@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import math
 
-from . import (akcje_pracownicze, aktywa, auto_tco, dywidendy, emerytura, etat_koszty, etfy, kid, kredyt, leasing, luka_zus, mieszkania, najem,
+from . import (akcje_pracownicze, aktywa, auto_tco, broker, dywidendy, emerytura, etat_koszty, etfy, kid, kredyt, leasing, luka_zus, mieszkania, najem,
                obligacje, oki, pit38, plan_kont, ppk, rebalancing, refinansowanie, tfi, uop_jdg, zamiana, zycie, zus_rocznik)
 from . import __version__
 
@@ -56,6 +56,7 @@ SCIEZKI_PORTALU = {
     "policz_leasing_co2_2027": "nowe-czy-uzywane-auto",
     "policz_luke_zus": "kalkulator-emerytura-zus-luka",
     "policz_koszt_auta_tco": "nowe-czy-uzywane-auto",
+    "koszt_brokera_ike_ikze_oki": "porownywarka-brokerow",
 }
 
 
@@ -561,6 +562,9 @@ def policz_ppk_zostac_czy_wypisac(args: dict) -> dict:
              "ranking_do_reki": sorted(warianty, key=warianty.get, reverse=True),
              "przewaga_zostania_do_60_nad_wypisaniem": warianty["zostac_do_60"] - warianty["wypisac"],
              "przewaga_zwrotu_nad_wypisaniem": warianty["zwrot_przed_60"] - warianty["wypisac"]}
+    wiek = args.get("wiek")
+    wiek = int(_liczba(args, "wiek", minimum=18, maksimum=100)) if wiek not in (None, "") else None
+    wynik["autozapis_2027"] = ppk.autozapis(wiek)
     uwagi = ["Wpłaty: pracownik 2% (art. 27 ust. 1), pracodawca 1,5% (art. 26 ust. 1) brutto co miesiąc; wpłata "
              "pracodawcy jest Twoim przychodem, więc płacisz od niej PIT z pensji netto. Twoje własne pieniądze = "
              "Twoja wpłata + ten PIT.",
@@ -580,12 +584,27 @@ def policz_ppk_zostac_czy_wypisac(args: dict) -> dict:
     return _odp(wynik, [ppk.ZRODLO_USTAWA, ppk.ZRODLO_MINIMALNE, ppk.ZRODLO_PIT], uwagi)
 
 # ================================================================ 11. refinansowanie_kredytu_pl
+def _oprocentowanie_kredytu(args: dict, stopa: str, marza: str, wskaznik: str) -> tuple:
+    """`oprocentowanie_*` wprost albo `marza_*` + wskaźnik (nazwa z katalogu lub własna wartość w `wartosc_wskaznika_*`)."""
+    k_op, k_m, k_w, k_v = f"oprocentowanie_{stopa}", f"marza_{marza}", f"wskaznik_{wskaznik}", f"wartosc_wskaznika_{wskaznik}"
+    if _jest(args, k_op):
+        if _jest(args, k_m) or _jest(args, k_w):
+            raise ValueError(f"podaj `{k_op}` albo `{k_m}` ze wskaźnikiem, nie oba naraz")
+        return _stopa(_liczba(args, k_op, minimum=0, maksimum=50)), None
+    if not _jest(args, k_m):
+        raise ValueError(f"brak `{k_op}` (albo `{k_m}` i `{k_w}`)")
+    x = refinansowanie.WSKAZNIKI["wskazniki"][_wybor(args, k_w, tuple(refinansowanie.WSKAZNIKI["wskazniki"]))]
+    m, v = _liczba(args, k_m, minimum=0, maksimum=15), _liczba(args, k_v, x["pct"], minimum=0, maksimum=35)
+    zr = "wartość podana przez Ciebie" if _jest(args, k_v) else x["zrodlo"]
+    return round(_stopa(m + v), 8), {"wskaznik": x["nazwa"], "wartosc_wskaznika": round(_stopa(v), 8), "marza": round(_stopa(m), 8), "zrodlo": zr}
+
+
 @_z_portalem
 def refinansowanie_kredytu_pl(args: dict) -> dict:
     kwota = _liczba(args, "kwota_pozostala", minimum=1)
     n = int(round(_liczba(args, "lata_pozostale", minimum=0.25, maksimum=40) * 12))
-    st = _stopa(_liczba(args, "oprocentowanie_stare", minimum=0, maksimum=50))
-    nw = _stopa(_liczba(args, "oprocentowanie_nowe", minimum=0, maksimum=50))
+    st, sklad_st = _oprocentowanie_kredytu(args, "stare", "stara", "stary")
+    nw, sklad_nw = _oprocentowanie_kredytu(args, "nowe", "nowa", "nowy")
     od = int(_liczba(args, "miesiecy_od_podpisania", 48, minimum=0, maksimum=600))
     typ = str(args.get("typ_stopy", "zmienna"))
     if typ not in ("zmienna", "stala"):
@@ -604,20 +623,26 @@ def refinansowanie_kredytu_pl(args: dict) -> dict:
         inne_koszty=_liczba(args, "inne_koszty", 0, minimum=0), koszt_banku=kb)
     m = w["miesiac_zwrotu"]
     wynik = {**w, "oprocentowanie_stare": st, "oprocentowanie_nowe": nw, "typ_stopy": typ,
-             "miesiecy_od_podpisania": od,
+             "miesiecy_od_podpisania": od, "skladniki_oprocentowania": {"stare": sklad_st, "nowe": sklad_nw},
              "oplaca_sie": m is not None and w["oszczednosc_do_konca"] > 0,
              "werdykt": (f"Koszty {w['koszty_razem']:,.0f} zł wracają w {m}. miesiącu; do końca kredytu zostaje "
                          f"{w['oszczednosc_do_konca']:,.0f} zł.".replace(",", " ") if m else
                          "Koszty nie wracają przed końcem kredytu: przeniesienie się nie opłaca.")}
     uwagi = ["Ta sama kwota i pozostały okres, rata równa (stopa nominalna / 12); oszczędność = rata stara − rata nowa, "
-             "bez dyskontowania. Stopy stałe przez cały okres: to porównanie, nie prognoza WIBOR-u/WIRON-u.",
+             "bez dyskontowania. Stopy stałe przez cały okres: to porównanie, nie prognoza WIBOR-u ani POLSTR.",
              "Koszty domyślne: wpis 200 zł + wykreślenie 100 zł (opłaty sądowe), PCC 19 zł, wycena 700 zł (ZAŁOŻENIE), "
              "pomost +1 pp marży przez 3 miesiące (ZAŁOŻENIE), prowizja nowego banku 0%.",
              "Rekompensata (art. 40): stopa zmienna: tylko do 36. miesiąca od umowy, min(odsetki za rok, 3% spłacanej "
              "kwoty); stopa stała: w okresie stałej stopy do kosztów banku (ust. 7), wpisz je w `koszt_banku_stala`, "
              "inaczej liczymy tę samą górną granicę.",
              "Nowy bank może wymagać droższych ubezpieczeń albo konta: dopisz je w `inne_koszty`."]
-    return _odp(wynik, [oki.ZRODLA_OKI["UKH-40"], oki.ZRODLA_OKI["UKSC-42"], "Wzór annuitetowy"], uwagi)
+    zrodla = [oki.ZRODLA_OKI["UKH-40"], oki.ZRODLA_OKI["UKSC-42"], "Wzór annuitetowy"]
+    if sklad_st or sklad_nw:
+        w = refinansowanie.WSKAZNIKI
+        uwagi.append(f"Oprocentowanie = marża + wskaźnik (średnia z {w['miesiac']}). {w['opis']} Marże WIBOR i POLSTR porównuj razem ze "
+                     "wskaźnikiem: niższy wskaźnik zwykle idzie w parze z wyższą marżą.")
+        zrodla += sorted({x["zrodlo"] for x in (sklad_st, sklad_nw) if x and x["zrodlo"]})
+    return _odp(wynik, zrodla, uwagi)
 
 
 # ================================================================ 12. ppk_zostac_czy_zwrot_pl
@@ -1570,8 +1595,40 @@ def policz_koszt_auta_tco(args: dict) -> dict:
     uwagi.append("Auto na firmę z podatkami liczy `policz_leasing_co2_2027`.")
     return _odp(wynik, ["Utrata wartości: Auto Świat / Info-Ekspert (ranking 2026) i FmLeasing; odczyt 22.12.2026",
                         "Paliwo: e-petrol.pl; prąd: URE i MOYA energia; spalanie: autocentrum.pl",
-                        "OC: średnia składka z danych KNF. Źródło: finwire.pl (źródło pierwotne), https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026; AC, serwis i opony: poradniki moneysimple.pl, kalkulato.pl, adrenalinemotorsport.pl",
+                        "OC: średnia składka z danych KNF. Podaje je finwire.pl, w KNF nie sprawdzone: https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026; AC, serwis i opony: poradniki moneysimple.pl, kalkulato.pl, adrenalinemotorsport.pl",
                         "Badanie techniczne: Dz.U. 2025 poz. 1223; kredyt: direct.money.pl; najem: supermotoryzacja.pl"], uwagi, STAN_21)
+
+
+# ================================================================ 33. koszt_brokera_ike_ikze_oki
+@_z_portalem
+def koszt_brokera_ike_ikze_oki(args: dict) -> dict:
+    kwota = _liczba(args, "kwota", minimum=1, maksimum=100_000_000)
+    konto = str(args.get("konto") or "IKE").upper()
+    if konto not in broker.KONTA:
+        raise ValueError("`konto`: IKE | IKZE | OKI")
+    rynek = _wybor(args, "rynek", tuple(broker.RYNKI), "etf_gpw")
+    zak = int(_liczba(args, "zakupow_rocznie", 12, minimum=1, maksimum=1000))
+    fx = _stopa(_liczba(args, "przewalutowanie_pct", minimum=0, maksimum=5)) if _jest(args, "przewalutowanie_pct") else None
+    wlasny = None
+    if _jest(args, "prowizja_pct") or _jest(args, "prowizja_min_zl"):
+        wlasny = {"pct": _stopa(_liczba(args, "prowizja_pct", 0, minimum=0, maksimum=10)),
+                  "min_zl": _liczba(args, "prowizja_min_zl", 0, minimum=0, maksimum=10_000),
+                  "prowadzenie": _liczba(args, "prowadzenie_rok_zl", 0, minimum=0, maksimum=100_000)}
+    w, braki = broker.policz(kwota, konto, rynek, zak, fx, wlasny)
+    wynik = {"kwota_zakupu": kwota, "konto": konto, "rynek": broker.RYNKI[rynek], "zakupow_rocznie": zak, "brokerzy": w,
+             "bez_kompletu_danych": braki, "najtansi_z_policzonych": [x["broker"] for x in w if x["koszt_roczny"] - w[0]["koszt_roczny"] < 0.005]}
+    uwagi = [broker.DANE["opis"], "Prowizja to większa z kwot: kwota × stawka albo minimum. `minimum_przestaje_dzialac_od_kwoty` mówi, od jakiego "
+             "zakupu płacisz już tylko procent. Koszt sprzedaży i koszt samego ETF-u nie są tu liczone.",
+             "Kolejność według kosztu, nie jakości: sprawdź też ofertę ETF-ów, aplikację i warunki promocji."]
+    if rynek.endswith("_zagranica"):
+        uwagi.append("Przewalutowanie liczymy od całej kwoty przy zakupie. Broker w `bez_kompletu_danych` nie podaje jego kosztu w tabeli "
+                     "opłat: wpisz go w `przewalutowanie_pct`, a dostaniesz pełny wynik." if fx is None else
+                     "Dla brokerów bez stawki w tabeli opłat przyjęliśmy przewalutowanie podane przez Ciebie "
+                     "(`przewalutowanie_z_tabeli_brokera` = false).")
+    if konto == "OKI":
+        uwagi.append("OKI rusza 1 stycznia 2027 r. " + broker.DANE["bez_cennika_oki"])
+    zrodla = [f"{z} (odczyt {broker.DANE['odczyt']})" for x in w + braki for z in x["zrodla"]]
+    return _odp(wynik, zrodla or [broker.DANE["opis"]], uwagi, STAN_21)
 
 
 # ================================================================ definicje dla tools/list
@@ -1719,9 +1776,10 @@ NARZEDZIA = [
         "description": "Liczy ustawową matematykę PPK dla pensji brutto i horyzontu: wpłaty 2% + 1,5%, PIT od wpłaty "
                        "pracodawcy, wpłata powitalna 250 zł i dopłaty roczne 240 zł (z progiem z art. 32), i porównuje "
                        "na rękę: trzymanie do 60. r.ż., zwrot przed 60. (30% wpłat pracodawcy do ZUS, dopłaty do Funduszu "
-                       "Pracy, Belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty.",
+                       "Pracy, Belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty. Podaje też terminy autozapisu 2027.",
         "inputSchema": {"type": "object", "required": ["pensja_brutto"], "properties": {
             "pensja_brutto": {**_LICZBA, "description": "Miesięczne wynagrodzenie brutto, zł"},
+            "wiek": {"type": "integer", "description": "Twój wiek: co zrobi z Tobą autozapis 1 kwietnia 2027"},
             "horyzont_lat": {"type": "integer", "default": 20},
             "wplata_pracownika": {**_LICZBA, "default": 2, "description": "% (0,5–4; poniżej 2 tylko przy pensji ≤ 1,2 × minimalnej)"},
             "wplata_pracodawcy": {**_LICZBA, "default": 1.5, "description": "% (1,5–4)"},
@@ -1739,14 +1797,20 @@ NARZEDZIA = [
         "title": "Refinansowanie kredytu: po ilu miesiącach się zwraca",
         "description": "Liczy przeniesienie kredytu hipotecznego do innego banku: różnicę raty, wszystkie koszty (opłaty "
                        "sądowe 300 zł, PCC 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie "
-                       "hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. Użyj, "
+                       "hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. Stopę podajesz "
+                       "wprost albo jako marżę i wskaźnik (WIBOR 3M, WIBOR 6M, POLSTR). Użyj, "
                        "gdy ktoś pyta, czy opłaca się refinansować kredyt.",
-        "inputSchema": {"type": "object", "required": ["kwota_pozostala", "lata_pozostale", "oprocentowanie_stare",
-                                                       "oprocentowanie_nowe"], "properties": {
+        "inputSchema": {"type": "object", "required": ["kwota_pozostala", "lata_pozostale"], "properties": {
             "kwota_pozostala": {**_LICZBA, "description": "Kapitał do spłaty, zł"},
             "lata_pozostale": {**_LICZBA, "description": "Pozostały okres kredytu, lata"},
             "oprocentowanie_stare": {**_LICZBA, "description": "Obecne oprocentowanie nominalne, %"},
             "oprocentowanie_nowe": {**_LICZBA, "description": "Oprocentowanie w nowym banku, %"},
+            "marza_stara": {**_LICZBA, "description": "Zamiast oprocentowania: obecna marża, %"},
+            "wskaznik_stary": {"type": "string", "enum": ["wibor3m", "wibor6m", "polstr"]},
+            "wartosc_wskaznika_stary": {**_LICZBA, "description": "Własna wartość wskaźnika, % (domyślnie ostatnia średnia miesięczna)"},
+            "marza_nowa": {**_LICZBA, "description": "Zamiast oprocentowania: marża w nowym banku, %"},
+            "wskaznik_nowy": {"type": "string", "enum": ["wibor3m", "wibor6m", "polstr"]},
+            "wartosc_wskaznika_nowy": {**_LICZBA, "description": "Własna wartość wskaźnika, %"},
             "miesiecy_od_podpisania": {"type": "integer", "default": 48, "description": "Ile miesięcy minęło od umowy"},
             "typ_stopy": {"type": "string", "enum": ["zmienna", "stala"], "default": "zmienna"},
             "koszt_banku_stala": {**_LICZBA, "description": "Przy stałej stopie: rekompensata = koszt banku, zł"},
@@ -2159,6 +2223,23 @@ NARZEDZIA = [
             "opony_rocznie": {**_LICZBA, "description": "Własna kwota za rok, zł"},
         }},
     },
+    {
+        "name": "koszt_brokera_ike_ikze_oki",
+        "title": "Ile zapłacisz brokerowi na IKE, IKZE i OKI",
+        "description": "Dla kwoty jednego zakupu liczy koszt u brokerów na IKE, IKZE albo OKI: prowizję z jej minimum, przewalutowanie i opłatę "
+                       "za prowadzenie, razem za zakup i za rok. Stawki z tabel opłat brokerów; możesz dodać własny cennik. Użyj, gdy ktoś "
+                       "pyta, gdzie najtaniej kupić ETF albo akcje na koncie emerytalnym lub na OKI.",
+        "inputSchema": {"type": "object", "required": ["kwota"], "properties": {
+            "kwota": {**_LICZBA, "description": "Kwota jednego zakupu, zł"},
+            "konto": {"type": "string", "enum": ["IKE", "IKZE", "OKI"], "default": "IKE"},
+            "rynek": {"type": "string", "enum": list(broker.RYNKI), "default": "etf_gpw"},
+            "zakupow_rocznie": {"type": "integer", "default": 12},
+            "przewalutowanie_pct": {**_LICZBA, "description": "Koszt przewalutowania, %, dla brokerów, którzy nie podają go w tabeli opłat"},
+            "prowizja_pct": {**_LICZBA, "description": "Własny cennik: prowizja, %"},
+            "prowizja_min_zl": {**_LICZBA, "description": "Własny cennik: minimum prowizji, zł"},
+            "prowadzenie_rok_zl": {**_LICZBA, "description": "Własny cennik: opłata za prowadzenie, zł rocznie"},
+        }},
+    },
 ]
 
 FUNKCJE = {
@@ -2194,4 +2275,5 @@ FUNKCJE = {
     "policz_leasing_co2_2027": policz_leasing_co2_2027,
     "policz_luke_zus": policz_luke_zus,
     "policz_koszt_auta_tco": policz_koszt_auta_tco,
+    "koszt_brokera_ike_ikze_oki": koszt_brokera_ike_ikze_oki,
 }
