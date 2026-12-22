@@ -1,6 +1,6 @@
 """Refinansowanie kredytu hipotecznego: po ilu miesiącach zwracają się koszty przeniesienia.
 
-Kopia logiki modułu b04_refinansowanie.py (projekt „Finanse po inżyniersku”, badanie 4 z 18.12.2026), uogólniona
+Kopia logiki modułu b04_refinansowanie.py (projekt policzfinanse.pl, badanie 4 z 18.12.2026), uogólniona
 na dowolne parametry. Ta sama kwota i pozostały okres, rata równa (annuitet, stopa nominalna / 12).
 Break-even = pierwszy miesiąc, w którym suma oszczędności na ratach ≥ koszty (bez dyskontowania).
 Rekompensata (art. 40 ustawy o kredycie hipotecznym): stopa zmienna → tylko do 36. miesiąca od umowy włącznie,

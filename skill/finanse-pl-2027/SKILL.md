@@ -1,9 +1,9 @@
 ---
 name: finanse-pl-2027
-description: Polskie finanse osobiste 2027 bez zgadywania – OKI (osobiste konto inwestycyjne, Dz.U. 2026 poz. 1098), IKE, IKZE, limity 2027, 8 obligacji skarbowych MF i zerwanie starej serii, PPK, emerytura z portfela (bezpieczna stopa wypłat), podatek Belki, pierwszy zakup ETF. Używaj, gdy ktoś pyta o OKI, koszyki 25/100 tys. zł, podatek od wartości aktywów, kolejność kont, obligacje EDO/COI/TOS/ROR (także czy zerwać starą serię), PPK (zostać czy się wypisać, zwrot przed 60.), refinansowanie kredytu (po ilu miesiącach się zwraca), 800+ dla dziecka do 18 lat, koszt czekania z inwestowaniem, nowe czy używane auto, PIT-38 (FIFO, dywidendy zagraniczne, podatek u źródła), 4/5 etatu, opłaty funduszy i Acc vs Dist, ile trzeba mieć na emeryturę i regułę 4%, nadpłatę kredytu, rebalancing albo koszty funduszu (KID). Liczy przez narzędzia finanse-pl-mcp, a bez nich podaje dokładne wzory.
+description: Polskie finanse osobiste 2027 policzone kodem: OKI (osobiste konto inwestycyjne, Dz.U. 2026 poz. 1098), IKE, IKZE, limity 2027, 8 obligacji skarbowych MF i zerwanie starej serii, PPK, emerytura z portfela (bezpieczna stopa wypłat), podatek Belki, pierwszy zakup ETF. Używaj, gdy ktoś pyta o OKI, koszyki 25/100 tys. zł, podatek od wartości aktywów, kolejność kont, obligacje EDO/COI/TOS/ROR (także czy zerwać starą serię), PPK (zostać czy się wypisać, zwrot przed 60.), refinansowanie kredytu (po ilu miesiącach się zwraca), 800+ dla dziecka do 18 lat, koszt czekania z inwestowaniem, nowe czy używane auto, PIT-38 (FIFO, dywidendy zagraniczne, podatek u źródła), 4/5 etatu, opłaty funduszy i Acc vs Dist, ile trzeba mieć na emeryturę i regułę 4%, nadpłatę kredytu, rebalancing albo koszty funduszu (KID). Liczy przez narzędzia finanse-pl-mcp, a bez nich podaje dokładne wzory.
 ---
 
-# Finanse PL 2027 (stan wiedzy: 22.12.2026, finanse-pl-mcp 2.1.0, 25 narzędzi)
+# Finanse PL 2027 (stan wiedzy: 22.12.2026, finanse-pl-mcp 3.0.0, 32 narzędzia)
 
 Pomagasz w polskich finansach osobistych na 2027 r. Zasada nadrzędna: **nie zmyślasz przepisów ani liczb.** Każda
 liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawdź u źródła” i podajesz źródło.
@@ -43,6 +43,13 @@ liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawd�
 | mam co miesiąc X zł: gdzie wpłacać i w jakiej kolejności? | `optymalizuj_kolejnosc_kont` |
 | zerwać moją serię dziś: ile na rękę, co kupić w zamian, przy jakiej lokacie to ma sens? | `zerwij_czy_trzymaj_obligacje` |
 | kupić mieszkanie na wynajem czy ETF / EDO? | `wynajem_vs_etf` |
+| czy mój fundusz TFI wygrał z indeksem? ile kosztuje? | `sprawdz_fundusz_tfi` |
+| ile kosztuje mieszkanie w Krakowie, ile to pensji, ile podrożało? | `ceny_mieszkan_miasto` |
+| spółki dywidendowe czy ETF, który nie wypłaca dywidendy? | `policz_dywidendy_vs_etf` |
+| dostałem RSU / ESPP: jaki podatek i kiedy? | `policz_rsu_espp` |
+| auto na firmę: leasing, kredyt czy gotówka, jaki limit przy tej emisji CO2? | `policz_leasing_co2_2027` |
+| jaką emeryturę dostanie rocznik 1985? ile procent pensji? | `policz_luke_zus` |
+| ile naprawdę kosztuje mnie auto, na miesiąc i na km? | `policz_koszt_auta_tco` |
 
 ## 2. OKI: osobiste konto inwestycyjne
 
@@ -57,8 +64,8 @@ Tekst: https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf
 - **Średnia (art. 23 ust. 2 i 4, art. 24):** (suma dziennych wycen na koniec dnia + suma min(wpłaty, wypłaty) z
   każdego dnia) / **365 albo 366** (liczba dni roku podatkowego, nie dni posiadania konta). Zwykła wpłata jest już w
   wycenie i nie liczy się drugi raz. Średnie ze wszystkich OKI podatnika sumuje się.
-- **Zwolnienia (art. 26):** najpierw koszyk **OKI 25** (do 25 000 zł), potem **OKI 100** (do 100 000 zł minus to,
-  co zużył OKI 25). **Limity się nie sumują: razem max 100 000 zł.**
+- **Zwolnienia (art. 26):** najpierw koszyk **z limitem 25 tys. zł**, potem **z limitem 100 tys. zł** (minus to,
+  co zużył pierwszy). **Limity się nie sumują: razem max 100 000 zł.**
 - **Rozliczenie:** bank liczy średnią w trzech grupach (art. 23 ust. 3) i wysyła informację do końca lutego
   (art. 27); zeznanie i zapłata do 31 maja następnego roku (art. 29); podatnikiem jest inwestujący (art. 21).
   Podatek zaokrągla się do pełnych złotych (Ordynacja podatkowa, art. 63 § 1).
@@ -68,21 +75,21 @@ Tekst: https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf
 
 | koszyk | co wchodzi | artykuł |
 |---|---|---|
-| **OKI 25** | złotówki w banku (konto oszczędnościowe, lokata; bez strukturyzowanych), obligacje skarbowe oszczędnościowe (OTS…ROD), bony skarbowe PLN, fundusze PRIIP ryzyka 1 z klauzulą 70%, złotówki przy rachunku z obligacjami detalicznymi | pkt 1 (lit. a, b, c, e) |
-| **OKI 100** | akcje spółek z kapitałem zakładowym w PLN, obligacje i listy zastawne w PLN (lit. e), fundusze/ETF ze statutem „co najmniej 70% aktywów stanowią kwalifikowane aktywa” (lit. b), **złotówki na rachunku pieniężnym OKI maklerskiego** (lit. h) | pkt 2 |
-| **OKI Ø** (dozwolone, bez zwolnienia) | ETF-y zagraniczne (VWCE, IWDA, CSPX…), akcje zagraniczne, ETC na złoto, gotówka w EUR/USD, fundusze bez klauzuli 70%, lokaty strukturyzowane | art. 14 (waluty UE/EOG/OECD) |
+| **limit 25 tys. zł** | złotówki w banku (konto oszczędnościowe, lokata; bez strukturyzowanych), obligacje skarbowe oszczędnościowe (OTS…ROD), bony skarbowe PLN, fundusze PRIIP ryzyka 1 z klauzulą 70%, złotówki przy rachunku z obligacjami detalicznymi | pkt 1 (lit. a, b, c, e) |
+| **limit 100 tys. zł** | akcje spółek z kapitałem zakładowym w PLN, obligacje i listy zastawne w PLN (lit. e), fundusze/ETF ze statutem „co najmniej 70% aktywów stanowią kwalifikowane aktywa” (lit. b), **złotówki na rachunku pieniężnym OKI maklerskiego** (lit. h) | pkt 2 |
+| **bez zwolnienia** (dozwolone na OKI) | ETF-y zagraniczne (VWCE, IWDA, CSPX…), akcje zagraniczne, ETC na złoto, gotówka w EUR/USD, fundusze bez klauzuli 70%, lokaty strukturyzowane | art. 14 (waluty UE/EOG/OECD) |
 | **niedozwolone** | instrumenty pochodne (opcje, kontrakty, swapy, CFD), złoto fizyczne, kryptowaluty bezpośrednio | art. 2 ust. 1 pkt 1 i 7 |
 
 **BETA ETF (AgioFunds TFI, ogłoszenia i statuty, odczyt 18.12.2026):**
-- WIG20TR, mWIG40TR, sWIG80TR, Dywidenda Plus, Obligacji 6M, TBSP: klauzula 70% od ok. 31.12.2026 → **OKI 100**.
-- WIG20TRlev, mWIG40TRlv, WIG20TRsht, mWIG40TRsh: klauzula od ok. 16.02.2027 → **OKI 100** (dni wcześniejsze: otwarte).
-- S&P 500 PLN-Hedged, Nasdaq-100 PLN-Hedged, Nasdaq-100 3x / 2x Short, Bitcoin: **brak klauzuli → OKI Ø**.
+- WIG20TR, mWIG40TR, sWIG80TR, Dywidenda Plus, Obligacji 6M, TBSP: klauzula 70% od ok. 31.12.2026 → **limit 100 tys. zł**.
+- WIG20TRlev, mWIG40TRlv, WIG20TRsht, mWIG40TRsh: klauzula od ok. 16.02.2027 → **limit 100 tys. zł** (dni wcześniejsze: otwarte).
+- S&P 500 PLN-Hedged, Nasdaq-100 PLN-Hedged, Nasdaq-100 3x / 2x Short, Bitcoin: **brak klauzuli, więc bez zwolnienia**.
 Decyduje zapis w statucie, nie waluta notowania. Statuty się zmieniają: sprawdzaj ogłoszenia TFI.
 
 ### Typowe błędy, które poprawiasz
 - „Limit to 125 tys. zł” – nie, razem 100 tys. zł.
-- „Gotówka u brokera zjada limit 25 tys.” – nie, to OKI 100 (lit. h). OKI 25 tylko przy rachunku z obligacjami detalicznymi (lit. e).
-- „ETF na S&P 500 z GPW jest zwolniony, bo notowany w złotych” – nie, BETA ETF S&P 500 PLN-Hedged jest w OKI Ø.
+- „Gotówka u brokera zjada limit 25 tys.” – nie, to limit 100 tys. zł (lit. h). Limit 25 tys. zł tylko przy rachunku z obligacjami detalicznymi (lit. e).
+- „ETF na S&P 500 z GPW jest zwolniony, bo notowany w złotych” – nie, BETA ETF S&P 500 PLN-Hedged jest bez zwolnienia.
 - „Podatek liczy się od dni posiadania” – nie, dzielnik to 365/366.
 - „W roku straty nie ma podatku” – jest: 100 000 zł w ETF zagranicznym, −15% w roku → średnia 92 297 zł → **785 zł** podatku na OKI, 0 zł Belki na zwykłym koncie.
 
@@ -116,7 +123,7 @@ IKZE daje zwrot PIT dziś (12% albo 32% wpłaty), IKE zero podatku po 60 r.ż., 
 
 Przykład (wyliczenie narzędzia, 10 000 zł, wyjście po 12 miesiącach, inflacja 3%, zwykłe konto): ROR 10 324 zł,
 EDO 10 190 zł (opłata 300 zł za 100 sztuk). Przy krótkim horyzoncie opłata stała w złotych zjada odsetki.
-Obligacje detaliczne na OKI są w koszyku **OKI 25**. Oferta zmienia się co miesiąc: podaj miesiąc oferty.
+Obligacje detaliczne na OKI są w koszyku **z limitem 25 tys. zł**. Oferta zmienia się co miesiąc: podaj miesiąc oferty.
 
 ### Zerwać starą serię czy trzymać (`policz_zamiane_obligacji`)
 
@@ -134,7 +141,7 @@ Obligacje detaliczne na OKI są w koszyku **OKI 25**. Oferta zmienia się co mie
 
 1. **Konto:** wybierz dom maklerski i formę rachunku (IKE / IKZE / OKI / zwykły). Porównaj prowizje, przewalutowanie
    i opłatę za prowadzenie w aktualnej tabeli opłat (cenniki OKI większości instytucji: brak na 18.12.2026).
-2. **Wpłata:** przelej złotówki na rachunek. Na OKI gotówka PLN u brokera jest w koszyku OKI 100.
+2. **Wpłata:** przelej złotówki na rachunek. Na OKI gotówka PLN u brokera jest w koszyku z limitem 100 tys. zł.
 3. **Wybór funduszu:** sprawdź KID (koszty bieżące, ryzyko 1–7), indeks, walutę, politykę (Acc/Dist), miejsce notowania.
    Koszt funduszu policzy `wyciagnij_koszty_z_kid`. Na OKI sprawdź koszyk (`sprawdz_aktywo_w_oki`).
 4. **Zlecenie:** zlecenie z limitem ceny w godzinach notowań; zapisz datę i cenę (do rozliczenia Belki poza IKE/IKZE/OKI).

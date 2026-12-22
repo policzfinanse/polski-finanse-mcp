@@ -1,6 +1,6 @@
 """Trzy życiowe rachunki v1.2: 800+ do 18 lat, koszt czekania ze startem, nowe vs używane auto.
 
-Port 1:1 z modułów badań PLN 2027 (projekt „Finanse po inżyniersku”, 18.12.2026):
+Port 1:1 z modułów badań PLN 2027 (projekt policzfinanse.pl, 18.12.2026):
 - b08_800plus.py (wariant „od dziś”): każda wpłata to transza obligacji; ROD odnawiane co 12 lat, ROS co 6 lat,
   Belka przy każdym wykupie, na koniec przedterminowy wykup (odsetki liniowo w bieżącym roku, opłata od 100 zł
   najwyżej do wysokości odsetek, Belka); ETF: wpłata na początku miesiąca, Belka na koniec,
@@ -84,7 +84,7 @@ def osiemset_plus(wplata: float = 800.0, lat: int = 18, inflacja: float = 0.025,
     deflator = (1 + inflacja) ** (n / 12)
     wpl_ceny = sum(wplata * (1 + inflacja) ** ((n - m) / 12) for m in range(n))
     return {"wplacono": wplata * n, "miesiecy": n, "r_nom_etf": r_nom, "nominalnie": nom,
-            "w_dzisiejszych_zl": {k: v / deflator for k, v in nom.items()},
+            "po_uwzglednieniu_inflacji": {k: v / deflator for k, v in nom.items()},
             "wplaty_w_cenach_koncowych": wpl_ceny, "realnie_vs_wplaty": {k: v / wpl_ceny - 1 for k, v in nom.items()}}
 
 

@@ -2,8 +2,8 @@
 openapi: "3.1.0"
 info:
   title: "polski-finanse-mcp: polskie finanse osobiste 2027"
-  version: "2.1.0"
-  description: "25 deterministycznych wyliczeń (OKI, IKE, IKZE, obligacje MF, PPK, PIT-38 i inne), te same co w serwerze MCP. Każda odpowiedź podaje źródła, stan danych i klauzulę. Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). Wynik zależy od założeń podanych w wejściu. Przepisy i oferty sprawdzaj u źródła."
+  version: "3.0.0"
+  description: "32 deterministycznych wyliczeń (OKI, IKE, IKZE, obligacje MF, PPK, PIT-38 i inne), te same co w serwerze MCP. Każda odpowiedź podaje źródła, stan danych i klauzulę. Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). Wynik zależy od założeń podanych w wejściu. Przepisy i oferty sprawdzaj u źródła."
   license:
     name: "MIT"
     identifier: "MIT"
@@ -18,7 +18,7 @@ paths:
     post:
       operationId: "policz_oki_2027"
       summary: "Podatek OKI 2027 i 2028+"
-      description: "Liczy podatek od wartości aktywów na Osobistym Koncie Inwestycyjnym (OKI, Dz.U. 2026 poz. 1098): średnią (art. 23, dzielnik 365/366), zwolnienia w koszykach OKI 25 / OKI 100 / OKI Ø (art. 26), podatek 2027 (0,85%, art. 43) i 2028+ (19% stopy NBP, w dół do 0,01 pp, art. 25), zaokrąglony do pełnych złotych, oraz próg opłacalności nadwyżki vs zwykłe konto z Belką 19%. Użyj zawsze, gdy ktoś pyta, ile zapłaci podatku na OKI."
+      description: "Liczy podatek od wartości aktywów na Osobistym Koncie Inwestycyjnym (OKI, Dz.U. 2026 poz. 1098): średnią (art. 23, dzielnik 365/366), zwolnienia do 25 i do 100 tys. zł (art. 26), podatek 2027 (0,85%, art. 43) i 2028+ (19% stopy NBP, w dół do 0,01 pp, art. 25), zaokrąglony do pełnych złotych, oraz próg opłacalności nadwyżki vs zwykłe konto z Belką 19%. Użyj zawsze, gdy ktoś pyta, ile zapłaci podatku na OKI."
       requestBody:
         required: true
         content:
@@ -65,7 +65,7 @@ paths:
     post:
       operationId: "sprawdz_aktywo_w_oki"
       summary: "Koszyk aktywa na OKI"
-      description: "Zwraca koszyk podatkowy aktywa na OKI (OKI 25 / OKI 100 / OKI Ø / niedozwolone) z artykułem ustawy Dz.U. 2026 poz. 1098 i statusem klauzuli 70% ze statutów BETA ETF (AgioFunds, stan 18.12.2026). Przykłady: VWCE, BETA ETF WIG20TR, BETA ETF S&P 500 PLN-Hedged, EDO, złoto ETC, gotówka u brokera, opcje."
+      description: "Zwraca koszyk podatkowy aktywa na OKI (limit 25 tys. zł / limit 100 tys. zł / bez zwolnienia / niedozwolone) z artykułem ustawy Dz.U. 2026 poz. 1098 i statusem klauzuli 70% ze statutów BETA ETF (AgioFunds, stan 18.12.2026). Przykłady: VWCE, BETA ETF WIG20TR, BETA ETF S&P 500 PLN-Hedged, EDO, złoto ETC, gotówka u brokera, opcje."
       requestBody:
         required: true
         content:
@@ -148,7 +148,7 @@ paths:
     post:
       operationId: "porownaj_obligacje_skarbowe"
       summary: "8 obligacji skarbowych MF"
-      description: "Porównuje 8 detalicznych obligacji skarbowych z oferty MF z grudnia 2026 (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z Belką, OKI 25 i IKE, z opłatą za wcześniejszy wykup. Opcjonalnie dokłada lokatę do rankingu."
+      description: "Porównuje 8 detalicznych obligacji skarbowych z oferty MF z grudnia 2026 (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z Belką, OKI (limit 25 tys. zł) i IKE, z opłatą za wcześniejszy wykup. Opcjonalnie dokłada lokatę do rankingu."
       requestBody:
         required: true
         content:
@@ -686,7 +686,7 @@ paths:
     post:
       operationId: "osiemset_plus_18_lat_pl"
       summary: "800+ do 18 lat: konto, ROD, ROS czy ETF"
-      description: "Liczy, ile dziecko będzie miało na 18. urodziny, gdy co miesiąc odkładasz 800+ (albo inną kwotę): konto 0%, obligacje rodzinne ROD i ROS z oferty MF z grudnia 2026 (transze, odnowienia, Belka, opłata za przedterminowy wykup) i ETF 80/20 po Belce albo na IKE, nominalnie, w dzisiejszych zł i realnie wobec wpłat."
+      description: "Liczy, ile dziecko będzie miało na 18. urodziny, gdy co miesiąc odkładasz 800+ (albo inną kwotę): konto 0%, obligacje rodzinne ROD i ROS z oferty MF z grudnia 2026 (transze, odnowienia, Belka, opłata za przedterminowy wykup) i ETF 80/20 po Belce albo na IKE, nominalnie, po uwzględnieniu inflacji i realnie wobec wpłat."
       requestBody:
         required: true
         content:
@@ -733,7 +733,7 @@ paths:
     post:
       operationId: "koszt_czekania_start_pl"
       summary: "Koszt czekania z inwestowaniem"
-      description: "Liczy, o ile wyższą miesięczną wpłatę wymusza każdy rok zwłoki (1–10 lat), żeby w wieku docelowym (domyślnie 60 lat) mieć ten sam kapitał, i ile mniej będziesz mieć, jeśli po zwłoce wpłacasz dalej tyle samo. Realnie, w dzisiejszych złotych."
+      description: "Liczy, o ile wyższą miesięczną wpłatę wymusza każdy rok zwłoki (1–10 lat), żeby w wieku docelowym (domyślnie 60 lat) mieć ten sam kapitał, i ile mniej będziesz mieć, jeśli po zwłoce wpłacasz dalej tyle samo. Kwoty po uwzględnieniu inflacji."
       requestBody:
         required: true
         content:
@@ -1161,7 +1161,7 @@ paths:
     post:
       operationId: "luka_emerytalna_zus"
       summary: "Luka emerytalna: ile da ZUS i ile dołożyć"
-      description: "Szacuje przyszłą emeryturę z ZUS w dzisiejszych złotych (etat albo JDG), stopę zastąpienia, lukę do kwoty, którą chcesz mieć na rękę, i miesięczną wpłatę, która ją zamyka, od dziś oraz ze startem za 5 i 10 lat."
+      description: "Szacuje przyszłą emeryturę z ZUS po uwzględnieniu inflacji (etat albo JDG), stopę zastąpienia, lukę do kwoty, którą chcesz mieć na rękę, i miesięczną wpłatę, która ją zamyka, od dziś oraz ze startem za 5 i 10 lat."
       requestBody:
         required: true
         content:
@@ -1532,6 +1532,506 @@ paths:
                   type: "number"
                   default: 2
                   description: "% ceny sprzedaży"
+      responses:
+        "200":
+          description: "Wyliczenie"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Odpowiedz"
+        "400":
+          description: "Błędne dane wejściowe"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Blad"
+  "/narzedzia/sprawdz_fundusz_tfi":
+    post:
+      operationId: "sprawdz_fundusz_tfi"
+      summary: "Fundusz TFI kontra prosty indeks"
+      description: "Porównuje wynik i opłatę Twojego funduszu z prostym indeksem i z typowym funduszem z tej samej kategorii po 3, 5 i 10 latach. Zwrot i opłatę przepisujesz z karty funduszu. Bez nich pokazuje, ile funduszy z kategorii przegrało z indeksem. Dane zbiorcze z 22.12.2026, wyniki do listopada 2026."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required:
+                - "kategoria"
+              properties:
+                kategoria:
+                  type: "string"
+                  enum:
+                    - "akcje_polskie"
+                    - "akcje_globalne"
+                    - "obligacje_polskie"
+                    - "mieszane"
+                  description: "Rodzaj funduszu; mieszane = fundusze zrównoważone"
+                zwrot_3_lata_proc:
+                  type: "number"
+                  description: "Łączny zwrot funduszu za 3 lata w %, z karty funduszu (nie średnia roczna)"
+                zwrot_5_lat_proc:
+                  type: "number"
+                  description: "Łączny zwrot funduszu za 5 lat w %"
+                zwrot_10_lat_proc:
+                  type: "number"
+                  description: "Łączny zwrot funduszu za 10 lat w %"
+                oplata_proc:
+                  type: "number"
+                  description: "Opłata bieżąca funduszu (TER) w % rocznie, z karty albo dokumentu KID"
+                indeks:
+                  type: "string"
+                  enum:
+                    - "msci_world"
+                    - "sp500"
+                  default: "msci_world"
+                  description: "Tylko dla akcje_globalne"
+                kwota:
+                  type: "number"
+                  default: 10000
+                  description: "Kwota wpłacona na początku okresu, zł"
+      responses:
+        "200":
+          description: "Wyliczenie"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Odpowiedz"
+        "400":
+          description: "Błędne dane wejściowe"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Blad"
+  "/narzedzia/ceny_mieszkan_miasto":
+    post:
+      operationId: "ceny_mieszkan_miasto"
+      summary: "Ceny mieszkań w 17 miastach"
+      description: "Średnia cena transakcyjna 1 m² z danych NBP (rynek wtórny albo pierwotny), ile średnich pensji kosztuje mieszkanie i jak cena zmieniła się w rok, 5 i 10 lat, także po inflacji. Bez miasta zwraca ranking 17 miast."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                miasto:
+                  type: "string"
+                  description: "Np. Kraków; puste = ranking wszystkich"
+                rynek:
+                  type: "string"
+                  enum:
+                    - "wtorny"
+                    - "pierwotny"
+                  default: "wtorny"
+                metraz_m2:
+                  type: "number"
+                  default: 50
+                od_kwartalu:
+                  type: "string"
+                  description: "Dodatkowe porównanie od wybranego kwartału, np. 2021-Q3"
+      responses:
+        "200":
+          description: "Wyliczenie"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Odpowiedz"
+        "400":
+          description: "Błędne dane wejściowe"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Blad"
+  "/narzedzia/policz_dywidendy_vs_etf":
+    post:
+      operationId: "policz_dywidendy_vs_etf"
+      summary: "Spółki dywidendowe czy ETF akumulujący"
+      description: "Porównuje te same wpłaty w spółki dywidendowe i w ETF akumulujący na zwykłym koncie, IKE, IKZE i OKI: podatek od dywidend u źródła i w Polsce, Belka przy sprzedaży, podatek OKI i kwota na rękę. Liczy też kapitał potrzebny do wybranej miesięcznej dywidendy."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                kapital_start:
+                  type: "number"
+                  default: 0
+                  description: "zł"
+                wplata_miesieczna:
+                  type: "number"
+                  default: 1000
+                  description: "zł"
+                lata:
+                  type: "integer"
+                  default: 20
+                zwrot_spolek:
+                  type: "number"
+                  default: 7
+                  description: "Wzrost kursu razem z dywidendą, % rocznie, założenie"
+                zwrot_etf:
+                  type: "number"
+                  description: "% rocznie przed opłatą; domyślnie tyle samo co spółki"
+                stopa_dywidendy:
+                  type: "number"
+                  default: 4
+                  description: "% wartości akcji rocznie"
+                oplata_etf_pct:
+                  type: "number"
+                  default: 0.2
+                  description: "Opłata roczna (TER), %"
+                rynek_spolek:
+                  type: "string"
+                  enum:
+                    - "pl"
+                    - "usa_15"
+                    - "usa_30"
+                  default: "pl"
+                  description: "usa_15 = z formularzem W-8BEN, usa_30 = bez"
+                etf:
+                  type: "string"
+                  enum:
+                    - "globalny"
+                    - "gpw"
+                  default: "globalny"
+                  description: "Decyduje o zwolnieniu na OKI"
+                dochod_mies:
+                  type: "number"
+                  description: "Opcjonalnie: ile dywidendy na rękę chcesz co miesiąc, zł"
+      responses:
+        "200":
+          description: "Wyliczenie"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Odpowiedz"
+        "400":
+          description: "Błędne dane wejściowe"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Blad"
+  "/narzedzia/policz_rsu_espp":
+    post:
+      operationId: "policz_rsu_espp"
+      summary: "Podatek od akcji pracowniczych RSU i ESPP"
+      description: "Liczy PIT w dniu otrzymania akcji i Belkę przy sprzedaży, od razu i później, dla RSU albo ESPP z rabatem. Podaje też, z którego dnia wziąć kurs NBP. Uwzględnia programy motywacyjne z podatkiem dopiero przy sprzedaży."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required:
+                - "liczba_akcji"
+                - "cena_akcji"
+                - "kurs_nbp"
+              properties:
+                rodzaj:
+                  type: "string"
+                  enum:
+                    - "rsu"
+                    - "espp"
+                  default: "rsu"
+                liczba_akcji:
+                  type: "number"
+                cena_akcji:
+                  type: "number"
+                  description: "Cena rynkowa w walucie w dniu otrzymania"
+                kurs_nbp:
+                  type: "number"
+                  description: "Średni kurs NBP z dnia roboczego przed otrzymaniem (1 dla złotych)"
+                pensja_brutto:
+                  type: "number"
+                  description: "Miesięcznie, zł; potrzebna do PIT ze skali"
+                stawka_pit:
+                  type: "string"
+                  enum:
+                    - "auto"
+                    - "12"
+                    - "32"
+                  default: "auto"
+                cena_sprzedazy:
+                  type: "number"
+                  description: "W walucie; domyślnie jak przy otrzymaniu"
+                kurs_nbp_sprzedaz:
+                  type: "number"
+                  description: "Średni kurs NBP z dnia roboczego przed sprzedażą"
+                rabat_pct:
+                  type: "number"
+                  default: 15
+                  description: "ESPP: rabat od ceny rynkowej, %"
+                cena_zakupu:
+                  type: "number"
+                  description: "ESPP: ile płacisz za akcję, w walucie (zamiast rabatu)"
+                kurs_nbp_zakup:
+                  type: "number"
+                  description: "ESPP: kurs dla Twojej wpłaty; domyślnie `kurs_nbp`"
+                data_otrzymania:
+                  type: "string"
+                  description: "RRRR-MM-DD"
+                data_sprzedazy:
+                  type: "string"
+                  description: "RRRR-MM-DD"
+                zasada:
+                  type: "string"
+                  enum:
+                    - "otrzymanie"
+                    - "sprzedaz"
+                  default: "otrzymanie"
+                  description: "sprzedaz = program motywacyjny z art. 24 ust. 11 ustawy o PIT"
+      responses:
+        "200":
+          description: "Wyliczenie"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Odpowiedz"
+        "400":
+          description: "Błędne dane wejściowe"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Blad"
+  "/narzedzia/policz_leasing_co2_2027":
+    post:
+      operationId: "policz_leasing_co2_2027"
+      summary: "Auto w firmie 2027: leasing, kredyt czy gotówka"
+      description: "Dla JDG porównuje leasing operacyjny, kredyt i gotówkę przy limitach kosztów 100, 150 i 225 tys. zł zależnych od emisji CO2: ile wartości auta nie wejdzie do kosztów, rata, VAT, oszczędność na PIT i zdrowotnej oraz koszt na rękę."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required:
+                - "cena_netto"
+              properties:
+                cena_netto:
+                  type: "number"
+                  description: "Cena auta bez VAT, zł"
+                naped:
+                  type: "string"
+                  enum:
+                    - "spalinowy"
+                    - "hybryda"
+                    - "elektryczny"
+                    - "wodorowy"
+                  default: "spalinowy"
+                emisja_co2:
+                  type: "number"
+                  description: "g/km; wymagana przy hybrydzie, spalinowy bez podanej emisji = limit 100 000 zł"
+                forma_opodatkowania:
+                  type: "string"
+                  enum:
+                    - "skala_12"
+                    - "skala_32"
+                    - "liniowy"
+                    - "ryczalt"
+                  default: "liniowy"
+                odliczenie_vat:
+                  type: "string"
+                  enum:
+                    - "50"
+                    - "100"
+                    - "0"
+                  default: "50"
+                  description: "50 = auto też prywatne, 100 = tylko firma, 0 = bez VAT-u"
+                okres_mies:
+                  type: "integer"
+                  default: 36
+                  description: "Od 6 do 60"
+                wplata_wlasna_pct:
+                  type: "number"
+                  default: 10
+                  description: "% ceny, w leasingu i w kredycie"
+                oprocentowanie_leasingu:
+                  type: "number"
+                  default: 7
+                  description: "% rocznie, założenie"
+                oprocentowanie_kredytu:
+                  type: "number"
+                  default: 9
+                  description: "% rocznie, założenie"
+                wykup_pct:
+                  type: "number"
+                  default: 1
+                  description: "% ceny netto"
+                stopa_alternatywna:
+                  type: "number"
+                  default: 4
+                  description: "Ile zarobiłyby pieniądze zamiast auta, % rocznie na rękę"
+      responses:
+        "200":
+          description: "Wyliczenie"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Odpowiedz"
+        "400":
+          description: "Błędne dane wejściowe"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Blad"
+  "/narzedzia/policz_luke_zus":
+    post:
+      operationId: "policz_luke_zus"
+      summary: "Prognoza emerytury z ZUS według rocznika"
+      description: "Prognozuje emeryturę z ZUS dla roczników 1965–2005: rok po roku składki i waloryzacja, stopa zastąpienia (emerytura do ostatnich zarobków), luka co miesiąc i wariant przy dłuższym życiu. Kwoty brutto nominalnie i po inflacji. Użyj, gdy ktoś podaje rok urodzenia; `luka_emerytalna_zus` liczy wpłatę, która zamyka lukę."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              required:
+                - "rok_urodzenia"
+                - "plec"
+              properties:
+                rok_urodzenia:
+                  type: "integer"
+                  description: "Od 1965 do 2005"
+                plec:
+                  type: "string"
+                  enum:
+                    - "kobieta"
+                    - "mezczyzna"
+                  description: "Decyduje o wieku emerytalnym: 60 albo 65 lat"
+                zarobki_brutto_mies:
+                  type: "number"
+                  description: "Dzisiejsze zarobki brutto, zł; bez pola średnia krajowa"
+                forma:
+                  type: "string"
+                  enum:
+                    - "uop"
+                    - "jdg"
+                    - "jdg_preferencyjny"
+                  default: "uop"
+                wiek_emerytury:
+                  type: "integer"
+                  description: "Od wieku ustawowego do 75; bez pola wiek ustawowy"
+                wiek_startu_pracy:
+                  type: "integer"
+                  default: 23
+                  description: "Od kiedy płacisz składki"
+                lata_przerwy:
+                  type: "integer"
+                  default: 0
+                  description: "Lata bez składek, liczone od 30. roku życia"
+                cel_brutto_mies:
+                  type: "number"
+                  description: "Ile brutto miesięcznie chcesz mieć na emeryturze, w dzisiejszej sile nabywczej"
+      responses:
+        "200":
+          description: "Wyliczenie"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Odpowiedz"
+        "400":
+          description: "Błędne dane wejściowe"
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Blad"
+  "/narzedzia/policz_koszt_auta_tco":
+    post:
+      operationId: "policz_koszt_auta_tco"
+      summary: "Ile naprawdę kosztuje auto"
+      description: "Sumuje koszt posiadania prywatnego auta w Polsce: utrata wartości, paliwo albo prąd, OC i AC, serwis, opony, badania i koszt pieniędzy (gotówka, kredyt, najem). Zwraca kwotę razem, na miesiąc i na kilometr."
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                segment:
+                  type: "string"
+                  enum:
+                    - "miejskie_kompakt"
+                    - "suv_rodzinne"
+                    - "elektryczne"
+                    - "hybryda"
+                    - "premium"
+                  default: "miejskie_kompakt"
+                cena:
+                  type: "number"
+                  description: "Cena zakupu brutto, zł; bez pola średnia cena nowego auta w segmencie"
+                wiek_auta:
+                  type: "integer"
+                  default: 0
+                  description: "Lata w chwili zakupu, 0 = nowe; razem z `lata` najwyżej 10"
+                lata:
+                  type: "integer"
+                  default: 5
+                  description: "Ile lat jeździsz"
+                km_rocznie:
+                  type: "number"
+                  default: 15000
+                paliwo:
+                  type: "string"
+                  enum:
+                    - "pb95"
+                    - "on"
+                    - "lpg"
+                  default: "pb95"
+                  description: "Przy elektrycznym bez znaczenia"
+                ceny_paliw:
+                  type: "string"
+                  enum:
+                    - "bez_obnizki"
+                    - "grudzien_2026"
+                  default: "bez_obnizki"
+                  description: "Ceny bez obniżki VAT i akcyzy albo z obniżką z grudnia 2026"
+                ladowanie_publiczne_pct:
+                  type: "number"
+                  default: 20
+                  description: "Elektryk: % prądu z szybkich stacji, reszta w domu"
+                finansowanie:
+                  type: "string"
+                  enum:
+                    - "gotowka"
+                    - "kredyt"
+                    - "najem"
+                  default: "gotowka"
+                stopa_alternatywna:
+                  type: "number"
+                  description: "Ile zarobiłyby te pieniądze, % rocznie brutto; bez pola 5,35 (EDO)"
+                wklad_wlasny_pct:
+                  type: "number"
+                  default: 10
+                  description: "Kredyt: % ceny"
+                oprocentowanie_kredytu:
+                  type: "number"
+                  description: "% rocznie; bez pola 9,59"
+                prowizja_kredytu_pct:
+                  type: "number"
+                  description: "% kwoty; bez pola 7,5"
+                z_ac:
+                  type: "boolean"
+                  default: true
+                  description: "Czy kupujesz AC"
+                parking_mies:
+                  type: "number"
+                  default: 0
+                zuzycie_na_100_km:
+                  type: "number"
+                  description: "Własne spalanie w litrach albo kWh"
+                cena_energii:
+                  type: "number"
+                  description: "Własna cena za litr albo kWh, zł"
+                oc_ac_rocznie:
+                  type: "number"
+                  description: "Twoja polisa za rok, zł"
+                serwis_rocznie:
+                  type: "number"
+                  description: "Własna kwota za rok, zł"
+                opony_rocznie:
+                  type: "number"
+                  description: "Własna kwota za rok, zł"
       responses:
         "200":
           description: "Wyliczenie"

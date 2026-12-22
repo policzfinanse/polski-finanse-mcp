@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "polski-finanse-mcp"
-version = "2.1.0"
-description = "Deterministyczny serwer MCP z polską matematyką finansów osobistych 2027 (25 narzędzi): OKI (Dz.U. 2026 poz. 1098), IKE, IKZE, obligacje skarbowe, nadpłata i refinansowanie kredytu, rebalancing, koszty z KID, emerytura SWR, PPK, 800+, PIT-38 FIFO, dywidendy zagraniczne, 4/5 etatu, opłaty TFI vs ETF, UoP vs JDG, luka emerytalna ZUS, porównywarka ETF, najem vs ETF."
+version = "3.0.0"
+description = "Deterministyczny serwer MCP z polską matematyką finansów osobistych 2027 (32 narzędzia): OKI (Dz.U. 2026 poz. 1098), IKE, IKZE, obligacje skarbowe, nadpłata i refinansowanie kredytu, rebalancing, koszty z KID, emerytura SWR, PPK, 800+, PIT-38 FIFO, dywidendy zagraniczne, 4/5 etatu, opłaty TFI vs ETF, UoP vs JDG, luka emerytalna ZUS, porównywarka ETF, najem vs ETF, fundusze TFI, ceny mieszkań, dywidendy, RSU i ESPP, leasing i limity CO2."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Michał Gorgolewski", email = "kontakt@policzfinanse.pl" }]
-keywords = ["mcp", "model-context-protocol", "claude", "oki", "ike", "ikze", "obligacje", "ppk", "emerytura", "swr", "finanse", "polska", "pit-38", "fifo", "800plus", "refinansowanie", "etf", "jdg", "zus", "wynajem"]
+keywords = ["mcp", "model-context-protocol", "claude", "oki", "ike", "ikze", "obligacje", "ppk", "emerytura", "swr", "finanse", "polska", "pit-38", "fifo", "800plus", "refinansowanie", "etf", "jdg", "zus", "wynajem", "tfi", "rsu", "espp", "leasing", "mieszkania"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Environment :: Console",

@@ -23,9 +23,9 @@ INFO = {"name": "finanse-pl-mcp", "title": "Polskie finanse osobiste 2027 (OKI, 
         "version": __version__}
 INSTRUKCJE = ("Deterministyczne wyliczenia polskich finansów osobistych 2027: OKI (Dz.U. 2026 poz. 1098), IKE, IKZE, "
               "8 obligacji skarbowych i zerwanie starej serii, nadpłata kredytu, rebalancing, koszty z KID, emerytura z "
-              "portfela (SWR), PPK, UoP kontra JDG, luka emerytalna ZUS, 50 ETF-ów i najem kontra ETF. Zawsze cytuj pola `zrodla`, "
+              "portfela (SWR), PPK, UoP kontra JDG, luka emerytalna ZUS, 50 ETF-ów, najem kontra ETF, fundusze TFI kontra indeks, ceny mieszkań, dywidendy, RSU i ESPP, leasing, koszt auta i prognoza emerytury według rocznika. Zawsze cytuj pola `zrodla`, "
               "`stan_danych` i `klauzula` z odpowiedzi. Stopy w wejściu podawaj w procentach (8 = 8%). "
-              "To matematyka edukacyjna, nie doradztwo inwestycyjne.")
+              "To matematyka edukacyjna, nie porada inwestycyjna.")
 CAPABILITIES = {"tools": {"listChanged": False}}
 
 PARSE_ERROR, INVALID_REQUEST, METHOD_NOT_FOUND, INVALID_PARAMS, INTERNAL_ERROR = -32700, -32600, -32601, -32602, -32603

@@ -74,7 +74,7 @@ def problemy() -> list:
             p.append(f"{e['ticker']}: TER {e['ter']}")
         if not e["zrodlo"].startswith("https://") or not e["odczyt"]:
             p.append(f"{e['ticker']}: brak źródła albo daty")
-        if e["domicyl"] != "PL" and e["oki"] != "OKI Ø":
+        if e["domicyl"] != "PL" and e["oki"] != "bez zwolnienia":
             p.append(f"{e['ticker']}: zagraniczny ETF bez zwolnienia na OKI")
     return p
 

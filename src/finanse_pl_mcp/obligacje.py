@@ -1,6 +1,6 @@
 """Porównanie 8 detalicznych obligacji skarbowych (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) i lokaty.
 
-Port 1:1 z porównywarki obligacji (projekt „Finanse po inżyniersku”, kalkulator #14, src/math/obligacje.ts,
+Port 1:1 z porównywarki obligacji (projekt policzfinanse.pl, kalkulator #14, src/math/obligacje.ts,
 stan 18.12.2026). Parametry ofert: dane/obligacje_mf_2026_12.json (obligacjeskarbowe.pl, oferta grudzień 2026,
 odczyt 18.12.2026).
 

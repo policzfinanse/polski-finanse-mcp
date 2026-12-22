@@ -50,16 +50,16 @@ def test_srednia_min_wplaty_wyplaty_art23_ust4():
     dni = 365 - 183 + 1
     wyceny = {"inw": {"wyceny": [0.0] * 182 + [200_000.0] * dni, "wplaty": [0.0] * 182 + [200_000.0]}}
     w = N.policz_oki_2027({"wyceny_dzienne": wyceny})["wynik"]
-    assert round(w["srednie"]["OKI 100"]) == 100_274
+    assert round(w["srednie"]["limit 100 tys. zł"]) == 100_274
     assert w["podatek_2027"]["do_zaplaty_zl"] == 2
-    assert blisko(w["srednie"]["OKI 100"], WZ_PY["polowa"]["srednia_365"])
+    assert blisko(w["srednie"]["limit 100 tys. zł"], WZ_PY["polowa"]["srednia_365"])
     # wpłata i wypłata tego samego dnia: dolicza się min(wpłaty, wypłaty)
     assert oki.srednia_wartosc([0.0] * 365, [10_000.0], [4_000.0]) == 4_000.0 / 365
 
 
 def test_dzielnik_366():
     w = N.policz_oki_2027({"wyceny_dzienne": {"oszcz": {"wyceny": [366.0] * 366}}, "dni_roku": 366})["wynik"]
-    assert blisko(w["srednie"]["OKI 25"], 366.0)
+    assert blisko(w["srednie"]["limit 25 tys. zł"], 366.0)
     with pytest.raises(ValueError):
         N.policz_oki_2027({"srednia_oki25": 1, "dni_roku": 360})
 
@@ -79,29 +79,29 @@ def test_policz_oki_brak_danych():
 
 # ================================================================ 2. sprawdz_aktywo_w_oki
 @pytest.mark.parametrize("nazwa,koszyk", [
-    ("VWCE", "OKI Ø"),
-    ("BETA ETF WIG20TR", "OKI 100"),
-    ("BETA ETF S&P 500 PLN-Hedged", "OKI Ø"),
-    ("beta etf s&p 500", "OKI Ø"),
-    ("BETA ETF Nasdaq-100 3x Leveraged", "OKI Ø"),
-    ("BETA ETF Bitcoin", "OKI Ø"),
-    ("BETA ETF WIG20TRlev", "OKI 100"),
-    ("BETA ETF TBSP", "OKI 100"),
-    ("EDO", "OKI 25"),
-    ("obligacje COI", "OKI 25"),
-    ("złoto ETC", "OKI Ø"),
-    ("gotówka u brokera", "OKI 100"),
-    ("gotówka przy obligacjach", "OKI 25"),
-    ("lokata", "OKI 25"),
-    ("lokata strukturyzowana", "OKI Ø"),
-    ("gotówka w euro", "OKI Ø"),
+    ("VWCE", "bez zwolnienia"),
+    ("BETA ETF WIG20TR", "limit 100 tys. zł"),
+    ("BETA ETF S&P 500 PLN-Hedged", "bez zwolnienia"),
+    ("beta etf s&p 500", "bez zwolnienia"),
+    ("BETA ETF Nasdaq-100 3x Leveraged", "bez zwolnienia"),
+    ("BETA ETF Bitcoin", "bez zwolnienia"),
+    ("BETA ETF WIG20TRlev", "limit 100 tys. zł"),
+    ("BETA ETF TBSP", "limit 100 tys. zł"),
+    ("EDO", "limit 25 tys. zł"),
+    ("obligacje COI", "limit 25 tys. zł"),
+    ("złoto ETC", "bez zwolnienia"),
+    ("gotówka u brokera", "limit 100 tys. zł"),
+    ("gotówka przy obligacjach", "limit 25 tys. zł"),
+    ("lokata", "limit 25 tys. zł"),
+    ("lokata strukturyzowana", "bez zwolnienia"),
+    ("gotówka w euro", "bez zwolnienia"),
     ("opcje", "niedozwolone"),
     ("CFD", "niedozwolone"),
     ("bitcoin", "niedozwolone"),
     ("złoto fizyczne", "niedozwolone"),
-    ("akcje PKN Orlen", "OKI 100"),
-    ("Apple", "OKI Ø"),
-    ("IWDA", "OKI Ø"),
+    ("akcje PKN Orlen", "limit 100 tys. zł"),
+    ("Apple", "bez zwolnienia"),
+    ("IWDA", "bez zwolnienia"),
 ])
 def test_koszyki(nazwa, koszyk):
     w = N.sprawdz_aktywo_w_oki({"aktywo": nazwa})["wynik"]
@@ -179,7 +179,7 @@ def test_progi_wykupu_edo_tos_coi_rok_1():
     assert t["COI"]["oplaty_wykupu"] == 200
     assert t["ROR"]["zwykle_konto_po_Belce"] == pytest.approx(10_324)
     assert t["EDO"]["zwykle_konto_po_Belce"] == pytest.approx(10_190.35)
-    # OKI 25 i IKE: bez Belki (10 000 zł < 25 000 zł zwolnienia)
+    # limit 25 tys. zł i IKE: bez Belki (10 000 zł < 25 000 zł zwolnienia)
     assert t["EDO"]["OKI_25"] == pytest.approx(10_235) and t["EDO"]["IKE"] == pytest.approx(10_235)
 
 

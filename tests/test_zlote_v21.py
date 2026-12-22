@@ -211,7 +211,7 @@ def test_etf_koszt_w_zlotych():
 def test_etf_filtry():
     assert _etf()["znaleziono"] == 50
     assert {x["ticker"] for x in _etf(szukaj="s&p 500", polityka="Dist")["fundusze"]} >= {"VUSA", "IUSA"}
-    assert all(x["status_oki_2027"] == "OKI 100" and x["domicyl"] == "PL" for x in _etf(status_oki="zwolniony_100")["fundusze"])
+    assert all(x["status_oki_2027"] == "limit 100 tys. zł" and x["domicyl"] == "PL" for x in _etf(status_oki="zwolniony_100")["fundusze"])
     assert all(x["ter"] <= 0.001 for x in _etf(ter_max=0.1)["fundusze"]) and _etf(ter_max=0.1)["znaleziono"] > 3
     k = [x["koszt_roczny"] for x in _etf(rynek="swiat")["fundusze"]]
     assert k == sorted(k)

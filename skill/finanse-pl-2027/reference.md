@@ -5,13 +5,13 @@ nie prognozy.
 
 ## Przykłady
 
-**Podatek OKI 2027.** Średnie: 30 000 zł w OKI 25, 90 000 zł w OKI 100, 40 000 zł w ETF zagranicznym.
+**Podatek OKI 2027.** Średnie: 30 000 zł w koszyku z limitem 25 tys. zł, 90 000 zł w koszyku z limitem 100 tys. zł, 40 000 zł w ETF zagranicznym.
 Zwolnione 25 000 + 75 000 = 100 000 zł. Podstawa 60 000 zł. Podatek 2027: **510 zł** (0,85%); 2028+ przy 0,71%: 426 zł.
 
-**Rok ze stratą.** 100 000 zł w ETF zagranicznym (OKI Ø), −15% w roku: średnia 92 297 zł, podatek **785 zł**;
+**Rok ze stratą.** 100 000 zł w ETF zagranicznym (bez zwolnienia), −15% w roku: średnia 92 297 zł, podatek **785 zł**;
 na zwykłym koncie 0 zł Belki.
 
-**Wpłata w połowie roku.** 200 000 zł wpłacone 2.07.2027 do koszyka OKI 100, wartość stała: średnia
+**Wpłata w połowie roku.** 200 000 zł wpłacone 2.07.2027 do koszyka z limitem 100 tys. zł, wartość stała: średnia
 183 × 200 000 / 365 = 100 274 zł, podatek ok. **2 zł** (dzielnik 365, art. 23 ust. 2).
 
 **Kolejność kont.** 200 000 zł, PIT 32%, 8% rocznie, stawka 0,85% stale: po 10 latach wszystko na OKI 409 541 zł,

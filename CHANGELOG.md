@@ -5,6 +5,22 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+## [3.0.0] – 2026-12-22
+
+### Zmiany niezgodne z 2.x
+- Nazwy koszyków w polach `koszyk`, `srednie` i `zwolnione`: „limit 25 tys. zł”, „limit 100 tys. zł” i „bez zwolnienia” zamiast
+  dawnych skrótów z numerem przy nazwie konta.
+- `osiemset_plus_18_lat_pl`: pole `po_uwzglednieniu_inflacji` zamiast dawnego pola z kwotami w dzisiejszych cenach.
+
+### Dodane
+- 7 narzędzi (razem 32): `sprawdz_fundusz_tfi`, `ceny_mieszkan_miasto`, `policz_dywidendy_vs_etf`, `policz_rsu_espp`,
+  `policz_leasing_co2_2027`, `policz_luke_zus`, `policz_koszt_auta_tco`; aliasy CLI `tfi`, `mieszkania`, `dywidendy`, `rsu`, `leasing`, `rocznik`, `tco`.
+- `sprawdz_fundusz_tfi` porównuje opłatę i wynik podane przez użytkownika z indeksem i z wynikami zbiorczymi kategorii; paczka nie zawiera listy funduszy.
+- Pola `zrodlo` (krótkie) i `uwaga` w każdej odpowiedzi; dotychczasowe `zrodla` i `klauzula` zostają.
+- Limity kosztów auta zależne od CO2 (ustawa o PIT, Dz.U. 2026 poz. 592) w `oki.py`.
+- Testy kontraktowe z danymi źródłowymi (`tests/wzorce/kontrakt_v3.json`) i `scripts/audyt_publikacji.py`: sekrety, ścieżki,
+  prywatne maile, zakazane frazy i wymagane pola przed publikacją.
+
 ## [2.1.0] – 2026-12-22
 
 ### Dodane

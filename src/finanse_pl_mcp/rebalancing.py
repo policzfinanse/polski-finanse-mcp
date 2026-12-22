@@ -1,6 +1,6 @@
 """Rebalancing bez sprzedawania i bez Belki.
 
-Port 1:1 z kalkulatora #15 (projekt „Finanse po inżyniersku”, src/math/rebalancing.ts, stan 18.12.2026).
+Port 1:1 z kalkulatora #15 (projekt policzfinanse.pl, src/math/rebalancing.ts, stan 18.12.2026).
 Nową dopłatę dzielimy tak, żeby najbardziej niedoważone składniki doszły do wspólnego poziomu („napełnianie wodą”):
 po wpłacie każdy dokupiony składnik ma ten sam ułamek swojej wagi docelowej, a nic nie jest sprzedawane.
 To minimalizuje największe niedoważenie. Kwoty zaokrąglamy do pełnych złotych metodą największych reszt,

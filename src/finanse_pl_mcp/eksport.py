@@ -1,4 +1,4 @@
-"""Schematy 25 narzędzi dla innych ekosystemów niż MCP: OpenAI (ChatGPT function calling), Google Gemini
+"""Schematy 32 narzędzi dla innych ekosystemów niż MCP: OpenAI (ChatGPT function calling), Google Gemini
 (function declarations) i OpenAPI 3.1 (Custom GPT Actions, serwer HTTP `finanse-pl http`).
 
 Jedno źródło prawdy: `narzedzia.NARZEDZIA` (te same schematy co `tools/list` w MCP). Wyjście jest deterministyczne
@@ -131,7 +131,7 @@ def openapi_3_1(serwer: str = "http://localhost:8765") -> dict:
     return {
         "openapi": "3.1.0",
         "info": {"title": "polski-finanse-mcp: polskie finanse osobiste 2027", "version": __version__,
-                 "description": "25 deterministycznych wyliczeń (OKI, IKE, IKZE, obligacje MF, PPK, PIT-38 i inne), te same "
+                 "description": "32 deterministycznych wyliczeń (OKI, IKE, IKZE, obligacje MF, PPK, PIT-38 i inne), te same "
                                 "co w serwerze MCP. Każda odpowiedź podaje źródła, stan danych i klauzulę. " + KLAUZULA,
                  "license": {"name": "MIT", "identifier": "MIT"}},
         "externalDocs": {"description": "Kalkulatory w przeglądarce", "url": PORTAL},

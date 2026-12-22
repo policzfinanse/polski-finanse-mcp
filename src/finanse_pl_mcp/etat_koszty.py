@@ -1,6 +1,6 @@
 """v1.4: 4/5 etatu (ile kosztuje wolny piątek) oraz opłata TFI vs ETF i Acc vs Dist.
 
-Port 1:1 z modułów projektu „Finanse po inżyniersku”:
+Port 1:1 z modułów projektu policzfinanse.pl:
 - b06_cztery_piate.py (badanie 6, 18.12.2026): netto rocznie ze składkami 13,71%, zdrowotną 9%, KUP 3 000 zł, PIT
   12% / 32% (próg 120 000 zł), kwota zmniejszająca 3 600 zł; emerytura ZUS = 19,52% utraconego brutto, waloryzowane
   realnie, przez dalsze trwanie życia GUS; różnica netto inwestowana co miesiąc (wpłata z góry); „finansowy piątek”

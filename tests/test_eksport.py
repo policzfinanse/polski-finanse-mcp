@@ -22,7 +22,7 @@ def test_pliki_w_schemas_aktualne():
     assert p.returncode == 0, p.stderr
 
 
-def test_openai_25_narzedzi_poprawny_json():
+def test_openai_32_narzedzi_poprawny_json():
     d = json.loads((REPO / "schemas" / "openai_tools.json").read_text(encoding="utf-8"))
     assert [t["function"]["name"] for t in d] == NAZWY
     for t in d:
@@ -56,7 +56,7 @@ def _sprawdz_gemini(s, sciezka):
         _sprawdz_gemini(s["items"], sciezka + "[]")
 
 
-def test_gemini_25_deklaracji_w_podzbiorze_openapi():
+def test_gemini_32_deklaracji_w_podzbiorze_openapi():
     d = json.loads((REPO / "schemas" / "gemini_declarations.json").read_text(encoding="utf-8"))
     dekl = d["functionDeclarations"]
     assert [x["name"] for x in dekl] == NAZWY
@@ -65,7 +65,7 @@ def test_gemini_25_deklaracji_w_podzbiorze_openapi():
         _sprawdz_gemini(x["parameters"], x["name"])
 
 
-def test_openapi_25_sciezek_poprawny_yaml_i_spec():
+def test_openapi_32_sciezek_poprawny_yaml_i_spec():
     yaml = pytest.importorskip("yaml")
     d = yaml.safe_load((REPO / "schemas" / "openapi_3_1.yaml").read_text(encoding="utf-8"))
     assert d == eksport.openapi_3_1()
@@ -129,4 +129,4 @@ def test_http_wywolanie_i_bledy(serwer_http):
     kod, d = _post(serwer_http + "/narzedzia/nie_ma", {})
     assert kod == 404
     with urllib.request.urlopen(serwer_http + "/openapi.json", timeout=10) as r:
-        assert len(json.loads(r.read())["paths"]) == 25
+        assert len(json.loads(r.read())["paths"]) == 32

@@ -19,7 +19,7 @@ from finanse_pl_mcp import emerytura as E, narzedzia as N, obligacje as O, ppk, 
 from finanse_pl_mcp.narzedzia import FUNKCJE, NARZEDZIA
 
 SRC = str(Path(__file__).resolve().parents[1] / "src")
-LICZBA_NARZEDZI = 25   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6
+LICZBA_NARZEDZI = 32   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6; v3.0: +7
 WZ_E = json.loads((Path(__file__).parent / "wzorce" / "wzorzec_emerytura_ts.json").read_text(encoding="utf-8"))
 
 
@@ -247,7 +247,7 @@ def test_ppk_bledy_wejscia():
 PRZYKLADY = {
     "policz_oki_2027": ({"srednia_bez_zwolnienia": 92296.94070933053},
                         lambda w: w["podatek_2027"]["do_zaplaty_zl"] == 785),
-    "sprawdz_aktywo_w_oki": ({"aktywo": "VWCE"}, lambda w: w["koszyk"] == "OKI Ø"),
+    "sprawdz_aktywo_w_oki": ({"aktywo": "VWCE"}, lambda w: w["koszyk"] == "bez zwolnienia"),
     "kolejnosc_kont_2027": ({"kwota": 200_000, "prog_pit": 32}, lambda w: "10 lat" in w["horyzonty"]),
     "porownaj_obligacje_skarbowe": ({"kwota": 10_000, "horyzont_lata": 1, "inflacja": 3},
                                     lambda w: len(w["ranking_zwykle_konto"]) == 8),
@@ -291,6 +291,14 @@ PRZYKLADY = {
                                      lambda w: round(w["zerwanie_dzis_na_1_obligacje"]["na_reke"], 2) == 101.75),
     "wynajem_vs_etf": ({"cena_mieszkania": 500_000, "czynsz_mies": 2500},
                        lambda w: round(w["koszty_zakupu"]["razem"], 2) == 38_407.10),
+    "sprawdz_fundusz_tfi": ({"kategoria": "akcje_polskie", "zwrot_3_lata_proc": 80}, lambda w: w["wyniki"]["3 lata"]["roznica_pp"] == -29.27),
+    "ceny_mieszkan_miasto": ({"miasto": "warszawa"}, lambda w: w["cena_m2_zl"] == 17088.52 and round(w["pensji_netto_na_mieszkanie"], 1) == 127.9),
+    "policz_dywidendy_vs_etf": ({"dochod_mies": 3000}, lambda w: round(w["kapital_na_dochod_z_dywidend"]["ike"]) == 900_000),
+    "policz_rsu_espp": ({"liczba_akcji": 1000, "cena_akcji": 100, "kurs_nbp": 1, "stawka_pit": "32", "cena_sprzedazy": 130},
+                        lambda w: round(w["sprzedaz_pozniej"]["na_reke_po_podatkach"], 2) == 92_300),
+    "policz_leasing_co2_2027": ({"cena_netto": 185_000}, lambda w: w["wartosc_do_limitu"] == 206_275 and w["limit"] == 100_000),
+    "policz_luke_zus": ({"rok_urodzenia": 1985, "plec": "kobieta"}, lambda w: round(100 * w["podstawowy"]["stopa_zastapienia"], 1) == 30.4),
+    "policz_koszt_auta_tco": ({}, lambda w: round(w["razem"]) == 177_923 and round(w["miesiecznie"]) == 2965),
 }
 STAN = {n: N.STAN_21 if i >= 19 else N.STAN_DANYCH for i, n in enumerate(FUNKCJE)}
 

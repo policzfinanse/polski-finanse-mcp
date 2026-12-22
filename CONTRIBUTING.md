@@ -36,7 +36,7 @@ python -m pytest
    oferta obligacji = nowy plik JSON i zaktualizowane wzorce testów.
 7. **Skill:** gdy zmieniasz narzędzie, popraw `skill/finanse-pl-2027/SKILL.md` i przebuduj ZIP:
    `python scripts/zbuduj_skill_zip.py`. Test i CI sprawdzają, czy `dist/` jest aktualny.
-8. **Bez doradztwa.** Kod i opisy liczą mechanizm dla założeń użytkownika. Nie rekomendują instrumentów i nie
+8. **Bez porad.** Kod i opisy liczą mechanizm dla założeń użytkownika. Nie rekomendują instrumentów i nie
    obiecują zysków (KNF/ESMA).
 
 ## Pull request

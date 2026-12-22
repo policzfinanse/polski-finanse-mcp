@@ -22,7 +22,8 @@ def test_kazde_narzedzie_ma_sciezke():
              "800-plus-do-18-lat", "koszt-czekania", "nowe-czy-uzywane-auto", "cztery-piate-etatu",
              "pit-38-etf-fifo-dywidendy", "oplaty-ter", "kalkulator-uop-vs-jdg-2027", "kalkulator-emerytura-zus-luka",
              "zrywanie-obligacji-edo-tos-kiedy-sie-oplaca",
-             "mieszkanie-na-wynajem-vs-edo-i-etf-polska"}  # adresy portalu, sprawdzone HTTP 200 22.12.2026
+             "mieszkanie-na-wynajem-vs-edo-i-etf-polska", "audytor-tfi", "ceny-mieszkan-17-miast",
+             "dywidendy-czy-etf-akumulujacy", "kalkulator-rsu-espp"}  # adresy portalu, sprawdzone HTTP 200 22.12.2026
     assert set(N.SCIEZKI_PORTALU.values()) <= znane
 
 

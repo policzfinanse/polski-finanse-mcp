@@ -1,4 +1,4 @@
-"""Model OKI 2027: kopia czystych funkcji z modułu oki_2027.py (projekt „Finanse po inżyniersku”, stan 18.12.2026,
+"""Model OKI 2027: kopia czystych funkcji z modułu oki_2027.py (projekt policzfinanse.pl, stan 18.12.2026,
 po poprawkach z 18.12.2026: stawka 2028+ zaokrąglana w dół do 0,71%, art. 23 ust. 4 = min(wpłaty, wypłaty)).
 
 Skopiowane bez zmian w logice; usunięte tylko generowanie raportów i ścieżki plików. Biblioteka standardowa.
@@ -70,6 +70,10 @@ ZRODLA_OKI = {
              "sprzedaży przed upływem 5 lat od końca roku zakupu (ustawa o PIT, art. 10 ust. 1 pkt 8 i art. 30e); reguły "
              "powszechnie znane, tekstów tych ustaw nie otwierałem. Maksymalna taksa notarialna: § 3 rozporządzenia MS, Dz.U. 2024 poz. 1566 "
              "(odczyt 22.12.2026) + 23% VAT",
+    "PIT-AUTO": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 23 ust. 1 pkt 4, 46a, 47 i 47a oraz ust. 5a, 5c i 5e: limity 100 000 / "
+                "150 000 / 225 000 zł zależne od emisji CO2, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 22.12.2026",
+    "PIT-AKCJE": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 11 ust. 2 i 2b, art. 11a ust. 1, art. 22 ust. 1d, art. 24 ust. 11-12a, "
+                 "art. 27 i 30b, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 22.12.2026",
     "ZLECENIE": "Profile 20/50/100/250/500 tys. zł i stopa 8% w przykładach: założenia porównania, nie dane rynkowe",
 }
 
@@ -82,8 +86,8 @@ STAWKA_2028_PRZY_NBP_3_75 = 0.0071  # ART25 ust. 1: 19% × 3,75% = 0,7125% → w
 WSP_STAWKI = 0.19               # ART25
 STAWKA_MIN = 0.001              # ART25
 STOPA_REF_31_10_2026 = 0.0375   # NBP-REF (nie wpływa na 2027, bo art. 43 ustala 0,85%)
-LIMIT_LACZNY = 100_000.00       # ART26 ust. 2 (OKI 100: łącznie z OKI 25)
-LIMIT_OSZCZ = 25_000.00         # ART26 ust. 1 pkt 1 (OKI 25)
+LIMIT_LACZNY = 100_000.00       # ART26 ust. 2 (łącznie z limitem 25 tys. zł)
+LIMIT_OSZCZ = 25_000.00         # ART26 ust. 1 pkt 1
 BELKA = 0.19                    # BELKA
 LIMIT_IKE_2027 = 30_099.00      # MP-IKE (art. 13 ust. 1 ustawy o IKE/IKZE: 3 × prognozowane wynagrodzenie)
 LIMIT_IKZE_2027 = 12_039.60     # MP-IKZE (art. 13a ust. 1: 1,2 × to samo wynagrodzenie)
@@ -133,6 +137,13 @@ RYCZALT_NAJEM_2 = 0.125         # NAJEM: od nadwyżki ponad 100 000 zł
 PROG_NAJMU = 100_000.00         # NAJEM
 PCC_MIESZKANIE = 0.02           # NAJEM: rynek wtórny, 2% ceny
 VAT_NOTARIUSZ = 0.23            # NAJEM: VAT od taksy notarialnej
+
+# auto osobowe w firmie (v3.0)
+LIMIT_AUTA_ELEKTRYK = 225_000.00   # PIT-AUTO: art. 23 ust. 1 pkt 4 lit. a, ust. 5e
+LIMIT_AUTA_DO_50G = 150_000.00     # PIT-AUTO: lit. b, emisja CO2 poniżej 50 g/km
+LIMIT_AUTA_OD_50G = 100_000.00     # PIT-AUTO: lit. c, emisja CO2 od 50 g/km
+PROG_CO2 = 50.0                    # PIT-AUTO: g/km, z centralnej ewidencji pojazdów
+VAT = 0.23                         # stawka podstawowa
 
 GRUPY = ("oszcz", "inw", "niekwal")  # art. 23 ust. 3: trzy grupy aktywów
 

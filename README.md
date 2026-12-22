@@ -1,12 +1,14 @@
 # polski-finanse-mcp
 
+Otwarte kalkulatory finansowe i podatkowe dla Polski (2027) jako serwer MCP dla asystentów AI.
+
 <!-- mcp-name: io.github.policzfinanse/polski-finanse-mcp -->
 
 > **W przeglądarce, bez instalacji.** Nie korzystasz z AI albo nie chcesz nic instalować? Te same wzory działają
 > jako darmowe kalkulatory: **[policzfinanse.pl](https://policzfinanse.pl)** (OKI 2027, UoP kontra JDG,
-> luka emerytalna, porównywarka ETF, obligacje skarbowe, nadpłata kredytu, wynajem kontra ETF). Każda odpowiedź serwera kończy się linkiem
-> „Policz w przeglądarce” do właściwego kalkulatora. Autor: [@michal_gorgolewski](https://www.instagram.com/michal_gorgolewski/)
-> („Finanse po inżyniersku”). English: [README_EN.md](README_EN.md).
+> luka emerytalna, porównywarka ETF, fundusze TFI, ceny mieszkań, akcje pracownicze, obligacje, kredyt). Każda odpowiedź serwera kończy się linkiem
+> „Policz w przeglądarce” do właściwego kalkulatora. Autor: [@michal_gorgolewski](https://www.instagram.com/michal_gorgolewski/).
+> English: [README_EN.md](README_EN.md).
 
 [![CI](https://github.com/policzfinanse/polski-finanse-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/policzfinanse/polski-finanse-mcp/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue) ![MIT](https://img.shields.io/badge/licencja-MIT-green) ![zero zależności](https://img.shields.io/badge/zale%C5%BCno%C5%9Bci-0-brightgreen)
@@ -18,24 +20,24 @@ emerytalną, porównanie ETF i mieszkanie na wynajem. **Deterministycznie:** ten
 odpowiedź ma artykuł ustawy albo źródło, datę danych i klauzulę edukacyjną.
 
 Zwykły czat zgaduje: myli koszyki 25/100 tys. zł, zapomina, że stawka od 2028 jest zaokrąglana w dół, liczy średnią
-z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (624 testy, w tym złote przypadki
+z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (785 testy, w tym złote przypadki
 policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
 
 - Python 3.10+, **zero zależności** (biblioteka standardowa). PDF z KID: opcjonalnie `pypdf`.
 - Działa lokalnie po stdio: nic nie wysyła do sieci, nie potrzebuje klucza API. Płacisz tylko za swój czat.
-- Stan danych: **18.12.2026** (6 najnowszych narzędzi: **22.12.2026**).
+- Stan danych: **18.12.2026** (narzędzia od wersji 2.1: **22.12.2026**).
 
 > **Nota edukacyjna (KNF / ESMA).** To narzędzie liczy mechanizmy i przepisy na założeniach, które podajesz. Nie jest
 > rekomendacją inwestycyjną, doradztwem podatkowym ani ofertą. Przepisy i oferty sprawdzaj u źródła.
 
-## 25 narzędzi
+## 32 narzędzia
 
 | narzędzie | co liczy |
 |---|---|
-| `policz_oki_2027` | średnia (art. 23, 365/366 dni), zwolnienia OKI 25 / OKI 100 / OKI Ø (art. 26), podatek 2027 (0,85%, art. 43) i 2028+ (0,71% przy NBP 3,75%, art. 25 ust. 1) w pełnych złotych, próg opłacalności vs Belka 19% |
+| `policz_oki_2027` | średnia (art. 23, 365/366 dni), zwolnienia do 25 i do 100 tys. zł (art. 26), podatek 2027 (0,85%, art. 43) i 2028+ (0,71% przy NBP 3,75%, art. 25 ust. 1) w pełnych złotych, próg opłacalności vs Belka 19% |
 | `sprawdz_aktywo_w_oki` | koszyk aktywa (VWCE, BETA ETF WIG20TR, BETA ETF S&P 500 PLN-Hedged, EDO, złoto ETC, gotówka u brokera, opcje…) z artykułem ustawy i statusem klauzuli 70% w statutach BETA ETF |
 | `kolejnosc_kont_2027` | po 10 i 20 latach: wszystko na OKI vs IKZE (12 039,60 zł) → IKE (30 099 zł) → OKI (100 000 zł) → zwykłe, PIT 12% / 32% |
-| `porownaj_obligacje_skarbowe` | 8 obligacji MF z oferty grudzień 2026 (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD): zwykłe konto z Belką vs OKI 25 vs IKE, z opłatą za wcześniejszy wykup |
+| `porownaj_obligacje_skarbowe` | 8 obligacji MF z oferty grudzień 2026 (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD): zwykłe konto z Belką, OKI i IKE, z opłatą za wcześniejszy wykup |
 | `nadplata_kredytu_vs_etf` | skrócenie okresu vs niższa rata vs ETF po Belce, próg zwrotu ETF = oprocentowanie ÷ 0,81 |
 | `policz_rebalancing_bez_belki` | ile wpłacić w każdy składnik, co do złotówki, żeby wrócić do wag bez sprzedawania |
 | `wyciagnij_koszty_z_kid` | koszty z tekstu albo PDF-a KID i ile zjedzą po 10 i 20 latach wobec ETF 0,07% |
@@ -52,11 +54,18 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 | `cztery_piate_etatu_pl` | 4/5 etatu: koszt netto miesięcznie i za wolny dzień, niższa emerytura ZUS (19,52%, tablica GUS 2026), różnica w ETF po 20 latach, kapitał „finansowego piątku” przy 4% |
 | `oplata_tfi_vs_etf_i_acc_dist_pl` | ile opłata 2% zabiera wobec ETF 0,07% po 10/20/30 latach i przewaga ETF Acc nad Dist przy dywidendzie 2%/4% na zwykłym koncie z Belką |
 | `kalkulator_uop_vs_jdg_2027` | umowa o pracę kontra JDG (skala, liniowy, ryczałt 8,5/12/14/15/17%) przy tym samym koszcie dla firmy: ZUS start/mały/duży, zdrowotna 2027, ulga na IKZE i faktura, od której JDG dogania etat |
-| `luka_emerytalna_zus` | emerytura z ZUS w dzisiejszych złotych (etat albo JDG), stopa zastąpienia, luka do Twojego celu i wpłata, która ją zamyka, od dziś, za 5 i za 10 lat |
+| `luka_emerytalna_zus` | emerytura z ZUS (etat albo JDG, po uwzględnieniu inflacji), stopa zastąpienia, luka do Twojego celu i wpłata, która ją zamyka, od dziś, za 5 i za 10 lat |
 | `porownaj_etf_pl` | katalog 50 ETF-ów (41 UCITS, 9 BETA ETF): ISIN, TER, szacunek podatku u źródła, Acc/Dist, status na OKI i koszt w złotych po latach |
 | `optymalizuj_kolejnosc_kont` | comiesięczne wpłaty: poduszka → PPK → IKZE → IKE → OKI → zwykłe konto, ułożone według tego, ile zostaje na rękę ze złotówki, z oszczędnością podatkową w zł |
 | `zerwij_czy_trzymaj_obligacje` | na 1 obligację: odsetki, opłata z ochroną kapitału, Belka 19% albo 0% na IKE, kwota na rękę; ranking 8 nowych serii, lokata i próg oprocentowania, od którego zerwanie się opłaca |
 | `wynajem_vs_etf` | mieszkanie na wynajem (PCC, notariusz, remont, kredyt, ryczałt 8,5/12,5%, pustostany, remont co 5 lat) kontra ETF i EDO po 10, 20 i 30 latach oraz czynsz równowagi |
+| `sprawdz_fundusz_tfi` | wynik i opłata Twojego funduszu (przepisujesz je z karty) obok prostego indeksu i typowego funduszu po 3, 5 i 10 latach oraz odsetek funduszy z kategorii, które przegrały z indeksem |
+| `ceny_mieszkan_miasto` | ceny transakcyjne 1 m² w 17 miastach (NBP, od 2006 r.), ile średnich pensji kosztuje mieszkanie, zmiana w rok, 5 i 10 lat, także po inflacji |
+| `policz_dywidendy_vs_etf` | te same wpłaty w spółki dywidendowe i w ETF akumulujący na zwykłym koncie, IKE, IKZE i OKI: podatek u źródła, Belka, podatek OKI, kwota na rękę |
+| `policz_rsu_espp` | akcje pracownicze RSU i ESPP: PIT przy otrzymaniu, Belka przy sprzedaży od razu i później, dzień, z którego bierzesz kurs NBP |
+| `policz_leasing_co2_2027` | auto w JDG: leasing operacyjny, kredyt i gotówka przy limitach kosztów 100, 150 i 225 tys. zł zależnych od emisji CO2 |
+| `policz_luke_zus` | prognoza emerytury z ZUS dla roczników 1965–2005: stopa zastąpienia, luka co miesiąc, także przy dłuższym życiu |
+| `policz_koszt_auta_tco` | ile kosztuje prywatne auto razem, na miesiąc i na kilometr: utrata wartości, paliwo, polisy, serwis, koszt pieniędzy |
 
 Stopy w wejściu podajesz w procentach (`8` = 8%). W wyniku stopy są ułamkami (`0.0085` = 0,85%).
 
@@ -81,7 +90,7 @@ Ustawienia → Developer → Edit Config, plik `claude_desktop_config.json`:
 }
 ```
 
-Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawi się 25 narzędzi `finanse-pl`.
+Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawią się 32 narzędzia `finanse-pl`.
 
 ### Claude Code
 
@@ -114,7 +123,7 @@ W konfiguracji klienta zostaje wtedy samo `"command": "polski-finanse-mcp"`. Bez
 
 ### CLI w terminalu
 
-Te same 25 narzędzi, parametry ze schematów MCP:
+Te same 32 narzędzia, parametry ze schematów MCP:
 
 ```bash
 finanse-pl lista                                    # narzędzia i ich aliasy
@@ -136,12 +145,12 @@ obligacjach i zasadzie KNF/ESMA. Gdy MCP nie jest podpięty, Skill podaje dokła
 
 ## Dokumentacja
 
-Strona z katalogiem 25 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
+Strona z katalogiem 32 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
 Settings → Pages → Deploy from a branch → `main` / `docs`.
 
 ## Claude, ChatGPT, Gemini i inni agenci
 
-Te same 25 narzędzi poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
+Te same 32 narzędzia poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
 
 | plik w `schemas/` | do czego |
 |---|---|
@@ -200,7 +209,7 @@ Prawdziwa odpowiedź (`result.structuredContent`, fragment; kwoty zaokrąglone d
   "stan_danych": "18.12.2026",
   "klauzula": "Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). …",
   "policz_w_przegladarce": "Policz w przeglądarce: https://policzfinanse.pl/rentgen-2027",
-  "serwer": "finanse-pl-mcp 2.1.0"
+  "serwer": "finanse-pl-mcp 3.0.0"
 }
 ```
 
@@ -218,10 +227,10 @@ python -m pip install -e ".[dev,sdk-test]"
 python -m pytest
 ```
 
-624 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
+785 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
-prawdziwy proces po stdio, **każde z 25 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
+prawdziwy proces po stdio, **każde z 32 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
 **Złote testy** (`tests/test_zlote_ustawa_mf.py`, 26 przypadków) nie porównują kodu z kodem: każda liczba jest
 policzona ręcznie z artykułu ustawy OKI (art. 23, 25, 26, 43), ustawy o IKE/IKZE (art. 13, 13a, 34, 34a) albo ze
 strony oferty MF (opłaty EDO 3 zł, COI 2 zł, TOS 1 zł, ROR 0,50 zł i ich pułapy), z rachunkiem w komentarzu.
@@ -252,17 +261,44 @@ Logi tylko na stderr.
 - PPK: pensja, minimalne wynagrodzenie (4 950 zł w 2027) i stopa zwrotu stałe w horyzoncie; dopłata roczna za
   ostatni rok wpływa po horyzoncie i nie jest liczona.
 - ETF: TER i ISIN odczytane 22.12.2026 z justETF i betaetf.pl; podatek u źródła to szacunek. Aktualne dane są w KID.
+- Fundusze TFI: w danych są tylko fundusze działające dzisiaj, zlikwidowanych nie ma. Fundusze globalne często zabezpieczają kurs dolara, ETF nie.
+- Emerytura według rocznika: płace, inflacja i waloryzacja od 2026 r. to prognoza Ministerstwa Finansów, a nie wyliczenie ZUS.
+- Koszt auta: AC, serwis, opony i spadek wartości po 5. roku są orientacyjne. Wpisz własne kwoty, jeśli je masz.
+- Leasing: oprocentowanie i wykup to założenia, podmień je na swoją ofertę. Podatek przy sprzedaży auta jest poza rachunkiem.
 - UoP kontra JDG: przeciętna płaca z IV kw. 2026 (zdrowotna na ryczałcie) to szacunek do publikacji GUS w styczniu 2027.
 - Zerwanie obligacji: marże i opłaty starej serii podajesz z jej listu emisyjnego; bez nich narzędzie bierze bieżącą ofertę.
 
 ---
 
+## Dane w paczce
+
+Pakiet nie łączy się z siecią. Dane publiczne są w nim zapisane na dzień odczytu, a licencja MIT dotyczy kodu, nie danych źródeł:
+
+| plik | co zawiera | źródło |
+|---|---|---|
+| `tfi_2026_11.json` | wyniki zbiorcze czterech kategorii funduszy i indeksów do listopada 2026, bez listy funduszy | obliczenia własne z danych Bankier.pl; indeksy: GPW, Yahoo Finance, NBP |
+| `mieszkania_nbp_2026_q3.json` | ceny 1 m² w 17 miastach, III kw. 2006 do III kw. 2026 | NBP (BaRN), GUS |
+| `dywidendy_gpw_2026.json` | średnie stopy dywidendy 50 spółek z GPW | BiznesRadar, kontrola Bankier.pl |
+| `etfy_2026_12.json` | 50 ETF-ów | justETF, betaetf.pl |
+| `obligacje_mf_2026_12.json` | oferta grudzień 2026 | obligacjeskarbowe.pl |
+| `zus_prognoza_2026.json` | waloryzacja kont, płace i limit składek 1999–2071 (od 2026 r. prognoza), tablica GUS | ZUS, GUS, Ministerstwo Finansów, Eurostat |
+| `auto_koszty_2026_12.json` | utrata wartości, spalanie, polisy, serwis i ceny paliw, kwoty orientacyjne | Auto Świat / Info-Ekspert, FmLeasing, e-petrol.pl, KNF i poradniki wymienione w pliku. Średnia składka OC: Źródło: [finwire.pl (źródło pierwotne)](https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026), CC BY 4.0 |
+
+## Zastrzeżenie (licencja MIT / edukacja)
+
+Biblioteka służy do nauki i do obliczeń. Dostajesz ją w stanie, w jakim jest (`AS IS`), bez gwarancji, na licencji [MIT](LICENSE).
+
+- Wynik to rachunek na liczbach, które podasz. Nie jest doradztwem inwestycyjnym (art. 76 ustawy o obrocie instrumentami finansowymi) ani doradztwem podatkowym.
+- Autor nie odpowiada za decyzje podjęte na podstawie wyników.
+- Autor nie odpowiada za aplikacje innych osób, które korzystają z tego pakietu, ani za odpowiedzi modeli AI.
+- Przepisy i oferty się zmieniają. Sprawdź je u źródła, zanim podejmiesz decyzję.
+
 ## English summary
 
-**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 25 tools for Polish personal finance in
+**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 32 tools for Polish personal finance in
 2027: the new OKI investment account, IKE/IKZE retirement accounts, treasury bonds, employment vs sole trader, state pension
 gap, 50 ETFs, mortgage overpayment, buy-to-let vs ETF, PIT-38 and more. Every answer cites its statute or source, the data date and
-an educational disclaimer. No network calls, no API keys, 624 tests.
+an educational disclaimer. No network calls, no API keys, 785 tests.
 
 Claude Desktop, Cursor and Google Antigravity use the same `mcpServers` entry:
 

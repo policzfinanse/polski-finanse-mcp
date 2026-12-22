@@ -59,7 +59,7 @@ def test_art26_ust1_pkt1_75_tys_na_4_proc_425_zl_oki_vs_380_zl_belki():
     # OKI 2027: 50 000 × 0,85% = 425,00 zł.
     # Te same 50 000 zł na zwykłym koncie: odsetki 50 000 × 4% = 2 000 zł, Belka 2 000 × 19% = 380,00 zł.
     w = oki_zl(srednia_oki25=75_000)
-    assert w["zwolnione"]["OKI 25"] == 25_000
+    assert w["zwolnione"]["limit 25 tys. zł"] == 25_000
     assert w["podstawa_zl"] == 50_000
     assert w["podatek_2027"]["do_zaplaty_zl"] == 425
     belka = 50_000 - (oki.zwykle_konto_coroczna(50_000, 0.04, 1) - 50_000 * 0.04)  # podatek = brutto − netto
@@ -82,16 +82,16 @@ def test_art26_ust1_pkt2_limit_100_tys_polskie_akcje():
     # 120 000 zł: nadwyżka 20 000 × 0,85% = 170 zł.
     assert oki_zl(srednia_oki100=100_000)["podatek_2027"]["do_zaplaty_zl"] == 0
     w = oki_zl(srednia_oki100=120_000)
-    assert w["zwolnione"]["OKI 100"] == 100_000 and w["podstawa_zl"] == 20_000
+    assert w["zwolnione"]["limit 100 tys. zł"] == 100_000 and w["podstawa_zl"] == 20_000
     assert w["podatek_2027"]["do_zaplaty_zl"] == 170
 
 
 def test_art26_ust2_limity_sie_nie_sumuja_najpierw_pkt1():
-    # 40 000 zł w OKI 25 + 90 000 zł w polskich akcjach. Art. 26 ust. 2: razem max 100 000 zł, najpierw pkt 1.
+    # 40 000 zł w limit 25 tys. zł + 90 000 zł w polskich akcjach. Art. 26 ust. 2: razem max 100 000 zł, najpierw pkt 1.
     # pkt 1: zwolnione 25 000 (zostaje 15 000). pkt 2: 100 000 − 25 000 = 75 000 zwolnione (zostaje 15 000).
     # Podstawa: 15 000 + 15 000 = 30 000 zł; podatek 30 000 × 0,85% = 255 zł.
     w = oki_zl(srednia_oki25=40_000, srednia_oki100=90_000)
-    assert (w["zwolnione"]["OKI 25"], w["zwolnione"]["OKI 100"]) == (25_000, 75_000)
+    assert (w["zwolnione"]["limit 25 tys. zł"], w["zwolnione"]["limit 100 tys. zł"]) == (25_000, 75_000)
     assert w["podstawa_zl"] == 30_000 and w["podatek_2027"]["do_zaplaty_zl"] == 255
 
 
@@ -107,7 +107,7 @@ def test_art26_globalny_etf_od_pierwszej_zlotowki():
 def test_art23_ust2_srednia_200_tys_wplacone_183_dni_przed_koncem_roku():
     # Art. 23 ust. 2: suma dziennych wycen / liczba dni roku (365). Wpłata 200 000 zł, trzymana 183 ostatnie dni.
     # Art. 23 ust. 4: zwykłej wpłaty (bez wypłaty tego dnia) nie dolicza się drugi raz.
-    # Średnia = 183 × 200 000 / 365 = 36 600 000 / 365 = 100 273,97 zł (polskie akcje, OKI 100).
+    # Średnia = 183 × 200 000 / 365 = 36 600 000 / 365 = 100 273,97 zł (polskie akcje, limit 100 tys. zł).
     # Podstawa: 100 274 − 100 000 = 274 zł; podatek 274 × 0,85% = 2,33 zł → 2 zł.
     wyceny = [0.0] * 182 + [200_000.0] * 183
     wplaty = [0.0] * 182 + [200_000.0] + [0.0] * 182

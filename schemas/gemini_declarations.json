@@ -2,7 +2,7 @@
   "functionDeclarations": [
     {
       "name": "policz_oki_2027",
-      "description": "Liczy podatek od wartości aktywów na Osobistym Koncie Inwestycyjnym (OKI, Dz.U. 2026 poz. 1098): średnią (art. 23, dzielnik 365/366), zwolnienia w koszykach OKI 25 / OKI 100 / OKI Ø (art. 26), podatek 2027 (0,85%, art. 43) i 2028+ (19% stopy NBP, w dół do 0,01 pp, art. 25), zaokrąglony do pełnych złotych, oraz próg opłacalności nadwyżki vs zwykłe konto z Belką 19%. Użyj zawsze, gdy ktoś pyta, ile zapłaci podatku na OKI.",
+      "description": "Liczy podatek od wartości aktywów na Osobistym Koncie Inwestycyjnym (OKI, Dz.U. 2026 poz. 1098): średnią (art. 23, dzielnik 365/366), zwolnienia do 25 i do 100 tys. zł (art. 26), podatek 2027 (0,85%, art. 43) i 2028+ (19% stopy NBP, w dół do 0,01 pp, art. 25), zaokrąglony do pełnych złotych, oraz próg opłacalności nadwyżki vs zwykłe konto z Belką 19%. Użyj zawsze, gdy ktoś pyta, ile zapłaci podatku na OKI.",
       "parameters": {
         "type": "OBJECT",
         "properties": {
@@ -35,7 +35,7 @@
     },
     {
       "name": "sprawdz_aktywo_w_oki",
-      "description": "Zwraca koszyk podatkowy aktywa na OKI (OKI 25 / OKI 100 / OKI Ø / niedozwolone) z artykułem ustawy Dz.U. 2026 poz. 1098 i statusem klauzuli 70% ze statutów BETA ETF (AgioFunds, stan 18.12.2026). Przykłady: VWCE, BETA ETF WIG20TR, BETA ETF S&P 500 PLN-Hedged, EDO, złoto ETC, gotówka u brokera, opcje.",
+      "description": "Zwraca koszyk podatkowy aktywa na OKI (limit 25 tys. zł / limit 100 tys. zł / bez zwolnienia / niedozwolone) z artykułem ustawy Dz.U. 2026 poz. 1098 i statusem klauzuli 70% ze statutów BETA ETF (AgioFunds, stan 18.12.2026). Przykłady: VWCE, BETA ETF WIG20TR, BETA ETF S&P 500 PLN-Hedged, EDO, złoto ETC, gotówka u brokera, opcje.",
       "parameters": {
         "type": "OBJECT",
         "properties": {
@@ -90,7 +90,7 @@
     },
     {
       "name": "porownaj_obligacje_skarbowe",
-      "description": "Porównuje 8 detalicznych obligacji skarbowych z oferty MF z grudnia 2026 (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z Belką, OKI 25 i IKE, z opłatą za wcześniejszy wykup. Opcjonalnie dokłada lokatę do rankingu.",
+      "description": "Porównuje 8 detalicznych obligacji skarbowych z oferty MF z grudnia 2026 (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z Belką, OKI (limit 25 tys. zł) i IKE, z opłatą za wcześniejszy wykup. Opcjonalnie dokłada lokatę do rankingu.",
       "parameters": {
         "type": "OBJECT",
         "properties": {
@@ -553,7 +553,7 @@
     },
     {
       "name": "osiemset_plus_18_lat_pl",
-      "description": "Liczy, ile dziecko będzie miało na 18. urodziny, gdy co miesiąc odkładasz 800+ (albo inną kwotę): konto 0%, obligacje rodzinne ROD i ROS z oferty MF z grudnia 2026 (transze, odnowienia, Belka, opłata za przedterminowy wykup) i ETF 80/20 po Belce albo na IKE, nominalnie, w dzisiejszych zł i realnie wobec wpłat.",
+      "description": "Liczy, ile dziecko będzie miało na 18. urodziny, gdy co miesiąc odkładasz 800+ (albo inną kwotę): konto 0%, obligacje rodzinne ROD i ROS z oferty MF z grudnia 2026 (transze, odnowienia, Belka, opłata za przedterminowy wykup) i ETF 80/20 po Belce albo na IKE, nominalnie, po uwzględnieniu inflacji i realnie wobec wpłat.",
       "parameters": {
         "type": "OBJECT",
         "properties": {
@@ -586,7 +586,7 @@
     },
     {
       "name": "koszt_czekania_start_pl",
-      "description": "Liczy, o ile wyższą miesięczną wpłatę wymusza każdy rok zwłoki (1–10 lat), żeby w wieku docelowym (domyślnie 60 lat) mieć ten sam kapitał, i ile mniej będziesz mieć, jeśli po zwłoce wpłacasz dalej tyle samo. Realnie, w dzisiejszych złotych.",
+      "description": "Liczy, o ile wyższą miesięczną wpłatę wymusza każdy rok zwłoki (1–10 lat), żeby w wieku docelowym (domyślnie 60 lat) mieć ten sam kapitał, i ile mniej będziesz mieć, jeśli po zwłoce wpłacasz dalej tyle samo. Kwoty po uwzględnieniu inflacji.",
       "parameters": {
         "type": "OBJECT",
         "properties": {
@@ -932,7 +932,7 @@
     },
     {
       "name": "luka_emerytalna_zus",
-      "description": "Szacuje przyszłą emeryturę z ZUS w dzisiejszych złotych (etat albo JDG), stopę zastąpienia, lukę do kwoty, którą chcesz mieć na rękę, i miesięczną wpłatę, która ją zamyka, od dziś oraz ze startem za 5 i 10 lat.",
+      "description": "Szacuje przyszłą emeryturę z ZUS po uwzględnieniu inflacji (etat albo JDG), stopę zastąpienia, lukę do kwoty, którą chcesz mieć na rękę, i miesięczną wpłatę, która ją zamyka, od dziś oraz ze startem za 5 i 10 lat.",
       "parameters": {
         "type": "OBJECT",
         "properties": {
@@ -1286,6 +1286,462 @@
           "cena_mieszkania",
           "czynsz_mies"
         ]
+      }
+    },
+    {
+      "name": "sprawdz_fundusz_tfi",
+      "description": "Porównuje wynik i opłatę Twojego funduszu z prostym indeksem i z typowym funduszem z tej samej kategorii po 3, 5 i 10 latach. Zwrot i opłatę przepisujesz z karty funduszu. Bez nich pokazuje, ile funduszy z kategorii przegrało z indeksem. Dane zbiorcze z 22.12.2026, wyniki do listopada 2026.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "kategoria": {
+            "type": "STRING",
+            "enum": [
+              "akcje_polskie",
+              "akcje_globalne",
+              "obligacje_polskie",
+              "mieszane"
+            ],
+            "description": "Rodzaj funduszu; mieszane = fundusze zrównoważone"
+          },
+          "zwrot_3_lata_proc": {
+            "type": "NUMBER",
+            "description": "Łączny zwrot funduszu za 3 lata w %, z karty funduszu (nie średnia roczna)"
+          },
+          "zwrot_5_lat_proc": {
+            "type": "NUMBER",
+            "description": "Łączny zwrot funduszu za 5 lat w %"
+          },
+          "zwrot_10_lat_proc": {
+            "type": "NUMBER",
+            "description": "Łączny zwrot funduszu za 10 lat w %"
+          },
+          "oplata_proc": {
+            "type": "NUMBER",
+            "description": "Opłata bieżąca funduszu (TER) w % rocznie, z karty albo dokumentu KID"
+          },
+          "indeks": {
+            "type": "STRING",
+            "enum": [
+              "msci_world",
+              "sp500"
+            ],
+            "description": "Tylko dla akcje_globalne (domyślnie \"msci_world\")"
+          },
+          "kwota": {
+            "type": "NUMBER",
+            "description": "Kwota wpłacona na początku okresu, zł (domyślnie 10000)"
+          }
+        },
+        "required": [
+          "kategoria"
+        ]
+      }
+    },
+    {
+      "name": "ceny_mieszkan_miasto",
+      "description": "Średnia cena transakcyjna 1 m² z danych NBP (rynek wtórny albo pierwotny), ile średnich pensji kosztuje mieszkanie i jak cena zmieniła się w rok, 5 i 10 lat, także po inflacji. Bez miasta zwraca ranking 17 miast.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "miasto": {
+            "type": "STRING",
+            "description": "Np. Kraków; puste = ranking wszystkich"
+          },
+          "rynek": {
+            "type": "STRING",
+            "enum": [
+              "wtorny",
+              "pierwotny"
+            ],
+            "description": "(domyślnie \"wtorny\")"
+          },
+          "metraz_m2": {
+            "type": "NUMBER",
+            "description": "(domyślnie 50)"
+          },
+          "od_kwartalu": {
+            "type": "STRING",
+            "description": "Dodatkowe porównanie od wybranego kwartału, np. 2021-Q3"
+          }
+        }
+      }
+    },
+    {
+      "name": "policz_dywidendy_vs_etf",
+      "description": "Porównuje te same wpłaty w spółki dywidendowe i w ETF akumulujący na zwykłym koncie, IKE, IKZE i OKI: podatek od dywidend u źródła i w Polsce, Belka przy sprzedaży, podatek OKI i kwota na rękę. Liczy też kapitał potrzebny do wybranej miesięcznej dywidendy.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "kapital_start": {
+            "type": "NUMBER",
+            "description": "zł (domyślnie 0)"
+          },
+          "wplata_miesieczna": {
+            "type": "NUMBER",
+            "description": "zł (domyślnie 1000)"
+          },
+          "lata": {
+            "type": "INTEGER",
+            "description": "(domyślnie 20)"
+          },
+          "zwrot_spolek": {
+            "type": "NUMBER",
+            "description": "Wzrost kursu razem z dywidendą, % rocznie, założenie (domyślnie 7)"
+          },
+          "zwrot_etf": {
+            "type": "NUMBER",
+            "description": "% rocznie przed opłatą; domyślnie tyle samo co spółki"
+          },
+          "stopa_dywidendy": {
+            "type": "NUMBER",
+            "description": "% wartości akcji rocznie (domyślnie 4)"
+          },
+          "oplata_etf_pct": {
+            "type": "NUMBER",
+            "description": "Opłata roczna (TER), % (domyślnie 0.2)"
+          },
+          "rynek_spolek": {
+            "type": "STRING",
+            "enum": [
+              "pl",
+              "usa_15",
+              "usa_30"
+            ],
+            "description": "usa_15 = z formularzem W-8BEN, usa_30 = bez (domyślnie \"pl\")"
+          },
+          "etf": {
+            "type": "STRING",
+            "enum": [
+              "globalny",
+              "gpw"
+            ],
+            "description": "Decyduje o zwolnieniu na OKI (domyślnie \"globalny\")"
+          },
+          "dochod_mies": {
+            "type": "NUMBER",
+            "description": "Opcjonalnie: ile dywidendy na rękę chcesz co miesiąc, zł"
+          }
+        }
+      }
+    },
+    {
+      "name": "policz_rsu_espp",
+      "description": "Liczy PIT w dniu otrzymania akcji i Belkę przy sprzedaży, od razu i później, dla RSU albo ESPP z rabatem. Podaje też, z którego dnia wziąć kurs NBP. Uwzględnia programy motywacyjne z podatkiem dopiero przy sprzedaży.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "rodzaj": {
+            "type": "STRING",
+            "enum": [
+              "rsu",
+              "espp"
+            ],
+            "description": "(domyślnie \"rsu\")"
+          },
+          "liczba_akcji": {
+            "type": "NUMBER"
+          },
+          "cena_akcji": {
+            "type": "NUMBER",
+            "description": "Cena rynkowa w walucie w dniu otrzymania"
+          },
+          "kurs_nbp": {
+            "type": "NUMBER",
+            "description": "Średni kurs NBP z dnia roboczego przed otrzymaniem (1 dla złotych)"
+          },
+          "pensja_brutto": {
+            "type": "NUMBER",
+            "description": "Miesięcznie, zł; potrzebna do PIT ze skali"
+          },
+          "stawka_pit": {
+            "type": "STRING",
+            "enum": [
+              "auto",
+              "12",
+              "32"
+            ],
+            "description": "(domyślnie \"auto\")"
+          },
+          "cena_sprzedazy": {
+            "type": "NUMBER",
+            "description": "W walucie; domyślnie jak przy otrzymaniu"
+          },
+          "kurs_nbp_sprzedaz": {
+            "type": "NUMBER",
+            "description": "Średni kurs NBP z dnia roboczego przed sprzedażą"
+          },
+          "rabat_pct": {
+            "type": "NUMBER",
+            "description": "ESPP: rabat od ceny rynkowej, % (domyślnie 15)"
+          },
+          "cena_zakupu": {
+            "type": "NUMBER",
+            "description": "ESPP: ile płacisz za akcję, w walucie (zamiast rabatu)"
+          },
+          "kurs_nbp_zakup": {
+            "type": "NUMBER",
+            "description": "ESPP: kurs dla Twojej wpłaty; domyślnie `kurs_nbp`"
+          },
+          "data_otrzymania": {
+            "type": "STRING",
+            "description": "RRRR-MM-DD"
+          },
+          "data_sprzedazy": {
+            "type": "STRING",
+            "description": "RRRR-MM-DD"
+          },
+          "zasada": {
+            "type": "STRING",
+            "enum": [
+              "otrzymanie",
+              "sprzedaz"
+            ],
+            "description": "sprzedaz = program motywacyjny z art. 24 ust. 11 ustawy o PIT (domyślnie \"otrzymanie\")"
+          }
+        },
+        "required": [
+          "liczba_akcji",
+          "cena_akcji",
+          "kurs_nbp"
+        ]
+      }
+    },
+    {
+      "name": "policz_leasing_co2_2027",
+      "description": "Dla JDG porównuje leasing operacyjny, kredyt i gotówkę przy limitach kosztów 100, 150 i 225 tys. zł zależnych od emisji CO2: ile wartości auta nie wejdzie do kosztów, rata, VAT, oszczędność na PIT i zdrowotnej oraz koszt na rękę.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "cena_netto": {
+            "type": "NUMBER",
+            "description": "Cena auta bez VAT, zł"
+          },
+          "naped": {
+            "type": "STRING",
+            "enum": [
+              "spalinowy",
+              "hybryda",
+              "elektryczny",
+              "wodorowy"
+            ],
+            "description": "(domyślnie \"spalinowy\")"
+          },
+          "emisja_co2": {
+            "type": "NUMBER",
+            "description": "g/km; wymagana przy hybrydzie, spalinowy bez podanej emisji = limit 100 000 zł"
+          },
+          "forma_opodatkowania": {
+            "type": "STRING",
+            "enum": [
+              "skala_12",
+              "skala_32",
+              "liniowy",
+              "ryczalt"
+            ],
+            "description": "(domyślnie \"liniowy\")"
+          },
+          "odliczenie_vat": {
+            "type": "STRING",
+            "enum": [
+              "50",
+              "100",
+              "0"
+            ],
+            "description": "50 = auto też prywatne, 100 = tylko firma, 0 = bez VAT-u (domyślnie \"50\")"
+          },
+          "okres_mies": {
+            "type": "INTEGER",
+            "description": "Od 6 do 60 (domyślnie 36)"
+          },
+          "wplata_wlasna_pct": {
+            "type": "NUMBER",
+            "description": "% ceny, w leasingu i w kredycie (domyślnie 10)"
+          },
+          "oprocentowanie_leasingu": {
+            "type": "NUMBER",
+            "description": "% rocznie, założenie (domyślnie 7)"
+          },
+          "oprocentowanie_kredytu": {
+            "type": "NUMBER",
+            "description": "% rocznie, założenie (domyślnie 9)"
+          },
+          "wykup_pct": {
+            "type": "NUMBER",
+            "description": "% ceny netto (domyślnie 1)"
+          },
+          "stopa_alternatywna": {
+            "type": "NUMBER",
+            "description": "Ile zarobiłyby pieniądze zamiast auta, % rocznie na rękę (domyślnie 4)"
+          }
+        },
+        "required": [
+          "cena_netto"
+        ]
+      }
+    },
+    {
+      "name": "policz_luke_zus",
+      "description": "Prognozuje emeryturę z ZUS dla roczników 1965–2005: rok po roku składki i waloryzacja, stopa zastąpienia (emerytura do ostatnich zarobków), luka co miesiąc i wariant przy dłuższym życiu. Kwoty brutto nominalnie i po inflacji. Użyj, gdy ktoś podaje rok urodzenia; `luka_emerytalna_zus` liczy wpłatę, która zamyka lukę.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "rok_urodzenia": {
+            "type": "INTEGER",
+            "description": "Od 1965 do 2005"
+          },
+          "plec": {
+            "type": "STRING",
+            "enum": [
+              "kobieta",
+              "mezczyzna"
+            ],
+            "description": "Decyduje o wieku emerytalnym: 60 albo 65 lat"
+          },
+          "zarobki_brutto_mies": {
+            "type": "NUMBER",
+            "description": "Dzisiejsze zarobki brutto, zł; bez pola średnia krajowa"
+          },
+          "forma": {
+            "type": "STRING",
+            "enum": [
+              "uop",
+              "jdg",
+              "jdg_preferencyjny"
+            ],
+            "description": "(domyślnie \"uop\")"
+          },
+          "wiek_emerytury": {
+            "type": "INTEGER",
+            "description": "Od wieku ustawowego do 75; bez pola wiek ustawowy"
+          },
+          "wiek_startu_pracy": {
+            "type": "INTEGER",
+            "description": "Od kiedy płacisz składki (domyślnie 23)"
+          },
+          "lata_przerwy": {
+            "type": "INTEGER",
+            "description": "Lata bez składek, liczone od 30. roku życia (domyślnie 0)"
+          },
+          "cel_brutto_mies": {
+            "type": "NUMBER",
+            "description": "Ile brutto miesięcznie chcesz mieć na emeryturze, w dzisiejszej sile nabywczej"
+          }
+        },
+        "required": [
+          "rok_urodzenia",
+          "plec"
+        ]
+      }
+    },
+    {
+      "name": "policz_koszt_auta_tco",
+      "description": "Sumuje koszt posiadania prywatnego auta w Polsce: utrata wartości, paliwo albo prąd, OC i AC, serwis, opony, badania i koszt pieniędzy (gotówka, kredyt, najem). Zwraca kwotę razem, na miesiąc i na kilometr.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "segment": {
+            "type": "STRING",
+            "enum": [
+              "miejskie_kompakt",
+              "suv_rodzinne",
+              "elektryczne",
+              "hybryda",
+              "premium"
+            ],
+            "description": "(domyślnie \"miejskie_kompakt\")"
+          },
+          "cena": {
+            "type": "NUMBER",
+            "description": "Cena zakupu brutto, zł; bez pola średnia cena nowego auta w segmencie"
+          },
+          "wiek_auta": {
+            "type": "INTEGER",
+            "description": "Lata w chwili zakupu, 0 = nowe; razem z `lata` najwyżej 10 (domyślnie 0)"
+          },
+          "lata": {
+            "type": "INTEGER",
+            "description": "Ile lat jeździsz (domyślnie 5)"
+          },
+          "km_rocznie": {
+            "type": "NUMBER",
+            "description": "(domyślnie 15000)"
+          },
+          "paliwo": {
+            "type": "STRING",
+            "enum": [
+              "pb95",
+              "on",
+              "lpg"
+            ],
+            "description": "Przy elektrycznym bez znaczenia (domyślnie \"pb95\")"
+          },
+          "ceny_paliw": {
+            "type": "STRING",
+            "enum": [
+              "bez_obnizki",
+              "grudzien_2026"
+            ],
+            "description": "Ceny bez obniżki VAT i akcyzy albo z obniżką z grudnia 2026 (domyślnie \"bez_obnizki\")"
+          },
+          "ladowanie_publiczne_pct": {
+            "type": "NUMBER",
+            "description": "Elektryk: % prądu z szybkich stacji, reszta w domu (domyślnie 20)"
+          },
+          "finansowanie": {
+            "type": "STRING",
+            "enum": [
+              "gotowka",
+              "kredyt",
+              "najem"
+            ],
+            "description": "(domyślnie \"gotowka\")"
+          },
+          "stopa_alternatywna": {
+            "type": "NUMBER",
+            "description": "Ile zarobiłyby te pieniądze, % rocznie brutto; bez pola 5,35 (EDO)"
+          },
+          "wklad_wlasny_pct": {
+            "type": "NUMBER",
+            "description": "Kredyt: % ceny (domyślnie 10)"
+          },
+          "oprocentowanie_kredytu": {
+            "type": "NUMBER",
+            "description": "% rocznie; bez pola 9,59"
+          },
+          "prowizja_kredytu_pct": {
+            "type": "NUMBER",
+            "description": "% kwoty; bez pola 7,5"
+          },
+          "z_ac": {
+            "type": "BOOLEAN",
+            "description": "Czy kupujesz AC (domyślnie true)"
+          },
+          "parking_mies": {
+            "type": "NUMBER",
+            "description": "(domyślnie 0)"
+          },
+          "zuzycie_na_100_km": {
+            "type": "NUMBER",
+            "description": "Własne spalanie w litrach albo kWh"
+          },
+          "cena_energii": {
+            "type": "NUMBER",
+            "description": "Własna cena za litr albo kWh, zł"
+          },
+          "oc_ac_rocznie": {
+            "type": "NUMBER",
+            "description": "Twoja polisa za rok, zł"
+          },
+          "serwis_rocznie": {
+            "type": "NUMBER",
+            "description": "Własna kwota za rok, zł"
+          },
+          "opony_rocznie": {
+            "type": "NUMBER",
+            "description": "Własna kwota za rok, zł"
+          }
+        }
       }
     }
   ]

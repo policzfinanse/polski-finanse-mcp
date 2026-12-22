@@ -50,8 +50,8 @@ def test_tools_call_wynik_i_structured_content():
     r = rpc("tools/call", {"name": "sprawdz_aktywo_w_oki", "arguments": {"aktywo": "BETA ETF S&P 500 PLN-Hedged"}})
     res = r["result"]
     assert res["isError"] is False
-    assert res["structuredContent"]["wynik"]["koszyk"] == "OKI Ø"
-    assert json.loads(res["content"][0]["text"])["wynik"]["koszyk"] == "OKI Ø"
+    assert res["structuredContent"]["wynik"]["koszyk"] == "bez zwolnienia"
+    assert json.loads(res["content"][0]["text"])["wynik"]["koszyk"] == "bez zwolnienia"
 
 
 def test_bledy_rpc_i_bledy_wejscia():
@@ -81,7 +81,7 @@ def test_prawdziwy_proces_stdio_z_polskimi_znakami():
                        capture_output=True, text=True, encoding="utf-8", env=env, timeout=30)
     linie = [json.loads(x) for x in p.stdout.splitlines() if x.strip()]
     assert [x["id"] for x in linie] == [1, 2, 3]          # powiadomienie bez odpowiedzi
-    assert linie[2]["result"]["structuredContent"]["wynik"]["koszyk"] == "OKI Ø"
+    assert linie[2]["result"]["structuredContent"]["wynik"]["koszyk"] == "bez zwolnienia"
     assert "złoto" in linie[2]["result"]["structuredContent"]["wynik"]["zapytanie"]
     assert "gotowy" in p.stderr                             # logi na stderr, stdout czysty JSON
 

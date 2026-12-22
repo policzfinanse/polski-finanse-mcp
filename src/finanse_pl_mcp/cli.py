@@ -1,6 +1,6 @@
-"""CLI `finanse-pl`: te same 25 narzędzi co serwer MCP, wywoływane z terminala.
+"""CLI `finanse-pl`: te same 32 narzędzia co serwer MCP, wywoływane z terminala.
 
-    finanse-pl lista                       # 25 narzędzi z opisem i aliasem
+    finanse-pl lista                       # 32 narzędzia z opisem i aliasem
     finanse-pl oki --srednia-oki100 100000 # alias albo pełna nazwa narzędzia
     finanse-pl obligacje --kwota 10000 --horyzont-lata 4 --json
     finanse-pl pomoc obligacje             # parametry narzędzia ze schematu
@@ -45,6 +45,13 @@ ALIASY = {
     "plan": "optymalizuj_kolejnosc_kont",
     "zerwij": "zerwij_czy_trzymaj_obligacje",
     "najem": "wynajem_vs_etf",
+    "tfi": "sprawdz_fundusz_tfi",
+    "mieszkania": "ceny_mieszkan_miasto",
+    "dywidendy": "policz_dywidendy_vs_etf",
+    "rsu": "policz_rsu_espp",
+    "leasing": "policz_leasing_co2_2027",
+    "rocznik": "policz_luke_zus",
+    "tco": "policz_koszt_auta_tco",
 }
 _PO_NAZWIE = {n["name"]: n for n in NARZEDZIA}
 _ALIAS_NARZEDZIA = {v: k for k, v in ALIASY.items()}
@@ -111,7 +118,7 @@ def lista() -> int:
     for n in NARZEDZIA:
         alias = _ALIAS_NARZEDZIA.get(n["name"], "")
         print(f"{alias:<15} {n['name']:<34} {n.get('title', '')}")
-    print(f"\n{len(NARZEDZIA)} narzędzi. Parametry: finanse-pl pomoc <alias>. Serwer MCP: finanse-pl mcp")
+    print(f"\n{len(NARZEDZIA)} narzędzia. Parametry: finanse-pl pomoc <alias>. Serwer MCP: finanse-pl mcp")
     return 0
 
 

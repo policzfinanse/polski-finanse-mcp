@@ -1,6 +1,7 @@
 """Wydanie: jedna wersja wszędzie, server.json zgodny z rejestrem MCP, README z działającymi wpisami, repo bez prywatnych danych."""
 import json
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -9,6 +10,7 @@ from finanse_pl_mcp import __version__
 from finanse_pl_mcp.narzedzia import FUNKCJE
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "scripts"))
 POMIN = {".git", ".venv", "venv", "build", "dist", "__pycache__", ".pytest_cache"}
 TEKST = {".py", ".md", ".json", ".toml", ".yml", ".yaml", ".html", ".css", ".js", ""}
 
@@ -62,12 +64,24 @@ def test_brak_pauzy_w_repo():
 def test_brak_prywatnych_danych_w_repo():
     mail = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]*[a-z]{2,}", re.I)
     zakazane = re.compile(r"gh[pousr]_[A-Za-z0-9]{20}|github_pat_\w{20}|sk-[A-Za-z0-9_-]{20}|pypi-[A-Za-z0-9_-]{20}"
-                          r"|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|[A-Z]:[\\/]+Users[\\/]+Mich|/c/Users/", re.I)
+                          r"|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|[A-Z]:[\\/]+Users[\\/]+Mich|/c/User" + "s/", re.I)
     zle = []
     for p in _pliki():
-        if p == Path(__file__).resolve():
+        if p.name in (Path(__file__).name, "audyt_publikacji.py"):   # te dwa pliki zawierają same wzorce
             continue
         t = p.read_text(encoding="utf-8")
         zle += [f"{p.name}: {m}" for m in mail.findall(t) if m != "kontakt@policzfinanse.pl"]
         zle += [f"{p.name}: {m.group(0)[:12]}" for m in zakazane.finditer(t)]
     assert zle == []
+
+
+def test_audyt_publikacji_czysty(capsys):
+    from audyt_publikacji import main
+    assert main([]) == 0, capsys.readouterr().out
+
+
+@pytest.mark.parametrize("tekst,co", [("token = " + "'abcdefghijklmnop1'", "sekret"), ("C:" + "\\Users\\Ktos\\x", "ścieżka"), ("a.b@" + "gmail.com", "mail"),
+                                      ("po " + "inżyniersku", "fraza"), ("ai-" + "finanse-lab", "projekt"), ("dorad" + "ztwo", "fraza")])
+def test_audyt_lapie_podrzucony_blad(tekst, co):
+    from audyt_publikacji import skanuj
+    assert any(co in z for z in skanuj("x.md", tekst.encode()))

@@ -173,7 +173,7 @@ def strona() -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>polski-finanse-mcp: {len(NARZEDZIA)} narzędzi polskich finansów osobistych 2027</title>
+<title>polski-finanse-mcp: {len(NARZEDZIA)} narzędzia polskich finansów osobistych 2027</title>
 <meta name="description" content="Deterministyczny serwer MCP i CLI: OKI, IKE, IKZE, obligacje skarbowe, PPK, PIT-38 i inne. Źródła w każdej odpowiedzi.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -184,7 +184,7 @@ def strona() -> str:
   <p class="lead">{len(NARZEDZIA)} deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
   Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja {e(__version__)}, stan danych {e(STAN_DANYCH)}.</p>
   <ul class="tagi"><li>zero zależności</li><li>zero sieci</li><li>zero danych osobowych</li><li>MIT</li></ul>
-  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">{len(NARZEDZIA)} narzędzi</a><a href="#testy">Metodologia testów</a>
+  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">{len(NARZEDZIA)} narzędzia</a><a href="#testy">Metodologia testów</a>
   <a href="{REPO_URL}">GitHub</a><a href="{e(PORTAL)}">Kalkulatory w przeglądarce</a></nav>
 </header>
 
@@ -217,7 +217,7 @@ finanse-pl http --port 8765</code></pre>
 </section>
 
 <section id="katalog">
-  <h2>{len(NARZEDZIA)} narzędzi</h2>
+  <h2>{len(NARZEDZIA)} narzędzia</h2>
   <div class="szukaj"><label for="szukaj" class="male">Szukaj po nazwie, temacie albo słowie (np. „obligacje”, „PPK”, „dywidenda”):</label>
     <input id="szukaj" type="search" placeholder="Szukaj narzędzia…" autocomplete="off">
     <p class="licznik" id="licznik" aria-live="polite"></p></div>

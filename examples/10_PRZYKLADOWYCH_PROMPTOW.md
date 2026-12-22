@@ -13,7 +13,7 @@ Każda odpowiedź kończy się linkiem „Policz w przeglądarce”, żeby spraw
 
 `policz_oki_2027 {"srednia_oki25": 30000, "srednia_oki100": 90000, "srednia_bez_zwolnienia": 40000}`
 
-- Zwolnione: 25 000 zł (OKI 25) + 75 000 zł (OKI 100), razem 100 000 zł: limity się nie sumują (art. 26 ust. 2).
+- Zwolnione: 25 000 zł (obligacje i konto w banku) + 75 000 zł (polskie akcje i fundusze), razem 100 000 zł: limity się nie sumują (art. 26 ust. 2).
 - Podstawa 60 000 zł, podatek 2027: **510 zł** (0,85%), 2028+: **426 zł** (0,71% przy NBP 3,75%, założenie).
 - Policz w przeglądarce: https://policzfinanse.pl/kalkulator-oki-2027
 
@@ -21,7 +21,7 @@ Każda odpowiedź kończy się linkiem „Policz w przeglądarce”, żeby spraw
 
 `sprawdz_aktywo_w_oki {"aktywo": "BETA ETF S&P 500 PLN-Hedged"}`
 
-- Koszyk **OKI Ø** (bez zwolnienia): art. 26 ust. 1 pkt 2 lit. b, w statucie brak klauzuli 70% (statut 26.05.2026).
+- Koszyk **bez zwolnienia**: art. 26 ust. 1 pkt 2 lit. b, w statucie brak klauzuli 70% (statut 26.05.2026).
 - Wolno go trzymać na OKI, ale podatek liczy się od pierwszej złotówki.
 - Policz w przeglądarce: https://policzfinanse.pl/porownywarka-etf
 
@@ -39,7 +39,7 @@ Każda odpowiedź kończy się linkiem „Policz w przeglądarce”, żeby spraw
 
 - Zwykłe konto po Belce: EDO 22 310 zł, TOS 22 234 zł, ROR 22 006 zł, COI 21 990 zł (ROD 22 536 zł i ROS
   22 409 zł tylko dla uprawnionych do 800+).
-- Na OKI 25 bez podatku, bo 20 000 zł mieści się w limicie 25 000 zł: EDO 22 851 zł, TOS 22 758 zł.
+- Na OKI bez podatku, bo 20 000 zł mieści się w limicie 25 000 zł: EDO 22 851 zł, TOS 22 758 zł.
 - Policz w przeglądarce: https://policzfinanse.pl/obligacje-skarbowe
 
 ### 5. „Kredyt 400 tys. zł, 6,5%, 25 lat, mogę dokładać 1000 zł miesięcznie. Nadpłacać czy inwestować w ETF?”

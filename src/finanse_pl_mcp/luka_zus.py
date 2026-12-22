@@ -1,4 +1,4 @@
-"""Emerytura z ZUS w dzisiejszych cenach, luka do wymarzonej kwoty i miesięczna wpłata, która ją zamyka.
+"""Emerytura z ZUS po uwzględnieniu inflacji, luka do wymarzonej kwoty i miesięczna wpłata, która ją zamyka.
 
 Port 1:1 z kalkulatora #27 na policzfinanse.pl (lukaZus.ts, 22.12.2026). Wzór ustawowy: (konto + subkonto) / średnie
 dalsze trwanie życia z tablicy GUS. Wszystkie stopy PONAD inflację.

@@ -4,19 +4,19 @@
 > as free calculators (in Polish): **[policzfinanse.pl](https://policzfinanse.pl)**: OKI 2027, treasury
 > bonds, mortgage overpayment, rebalancing, KID fund costs, 4% retirement. Every server answer ends with a
 > "Policz w przeglądarce" (compute it in your browser) link to the matching calculator. Author:
-> [@michal_gorgolewski](https://www.instagram.com/michal_gorgolewski/) ("Finanse po inżyniersku", finance the engineering
-> way). Polish README: [README.md](README.md).
+> [@michal_gorgolewski](https://www.instagram.com/michal_gorgolewski/).
+> Polish README: [README.md](README.md).
 
 **Polish personal-finance math for 2027, for your AI.** A deterministic MCP (Model Context Protocol) server plus a
 Claude Skill that compute Poland's new OKI personal investment account (Journal of Laws 2026 item 1098), IKE / IKZE
 retirement accounts, the 8 retail treasury bonds and whether to break an old series, the PPK employee capital plan,
 retirement capital with historical safe withdrawal rates, mortgage overpayment vs ETF and refinancing, no-sell
 rebalancing, fund costs from a KID document, PIT-38 capital gains by FIFO, foreign dividend tax, 800+ child savings,
-cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, the state pension gap, 50 ETFs and buy-to-let vs ETF (25 tools).
+cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, the state pension gap, 50 ETFs, mutual funds vs index, home prices, RSU/ESPP, company cars and buy-to-let vs ETF (32 tools).
 
 **Why:** a general chat model guesses. It mixes up the 25k / 100k PLN OKI exemption baskets, forgets that the tax rate
 from 2028 is rounded *down*, or divides the average by the days you held the account. This server does not guess:
-it runs code covered by 624 tests, including *golden* cases computed by hand straight from the statute text, the Ministry of
+it runs code covered by 785 tests, including *golden* cases computed by hand straight from the statute text, the Ministry of
 Finance bond tables and our research cards (`tests/test_zlote_*.py`), so the tests do not just check the code
 against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unhandled errors, no NaN, no negative tax.
 
@@ -26,14 +26,14 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
   (educational disclaimer) and `zalozenia_i_uwagi` (model assumptions).
 - Educational tool. Not investment, tax or legal advice (KNF / ESMA rules).
 
-## 25 tools
+## 32 tools
 
 | tool | what it computes | browser calculator |
 |---|---|---|
-| `policz_oki_2027` | OKI average value (art. 23, 365/366 days), exemptions OKI 25 / OKI 100 / none (art. 26), tax 2027 (0.85%, art. 43) and 2028+ (19% of the NBP reference rate rounded down, art. 25), break-even vs 19% capital-gains tax | `/kalkulator-oki-2027` |
+| `policz_oki_2027` | OKI average value (art. 23, 365/366 days), exemptions up to PLN 25k and 100k (art. 26), tax 2027 (0.85%, art. 43) and 2028+ (19% of the NBP reference rate rounded down, art. 25), break-even vs 19% capital-gains tax | `/kalkulator-oki-2027` |
 | `sprawdz_aktywo_w_oki` | tax basket of an asset on OKI (VWCE, BETA ETF WIG20TR, EDO, gold ETC, broker cash, options…) with the statute article | `/porownywarka-etf` |
 | `kolejnosc_kont_2027` | after 10 and 20 years: everything on OKI vs IKZE (12,039.60 PLN) → IKE (30,099 PLN) → OKI (100,000 PLN) → taxable | `/rentgen-2027` |
-| `porownaj_obligacje_skarbowe` | 8 treasury bonds from the December 2026 offer: taxable vs OKI 25 vs IKE, with early-redemption fees | `/obligacje-skarbowe` |
+| `porownaj_obligacje_skarbowe` | 8 treasury bonds from the December 2026 offer: taxable vs OKI vs IKE, with early-redemption fees | `/obligacje-skarbowe` |
 | `nadplata_kredytu_vs_etf` | shorter term vs lower instalment vs ETF after tax; ETF hurdle = loan rate ÷ 0.81 | `/nadplata-kredytu` |
 | `policz_rebalancing_bez_belki` | how much to add to each holding, to the złoty, to get back to target weights without selling | `/rebalancing` |
 | `wyciagnij_koszty_z_kid` | costs from a KID text or PDF and what they eat over 10 and 20 years vs a 0.07% ETF | `/audytor-kid` |
@@ -55,6 +55,13 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
 | `optymalizuj_kolejnosc_kont` | where each monthly contribution goes: cushion, PPK, IKZE, IKE, OKI, taxable, with tax savings in PLN | `/rentgen-2027` |
 | `zerwij_czy_trzymaj_obligacje` | redeem a treasury bond early or hold: accrued interest, capped fee, tax, 8 replacement series and the break-even deposit rate | `/zrywanie-obligacji-edo-tos-kiedy-sie-oplaca` |
 | `wynajem_vs_etf` | buy-to-let with a mortgage vs the same money in an ETF or EDO bonds after 10, 20 and 30 years, plus the break-even rent | `/mieszkanie-na-wynajem-vs-edo-i-etf-polska` |
+| `sprawdz_fundusz_tfi` | your Polish mutual fund (you enter its return and fee) vs a simple index and the median fund after 3, 5 and 10 years, plus the share of funds that lost to the index | `/audytor-tfi` |
+| `ceny_mieszkan_miasto` | transaction prices per m² in 17 Polish cities (National Bank of Poland, since 2006), in average salaries and after inflation | `/ceny-mieszkan-17-miast` |
+| `policz_dywidendy_vs_etf` | dividend stocks vs an accumulating ETF in a taxable, IKE, IKZE and OKI account: withholding tax, 19% tax, net result | `/dywidendy-czy-etf-akumulujacy` |
+| `policz_rsu_espp` | RSU and ESPP: income tax at vesting, 19% tax at sale, the date of the exchange rate to use | `/kalkulator-rsu-espp` |
+| `policz_leasing_co2_2027` | company car: operating lease vs loan vs cash with the CO2-based cost limits of PLN 100k, 150k and 225k | `/nowe-czy-uzywane-auto` |
+| `policz_luke_zus` | state pension forecast for birth years 1965–2005: replacement rate and the monthly gap, also with longer life expectancy | `/kalkulator-emerytura-zus-luka` |
+| `policz_koszt_auta_tco` | total cost of owning a private car: depreciation, fuel, insurance, service and cost of money, per month and per km | `/nowe-czy-uzywane-auto` |
 
 Rates in the input are percentages (`8` = 8%). Rates in the output are fractions (`0.0085` = 0.85%).
 
