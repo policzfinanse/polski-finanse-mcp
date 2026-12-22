@@ -260,7 +260,7 @@ Logi tylko na stderr.
 - Emerytura: historia USA 1928–2025 (S&P 500 + model „EDO”), nie Polski; pełnych 30-letnich okien w PLN nie ma.
 - PPK: pensja, minimalne wynagrodzenie (4 950 zł w 2027) i stopa zwrotu stałe w horyzoncie; dopłata roczna za
   ostatni rok wpływa po horyzoncie i nie jest liczona.
-- ETF: TER i ISIN odczytane 22.12.2026 z justETF i betaetf.pl; podatek u źródła to szacunek. Aktualne dane są w KID.
+- ETF: opłaty przepisane 22.12.2026 z dokumentów KID wydawców (link i data dokumentu przy każdym funduszu); podatek u źródła to szacunek ze stóp dywidend podanych przez wydawców.
 - Fundusze TFI: w danych są tylko fundusze działające dzisiaj, zlikwidowanych nie ma. Fundusze globalne często zabezpieczają kurs dolara, ETF nie.
 - Emerytura według rocznika: płace, inflacja i waloryzacja od 2026 r. to prognoza Ministerstwa Finansów, a nie wyliczenie ZUS.
 - Koszt auta: AC, serwis, opony i spadek wartości po 5. roku są orientacyjne. Wpisz własne kwoty, jeśli je masz.
@@ -279,7 +279,8 @@ Pakiet nie łączy się z siecią. Dane publiczne są w nim zapisane na dzień o
 | `tfi_2026_11.json` | wyniki zbiorcze czterech kategorii funduszy i indeksów do listopada 2026, bez listy funduszy | obliczenia własne z danych Bankier.pl; indeksy: GPW, Yahoo Finance, NBP |
 | `mieszkania_nbp_2026_q3.json` | ceny 1 m² w 17 miastach, III kw. 2006 do III kw. 2026 | NBP (BaRN), GUS |
 | `dywidendy_gpw_2026.json` | średnie stopy dywidendy 50 spółek z GPW | BiznesRadar, kontrola Bankier.pl |
-| `etfy_2026_12.json` | 50 ETF-ów | justETF, betaetf.pl |
+| `etfy_2026_12.json` | cechy 50 ETF-ów (ISIN, indeks, domicyl, polityka dywidend, replikacja) | KID wydawców |
+| `etfy_kid_2026_12.json` | opłaty 78 ETF-ów i ETC oraz stopy dywidend, z linkiem i datą dokumentu | 73 dokumenty KID, 5 kart funduszy u wydawców (Xtrackers, Fidelity, iShares IUSA) |
 | `obligacje_mf_2026_12.json` | oferta grudzień 2026 | obligacjeskarbowe.pl |
 | `zus_prognoza_2026.json` | waloryzacja kont, płace i limit składek 1999–2071 (od 2026 r. prognoza), tablica GUS | ZUS, GUS, Ministerstwo Finansów, Eurostat |
 | `auto_koszty_2026_12.json` | utrata wartości, spalanie, polisy, serwis i ceny paliw, kwoty orientacyjne | Auto Świat / Info-Ekspert, FmLeasing, e-petrol.pl, KNF i poradniki wymienione w pliku. Średnia składka OC: Źródło: [finwire.pl (źródło pierwotne)](https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026), CC BY 4.0 |

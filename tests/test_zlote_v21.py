@@ -169,11 +169,11 @@ def test_luka_bledy(a, k):
 
 
 # ================================================================ 22. porownaj_etf_pl
-# ISIN, TER i dywidenda jak w porównywarce na policzfinanse.pl (odczyt 22.12.2026)
-PORTAL_ETF = {"WEBN": ("IE0003XJA0J9", .0007), "VWCE": ("IE00BK5BQT80", .0014), "EUNL": ("IE00B4L5Y983", .0020),
+# ISIN i opłata przepisane ręcznie z dokumentów KID wydawców (odczyt 22.12.2026)
+Z_KID = {"WEBN": ("IE0003XJA0J9", .0007), "VWCE": ("IE00BK5BQT80", .0014), "EUNL": ("IE00B4L5Y983", .0020),
               "SSAC": ("IE00B6R52259", .0020), "SPYI": ("IE00B3YLTY66", .0017), "SXR8": ("IE00B5BMR087", .0007),
-              "VUAA": ("IE00BFMXXD54", .0007), "SPYL": ("IE000XZSV718", .0003), "ETFBW20TR": ("PLBTETF00015", .0047),
-              "ETFBM40TR": ("PLBETF400025", .0081), "ETFBS80TR": ("PLBSWTR00014", .0103), "ETFBCASH": ("PLBETWT00010", .0038)}
+              "VUAA": ("IE00BFMXXD54", .0007), "SPYL": ("IE000XZSV718", .0003), "ETFBW20TR": ("PLBTETF00015", .0046),
+              "ETFBM40TR": ("PLBETF400025", .0081), "ETFBS80TR": ("PLBSWTR00014", .0103), "ETFBCASH": ("PLBETWT00010", .0037)}
 
 
 def test_katalog_bez_problemow():
@@ -181,10 +181,10 @@ def test_katalog_bez_problemow():
     assert sum(e["domicyl"] == "PL" for e in etfy.ETFY) == 9
 
 
-@pytest.mark.parametrize("ticker", PORTAL_ETF)
-def test_etf_zgodny_z_porownywarka_na_portalu(ticker):
+@pytest.mark.parametrize("ticker", Z_KID)
+def test_etf_zgodny_z_dokumentem_kid(ticker):
     e = etfy.znajdz(ticker)
-    assert (e["isin"], e["ter"]) == PORTAL_ETF[ticker] and etfy.znajdz(e["isin"].lower()) is e
+    assert (e["isin"], e["ter"]) == Z_KID[ticker] and etfy.znajdz(e["isin"].lower()) is e
 
 
 @pytest.mark.parametrize("isin,ok", [("IE00BK5BQT80", True), ("IE00BK5BQT81", False), ("US0378331005", True), ("IE00", False)])
@@ -193,10 +193,27 @@ def test_isin_cyfra_kontrolna(isin, ok):
 
 
 def test_etf_wht_i_koszt_recznie():
-    # S&P 500 z Irlandii: dywidenda netto 1,01%, WHT 15% → 1,01% × 0,15 / 0,85 = 0,178%; Luksemburg 30% nie dotyczy swapa
+    # S&P 500 z Irlandii: dywidenda netto 0,87%, WHT 15% → 0,87% × 0,15 / 0,85 = 0,154%; Luksemburg 30% nie dotyczy swapa
     e = etfy.znajdz("SPYL")
-    assert etfy.koszt_roczny(e) == pytest.approx(0.0003 + 0.0101 * 0.15 / 0.85)
+    assert etfy.koszt_roczny(e) == pytest.approx(0.0003 + 0.0087 * 0.15 / 0.85)
     assert etfy.szac_wht(etfy.znajdz("SPXS")) is None and etfy.szac_wht(etfy.znajdz("ETFBW20TR")) is None
+
+
+def test_plik_kid_zrodla_i_pokrycie():
+    f = etfy.KID["fundusze"]
+    assert len(f) == 78 and {e["isin"] for e in etfy.ETFY} <= set(f)
+    portale = ("justetf", "bankier", "stooq", "trackinsight", "extraetf")
+    for isin, x in f.items():
+        assert etfy.isin_ok(isin) and x["typ"] in etfy.KID["typy"] and x["dokument"].startswith("https://")
+        assert not any(p in x["dokument"] for p in portale) and "2025-12-01" <= x["data_dokumentu"] <= "2026-12-22"
+        assert 0 <= x["oplata"] < 0.026 and (x["typ"] == "kid" or x["uwaga"])
+    assert sum(x["typ"] == "kid" for x in f.values()) == 72
+    assert all(0 < d["stopa"] < 0.05 and d["dokument"].startswith("https://") for d in etfy.KID["stopy_dywidend"].values())
+
+
+def test_etf_wycofany_ma_wyjasnienie():
+    o = N.porownaj_etf_pl({"etfy": ["VWCE", "LCWD"]})
+    assert o["wynik"]["nie_ma_w_katalogu"] == ["LCWD"] and "IE000BI8OT95" in o["zalozenia_i_uwagi"][0]
 
 
 def _etf(**a):
@@ -205,7 +222,7 @@ def _etf(**a):
 
 def test_etf_koszt_w_zlotych():
     w = _etf(etfy=["ETFBCASH"], kwota=10_000, lata=10, stopa_zwrotu=0)["fundusze"][0]
-    assert w["koszt_w_zl_po_latach"] == pytest.approx(10_000 * (1 - (1 - 0.0038) ** 10))
+    assert w["koszt_w_zl_po_latach"] == pytest.approx(10_000 * (1 - (1 - 0.0037) ** 10))
 
 
 def test_etf_filtry():

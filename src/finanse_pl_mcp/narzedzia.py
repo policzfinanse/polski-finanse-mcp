@@ -1049,10 +1049,14 @@ def porownaj_etf_pl(args: dict) -> dict:
              "Zagraniczny ETF, np. VWCE, nie ma zwolnienia. Koszyk potwierdza instytucja prowadząca OKI.",
              "Dist: od każdej dywidendy na zwykłym koncie co roku 19% (`belka_od_dywidend_rocznie_zwykle_konto`). Acc odkłada "
              "podatek do sprzedaży; na IKE i IKZE nie ma różnicy podatkowej w Polsce.",
-             "`polityka_sprawdzona` = false: polityki dywidend BETA ETF nie potwierdziłem na stronie źródłowej. Dostępność u "
-             "brokera i aktualny TER sprawdź w KID."]
-    zrodla = sorted({x["zrodlo"] for x in w})[:20] or ["https://www.justetf.com", "https://betaetf.pl/nasze-fundusze"]
-    return _odp(wynik, [f"{z} (odczyt 22.12.2026)" for z in zrodla] + [USTAWA, aktywa.ZRODLO_AGIO], uwagi, STAN_21)
+             "TER to wiersz „opłaty za zarządzanie i inne koszty” z dokumentu KID wydawcy. KID podaje też koszty transakcyjne "
+             "funduszu (`koszty_transakcyjne_kid`); nie dodajemy ich do `koszt_roczny`. Dostępność sprawdź u swojego brokera."]
+    for x in brak:
+        s = etfy.wycofany(x)
+        if s:
+            uwagi.insert(0, f"{x}: tego funduszu już nie ma od {s['od']}. {s['uwaga']}")
+    zrodla = sorted({f"{x['zrodlo']} (dokument z {x['data_dokumentu']}, odczyt {x['odczyt']})" for x in w})[:20]
+    return _odp(wynik, (zrodla or [etfy.KID["opis"]]) + [USTAWA, aktywa.ZRODLO_AGIO], uwagi, STAN_21)
 
 
 # ================================================================ 23. optymalizuj_kolejnosc_kont
@@ -1934,7 +1938,7 @@ NARZEDZIA = [
         "name": "porownaj_etf_pl",
         "title": "Porównywarka ETF dla polskiego inwestora",
         "description": "Katalog 50 ETF-ów (41 UCITS i 9 BETA ETF z GPW) z ISIN, TER, polityką dywidend, szacunkiem podatku u źródła i "
-                       "statusem na OKI. Porównuje podane tickery lub ISIN albo filtruje po rynku i koszcie, i liczy koszt w "
+                       "statusem na OKI. Opłaty z dokumentów KID wydawców. Porównuje podane tickery lub ISIN albo filtruje po rynku i koszcie, i liczy koszt w "
                        "złotych po latach.",
         "inputSchema": {"type": "object", "properties": {
             "etfy": {"type": "array", "items": {"type": "string"}, "description": "Tickery albo ISIN, np. [\"VWCE\", \"SXR8\"]"},

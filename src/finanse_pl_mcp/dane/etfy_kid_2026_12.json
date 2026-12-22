@@ -1,0 +1,936 @@
+{
+ "opis": "Opłaty 78 ETF-ów i ETC z dokumentów KID wydawców. `oplata` to wiersz „Opłaty za zarządzanie i inne koszty administracyjne lub operacyjne” (ułamek rocznie), `koszty_transakcyjne` to osobny wiersz KID. Klucz: ISIN.",
+ "odczyt": "2026-12-22",
+ "typy": {
+  "kid": "dokument KID ze strony wydawcy",
+  "kid_kopia": "dokument KID wydawcy pobrany z repozytorium dokumentów",
+  "karta_wydawcy": "karta albo strona funduszu u wydawcy (KID nie pobrał się automatycznie)"
+ },
+ "fundusze": {
+  "IE0003XJA0J9": {
+   "ticker": "WEBN",
+   "nazwa": "Amundi Prime All Country World UCITS ETF Acc",
+   "wydawca": "Amundi",
+   "oplata": 0.0007,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-12-09",
+   "typ": "kid",
+   "dokument": "https://www.amundietf.lu/pdfDocuments/kid-priips/IE0003XJA0J9/ENG/LUX",
+   "uwaga": null
+  },
+  "IE00BK5BQT80": {
+   "ticker": "VWCE",
+   "nazwa": "Vanguard FTSE All-World UCITS ETF (USD) Accumulating",
+   "wydawca": "Vanguard",
+   "oplata": 0.0014,
+   "koszty_transakcyjne": 0.0002,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00bk5bqt80_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00B3RBWM25": {
+   "ticker": "VWRL",
+   "nazwa": "Vanguard FTSE All-World UCITS ETF (USD) Distributing",
+   "wydawca": "Vanguard",
+   "oplata": 0.0014,
+   "koszty_transakcyjne": 0.0002,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00b3rbwm25_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE000716YHJ7": {
+   "ticker": "FWIA",
+   "nazwa": "Invesco FTSE All-World UCITS ETF Acc",
+   "wydawca": "Invesco",
+   "oplata": 0.0015,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-06-26",
+   "typ": "kid",
+   "dokument": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/kid/IE000716YHJ7_kid_en.pdf",
+   "uwaga": null
+  },
+  "IE00B6R52259": {
+   "ticker": "SSAC",
+   "nazwa": "iShares MSCI All Country World UCITS ETF USD (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.002,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-12-15",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-msci-all-country-world-ucits-etf-usd-acc-ie00b6r52259-en.pdf",
+   "uwaga": null
+  },
+  "IE00B3YLTY66": {
+   "ticker": "SPYI",
+   "nazwa": "State Street SPDR MSCI All Country World Investable Market UCITS ETF (Acc)",
+   "wydawca": "State Street",
+   "oplata": 0.0017,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-02-19",
+   "typ": "kid",
+   "dokument": "https://www.ssga.com/library-content/kids?isin=IE00B3YLTY66&documentType=kid&country=pl&language=en&ticker=spyi-gy",
+   "uwaga": null
+  },
+  "IE00B4L5Y983": {
+   "ticker": "EUNL",
+   "nazwa": "iShares Core MSCI World UCITS ETF USD (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.002,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-12-15",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-core-msci-world-ucits-etf-ie00b4l5y983-en.pdf",
+   "uwaga": null
+  },
+  "IE00BFY0GT14": {
+   "ticker": "SWRD",
+   "nazwa": "State Street SPDR MSCI World UCITS ETF (Acc)",
+   "wydawca": "State Street",
+   "oplata": 0.0012,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-02-19",
+   "typ": "kid",
+   "dokument": "https://www.ssga.com/library-content/kids?isin=IE00BFY0GT14&documentType=kid&country=pl&language=en&ticker=sppw-gy",
+   "uwaga": null
+  },
+  "IE000BI8OT95": {
+   "ticker": "MWRE",
+   "nazwa": "Amundi Core MSCI World UCITS ETF Acc",
+   "wydawca": "Amundi",
+   "oplata": 0.0012,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-12-09",
+   "typ": "kid",
+   "dokument": "https://www.amundietf.lu/pdfDocuments/kid-priips/IE000BI8OT95/ENG/LUX",
+   "uwaga": null
+  },
+  "IE00BF4RFH31": {
+   "ticker": "IUSN",
+   "nazwa": "iShares MSCI World Small Cap UCITS ETF",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0035,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-09-04",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-msci-world-small-cap-ucits-etf-usd-acc-ie00bf4rfh31-en.pdf",
+   "uwaga": null
+  },
+  "IE00B5BMR087": {
+   "ticker": "SXR8",
+   "nazwa": "iShares Core S&P 500 UCITS ETF USD (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0007,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-12-15",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-core-sp-500-ucits-etf-usd-acc-ie00b5bmr087-en.pdf",
+   "uwaga": null
+  },
+  "IE00BFMXXD54": {
+   "ticker": "VUAA",
+   "nazwa": "Vanguard S&P 500 UCITS ETF (USD) Accumulating",
+   "wydawca": "Vanguard",
+   "oplata": 0.0007,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00bfmxxd54_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE000XZSV718": {
+   "ticker": "SPYL",
+   "nazwa": "State Street SPDR S&P 500 UCITS ETF (Acc)",
+   "wydawca": "State Street",
+   "oplata": 0.0003,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-02-19",
+   "typ": "kid",
+   "dokument": "https://www.ssga.com/library-content/kids?isin=IE000XZSV718&documentType=kid&country=pl&language=en&ticker=spyl-gy",
+   "uwaga": null
+  },
+  "IE00B3XXRP09": {
+   "ticker": "VUSA",
+   "nazwa": "Vanguard S&P 500 UCITS ETF (USD) Distributing",
+   "wydawca": "Vanguard",
+   "oplata": 0.0007,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00b3xxrp09_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00B53SZB19": {
+   "ticker": "CNDX",
+   "nazwa": "iShares Nasdaq 100 UCITS ETF (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.003,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-12-15",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-nasdaq-100-ucits-etf-usd-acc-ie00b53szb19-en.pdf",
+   "uwaga": null
+  },
+  "IE0032077012": {
+   "ticker": "EQQQ",
+   "nazwa": "Invesco EQQQ Nasdaq-100 UCITS ETF",
+   "wydawca": "Invesco",
+   "oplata": 0.003,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-06-26",
+   "typ": "kid",
+   "dokument": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/kid/IE0032077012_kid_en.pdf",
+   "uwaga": null
+  },
+  "IE000QDFFK00": {
+   "ticker": "ANAU",
+   "nazwa": "BNP Paribas Easy II Nasdaq 100 UCITS ETF USD Acc",
+   "wydawca": "BNP Paribas AM",
+   "oplata": 0.0014,
+   "koszty_transakcyjne": 0.0003,
+   "data_dokumentu": "2026-04-16",
+   "typ": "kid_kopia",
+   "dokument": "https://dokumenty.analizy.pl/pobierz-kid/etf/E_AXAIC001_A_USD/PRF3/2026-04-16",
+   "uwaga": "Ten sam dokument KID wydawcy, pobrany z repozytorium dokumentów (na stronie BNP Paribas AM nie udało się go otworzyć automatycznie)."
+  },
+  "IE00BSPLC413": {
+   "ticker": "ZPRV",
+   "nazwa": "State Street SPDR MSCI USA Small Cap Value Weighted UCITS ETF",
+   "wydawca": "State Street",
+   "oplata": 0.003,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-02-19",
+   "typ": "kid",
+   "dokument": "https://www.ssga.com/library-content/kids?isin=IE00BSPLC413&documentType=kid&country=fi&language=en_gb&ticker=zprv-gy",
+   "uwaga": null
+  },
+  "LU0908500753": {
+   "ticker": "MEUD",
+   "nazwa": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+   "wydawca": "Amundi",
+   "oplata": 0.0007,
+   "koszty_transakcyjne": 0.0008,
+   "data_dokumentu": "2026-11-26",
+   "typ": "kid",
+   "dokument": "https://www.amundietf.lu/pdfDocuments/kid-priips/LU0908500753/ENG/LUX",
+   "uwaga": null
+  },
+  "IE00B4K48X80": {
+   "ticker": "SMEA",
+   "nazwa": "iShares Core MSCI Europe UCITS ETF EUR (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0012,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-12-15",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-core-msci-europe-ucits-etf-eur-acc-ie00b4k48x80-en.pdf",
+   "uwaga": null
+  },
+  "DE0002635307": {
+   "ticker": "EXSA",
+   "nazwa": "iShares STOXX Europe 600 UCITS ETF (DE)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.002,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-09-03",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-stoxx-europe-600-ucits-etf-de-eur-dist-de0002635307-en.pdf",
+   "uwaga": null
+  },
+  "IE00BSPLC298": {
+   "ticker": "ZPRX",
+   "nazwa": "State Street SPDR MSCI Europe Small Cap Value Weighted UCITS ETF",
+   "wydawca": "State Street",
+   "oplata": 0.003,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-02-19",
+   "typ": "kid",
+   "dokument": "https://www.ssga.com/library-content/kids?isin=IE00BSPLC298&documentType=kid&country=fi&language=en_gb&ticker=zprx-gy",
+   "uwaga": null
+  },
+  "IE00BKM4GZ66": {
+   "ticker": "EMIM",
+   "nazwa": "iShares Core MSCI Emerging Markets IMI UCITS ETF (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0018,
+   "koszty_transakcyjne": 0.0004,
+   "data_dokumentu": "2026-12-15",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-core-msci-em-imi-ucits-etf-usd-acc-ie00bkm4gz66-en.pdf",
+   "uwaga": null
+  },
+  "IE00B3VVMM84": {
+   "ticker": "VFEM",
+   "nazwa": "Vanguard FTSE Emerging Markets UCITS ETF (USD) Distributing",
+   "wydawca": "Vanguard",
+   "oplata": 0.0017,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00b3vvmm84_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00BDBRDM35": {
+   "ticker": "AGGH",
+   "nazwa": "iShares Core Global Aggregate Bond UCITS ETF EUR Hedged (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.001,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-04-09",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-core-global-aggregate-bond-ucits-etf-eur-hedged-acc-ie00bdbrdm35-en.pdf",
+   "uwaga": null
+  },
+  "IE00BG47KH54": {
+   "ticker": "VAGF",
+   "nazwa": "Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Accumulating",
+   "wydawca": "Vanguard",
+   "oplata": 0.0008,
+   "koszty_transakcyjne": 0.0008,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00bg47kh54_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00BFM6TC58": {
+   "ticker": "DTLA",
+   "nazwa": "iShares USD Treasury Bond 20+yr UCITS ETF USD (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0007,
+   "koszty_transakcyjne": 0.0002,
+   "data_dokumentu": "2026-04-09",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-treasury-bond-20yr-ucits-etf-usd-acc-ie00bfm6tc58-en.pdf",
+   "uwaga": null
+  },
+  "IE00BSKRJZ44": {
+   "ticker": "IDTL",
+   "nazwa": "iShares USD Treasury Bond 20+yr UCITS ETF USD (Dist)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0007,
+   "koszty_transakcyjne": 0.0002,
+   "data_dokumentu": "2026-04-09",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-treasury-bond-20yr-ucits-etf-usd-dist-ie00bskrjz44-en.pdf",
+   "uwaga": null
+  },
+  "IE00B3VWN518": {
+   "ticker": "CBU0",
+   "nazwa": "iShares USD Treasury Bond 7-10yr UCITS ETF (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0007,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-04-09",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-treasury-bond-7-10yr-ucits-etf-usd-acc-ie00b3vwn518-en.pdf",
+   "uwaga": null
+  },
+  "IE00BGSF1X88": {
+   "ticker": "IB01",
+   "nazwa": "iShares USD Treasury Bond 0-1yr UCITS ETF (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0007,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-04-09",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-treasury-bond-0-1yr-ucits-etf-usd-acc-ie00bgsf1x88-en.pdf",
+   "uwaga": null
+  },
+  "IE000RHYOR04": {
+   "ticker": "ERNX",
+   "nazwa": "iShares EUR Ultrashort Bond UCITS ETF EUR (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0009,
+   "koszty_transakcyjne": 0.0002,
+   "data_dokumentu": "2026-08-21",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-ultrashort-bond-ucits-etf-eur-acc-ie000rhyor04-en.pdf",
+   "uwaga": null
+  },
+  "LU0290358497": {
+   "ticker": "XEON",
+   "nazwa": "Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C",
+   "wydawca": "DWS Xtrackers",
+   "oplata": 0.001,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-12-21",
+   "typ": "karta_wydawcy",
+   "dokument": "https://etf.deutsche-am.com/en-lu/LU0290358497-eur-overnight-rate-swap-ucits-etf-1c/",
+   "uwaga": "KID nie pobrał się automatycznie; liczba z karty funduszu u wydawcy."
+  },
+  "IE00B3F81R35": {
+   "ticker": "IEAC",
+   "nazwa": "iShares Core EUR Corporate Bond UCITS ETF (Dist)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0009,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-04-09",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-core-corp-bond-ucits-etf-eur-dist-ie00b3f81r35-en.pdf",
+   "uwaga": null
+  },
+  "IE00BYXYYL56": {
+   "ticker": "IHYA",
+   "nazwa": "iShares USD High Yield Corporate Bond UCITS ETF USD (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.005,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-08-25",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-high-yield-corp-bond-ucits-etf-usd-acc-ie00byxyyl56-en.pdf",
+   "uwaga": null
+  },
+  "IE00B4ND3602": {
+   "ticker": "IGLN",
+   "nazwa": "iShares Physical Gold ETC",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0012,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-09-03",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-physical-gold-etc-ie00b4nd3602-en.pdf",
+   "uwaga": null
+  },
+  "IE00B579F325": {
+   "ticker": "SGLD",
+   "nazwa": "Invesco Physical Gold ETC",
+   "wydawca": "Invesco",
+   "oplata": 0.0012,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-06-26",
+   "typ": "kid",
+   "dokument": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/kid/IE00B579F325_kid_en.pdf",
+   "uwaga": null
+  },
+  "DE000A0S9GB0": {
+   "ticker": "4GLD",
+   "nazwa": "Xetra-Gold",
+   "wydawca": "Deutsche Börse Commodities",
+   "oplata": 0.0,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-12-22",
+   "typ": "kid",
+   "dokument": "https://www.xetra-gold.com/fileadmin/backup/en/DE000A0S9GB0.pdf",
+   "uwaga": "KID nie wymienia opłaty bieżącej, tylko ok. 4 EUR kosztu wejścia od 10 000 EUR. Opłatę za przechowanie może brać dom maklerski."
+  },
+  "IE00BD6FTQ80": {
+   "ticker": "CMOD",
+   "nazwa": "Invesco Bloomberg Commodity UCITS ETF Acc",
+   "wydawca": "Invesco",
+   "oplata": 0.0019,
+   "koszty_transakcyjne": 0.0015,
+   "data_dokumentu": "2026-06-26",
+   "typ": "kid",
+   "dokument": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/kid/IE00BD6FTQ80_kid_en.pdf",
+   "uwaga": null
+  },
+  "IE00B8GKDB10": {
+   "ticker": "VHYL",
+   "nazwa": "Vanguard FTSE All-World High Dividend Yield UCITS ETF Distributing",
+   "wydawca": "Vanguard",
+   "oplata": 0.0029,
+   "koszty_transakcyjne": 0.0004,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00b8gkdb10_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00BYXVGX24": {
+   "ticker": "FUSD",
+   "nazwa": "Fidelity US Quality Income UCITS ETF INC-USD",
+   "wydawca": "Fidelity",
+   "oplata": 0.0025,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-12-22",
+   "typ": "karta_wydawcy",
+   "dokument": "https://www.fidelity.co.uk/factsheet-data/factsheet/IE00BYXVGX24-fidelity-ucits-icav/charges-and-key-documents",
+   "uwaga": "KID nie pobrał się automatycznie; liczba z karty funduszu u wydawcy."
+  },
+  "NL0011683594": {
+   "ticker": "TDIV",
+   "nazwa": "VanEck Morningstar Developed Markets Dividend Leaders UCITS ETF",
+   "wydawca": "VanEck",
+   "oplata": 0.0038,
+   "koszty_transakcyjne": 0.001,
+   "data_dokumentu": "2026-11-18",
+   "typ": "kid",
+   "dokument": "https://www.vaneck.com/ie/en/documents/kiids/priip_vaneck-morningstar-developed-markets-dividend-leaders-ucits-etf_en-ie.pdf",
+   "uwaga": null
+  },
+  "DE000A0F5UH1": {
+   "ticker": "ISPA",
+   "nazwa": "iShares STOXX Global Select Dividend 100 UCITS ETF (DE)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0046,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-11-27",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-stoxx-global-select-dividend-100-ucits-etf-de-de000a0f5uh1-en.pdf",
+   "uwaga": null
+  },
+  "IE00B6YX5D40": {
+   "ticker": "SPYD",
+   "nazwa": "State Street SPDR S&P U.S. Dividend Aristocrats UCITS ETF (Dist)",
+   "wydawca": "State Street",
+   "oplata": 0.0035,
+   "koszty_transakcyjne": 0.0003,
+   "data_dokumentu": "2026-02-19",
+   "typ": "kid",
+   "dokument": "https://www.ssga.com/library-content/kids?isin=IE00B6YX5D40&documentType=kid&country=pl&language=en&ticker=spyd-gy",
+   "uwaga": null
+  },
+  "IE00BMVB5R75": {
+   "ticker": "V80A",
+   "nazwa": "Vanguard LifeStrategy 80% Equity UCITS ETF Accumulating",
+   "wydawca": "Vanguard",
+   "oplata": 0.0025,
+   "koszty_transakcyjne": 0.0003,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00bmvb5r75_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00BMVB5P51": {
+   "ticker": "V60A",
+   "nazwa": "Vanguard LifeStrategy 60% Equity UCITS ETF Accumulating",
+   "wydawca": "Vanguard",
+   "oplata": 0.0025,
+   "koszty_transakcyjne": 0.0003,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00bmvb5p51_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00BMVB5M21": {
+   "ticker": "V40A",
+   "nazwa": "Vanguard LifeStrategy 40% Equity UCITS ETF Accumulating",
+   "wydawca": "Vanguard",
+   "oplata": 0.0025,
+   "koszty_transakcyjne": 0.0003,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00bmvb5m21_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00BMVB5K07": {
+   "ticker": "V20A",
+   "nazwa": "Vanguard LifeStrategy 20% Equity UCITS ETF Accumulating",
+   "wydawca": "Vanguard",
+   "oplata": 0.0025,
+   "koszty_transakcyjne": 0.0002,
+   "data_dokumentu": "2026-12-18",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00bmvb5k07_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "PLBTETF00015": {
+   "ticker": "ETFBW20TR",
+   "nazwa": "Beta ETF WIG20TR",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0046,
+   "koszty_transakcyjne": 0.0015,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-WIG20TR-1.pdf",
+   "uwaga": null
+  },
+  "PLBETF400025": {
+   "ticker": "ETFBM40TR",
+   "nazwa": "Beta ETF mWIG40TR",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0081,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-mWIG40TR-1.pdf",
+   "uwaga": null
+  },
+  "PLBSWTR00014": {
+   "ticker": "ETFBS80TR",
+   "nazwa": "Beta ETF sWIG80TR",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0103,
+   "koszty_transakcyjne": 0.001,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-sWIG80TR-1.pdf",
+   "uwaga": null
+  },
+  "PLBTFDP00015": {
+   "ticker": "ETFBDIVPL",
+   "nazwa": "Beta ETF Dywidenda Plus",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0058,
+   "koszty_transakcyjne": 0.0018,
+   "data_dokumentu": "2026-12-01",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/11/KID-BETA-ETF-DYWIDENDA-PLUS.pdf",
+   "uwaga": null
+  },
+  "PLBETFS00017": {
+   "ticker": "ETFBSPXPL",
+   "nazwa": "Beta ETF S&P 500 PLN-Hedged",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0065,
+   "koszty_transakcyjne": 0.001,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-SP500.pdf",
+   "uwaga": null
+  },
+  "PLBETFN00018": {
+   "ticker": "ETFBNDXPL",
+   "nazwa": "Beta ETF Nasdaq-100 PLN-Hedged",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0071,
+   "koszty_transakcyjne": 0.001,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-Nasdaq-100-1.pdf",
+   "uwaga": null
+  },
+  "PLBEW2L00019": {
+   "ticker": "ETFBW20LV",
+   "nazwa": "Beta ETF WIG20TRlev",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0129,
+   "koszty_transakcyjne": 0.003,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-WIG20TRlev.pdf",
+   "uwaga": null
+  },
+  "PLBETF200011": {
+   "ticker": "ETFBW20ST",
+   "nazwa": "Beta ETF WIG20TRsht",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0131,
+   "koszty_transakcyjne": 0.003,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-WIG20TRsht.pdf",
+   "uwaga": null
+  },
+  "PLBTRLV00011": {
+   "ticker": "ETFBM40LV",
+   "nazwa": "Beta ETF mWIG40TRlv",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.022,
+   "koszty_transakcyjne": 0.005,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-mWIG40TRlv.pdf",
+   "uwaga": null
+  },
+  "PLBTRSH00015": {
+   "ticker": "ETFBM40ST",
+   "nazwa": "Beta ETF mWIG40TRsh",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.025,
+   "koszty_transakcyjne": 0.005,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-mWIG40TRsh.pdf",
+   "uwaga": null
+  },
+  "PLBTN3L00011": {
+   "ticker": "ETFBNQ3LV",
+   "nazwa": "Beta ETF Nasdaq-100 3x Leveraged",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0191,
+   "koszty_transakcyjne": 0.009,
+   "data_dokumentu": "2026-12-01",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/11/KID-BETA-ETF-Nasdaq-100-3xLev-1.pdf",
+   "uwaga": null
+  },
+  "PLBTN2S00018": {
+   "ticker": "ETFBNQ2ST",
+   "nazwa": "Beta ETF Nasdaq-100 2x Short",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0218,
+   "koszty_transakcyjne": 0.009,
+   "data_dokumentu": "2026-12-01",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/11/KID-BETA-ETF-Nasdaq-100-2xShort.pdf",
+   "uwaga": null
+  },
+  "PLBTFBN00014": {
+   "ticker": "ETFBTCPL",
+   "nazwa": "Beta ETF Bitcoin",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.009,
+   "koszty_transakcyjne": 0.003,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-Bitcoin-2.pdf",
+   "uwaga": null
+  },
+  "PLBTBSP00012": {
+   "ticker": "ETFBTBSP",
+   "nazwa": "Beta ETF TBSP",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0048,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-TBSP.pdf",
+   "uwaga": null
+  },
+  "PLBETWT00010": {
+   "ticker": "ETFBCASH",
+   "nazwa": "Beta ETF Obligacji 6M",
+   "wydawca": "AgioFunds TFI (Beta ETF)",
+   "oplata": 0.0037,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-11-20",
+   "typ": "kid",
+   "dokument": "https://agiofunds.pl/wp-content/uploads/2026/07/KID-BETA-ETF-Obligacji-6M-1.pdf",
+   "uwaga": null
+  },
+  "IE00B0M62Q58": {
+   "ticker": "IQQW",
+   "nazwa": "iShares MSCI World UCITS ETF (Dist)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.005,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-12-15",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-msci-world-ucits-etf-usd-dist-ie00b0m62q58-en.pdf",
+   "uwaga": null
+  },
+  "IE00BK5BQV03": {
+   "ticker": "VGVF",
+   "nazwa": "Vanguard FTSE Developed World UCITS ETF Acc",
+   "wydawca": "Vanguard",
+   "oplata": 0.0012,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00bk5bqv03_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00BJ0KDQ92": {
+   "ticker": "XDWD",
+   "nazwa": "Xtrackers MSCI World UCITS ETF 1C",
+   "wydawca": "DWS Xtrackers",
+   "oplata": 0.0012,
+   "koszty_transakcyjne": 8e-05,
+   "data_dokumentu": "2026-12-21",
+   "typ": "karta_wydawcy",
+   "dokument": "https://etf.deutsche-am.com/en-lu/IE00BJ0KDQ92-msci-world-ucits-etf-1c/",
+   "uwaga": "KID nie pobrał się automatycznie; liczba z karty funduszu u wydawcy."
+  },
+  "IE00B44Z5B48": {
+   "ticker": "SPYY",
+   "nazwa": "State Street SPDR MSCI All Country World UCITS ETF USD Unhedged (Acc)",
+   "wydawca": "State Street",
+   "oplata": 0.0012,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-02-19",
+   "typ": "kid",
+   "dokument": "https://www.ssga.com/library-content/kids?isin=IE00B44Z5B48&documentType=kid&country=pl&language=en&ticker=spyy-gy",
+   "uwaga": null
+  },
+  "IE0031442068": {
+   "ticker": "IUSA",
+   "nazwa": "iShares Core S&P 500 UCITS ETF USD (Dist)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0007,
+   "koszty_transakcyjne": null,
+   "data_dokumentu": "2026-11-04",
+   "typ": "karta_wydawcy",
+   "dokument": "https://www.ishares.com/gls-download/literature/fact-sheet/iusa-ishares-core-s-p-500-ucits-etf-usd-dist-fund-fact-sheet-en-gb.pdf",
+   "uwaga": "KID nie pobrał się automatycznie; liczba z karty funduszu u wydawcy."
+  },
+  "IE00B3YCGJ38": {
+   "ticker": "SPXS",
+   "nazwa": "Invesco S&P 500 UCITS ETF Acc",
+   "wydawca": "Invesco",
+   "oplata": 0.0005,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-08-21",
+   "typ": "kid",
+   "dokument": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/kid/IE00B3YCGJ38_kid_en.pdf",
+   "uwaga": null
+  },
+  "LU0490618542": {
+   "ticker": "XSPU",
+   "nazwa": "Xtrackers S&P 500 Swap UCITS ETF 1C",
+   "wydawca": "DWS Xtrackers",
+   "oplata": 0.0015,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-12-21",
+   "typ": "karta_wydawcy",
+   "dokument": "https://etf.deutsche-am.com/en-lu/LU0490618542-s-p-500-swap-ucits-etf-1c/",
+   "uwaga": "KID nie pobrał się automatycznie; liczba z karty funduszu u wydawcy."
+  },
+  "IE00B3ZW0K18": {
+   "ticker": "IUSE",
+   "nazwa": "iShares S&P 500 EUR Hedged UCITS ETF (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.002,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-12-15",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-sp-500-eur-hedged-ucits-etf-acc-ie00b3zw0k18-en.pdf",
+   "uwaga": null
+  },
+  "IE00BFZXGZ54": {
+   "ticker": "EQAC",
+   "nazwa": "Invesco EQQQ Nasdaq-100 UCITS ETF Acc",
+   "wydawca": "Invesco",
+   "oplata": 0.003,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-06-26",
+   "typ": "kid",
+   "dokument": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/kid/IE00BFZXGZ54_kid_en.pdf",
+   "uwaga": null
+  },
+  "IE00B3WJKG14": {
+   "ticker": "QDVE",
+   "nazwa": "iShares S&P 500 Information Technology Sector UCITS ETF USD (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0015,
+   "koszty_transakcyjne": 0.0,
+   "data_dokumentu": "2026-12-15",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-sp-500-information-technology-sector-ucits-etf-usd-acc-ie00b3wjkg14-en.pdf",
+   "uwaga": null
+  },
+  "IE00BK5BR733": {
+   "ticker": "VFEA",
+   "nazwa": "Vanguard FTSE Emerging Markets UCITS ETF (USD) Accumulating",
+   "wydawca": "Vanguard",
+   "oplata": 0.0017,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00bk5br733_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00BK5BQX27": {
+   "ticker": "VWCG",
+   "nazwa": "Vanguard FTSE Developed Europe UCITS ETF (EUR) Accumulating",
+   "wydawca": "Vanguard",
+   "oplata": 0.001,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00bk5bqx27_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00B945VV12": {
+   "ticker": "VGEU",
+   "nazwa": "Vanguard FTSE Developed Europe UCITS ETF Distributing",
+   "wydawca": "Vanguard",
+   "oplata": 0.001,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-09-29",
+   "typ": "kid",
+   "dokument": "https://fund-docs.vanguard.com/ie00b945vv12_priipskid_en.pdf",
+   "uwaga": null
+  },
+  "IE00B53L3W79": {
+   "ticker": "SXRT",
+   "nazwa": "iShares Core EURO STOXX 50 UCITS ETF EUR (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.001,
+   "koszty_transakcyjne": 0.0005,
+   "data_dokumentu": "2026-12-15",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-core-euro-stoxx-50-ucits-etf-eur-acc-ie00b53l3w79-en.pdf",
+   "uwaga": null
+  },
+  "IE00B4L5YX21": {
+   "ticker": "EUNN",
+   "nazwa": "iShares Core MSCI Japan IMI UCITS ETF",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.0012,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-10-30",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-core-msci-japan-imi-ucits-etf-usd-acc-ie00b4l5yx21-en.pdf",
+   "uwaga": null
+  },
+  "IE00B52MJY50": {
+   "ticker": "SXR1",
+   "nazwa": "iShares Core MSCI Pacific ex Japan UCITS ETF (Acc)",
+   "wydawca": "BlackRock iShares",
+   "oplata": 0.002,
+   "koszty_transakcyjne": 0.0001,
+   "data_dokumentu": "2026-12-15",
+   "typ": "kid",
+   "dokument": "https://www.blackrock.com/gls-download/literature/kiid/eu-priips-ishares-core-msci-pacific-ex-japan-ucits-etf-usd-acc-ie00b52mjy50-en.pdf",
+   "uwaga": null
+  }
+ },
+ "stopy_dywidend_opis": "Wypłaty z ostatnich 12 miesięcy podzielone przez cenę jednostki, z kart wydawców. Do szacunku podatku u źródła.",
+ "stopy_dywidend": {
+  "IE00B3RBWM25": {
+   "fundusz": "Vanguard FTSE All-World Dist",
+   "stopa": 0.0139,
+   "stan": "2026-11-30",
+   "dokument": "https://www.vanguard.co.uk/professional/product/etf/equity/9505/ftse-all-world-ucits-etf-usd-distributing"
+  },
+  "IE0031442068": {
+   "fundusz": "iShares Core S&P 500 Dist",
+   "stopa": 0.0087,
+   "stan": "2026-10-31",
+   "dokument": "https://www.ishares.com/gls-download/literature/fact-sheet/iusa-ishares-core-s-p-500-ucits-etf-usd-dist-fund-fact-sheet-en-gb.pdf"
+  },
+  "IE00B0M62Q58": {
+   "fundusz": "iShares MSCI World Dist",
+   "stopa": 0.009,
+   "stan": "2026-11-30",
+   "dokument": "https://www.ishares.com/gls-download/literature/fact-sheet/iwrd-ishares-msci-world-ucits-etf-fund-fact-sheet-en-gb.pdf"
+  },
+  "IE0032077012": {
+   "fundusz": "Invesco EQQQ Nasdaq-100 Dist",
+   "stopa": 0.0025,
+   "stan": "2026-11-30",
+   "dokument": "https://www.invesco.com/content/dam/invesco/emea/en/product-documents/etf/share-class/factsheet/IE0032077012_factsheet_en.pdf"
+  },
+  "IE00B8GKDB10": {
+   "fundusz": "Vanguard FTSE All-World High Dividend Yield Dist",
+   "stopa": 0.0258,
+   "stan": "2026-11-30",
+   "dokument": "https://www.vanguard.co.uk/professional/product/etf/equity/9506/ftse-all-world-high-dividend-yield-ucits-etf-usd-distributing"
+  },
+  "IE00B3VVMM84": {
+   "fundusz": "Vanguard FTSE Emerging Markets Dist",
+   "stopa": 0.0229,
+   "stan": "2026-11-30",
+   "dokument": "https://www.vanguard.co.uk/professional/product/etf/equity/9507/ftse-emerging-markets-ucits-etf-usd-distributing"
+  },
+  "IE00B945VV12": {
+   "fundusz": "Vanguard FTSE Developed Europe Dist",
+   "stopa": 0.0266,
+   "stan": "2026-11-30",
+   "dokument": "https://www.vanguard.co.uk/professional/product/etf/equity/9520/ftse-developed-europe-ucits-etf-eur-distributing"
+  },
+  "IE00B6YX5D40": {
+   "fundusz": "SPDR S&P U.S. Dividend Aristocrats Dist",
+   "stopa": 0.0194,
+   "stan": "2026-11-30",
+   "dokument": "https://www.ssga.com/library-content/products/factsheets/etfs/emea/factsheet-emea-en_gb-spyd-gy.pdf"
+  },
+  "IE00B3F81R35": {
+   "fundusz": "iShares Core EUR Corporate Bond Dist",
+   "stopa": 0.034,
+   "stan": "2026-11-30",
+   "dokument": "https://www.ishares.com/gls-download/literature/fact-sheet/ieac-ishares-core-corp-bond-ucits-etf-fund-fact-sheet-en-gb.pdf"
+  }
+ },
+ "wycofane": {
+  "LU1781541179": {
+   "ticker": "LCWD",
+   "nazwa": "Amundi MSCI World V UCITS ETF Acc",
+   "od": "2025-02-21",
+   "nastepca": "IE000BI8OT95",
+   "dokument": "https://amundietf.de/pdfDocuments/download/7b05b382-bc1e-404a-bf7e-f9d1d39c0b7a/NoticeToShareholders_LU1781541179_DEU_DEU_20250115.pdf",
+   "uwaga": "Fundusz połączono z Amundi Core MSCI World UCITS ETF (IE000BI8OT95)."
+  }
+ }
+}
