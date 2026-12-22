@@ -40,7 +40,7 @@ Homepage = "https://github.com/policzfinanse/polski-finanse-mcp"
 Source = "https://github.com/policzfinanse/polski-finanse-mcp"
 Issues = "https://github.com/policzfinanse/polski-finanse-mcp/issues"
 Changelog = "https://github.com/policzfinanse/polski-finanse-mcp/blob/main/CHANGELOG.md"
-Kalkulatory = "https://kalkulatory.pages.dev"
+Kalkulatory = "https://policzfinanse.pl"
 
 [project.scripts]
 finanse-pl-mcp = "finanse_pl_mcp.server:main"

@@ -108,7 +108,7 @@ Pierwsze wydanie publiczne (GitHub, katalogi MCP).
 
 ### Dodane
 - **Lejek do portalu:** każde z 10 narzędzi kończy odpowiedź polem `policz_w_przegladarce` i ostatnią uwagą
-  „Policz w przeglądarce: https://kalkulatory.pages.dev/<kalkulator>” (mapa narzędzie → kalkulator w
+  „Policz w przeglądarce: https://policzfinanse.pl/<kalkulator>” (mapa narzędzie → kalkulator w
   `SCIEZKI_PORTALU`). `PORTAL` to sam adres, zgodny z `podmien_domene.py`.
 - **Złote testy** `tests/test_zlote_ustawa_mf.py` (26 przypadków): liczby policzone ręcznie z ustawy OKI (art. 23,
   25, 26, 43: 0,85%, 0,71%, limity 25 i 100 tys. zł, ETF zagraniczny od 1. zł, 75 tys. zł na 4%: 425 zł OKI vs

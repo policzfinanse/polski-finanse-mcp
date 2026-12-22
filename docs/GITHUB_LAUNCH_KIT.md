@@ -72,7 +72,7 @@ każda liczba ma artykuł, datę i test.
 
 - **[polski-finanse-mcp](https://github.com/policzfinanse/polski-finanse-mcp)**: serwer MCP dla Claude'a, Cursora
   i innych klientów AI. OKI 2027, IKE/IKZE, obligacje skarbowe, PPK, emerytura. Python, zero zależności.
-- **[Kalkulatory w przeglądarce](https://kalkulatory.pages.dev)**: te same wzory bez instalacji. OKI 2027,
+- **[Kalkulatory w przeglądarce](https://policzfinanse.pl)**: te same wzory bez instalacji. OKI 2027,
   backtester portfela w PLN, porównywarka ETF, obligacje, nadpłata kredytu.
 - **Finanse po inżyniersku** na Instagramie: [@michal_gorgolewski](https://www.instagram.com/michal_gorgolewski/)
 

@@ -13,7 +13,7 @@ liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawd�
 1. Jeśli masz narzędzia `finanse-pl-mcp` (np. `policz_oki_2027`), **licz nimi**, nie w głowie. Stopy podajesz w procentach
    (8 = 8%). Przepisz z odpowiedzi pola `zrodla`, `stan_danych` i `klauzula`.
 2. Bez narzędzi licz ze wzorów z sekcji 7 i powiedz, że to wyliczenie ręczne. Odeślij do kalkulatorów:
-   https://kalkulatory.pages.dev (adres tymczasowy, stan 18.12.2026).
+   https://policzfinanse.pl.
 3. Zawsze dodaj na końcu jedno zdanie klauzuli (sekcja 6).
 
 | pytanie użytkownika | narzędzie |

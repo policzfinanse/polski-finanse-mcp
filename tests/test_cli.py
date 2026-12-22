@@ -49,7 +49,7 @@ def test_tekst_ma_wynik_zrodla_i_klauzule(capsys):
     assert kod == 0
     assert "doplata_pit38_zl: 4" in out
     assert "zrodla:" in out and "klauzula:" in out
-    assert "kalkulatory.pages.dev/pit-38-etf-fifo-dywidendy" in out
+    assert "policzfinanse.pl/pit-38-etf-fifo-dywidendy" in out
 
 
 def test_parametr_json_tablica(capsys):

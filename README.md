@@ -1,7 +1,7 @@
 # finanse-pl-mcp
 
 > **W przeglądarce, bez instalacji.** Nie korzystasz z AI albo nie chcesz nic instalować? Te same wzory działają
-> jako darmowe kalkulatory: **[kalkulatory.pages.dev](https://kalkulatory.pages.dev)** (OKI 2027, obligacje
+> jako darmowe kalkulatory: **[policzfinanse.pl](https://policzfinanse.pl)** (OKI 2027, obligacje
 > skarbowe, nadpłata kredytu, rebalancing, koszty z KID, emerytura 4%). Każda odpowiedź serwera kończy się linkiem
 > „Policz w przeglądarce” do właściwego kalkulatora. Autor: [@michal_gorgolewski](https://www.instagram.com/michal_gorgolewski/)
 > („Finanse po inżyniersku”). English: [README_EN.md](README_EN.md).

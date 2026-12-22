@@ -122,7 +122,7 @@ broszury PIT-38 na podatki.gov.pl; odczyt przez wyszukiwarkę 21.12.2026, tekstu
 - Przykład USA bez W-8BEN (30% u źródła): wariant „upo” = dopłata 4% w Polsce i 15 pkt proc. do odzyskania w USA;
   wariant „19” = dopłata 0% i 11 pkt proc. do odzyskania w USA (wynik narzędzia, brutto 100). Wybór wariantu to decyzja podatnika i jego doradcy.
 
-Kalkulator w przeglądarce: https://kalkulatory.pages.dev/pit-38-etf-fifo-dywidendy (adres z `kalkulatory/public/sitemap.xml`,
+Kalkulator w przeglądarce: https://policzfinanse.pl/pit-38-etf-fifo-dywidendy (adres z `kalkulatory/public/sitemap.xml`,
 ten sam co `PORTAL` + `SCIEZKI_PORTALU` w `narzedzia.py`; stan 21.12.2026).
 
 ## Przykłady v1.4 (narzędzia 18–19)

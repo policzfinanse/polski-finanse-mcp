@@ -10,7 +10,7 @@ from test_v2 import LICZBA_NARZEDZI, PRZYKLADY
 
 
 def test_portal_to_czysty_adres_dla_podmien_domene():
-    # tools/podmien_domene.py podmienia https://kalkulatory.pages.dev na https://<domena>; dopiski w tej samej
+    # tools/podmien_domene.py podmienia domenę portalu na https://<domena>; dopiski w tej samej
     # linijce psułyby f"{PORTAL}/{ścieżka}", więc stała to sam adres bez ukośnika na końcu.
     assert re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}", N.PORTAL)
 

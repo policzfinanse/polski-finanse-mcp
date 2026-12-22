@@ -15,7 +15,7 @@
   Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 2.0.0, stan danych 18.12.2026.</p>
   <ul class="tagi"><li>zero zależności</li><li>zero sieci</li><li>zero danych osobowych</li><li>MIT</li></ul>
   <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">19 narzędzi</a><a href="#testy">Metodologia testów</a>
-  <a href="https://github.com/policzfinanse/polski-finanse-mcp">GitHub</a><a href="https://kalkulatory.pages.dev">Kalkulatory w przeglądarce</a></nav>
+  <a href="https://github.com/policzfinanse/polski-finanse-mcp">GitHub</a><a href="https://policzfinanse.pl">Kalkulatory w przeglądarce</a></nav>
 </header>
 
 <section id="start">
@@ -61,7 +61,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Liczy podatek od wartości aktywów na Osobistym Koncie Inwestycyjnym (OKI, Dz.U. 2026 poz. 1098): średnią (art. 23, dzielnik 365/366), zwolnienia w koszykach OKI 25 / OKI 100 / OKI Ø (art. 26), podatek 2027 (0,85%, art. 43) i 2028+ (19% stopy NBP, w dół do 0,01 pp, art. 25), zaokrąglony do pełnych złotych, oraz próg opłacalności nadwyżki vs zwykłe konto z Belką 19%. Użyj zawsze, gdy ktoś pyta, ile zapłaci podatku na OKI.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/kalkulator-oki-2027" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/kalkulator-oki-2027" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>srednia_oki25</code></td><td>number</td><td></td><td>Średnia wartość w koszyku 25 tys. (PLN w banku, obligacje detaliczne), zł</td></tr><tr><td><code>srednia_oki100</code></td><td>number</td><td></td><td>Średnia w koszyku 100 tys. (akcje PL, fundusze z klauzulą 70%, gotówka PLN u brokera), zł</td></tr><tr><td><code>srednia_bez_zwolnienia</code></td><td>number</td><td></td><td>Średnia aktywów bez zwolnienia (ETF zagraniczny, akcje zagraniczne, waluty, ETC), zł</td></tr><tr><td><code>wyceny_dzienne</code></td><td>object</td><td></td><td>Opcjonalnie: {oszcz|inw|niekwal: {wyceny: [...], wplaty: [...], wyplaty: [...]}} na każdy dzień roku</td></tr><tr><td><code>dni_roku</code></td><td>integer: 365 | 366</td><td>365</td><td></td></tr><tr><td><code>stopa_ref_nbp</code></td><td>number</td><td>3.75</td><td>Stopa referencyjna NBP z 31.10 roku poprzedniego dla 2028+ (domyślnie 3,75)</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -123,7 +123,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Zwraca koszyk podatkowy aktywa na OKI (OKI 25 / OKI 100 / OKI Ø / niedozwolone) z artykułem ustawy Dz.U. 2026 poz. 1098 i statusem klauzuli 70% ze statutów BETA ETF (AgioFunds, stan 18.12.2026). Przykłady: VWCE, BETA ETF WIG20TR, BETA ETF S&amp;P 500 PLN-Hedged, EDO, złoto ETC, gotówka u brokera, opcje.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/porownywarka-etf" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/porownywarka-etf" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>aktywo</code> <b class="wym">wymagany</b></td><td>string</td><td></td><td>Nazwa, ticker albo kategoria aktywa</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -154,7 +154,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Porównuje majątek netto po 10 i 20 latach: wszystko na OKI vs kolejność IKZE (12 039,60 zł) → IKE (30 099 zł) → OKI (100 000 zł) → zwykłe konto, dla podanej kwoty i progu PIT 12% / 32%.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/rentgen-2027" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/rentgen-2027" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Kapitał wpłacany na początku 2027, zł</td></tr><tr><td><code>prog_pit</code></td><td>number: 12 | 32</td><td>12</td><td></td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>8</td><td>Roczna stopa zwrotu w %, założenie</td></tr><tr><td><code>lata</code></td><td>lista (integer)</td><td>[10, 20]</td><td></td></tr><tr><td><code>stawka_od_2028</code></td><td>string: 0,85% | 0,71%</td><td>&quot;0,85%&quot;</td><td></td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -219,7 +219,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Porównuje 8 detalicznych obligacji skarbowych z oferty MF z grudnia 2026 (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z Belką, OKI 25 i IKE, z opłatą za wcześniejszy wykup. Opcjonalnie dokłada lokatę do rankingu.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/obligacje-skarbowe" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/obligacje-skarbowe" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>zł</td></tr><tr><td><code>horyzont_lata</code></td><td>number</td><td>1</td><td></td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Zamiast lat, np. 18</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji rocznej, %</td></tr><tr><td><code>lokata</code></td><td>number</td><td></td><td>Opcjonalnie: oprocentowanie lokaty, %</td></tr><tr><td><code>stopa_ref_nbp</code></td><td>number</td><td>3.75</td><td>Stopa referencyjna NBP z 31.10 dla podatku OKI od 2028 r., % (założenie)</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -438,7 +438,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Liczy nadpłatę kredytu: skrócenie okresu vs niższa rata vs inwestowanie nadwyżki w ETF po Belce 19%, oraz próg zwrotu ETF (oprocentowanie ÷ 0,81).</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/nadplata-kredytu" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/nadplata-kredytu" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>saldo_kredytu</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>zł</td></tr><tr><td><code>oprocentowanie</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Nominalne roczne, %</td></tr><tr><td><code>lata_do_konca</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td></td></tr><tr><td><code>nadwyzka_miesieczna</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Ile co miesiąc ponad ratę, zł</td></tr><tr><td><code>stopa_etf</code></td><td>number</td><td>8</td><td>Nominalna roczna, %, założenie</td></tr><tr><td><code>podatek_etf</code></td><td>string: koniec | co_miesiac | ike</td><td>&quot;koniec&quot;</td><td></td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -485,7 +485,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Dzieli nową dopłatę między składniki portfela tak, żeby zbliżyć je do wag docelowych bez sprzedawania (bez Belki). Zwraca co do złotówki, ile wpłacić w każdy składnik.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/rebalancing" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/rebalancing" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>portfel</code> <b class="wym">wymagany</b></td><td>lista (object)</td><td></td><td></td></tr><tr><td><code>doplata</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>zł</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -532,7 +532,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Z tekstu albo lokalnego PDF-a KID funduszu TFI/ETF wyciąga koszty bieżące, transakcyjne, za wyniki i wejścia, i liczy, ile te opłaty zjedzą po 10 i 20 latach wobec ETF-a z opłatą 0,07%. Bez zewnętrznego AI (regex lokalnie).</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/audytor-kid" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/audytor-kid" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>tekst</code></td><td>string</td><td></td><td>Tekst KID (sekcja „Jakie są koszty?”)</td></tr><tr><td><code>sciezka_pdf</code></td><td>string</td><td></td><td>Ścieżka do lokalnego PDF (wymaga pypdf)</td></tr><tr><td><code>kwota</code></td><td>number</td><td>10000</td><td></td></tr><tr><td><code>wplata_miesieczna</code></td><td>number</td><td></td><td></td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>8</td><td></td></tr><tr><td><code>oplata_roczna</code></td><td>number</td><td></td><td>Ręcznie, gdy nie ma jej w tekście, %</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -580,7 +580,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Liczy, czy opłaca się przedterminowo wykupić starą serię obligacji skarbowych (np. EDO, COI, TOS kupioną lata temu) i kupić nową z oferty MF z grudnia 2026: koszt zerwania (opłata za wykup + Belka 19%), wartość obu ścieżek na gotówkę do wykupu starej serii i miesiąc break-even, od którego zamiana wygrywa. Użyj, gdy ktoś pyta, czy przenieść stare obligacje do nowych.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/obligacje-skarbowe" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/obligacje-skarbowe" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>stara_kod</code> <b class="wym">wymagany</b></td><td>string: OTS | ROR | DOR | TOS | COI | EDO | ROS | ROD</td><td></td><td></td></tr><tr><td><code>kwota_nominalna</code></td><td>number</td><td></td><td>Wartość nominalna starej serii, zł (100 zł = 1 sztuka)</td></tr><tr><td><code>sztuk</code></td><td>integer</td><td></td><td>Zamiast kwoty: liczba obligacji</td></tr><tr><td><code>miesiace_od_zakupu</code> <b class="wym">wymagany</b></td><td>integer</td><td></td><td>Ile pełnych miesięcy minęło od zakupu starej serii</td></tr><tr><td><code>oprocentowanie_okresow</code></td><td>lista (number)</td><td></td><td>Oprocentowanie każdego rozpoczętego rocznego okresu starej serii w %, od roku 1 (z tabeli odsetkowej), np. [7.25, 6.8, 5.5]</td></tr><tr><td><code>marza_starej</code></td><td>number</td><td></td><td>Marża starej serii ponad inflację, % (np. 1,25 dla EDO z 2023)</td></tr><tr><td><code>oplata_wykupu_starej_zl</code></td><td>number</td><td></td><td>Opłata za wcześniejszy wykup starej serii, zł/szt. (z listu emisyjnego)</td></tr><tr><td><code>nowa_kod</code></td><td>string: OTS | ROR | DOR | TOS | COI | EDO | ROS | ROD</td><td></td><td>Nowa seria z bieżącej oferty (domyślnie ta sama co stara)</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji rocznej, %</td></tr><tr><td><code>konto</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Domyślnie do wykupu starej serii</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -680,7 +680,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Dla miesięcznej wypłaty na rękę (dzisiejsze zł) liczy potrzebny kapitał, czas dojścia przy Twoich wpłatach i historyczną przeżywalność 30-letnią wypłat: 69 okien ze startem 1928–1996 (USA, S&amp;P 500 + obligacje typu EDO) i SAFEMAX dla portfeli 100/0, 80/20, 60/40, 50/50. IKE albo zwykłe konto z Belką.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/emerytura-4-procent" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/emerytura-4-procent" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>wyplata_netto_mies</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Ile chcesz co miesiąc na rękę, dzisiejsze zł</td></tr><tr><td><code>zus_mies</code></td><td>number</td><td>0</td><td>Spodziewana emerytura z ZUS na rękę, zł/mies.</td></tr><tr><td><code>stopa_wyplaty</code></td><td>number</td><td>4</td><td>Roczna stopa wypłaty, %</td></tr><tr><td><code>portfel</code></td><td>string: 100/0 | 80/20 | 60/40 | 50/50</td><td>&quot;60/40&quot;</td><td></td></tr><tr><td><code>konto</code></td><td>string: ike | zwykle</td><td>&quot;ike&quot;</td><td></td></tr><tr><td><code>kapital_teraz</code></td><td>number</td><td>0</td><td></td></tr><tr><td><code>wplata_mies</code></td><td>number</td><td>0</td><td>Ile odkładasz co miesiąc, zł</td></tr><tr><td><code>zwrot_realny</code></td><td>number</td><td>5</td><td>Zwrot po inflacji w latach oszczędzania, %</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -787,7 +787,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Liczy ustawową matematykę PPK dla pensji brutto i horyzontu: wpłaty 2% + 1,5%, PIT od wpłaty pracodawcy, wpłata powitalna 250 zł i dopłaty roczne 240 zł (z progiem z art. 32), i porównuje na rękę: trzymanie do 60. r.ż., zwrot przed 60. (30% wpłat pracodawcy do ZUS, dopłaty do Funduszu Pracy, Belka) oraz wypisanie i samodzielne inwestowanie tej samej kwoty.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/rentgen-2027" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/rentgen-2027" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>pensja_brutto</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Miesięczne wynagrodzenie brutto, zł</td></tr><tr><td><code>horyzont_lat</code></td><td>integer</td><td>20</td><td></td></tr><tr><td><code>wplata_pracownika</code></td><td>number</td><td>2</td><td>% (0,5–4; poniżej 2 tylko przy pensji ≤ 1,2 × minimalnej)</td></tr><tr><td><code>wplata_pracodawcy</code></td><td>number</td><td>1.5</td><td>% (1,5–4)</td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>5</td><td>Roczna stopa zwrotu funduszu brutto, %, założenie</td></tr><tr><td><code>oplata_roczna</code></td><td>number</td><td>0.5</td><td>Opłata za zarządzanie, % (max 0,5)</td></tr><tr><td><code>prog_pit</code></td><td>number: 12 | 32</td><td>12</td><td></td></tr><tr><td><code>minimalne_wynagrodzenie</code></td><td>number</td><td>4950</td><td></td></tr><tr><td><code>alternatywa_stopa</code></td><td>number</td><td></td><td>Stopa zwrotu przy wypisaniu, % (domyślnie jak PPK)</td></tr><tr><td><code>alternatywa_oplata</code></td><td>number</td><td>0.1</td><td>Opłata roczna alternatywy (np. ETF), %</td></tr><tr><td><code>alternatywa_konto</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -872,7 +872,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Liczy przeniesienie kredytu hipotecznego do innego banku: różnicę raty, wszystkie koszty (opłaty sądowe 300 zł, PCC 19 zł, wycena, pomost, prowizja, rekompensata z art. 40 ustawy o kredycie hipotecznym przed 36. miesiącem), miesiąc zwrotu kosztów i oszczędność do końca kredytu. Użyj, gdy ktoś pyta, czy opłaca się refinansować kredyt.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/refinansowanie-kredytu" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/refinansowanie-kredytu" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota_pozostala</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Kapitał do spłaty, zł</td></tr><tr><td><code>lata_pozostale</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Pozostały okres kredytu, lata</td></tr><tr><td><code>oprocentowanie_stare</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Obecne oprocentowanie nominalne, %</td></tr><tr><td><code>oprocentowanie_nowe</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Oprocentowanie w nowym banku, %</td></tr><tr><td><code>miesiecy_od_podpisania</code></td><td>integer</td><td>48</td><td>Ile miesięcy minęło od umowy</td></tr><tr><td><code>typ_stopy</code></td><td>string: zmienna | stala</td><td>&quot;zmienna&quot;</td><td></td></tr><tr><td><code>koszt_banku_stala</code></td><td>number</td><td></td><td>Przy stałej stopie: rekompensata = koszt banku, zł</td></tr><tr><td><code>oplaty_sadowe</code></td><td>number</td><td>300</td><td>Wpis 200 + wykreślenie 100, zł</td></tr><tr><td><code>pcc</code></td><td>number</td><td>19</td><td></td></tr><tr><td><code>wycena</code></td><td>number</td><td>700</td><td></td></tr><tr><td><code>prowizja_pct</code></td><td>number</td><td>0</td><td>Prowizja nowego banku, % kwoty</td></tr><tr><td><code>pomost_pp</code></td><td>number</td><td>1</td><td>Ubezpieczenie pomostowe, pp marży</td></tr><tr><td><code>pomost_miesiecy</code></td><td>integer</td><td>3</td><td></td></tr><tr><td><code>inne_koszty</code></td><td>number</td><td>0</td><td>Np. ubezpieczenia, konto, zł</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -915,7 +915,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Dla pensji brutto i liczby lat liczy z ustawy o PPK: ile zostaje w kieszeni bez PPK (wpłata + PIT od wpłaty pracodawcy), wartość konta PPK, ile dostajesz na rękę przy zwrocie przed 60. r.ż. (30% wpłat pracodawcy do ZUS, dopłaty 250 + 240 zł do Funduszu Pracy, Belka 19% od zysku) i przewagę nad wypisaniem się.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/kalkulator-ppk" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/kalkulator-ppk" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>pensja_brutto</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Miesięczne wynagrodzenie brutto, zł</td></tr><tr><td><code>wplata_pracownika_pct</code></td><td>number</td><td>2.0</td><td></td></tr><tr><td><code>wplata_pracodawcy_pct</code></td><td>number</td><td>1.5</td><td></td></tr><tr><td><code>lata</code></td><td>integer</td><td>10</td><td></td></tr><tr><td><code>roczna_stopa_zwrotu</code></td><td>number</td><td>5</td><td>Brutto, %, założenie</td></tr><tr><td><code>oplata_roczna_pct</code></td><td>number</td><td>0.5</td><td></td></tr><tr><td><code>prog_pit</code></td><td>number: 12 | 32</td><td>12</td><td></td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -974,7 +974,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Liczy, ile dziecko będzie miało na 18. urodziny, gdy co miesiąc odkładasz 800+ (albo inną kwotę): konto 0%, obligacje rodzinne ROD i ROS z oferty MF z grudnia 2026 (transze, odnowienia, Belka, opłata za przedterminowy wykup) i ETF 80/20 po Belce albo na IKE, nominalnie, w dzisiejszych zł i realnie wobec wpłat.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/800-plus-do-18-lat" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/800-plus-do-18-lat" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>wplata_miesieczna</code></td><td>number</td><td>800</td><td>zł/mies.</td></tr><tr><td><code>lata</code></td><td>integer</td><td>18</td><td>Ile lat do 18. urodzin (1–18)</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>2.5</td><td>Średnia inflacja roczna, %, założenie</td></tr><tr><td><code>zwrot_realny_etf</code></td><td>number</td><td>5.38</td><td>Realna stopa ETF 80/20, % (domyślnie historia 2002–2025)</td></tr><tr><td><code>konto_etf</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -1026,7 +1026,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Liczy, o ile wyższą miesięczną wpłatę wymusza każdy rok zwłoki (1–10 lat), żeby w wieku docelowym (domyślnie 60 lat) mieć ten sam kapitał, i ile mniej będziesz mieć, jeśli po zwłoce wpłacasz dalej tyle samo. Realnie, w dzisiejszych złotych.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/koszt-czekania" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/koszt-czekania" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>wiek</code></td><td>integer</td><td>40</td><td></td></tr><tr><td><code>wiek_docelowy</code></td><td>integer</td><td>60</td><td></td></tr><tr><td><code>wplata_miesieczna</code></td><td>number</td><td>1000</td><td>zł/mies.</td></tr><tr><td><code>zwloka_lat</code></td><td>integer</td><td>5</td><td>1–10</td></tr><tr><td><code>zwrot_realny</code></td><td>number</td><td>5.38</td><td>Stopa realna, % (domyślnie 80/20 z lat 2002–2025)</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -1110,7 +1110,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Porównuje całkowity koszt posiadania (TCO) nowego i używanego auta przez 10 lat (utrata wartości, paliwo, OC/AC, serwis) i koszt alternatywny: ile więcej majątku ma ten, kto kupi tańsze i zainwestuje różnicę ceny i kosztów. Wszystkie parametry auta do podmiany.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/nowe-czy-uzywane-auto" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/nowe-czy-uzywane-auto" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>cena_nowe</code></td><td>number</td><td>120000</td><td>zł</td></tr><tr><td><code>spadek_1_rok_nowe</code></td><td>number</td><td>20</td><td>Utrata wartości w 1. roku, %</td></tr><tr><td><code>spadek_roczny_nowe</code></td><td>number</td><td>11</td><td>Utrata wartości w kolejnych latach, %/rok</td></tr><tr><td><code>spalanie_nowe</code></td><td>number</td><td>6.5</td><td>l/100 km</td></tr><tr><td><code>ubezpieczenie_nowe</code></td><td>number</td><td>3200</td><td>OC + AC, zł/rok</td></tr><tr><td><code>serwis_nowe</code></td><td>number</td><td>1500</td><td>Serwis i części, zł/rok</td></tr><tr><td><code>cena_uzywane</code></td><td>number</td><td>66000</td><td>zł</td></tr><tr><td><code>spadek_1_rok_uzywane</code></td><td>number</td><td>9</td><td>Utrata wartości w 1. roku, %</td></tr><tr><td><code>spadek_roczny_uzywane</code></td><td>number</td><td>9</td><td>Utrata wartości w kolejnych latach, %/rok</td></tr><tr><td><code>spalanie_uzywane</code></td><td>number</td><td>7.0</td><td>l/100 km</td></tr><tr><td><code>ubezpieczenie_uzywane</code></td><td>number</td><td>2200</td><td>OC + AC, zł/rok</td></tr><tr><td><code>serwis_uzywane</code></td><td>number</td><td>3000</td><td>Serwis i części, zł/rok</td></tr><tr><td><code>lata</code></td><td>integer</td><td>10</td><td></td></tr><tr><td><code>km_rocznie</code></td><td>number</td><td>15000</td><td></td></tr><tr><td><code>cena_paliwa</code></td><td>number</td><td>5.85</td><td>zł/l (Pb95, e-petrol 16.12.2026)</td></tr><tr><td><code>zwrot_realny</code></td><td>number</td><td>5.38</td><td>Stopa realna inwestowania różnicy, %</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -1165,7 +1165,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Rozlicza listę transakcji kupna i sprzedaży akcji i ETF (także w walutach, kurs NBP D−1, prowizje) metodą FIFO z art. 24 ust. 10 ustawy o PIT: przychód, koszty, dochód lub strata, odliczenie strat z 5 poprzednich lat (art. 9 ust. 3) i podatek 19% do PIT-38 w pełnych złotych, z rozpisaniem, które partie zakupu poszły do każdej sprzedaży. Podaj całą historię: do wyniku wchodzą tylko sprzedaże z `rok_podatkowy`, wcześniejsze zdejmują sztuki z kolejki.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/pit-38-etf-fifo-dywidendy" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/pit-38-etf-fifo-dywidendy" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>transakcje</code> <b class="wym">wymagany</b></td><td>lista (object)</td><td></td><td></td></tr><tr><td><code>straty_lat_ubieglych</code></td><td>lista (object)</td><td></td><td></td></tr><tr><td><code>rok_podatkowy</code></td><td>integer</td><td>2026</td><td>Rok, za który składasz PIT-38</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -1218,7 +1218,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Liczy dopłatę polskiego podatku od dywidend zagranicznych: 19% od brutto w PLN (kurs NBP D−1) minus podatek pobrany u źródła (np. USA 15% z W-8BEN, 30% bez), z odliczeniem ograniczonym do stawki z umowy o unikaniu podwójnego opodatkowania (albo do 19%), nadwyżkę do odzyskania za granicą i kwotę do PIT-38 w pełnych złotych. Jedna dywidenda albo lista.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/pit-38-etf-fifo-dywidendy" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/pit-38-etf-fifo-dywidendy" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>brutto</code></td><td>number</td><td></td><td>Dywidenda brutto w walucie</td></tr><tr><td><code>kurs</code></td><td>number</td><td></td><td>Średni kurs NBP z dnia roboczego przed wypłatą</td></tr><tr><td><code>stawka_pobrana_pct</code></td><td>number</td><td></td><td>Podatek pobrany u źródła, %</td></tr><tr><td><code>stawka_upo_pct</code></td><td>number</td><td></td><td>Stawka dywidend z umowy z krajem źródła, %</td></tr><tr><td><code>kraj</code></td><td>string</td><td></td><td>Np. USA (wtedy UPO 15%)</td></tr><tr><td><code>dywidendy</code></td><td>lista (object)</td><td></td><td>Zamiast pojedynczej: lista {brutto, kurs, stawka_pobrana_pct, stawka_upo_pct, kraj}</td></tr><tr><td><code>limit_odliczenia</code></td><td>string: upo | 19</td><td>&quot;upo&quot;</td><td></td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -1264,7 +1264,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Dla pensji brutto liczy, ile netto kosztuje praca na 4/5 etatu (i każdy wolny dzień), o ile niższa będzie emerytura ZUS (składka 19,52%, tablica trwania życia GUS 2026), ile ta różnica dałaby w ETF po 20 latach i jaki kapitał przy wypłacie 4% oddaje ją na zawsze („finansowy piątek”).</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/cztery-piate-etatu" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/cztery-piate-etatu" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>pensja_brutto</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Miesięcznie na pełnym etacie, zł</td></tr><tr><td><code>wymiar_pct</code></td><td>number</td><td>80</td><td>Wymiar etatu, % (80 = 4/5)</td></tr><tr><td><code>lata</code></td><td>integer</td><td>20</td><td></td></tr><tr><td><code>zwrot_realny</code></td><td>number</td><td>5.38</td><td>Stopa realna inwestowania różnicy, %</td></tr><tr><td><code>stopa_wyplaty</code></td><td>number</td><td>4</td><td>Bezpieczna stopa wypłaty, %</td></tr><tr><td><code>wiek_emerytalny</code></td><td>integer: 60 | 65</td><td>65</td><td></td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -1304,7 +1304,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Liczy, ile opłata funduszu (np. TFI 2% rocznie) zabiera z portfela przy wpłatach co miesiąc po 10, 20 i 30 latach wobec ETF 0,07%, oraz różnicę między ETF akumulującym (Acc) a dystrybuującym (Dist) przy dywidendzie 2% i 4% na zwykłym koncie z Belką 19% od dywidend.</p>
-  <a class="przycisk" href="https://kalkulatory.pages.dev/oplaty-ter" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/oplaty-ter" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>wplata_miesieczna</code></td><td>number</td><td>1000</td><td></td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>8</td><td>Roczna przed opłatami, %, założenie</td></tr><tr><td><code>oplata_funduszu_pct</code></td><td>number</td><td>2.0</td><td></td></tr><tr><td><code>oplata_etf_pct</code></td><td>number</td><td>0.07</td><td></td></tr><tr><td><code>lata</code></td><td>lista (integer)</td><td>[10, 20, 30]</td><td></td></tr><tr><td><code>dywidendy_pct</code></td><td>lista (number)</td><td>[2, 4]</td><td></td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>

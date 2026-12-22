@@ -9,7 +9,7 @@ info:
     identifier: "MIT"
 externalDocs:
   description: "Kalkulatory w przeglądarce"
-  url: "https://kalkulatory.pages.dev"
+  url: "https://policzfinanse.pl"
 servers:
   - url: "http://localhost:8765"
     description: "finanse-pl http (lokalnie); dla Custom GPT podmień na publiczny HTTPS"

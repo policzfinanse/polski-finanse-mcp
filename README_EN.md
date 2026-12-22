@@ -1,7 +1,7 @@
 # finanse-pl-mcp
 
 > **In your browser, no install.** Not using an AI client, or don't want to install anything? The same formulas run
-> as free calculators (in Polish): **[kalkulatory.pages.dev](https://kalkulatory.pages.dev)**: OKI 2027, treasury
+> as free calculators (in Polish): **[policzfinanse.pl](https://policzfinanse.pl)**: OKI 2027, treasury
 > bonds, mortgage overpayment, rebalancing, KID fund costs, 4% retirement. Every server answer ends with a
 > "Policz w przeglądarce" (compute it in your browser) link to the matching calculator. Author:
 > [@michal_gorgolewski](https://www.instagram.com/michal_gorgolewski/) ("Finanse po inżyniersku", finance the engineering

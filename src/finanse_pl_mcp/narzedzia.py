@@ -18,7 +18,7 @@ ZAOKR = ("Ordynacja podatkowa, art. 63 § 1: podstawę i podatek zaokrągla się
          "pomija się, ≥ 50 gr podwyższa); reguła ogólna, tekstu nie otwierałem w tym repozytorium")
 # Portal kalkulatorów (adres tymczasowy, stan 18.12.2026). Sam adres, bez dopisków, w osobnej linijce: po zakupie
 # domeny podmienia go animacje/tools/podmien_domene.py, a link do narzędzia to zawsze f"{PORTAL}/{ścieżka}".
-PORTAL = "https://kalkulatory.pages.dev"
+PORTAL = "https://policzfinanse.pl"
 PROFIL = "@michal_gorgolewski"
 # narzędzie MCP → ścieżka kalkulatora na portalu (kalkulatory/public/sitemap.xml, stan 21.12.2026)
 SCIEZKI_PORTALU = {
