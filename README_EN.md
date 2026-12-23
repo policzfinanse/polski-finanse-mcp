@@ -143,4 +143,4 @@ Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) (in Polish). Security: [SECURIT
 
 ## Shared formulas for developers
 
-[`packages/`](packages/README.md#english) holds the same math as pure functions in Python and TypeScript, plus 510 golden vectors in JSON to test your own code.
+[`packages/`](packages/README.md#english) holds the same math as pure functions in Python and TypeScript, plus 511 golden vectors in JSON to test your own code.

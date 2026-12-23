@@ -210,7 +210,7 @@ Custom GPT potrzebuje publicznego adresu HTTPS: postaw `finanse-pl http` za wła
 
 ## Wspólne wzory dla programistów
 
-W folderze [`packages/`](packages/README.md) są te same wzory jako czyste funkcje w Pythonie i TypeScripcie oraz 510 złotych wektorów w JSON,
+W folderze [`packages/`](packages/README.md) są te same wzory jako czyste funkcje w Pythonie i TypeScripcie oraz 511 złotych wektorów w JSON,
 którymi sprawdzisz własny kod. Zgodność obu języków co do grosza pilnuje `python scripts/sprawdz_zgodnosc_core.py`.
 
 ## Przykładowe prompty

@@ -20,8 +20,9 @@ def rok_uop(brutto_mies: float, ulga: bool) -> dict:
     e = uop_jdg.rok_etatu(brutto_mies)
     zwolnione = min(e["brutto"], LIMIT) if ulga else 0.0
     opodatkowane = e["brutto"] - zwolnione
-    czesc = opodatkowane / e["brutto"]
-    pit = uop_jdg.pit_skala(opodatkowane - e["spoleczne"] * czesc - min(oki.KUP_ETAT_ROK, opodatkowane))
+    # bez PIT są pierwsze zarobki w roku, więc przypada na nie pełna składka: limit 30-krotności działa dopiero pod koniec roku
+    od_zwolnionych = uop_jdg.rok_etatu(zwolnione / 12)["spoleczne"]
+    pit = uop_jdg.pit_skala(opodatkowane - (e["spoleczne"] - od_zwolnionych) - min(oki.KUP_ETAT_ROK, opodatkowane))
     return {"przychod": e["brutto"], "zwolnione": zwolnione, "spoleczne": e["spoleczne"], "zdrowotna": e["zdrowotna"], "pit": pit,
             "netto": e["brutto"] - e["spoleczne"] - e["zdrowotna"] - pit}
 

@@ -28,7 +28,8 @@ def test_powrot_etat(brutto):
     spol = lim * 0.1126 + rok * 0.0245
     czesc = max(rok - 85_528, 0)
     bez = skala(rok - spol - 3000)
-    z = skala(czesc - spol * czesc / rok - min(3000, czesc))
+    # bez PIT są pierwsze zarobki w roku, z pełną składką 13,71%
+    z = skala(czesc - (spol - min(rok, 85_528) * 0.1371) - min(3000, czesc))
     w = W("ulga_na_powrot", kwota_mies=brutto)
     assert w["bez_ulgi_rok"]["pit"] == G(bez) and w["z_ulga_rok"]["pit"] == G(z)
     assert w["zysk_przez_4_lata"] == G(4 * (bez - z))

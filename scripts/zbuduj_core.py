@@ -276,6 +276,7 @@ RECZNE = [
     ("dzialalnosc", {"forma": "skala", "przychod": 30_000, "koszty": 20_000}, {"zdrowotna": 5333.04}, "9% × (4 806 + 11 × 4 950)"),
     ("ulga_na_powrot", {"kwota_mies": 20_000, "forma": "ryczalt"}, {"zysk_rocznie": 9_285.95, "zysk_razem": 37_143.79}, "(85 528 − 22 855,98 × 85 528 / 240 000) × 12%"),
     ("ulga_na_powrot", {"kwota_mies": 20_000, "forma": "liniowy"}, {"zysk_rocznie": 16_250.32}, "85 528 × 19%"),
+    ("ulga_na_powrot", {"kwota_mies": 30_000}, {"pit_z_ulga": 49_355.65}, "274 472 − (42 711,47 − 85 528 × 13,71%) − 3 000 = 240 486,41; 10 800 + 32% × 120 486,41"),
     ("ulga_na_powrot", {"kwota_mies": 7000}, {"pit_z_ulga": 0}, "84 000 zł mieści się w limicie"),
     ("pit38", {"rok": 2026, "transakcje": [t("kupno", "2025-01-10", 10, 100), t("kupno", "2025-06-10", 10, 150), t("sprzedaz", "2026-03-01", 15, 200)]},
      {"przychod": 3000, "koszty": 1750, "dochod": 1250, "podatek_zl": 238}, "10 × 100 + 5 × 150; 19% × 1 250 = 237,50"),

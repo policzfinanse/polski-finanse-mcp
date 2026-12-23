@@ -253,7 +253,9 @@ def ulga_na_powrot(d: dict, p: dict = PARAMS) -> dict:
         e = umowa_o_prace({"brutto_mies": d["kwota_mies"]}, p)
         bez, brutto = e["pit"], e["brutto"]
         reszta = brutto - min(brutto, u["limit"])
-        z_ulga = _skala(reszta - e["spoleczne"] * reszta / brutto - min(p["pit"]["koszty_etat"], reszta), p)
+        # bez PIT są pierwsze zarobki w roku, z pełną składką (limit 30-krotności działa dopiero pod koniec roku)
+        skladki = e["spoleczne"] - _pensja(brutto - reszta, True, p)["spoleczne"]
+        z_ulga = _skala(reszta - skladki - min(p["pit"]["koszty_etat"], reszta), p)
     else:
         wspolne = {**{k: v for k, v in d.items() if k in ("forma", "zus", "stawka_ryczaltu")},
                    "przychod": 12 * d["kwota_mies"], "koszty": 12 * d.get("koszty_mies", 0.0)}

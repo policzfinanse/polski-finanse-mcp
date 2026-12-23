@@ -266,7 +266,9 @@ export function ulgaNaPowrot(d: UlgaNaPowrot, p: Params = PARAMS) {
     const e = umowaOPrace({ brutto_mies: d.kwota_mies }, p);
     const reszta = e.brutto - Math.min(e.brutto, u.limit);
     bez = e.pit;
-    zUlga = skala(reszta - (e.spoleczne * reszta) / e.brutto - Math.min(p.pit.koszty_etat, reszta), p);
+    // bez PIT są pierwsze zarobki w roku, z pełną składką (limit 30-krotności działa dopiero pod koniec roku)
+    const skladki = e.spoleczne - pensjaRok(e.brutto - reszta, true, p).spoleczne;
+    zUlga = skala(reszta - skladki - Math.min(p.pit.koszty_etat, reszta), p);
   } else {
     const wspolne: Dzialalnosc = { forma, zus: d.zus, stawka_ryczaltu: d.stawka_ryczaltu, przychod: 12 * d.kwota_mies, koszty: 12 * (d.koszty_mies ?? 0) };
     bez = dzialalnosc(wspolne, p).pit;

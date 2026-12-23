@@ -5,6 +5,8 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+- `ulga_na_powrot`: na etacie powyżej 25 082 zł brutto miesięcznie składki od części bez PIT liczone od pierwszych zarobków w roku (wcześniej proporcjonalnie, PIT z ulgą wychodził za niski, przy 40 000 zł brutto o 1149 zł rocznie).
+
 ## [6.0.0] – 2026-12-23
 
 ### Dodane
