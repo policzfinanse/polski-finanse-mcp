@@ -2,7 +2,9 @@
 
 Ustawa o PIT (Dz.U. 2026 poz. 592): art. 21 ust. 1 pkt 152 (przychód do 85 528 zł rocznie bez podatku, 4 kolejne lata), ust. 43
 (warunki), ust. 44 (wspólny limit z ulgami dla młodych, rodzin 4+ i pracujących seniorów), art. 22 ust. 3a i 3b (koszty), art. 26 ust. 1
-pkt 2 (składek od zwolnionego przychodu nie odlicza się). Składka zdrowotna zostaje: ustawa zdrowotna (Dz.U. 2025 poz. 1461),
+pkt 2 (składek od zwolnionego przychodu nie odlicza się). Firma na skali i liniowym wpisuje całe składki społeczne w koszty (art. 22 ust. 3a, art. 23
+ust. 10, przewodnik MF „Reforma Polski Ład”, stan na 14.01.2022). Ryczałt nie ma kosztów, więc składki odliczamy w proporcji (ustawa o ryczałcie,
+Dz.U. 2025 poz. 843, art. 11 ust. 1); `cale_skladki=True` liczy drugi wariant. Składka zdrowotna zostaje: ustawa zdrowotna (Dz.U. 2025 poz. 1461),
 art. 81 ust. 2zd pkt 2 i art. 83 ust. 2a. Stawki 2027, takie same przez wszystkie lata.
 """
 from __future__ import annotations
@@ -24,13 +26,14 @@ def rok_uop(brutto_mies: float, ulga: bool) -> dict:
             "netto": e["brutto"] - e["spoleczne"] - e["zdrowotna"] - pit}
 
 
-def rok_jdg(forma: str, przychod: float, koszty: float, zus: str, stawka: float, ulga: bool) -> dict:
+def rok_jdg(forma: str, przychod: float, koszty: float, zus: str, stawka: float, ulga: bool, cale_skladki: bool = False) -> dict:
     """Zdrowotna od całego przychodu (także zwolnionego), więc jest taka sama z ulgą i bez niej."""
     b = uop_jdg.rok_jdg(forma, przychod, koszty, zus, stawka)
     zwolnione = min(przychod, LIMIT) if ulga else 0.0
     if forma == "ryczalt":
         # Fundusz Pracy na ryczałcie nie obniża podatku, więc odliczamy same składki społeczne
-        pit = max(przychod - zwolnione - uop_jdg.skladki_jdg(zus)[0] - b["zdrowotna"] / 2, 0.0) * stawka
+        czesc = 1.0 if cale_skladki else (przychod - zwolnione) / przychod
+        pit = max(przychod - zwolnione - uop_jdg.skladki_jdg(zus)[0] * czesc - b["zdrowotna"] / 2, 0.0) * stawka
     else:
         dochod = przychod - zwolnione - koszty - b["spoleczne"]
         pit = (uop_jdg.pit_skala(dochod) if forma == "skala"
@@ -44,7 +47,11 @@ def policz(forma: str, kwota_mies: float, koszty_mies: float = 0.0, zus: str = "
         return rok_uop(kwota_mies, ulga) if forma == "uop" else rok_jdg(forma, 12 * kwota_mies, 12 * koszty_mies, zus, stawka, ulga)
     bez, z = rok(False), rok(True)
     zysk = bez["pit"] - z["pit"]
-    return {"bez_ulgi_rok": bez, "z_ulga_rok": z, "zysk_rocznie": zysk, "zysk_miesiecznie": zysk / 12, "zysk_przez_4_lata": LAT * zysk}
+    w = {"bez_ulgi_rok": bez, "z_ulga_rok": z, "zysk_rocznie": zysk, "zysk_miesiecznie": zysk / 12, "zysk_przez_4_lata": LAT * zysk}
+    if forma == "ryczalt":
+        cale = rok_jdg(forma, 12 * kwota_mies, 12 * koszty_mies, zus, stawka, True, cale_skladki=True)
+        w["zysk_rocznie_przy_odliczeniu_calych_skladek"] = bez["pit"] - cale["pit"]
+    return w
 
 
 def warunki(rok_przeprowadzki: int, rok_wyjazdu: int | None) -> dict:

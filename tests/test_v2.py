@@ -303,7 +303,7 @@ PRZYKLADY = {
     "koszt_brokera_ike_ikze_oki": ({"kwota": 500, "rynek": "etf_zagranica"}, lambda w: w["brokerzy"][0]["koszt_zakupu"] == 0.5 and w["brokerzy"][3]["koszt_zakupu"] == 2.5),
     "policz_koszt_auta_tco": ({"cena": 100000, "wartosc_na_koniec": 60000, "lata": 2, "km_rocznie": 10000, "zuzycie_na_100_km": 6, "cena_energii": 7,
                                "oc_ac_rocznie": 2000, "serwis_rocznie": 1000, "stopa_alternatywna": 0}, lambda w: round(w["razem"]) == 54_400),
-    "ulga_na_powrot": ({"kwota_mies": 20_000, "forma": "ryczalt"}, lambda w: round(w["zysk_rocznie"], 2) == 10_263.36),
+    "ulga_na_powrot": ({"kwota_mies": 20_000, "forma": "ryczalt"}, lambda w: round(w["zysk_rocznie"], 2) == 9_285.95),
     "podatki_pensja_2027": ({"kwota_mies": 10_000}, lambda w: round(w["rok"]["na_reke"], 2) == 85_762.92),
     "krach_historyczny_pln": ({"rok_startu": 2008, "lata": 1}, lambda w: round(w["na_koniec"]["wartosc"], 2) == 7717.71),
     "kolejnosc_zwrotow_emerytura": ({"kapital": 100_000, "stopa_wyplaty": 10, "zwroty_realne": [-50, 100], "lat_bufora": 1},

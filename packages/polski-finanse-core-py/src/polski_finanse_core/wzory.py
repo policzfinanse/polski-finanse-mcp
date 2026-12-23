@@ -235,7 +235,9 @@ def dzialalnosc(d: dict, p: dict = PARAMS) -> dict:
     if forma == "ryczalt":
         x = przychod - spol
         zdr = 12 * z["zdrowotna"] * z["srednia_iv_kw"] * (0.6 if x <= 60_000 else 1.0 if x <= 300_000 else 1.8)
-        pit = max(przychod - wolne - spol - zdr / 2, 0.0) * d.get("stawka_ryczaltu", 0.12)
+        # ryczałt nie ma kosztów, a składek od przychodu bez PIT nie odliczysz (art. 26 ust. 1 pkt 2 ustawy o PIT)
+        spol_odl = spol * (przychod - wolne) / przychod if przychod else 0.0
+        pit = max(przychod - wolne - spol_odl - zdr / 2, 0.0) * d.get("stawka_ryczaltu", 0.12)
     else:
         dochod = przychod - koszty - spol - fp
         zdr = max((z["zdrowotna"] if forma == "skala" else z["zdrowotna_liniowy"]) * dochod, z["zdrowotna_min_rok"])

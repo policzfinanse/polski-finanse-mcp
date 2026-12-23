@@ -74,8 +74,12 @@ ZRODLA_OKI = {
                 "150 000 / 225 000 zł zależne od emisji CO2, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 22.12.2026",
     "PIT-AKCJE": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 11 ust. 2 i 2b, art. 11a ust. 1, art. 22 ust. 1d, art. 24 ust. 11-12a, "
                  "art. 27 i 30b, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 22.12.2026",
-    "PIT-POWROT": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 21 ust. 1 pkt 152 oraz ust. 39, 43 i 44, art. 22 ust. 3a i 3b, art. 26 ust. 1 pkt 2, "
+    "PIT-POWROT": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 21 ust. 1 pkt 152 oraz ust. 39, 43 i 44, art. 22 ust. 3a i 3b, art. 23 ust. 10, art. 26 ust. 1 pkt 2, "
                   "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026",
+    "RYCZALT-SKLADKI": "Ustawa o zryczałtowanym podatku dochodowym (Dz.U. 2025 poz. 843), art. 11 ust. 1 i 1a, "
+                       "https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf; odczyt 23.12.2026",
+    "MF-SKLADKI-KOSZTY": "Ministerstwo Finansów, „Reforma Polski Ład”, stan na 14.01.2022, części o uldze na powrót, dla rodzin 4+ i dla seniorów, "
+                         "https://eureka.mf.gov.pl/informacje/podglad/477860; odczyt 23.12.2026",
     "ZDROWOTNA-POWROT": "Ustawa o świadczeniach opieki zdrowotnej (Dz.U. 2025 poz. 1461), art. 81 ust. 2zd pkt 2 i art. 83 ust. 2a i 2b, "
                         "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf; odczyt 23.12.2026",
     "PIT-ZLECENIE": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 22 ust. 9 pkt 4 (koszty 20%), art. 27 (skala), "

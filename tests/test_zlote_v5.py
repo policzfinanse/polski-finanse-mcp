@@ -37,8 +37,18 @@ def test_powrot_etat(brutto):
 
 @pytest.mark.parametrize("stawka", [8.5, 12, 17])
 def test_powrot_ryczalt_to_stawka_razy_limit(stawka):
-    # przychód 240 000 zł, więc ulga zdejmuje z podstawy całe 85 528 zł
-    assert W("ulga_na_powrot", kwota_mies=20_000, forma="ryczalt", stawka_ryczaltu=stawka)["zysk_rocznie"] == G(85_528 * stawka / 100)
+    # przychód 240 000 zł; duży ZUS za rok: 22 855,98 zł składek społecznych
+    spol = 22_855.97664
+    w = W("ulga_na_powrot", kwota_mies=20_000, forma="ryczalt", stawka_ryczaltu=stawka)
+    # składki przypadające na 85 528 zł bez PIT nie obniżają podatku (art. 26 ust. 1 pkt 2 ustawy o PIT)
+    assert w["zysk_rocznie"] == G((85_528 - spol * 85_528 / 240_000) * stawka / 100)
+    assert w["zysk_rocznie_przy_odliczeniu_calych_skladek"] == G(85_528 * stawka / 100)
+
+
+def test_powrot_firma_pokazuje_zalozenie_o_skladkach():
+    ryczalt, liniowy = (F["ulga_na_powrot"]({"kwota_mies": 20_000, "forma": f}) for f in ("ryczalt", "liniowy"))
+    assert "potwierdź to z księgową" in " ".join(ryczalt["zalozenia_i_uwagi"]) and "843" in " ".join(ryczalt["zrodla"])
+    assert "całe składki społeczne w koszty" in " ".join(liniowy["zalozenia_i_uwagi"]) and "eureka.mf.gov.pl" in " ".join(liniowy["zrodla"])
 
 
 def test_powrot_liniowy_i_warunki():

@@ -233,7 +233,7 @@ RECZNE = [
     ("umowa_o_prace", {"brutto_mies": 10_000}, {"spoleczne": 16_452, "zdrowotna": 9_319.32, "pit": 8_465.76, "na_reke": 85_762.92}, "13,71%; 9% × 103 548; 12% × 100 548 - 3 600"),
     ("umowa_zlecenie", {"brutto_mies": 5000, "chorobowa": False}, {"spoleczne": 6_756, "zdrowotna": 4_791.96, "pit": 1_511.424}, "12% × 80% × 53 244 - 3 600"),
     ("dzialalnosc", {"forma": "skala", "przychod": 30_000, "koszty": 20_000}, {"zdrowotna": 5333.04}, "9% × (4 806 + 11 × 4 950)"),
-    ("ulga_na_powrot", {"kwota_mies": 20_000, "forma": "ryczalt"}, {"zysk_rocznie": 10_263.36, "zysk_razem": 41_053.44}, "85 528 × 12%"),
+    ("ulga_na_powrot", {"kwota_mies": 20_000, "forma": "ryczalt"}, {"zysk_rocznie": 9_285.95, "zysk_razem": 37_143.79}, "(85 528 − 22 855,98 × 85 528 / 240 000) × 12%"),
     ("ulga_na_powrot", {"kwota_mies": 20_000, "forma": "liniowy"}, {"zysk_rocznie": 16_250.32}, "85 528 × 19%"),
     ("ulga_na_powrot", {"kwota_mies": 7000}, {"pit_z_ulga": 0}, "84 000 zł mieści się w limicie"),
     ("pit38", {"rok": 2026, "transakcje": [t("kupno", "2025-01-10", 10, 100), t("kupno", "2025-06-10", 10, 150), t("sprzedaz", "2026-03-01", 15, 200)]},

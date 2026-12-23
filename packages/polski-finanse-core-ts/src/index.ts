@@ -241,7 +241,9 @@ export function dzialalnosc(d: Dzialalnosc, p: Params = PARAMS) {
   if (forma === "ryczalt") {
     const x = przychod - spol;
     zdrowotna = 12 * z.zdrowotna * z.srednia_iv_kw * (x <= 60_000 ? 0.6 : x <= 300_000 ? 1 : 1.8);
-    pit = Math.max(przychod - wolne - spol - zdrowotna / 2, 0) * (d.stawka_ryczaltu ?? 0.12);
+    // ryczałt nie ma kosztów, a składek od przychodu bez PIT nie odliczysz (art. 26 ust. 1 pkt 2 ustawy o PIT)
+    const spolOdl = przychod ? (spol * (przychod - wolne)) / przychod : 0;
+    pit = Math.max(przychod - wolne - spolOdl - zdrowotna / 2, 0) * (d.stawka_ryczaltu ?? 0.12);
   } else {
     const dochod = przychod - koszty - spol - fp;
     zdrowotna = Math.max((forma === "skala" ? z.zdrowotna : z.zdrowotna_liniowy) * dochod, z.zdrowotna_min_rok);

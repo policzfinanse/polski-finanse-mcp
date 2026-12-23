@@ -1698,13 +1698,22 @@ def ulga_na_powrot(args: dict) -> dict:
              "Składki ZUS i zdrowotna zostają, także od przychodu bez PIT.",
              "Na etacie liczymy stałą pensję przez cały rok, stawki 2027 przez wszystkie 4 lata i brak innych dochodów. Składek od zwolnionej części "
              "pensji nie odliczasz, a koszty uzyskania obejmują tylko część opodatkowaną."]
-    if forma in uop_jdg.FORMY:
-        uwagi.append("Na działalności zakładamy, że wszystkie składki społeczne i koszty obniżają opodatkowaną część przychodu. Ustawa nie pozwala "
-                     "odliczyć składek, których podstawą jest przychód zwolniony, więc tę część potwierdź z księgową.")
+    if forma in ("skala", "liniowy"):
+        uwagi.append("Zakładamy, że wpisujesz całe składki społeczne w koszty firmy. Ulga nie zmniejsza kosztów (art. 22 ust. 3a i art. 23 ust. 10 "
+                     "ustawy o PIT), a przewodnik MF ze stycznia 2022 r. dopuszcza w kosztach także składki od przychodu bez PIT. Gdy odliczasz "
+                     "składki od dochodu, część od przychodu bez PIT przepada (art. 26 ust. 1 pkt 2).")
+    if forma == "ryczalt":
+        uwagi.append("Założenie: składki społeczne odliczasz tylko w części przypadającej na opodatkowany przychód, bo na ryczałcie nie ma kosztów, "
+                     "a składek od przychodu bez PIT nie odliczysz (art. 11 ust. 1 ustawy o ryczałcie, art. 26 ust. 1 pkt 2 ustawy o PIT). Przepis nie "
+                     "mówi, jak dzielić składki liczone od zadeklarowanej kwoty, więc potwierdź to z księgową. "
+                     "`zysk_rocznie_przy_odliczeniu_calych_skladek` pokazuje drugi wariant.")
     if war["trzy_lata_za_granica"] is False:
         uwagi.insert(0, f"Przy wyjeździe w {wyjazd} r. nie ma trzech pełnych lat kalendarzowych bez zamieszkania w Polsce "
                         f"({war['lata_bez_zamieszkania_w_polsce']}), więc ulga nie przysługuje. Kwoty pokazują, ile byłaby warta.")
-    return _odp(wynik, [oki.ZRODLA_OKI["PIT-POWROT"], oki.ZRODLA_OKI["ZDROWOTNA-POWROT"], oki.ZRODLA_OKI["ZUS-2027"]], uwagi, STAN_23)
+    zrodla = ["PIT-POWROT", "ZDROWOTNA-POWROT", "ZUS-2027"]
+    if forma in uop_jdg.FORMY:
+        zrodla.append("RYCZALT-SKLADKI" if forma == "ryczalt" else "MF-SKLADKI-KOSZTY")
+    return _odp(wynik, [oki.ZRODLA_OKI[k] for k in zrodla], uwagi, STAN_23)
 
 
 # ================================================================ 35. podatki_pensja_2027
