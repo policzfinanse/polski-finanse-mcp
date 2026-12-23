@@ -16,6 +16,7 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 ### Zmienione
 - `dywidenda` zwraca też `doplata_zl`, czyli dopłatę w pełnych złotych (art. 63 § 1 Ordynacji podatkowej).
 - Przy wykupie obligacji w trakcie okresu odsetki liczymy z pełnych miesięcy, a listy emisyjne z dni. To uproszczenie jest teraz opisane przy wyniku.
+- Opłaty ETF-u BNP Paribas Easy II Nasdaq 100 (IE000QDFFK00) mają teraz link do dokumentu KID ze strony wydawcy. Liczby bez zmian.
 - 265 przypadków kontrolnych zamiast 260. Numery części z nich się przesunęły, więc porównuj po danych, nie po numerze.
 
 ## [5.0.0] – 2026-12-23

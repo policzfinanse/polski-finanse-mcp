@@ -3,7 +3,6 @@
  "odczyt": "2026-12-22",
  "typy": {
   "kid": "dokument KID ze strony wydawcy",
-  "kid_kopia": "dokument KID wydawcy pobrany z repozytorium dokumentów",
   "karta_wydawcy": "karta albo strona funduszu u wydawcy (KID nie pobrał się automatycznie)"
  },
  "fundusze": {
@@ -190,9 +189,9 @@
    "oplata": 0.0014,
    "koszty_transakcyjne": 0.0003,
    "data_dokumentu": "2026-04-16",
-   "typ": "kid_kopia",
-   "dokument": "https://dokumenty.analizy.pl/pobierz-kid/etf/E_AXAIC001_A_USD/PRF3/2026-04-16",
-   "uwaga": "Ten sam dokument KID wydawcy, pobrany z repozytorium dokumentów (na stronie BNP Paribas AM nie udało się go otworzyć automatycznie)."
+   "typ": "kid",
+   "dokument": "https://docfinder.bnpparibas-am.com/api/files/ef69b68b-0492-42ee-97e2-55aacba1354b",
+   "uwaga": "Dokument KID wydawcy w wersji francuskiej."
   },
   "IE00BSPLC413": {
    "ticker": "ZPRV",

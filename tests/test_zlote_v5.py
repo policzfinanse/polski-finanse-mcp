@@ -1,6 +1,5 @@
 """Złote testy sześciu narzędzi z wersji 5.0. Wzorce liczone tu od nowa, bez funkcji pakietu, albo ręcznie w komentarzu."""
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -177,8 +176,7 @@ PORTALE = ("bankier.pl", "analizy.pl", "justetf.com", "e-petrol.pl", "kapitalomi
 
 def test_pakiet_bez_portali_jako_zrodel():
     trafienia = [f"{p.name}: {x}" for p in SRC.rglob("*") if p.suffix in (".py", ".json")
-                 for x in PORTALE if x in re.sub(r"https://dokumenty\.analizy\.pl/pobierz-kid/\S+", "", p.read_text(encoding="utf-8").lower())]
-    # jedyny wyjątek: jeden dokument KID wydawcy, który ten wydawca udostępnia przez repozytorium dokumentów Analiz Online
+                 for x in PORTALE if x in p.read_text(encoding="utf-8").lower()]
     assert trafienia == []
 
 

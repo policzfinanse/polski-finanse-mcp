@@ -213,7 +213,7 @@ def test_plik_kid_zrodla_i_pokrycie():
         assert etfy.isin_ok(isin) and x["typ"] in etfy.KID["typy"] and x["dokument"].startswith("https://")
         assert not any(p in x["dokument"] for p in portale) and "2025-12-01" <= x["data_dokumentu"] <= "2026-12-22"
         assert 0 <= x["oplata"] < 0.026 and (x["typ"] == "kid" or x["uwaga"])
-    assert sum(x["typ"] == "kid" for x in f.values()) == 72
+    assert sum(x["typ"] == "kid" for x in f.values()) == 73
     assert all(0 < d["stopa"] < 0.05 and d["dokument"].startswith("https://") for d in etfy.KID["stopy_dywidend"].values())
 
 
