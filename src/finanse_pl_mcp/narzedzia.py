@@ -1345,14 +1345,13 @@ def sprawdz_fundusz_tfi(args: dict) -> dict:
     uwagi = ["Opłatę i wynik funduszu podajesz Ty. Wynik wpisz jako zwrot łączny za cały okres, nie średnią roczną. Indeksy kończą się na "
              "listopadzie 2026, więc przy innej dacie w karcie porównanie jest przybliżone.",
              "Zwroty w złotych, po opłatach bieżących funduszu, przed podatkiem Belki i bez opłaty za zakup jednostek.",
-             "`roznica_pp` = zwrot Twojego funduszu minus zwrot indeksu, w punktach procentowych. Typowy fundusz to mediana kategorii. WIG i TBSP to "
+             "`roznica_pp` = zwrot Twojego funduszu minus zwrot indeksu, w punktach procentowych. WIG i TBSP to "
              "indeksy z dochodami, bez kosztów; ETF-y na akcje globalne są już po opłacie.",
-             "Odsetek gorszych od indeksu w akcjach globalnych: każdy fundusz porównany ze swoim indeksem (MSCI World albo S&P 500). Część różnicy "
-             "wynika z kursu dolara, bo wiele funduszy zabezpiecza walutę, a ETF nie.",
-             "W zestawieniu są tylko fundusze działające dzisiaj, więc wyniki całej kategorii wyglądają lepiej niż w rzeczywistości.",
+             "Przy akcjach globalnych część różnicy może wynikać z kursu dolara, bo wiele funduszy zabezpiecza walutę, a ETF nie.",
+             "Wyników innych funduszy nie podajemy: nie mamy dla nich źródła pierwotnego.",
              "Wyniki z przeszłości nie gwarantują przyszłych."]
-    return _odp(wynik, ["Wyniki zbiorcze kategorii: obliczenia własne z wycen i opłat funduszy odczytanych w Bankier.pl; indeksy: GPW, Yahoo Finance × kurs "
-                        "NBP; odczyt 22.12.2026, wyniki do końca listopada 2026"], uwagi, STAN_21)
+    return _odp(wynik, ["Opłata i wynik funduszu: podane przez użytkownika", "Indeksy WIG i TBSP: GPW; ETF-y na MSCI World i S&P 500: notowania z Yahoo Finance "
+                        "i kurs NBP; odczyt 22.12.2026, wyniki do końca listopada 2026", "Opłaty ETF-ów: dokumenty KID wydawców"], uwagi, STAN_21)
 
 
 # ================================================================ 27. ceny_mieszkan_miasto
@@ -1394,7 +1393,7 @@ def policz_dywidendy_vs_etf(args: dict) -> dict:
     lata = _calkowita(args, "lata", 20, 1, 60)
     zwrot = _stopa(_liczba(args, "zwrot_spolek", 7, minimum=-20, maksimum=30))
     zwrot_etf = _stopa(_liczba(args, "zwrot_etf", zwrot * 100, minimum=-20, maksimum=30))
-    dyw = _stopa(_liczba(args, "stopa_dywidendy", 4, minimum=0, maksimum=20))
+    dyw = _stopa(_liczba(args, "stopa_dywidendy", minimum=0, maksimum=20))
     ter = _stopa(_liczba(args, "oplata_etf_pct", 0.2, minimum=0, maksimum=5))
     rynek = _wybor(args, "rynek_spolek", tuple(dywidendy.WHT), "pl")
     etf_grupa = _wybor(args, "etf", ("globalny", "gpw"), "globalny")
@@ -1409,8 +1408,7 @@ def policz_dywidendy_vs_etf(args: dict) -> dict:
         konta[konto] = {"spolki_dywidendowe": sp, "etf_akumulujacy": etf, "etf_minus_spolki": etf["na_reke"] - sp["na_reke"],
                         "z_1000_zl_dywidendy_zostaje": 1000 * (1 - wht - polska)}
     wynik = {"wplacone": start + wplata * 12 * lata, "lata": lata, "zwrot_spolek": zwrot, "zwrot_etf_przed_oplata": zwrot_etf,
-             "oplata_etf": ter, "stopa_dywidendy": dyw, "rynek_spolek": rynek, "podatek_u_zrodla": wht, "konta": konta,
-             "spolki_z_gpw_w_liczbach": {k: v for k, v in dywidendy.GPW.items() if k not in ("opis",)}}
+             "oplata_etf": ter, "stopa_dywidendy": dyw, "rynek_spolek": rynek, "podatek_u_zrodla": wht, "konta": konta}
     if dochod:
         wynik["kapital_na_dochod_z_dywidend"] = {
             "na_reke_mies": dochod, **{k: dywidendy.kapital_na_dochod(dochod, dyw, wht, dywidendy.stawki_dywidendy(rynek, k)[1])
@@ -1425,8 +1423,7 @@ def policz_dywidendy_vs_etf(args: dict) -> dict:
              "OKI: spółki z GPW i ETF-y z GPW z klauzulą 70% korzystają ze zwolnienia do 100 000 zł, globalny ETF i spółki "
              "zagraniczne nie. Od 2028 r. stawka 0,71% przy stopie NBP 3,75%.",
              "Portfel kilkunastu spółek jest mniej rozproszony niż ETF: przy tej samej średniej wynik może się bardziej wahać."]
-    return _odp(wynik, [oki.ZRODLA_OKI["PIT-WHT"], USTAWA, "Dywidendy 50 spółek z GPW: BiznesRadar, kontrola Bankier.pl; odczyt 22.12.2026"],
-                uwagi, STAN_21)
+    return _odp(wynik, [oki.ZRODLA_OKI["PIT-WHT"], USTAWA, "Stopa dywidendy: podana przez użytkownika"], uwagi, STAN_21)
 
 
 # ================================================================ 29. policz_rsu_espp
@@ -2101,9 +2098,9 @@ NARZEDZIA = [
     {
         "name": "sprawdz_fundusz_tfi",
         "title": "Fundusz TFI kontra prosty indeks",
-        "description": "Porównuje wynik i opłatę Twojego funduszu z prostym indeksem i z typowym funduszem z tej samej kategorii po 3, 5 i 10 latach. "
-                       "Zwrot i opłatę przepisujesz z karty funduszu. Bez nich pokazuje, ile funduszy z kategorii przegrało z indeksem. "
-                       "Dane zbiorcze z 22.12.2026, wyniki do listopada 2026.",
+        "description": "Porównuje wynik i opłatę Twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą ETF-u na to samo. "
+                       "Zwrot i opłatę przepisujesz z karty funduszu. Bez nich zobaczysz same wyniki indeksu. "
+                       "Wyniki indeksów do listopada 2026.",
         "inputSchema": {"type": "object", "required": ["kategoria"], "properties": {
             "kategoria": {"type": "string", "enum": list(tfi.KATEGORIE), "description": "Rodzaj funduszu; mieszane = fundusze zrównoważone"},
             "zwrot_3_lata_proc": {**_LICZBA, "description": "Łączny zwrot funduszu za 3 lata w %, z karty funduszu (nie średnia roczna)"},
@@ -2131,14 +2128,14 @@ NARZEDZIA = [
         "title": "Spółki dywidendowe czy ETF akumulujący",
         "description": "Porównuje te same wpłaty w spółki dywidendowe i w ETF akumulujący na zwykłym koncie, IKE, IKZE i OKI: podatek od "
                        "dywidend u źródła i w Polsce, Belka przy sprzedaży, podatek OKI i kwota na rękę. Liczy też kapitał potrzebny do "
-                       "wybranej miesięcznej dywidendy.",
-        "inputSchema": {"type": "object", "properties": {
+                       "wybranej miesięcznej dywidendy. Stopę dywidendy podaje użytkownik.",
+        "inputSchema": {"type": "object", "required": ["stopa_dywidendy"], "properties": {
             "kapital_start": {**_LICZBA, "default": 0, "description": "zł"},
             "wplata_miesieczna": {**_LICZBA, "default": 1000, "description": "zł"},
             "lata": {"type": "integer", "default": 20},
             "zwrot_spolek": {**_LICZBA, "default": 7, "description": "Wzrost kursu razem z dywidendą, % rocznie, założenie"},
             "zwrot_etf": {**_LICZBA, "description": "% rocznie przed opłatą; domyślnie tyle samo co spółki"},
-            "stopa_dywidendy": {**_LICZBA, "default": 4, "description": "% wartości akcji rocznie"},
+            "stopa_dywidendy": {**_LICZBA, "description": "Dywidendy Twoich spółek, % wartości akcji rocznie"},
             "oplata_etf_pct": {**_LICZBA, "default": 0.2, "description": "Opłata roczna (TER), %"},
             "rynek_spolek": {"type": "string", "enum": ["pl", "usa_15", "usa_30"], "default": "pl",
                              "description": "usa_15 = z formularzem W-8BEN, usa_30 = bez"},

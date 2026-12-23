@@ -6,12 +6,8 @@ OKI: podatek od średniej wartości; spółki z GPW mieszczą się w kwocie zwol
 """
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
 from . import oki
 
-GPW = json.loads((Path(__file__).resolve().parent / "dane" / "dywidendy_gpw_2026.json").read_text(encoding="utf-8"))
 WHT = {"pl": 0.0, "usa_15": 0.15, "usa_30": 0.30}
 LIMIT_ODLICZENIA = 0.15   # umowa Polska-USA, art. 11
 KONTA = ("zwykle", "ike", "ikze", "oki")

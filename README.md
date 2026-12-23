@@ -20,7 +20,7 @@ emerytalną, porównanie ETF i mieszkanie na wynajem. **Deterministycznie:** ten
 odpowiedź ma artykuł ustawy albo źródło, datę danych i klauzulę edukacyjną.
 
 Zwykły czat zgaduje: myli koszyki 25/100 tys. zł, zapomina, że stawka od 2028 jest zaokrąglana w dół, liczy średnią
-z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (839 testy, w tym złote przypadki
+z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (840 testy, w tym złote przypadki
 policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
 
 - Python 3.10+, **zero zależności** (biblioteka standardowa). PDF z KID: opcjonalnie `pypdf`.
@@ -59,7 +59,7 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 | `optymalizuj_kolejnosc_kont` | comiesięczne wpłaty: poduszka → PPK → IKZE → IKE → OKI → zwykłe konto, ułożone według tego, ile zostaje na rękę ze złotówki, z oszczędnością podatkową w zł |
 | `zerwij_czy_trzymaj_obligacje` | na 1 obligację: odsetki, opłata z ochroną kapitału, Belka 19% albo 0% na IKE, kwota na rękę; ranking 8 nowych serii, lokata i próg oprocentowania, od którego zerwanie się opłaca |
 | `wynajem_vs_etf` | mieszkanie na wynajem (PCC, notariusz, remont, kredyt, ryczałt 8,5/12,5%, pustostany, remont co 5 lat) kontra ETF i EDO po 10, 20 i 30 latach oraz czynsz równowagi |
-| `sprawdz_fundusz_tfi` | wynik i opłata Twojego funduszu (przepisujesz je z karty) obok prostego indeksu i typowego funduszu po 3, 5 i 10 latach oraz odsetek funduszy z kategorii, które przegrały z indeksem |
+| `sprawdz_fundusz_tfi` | wynik i opłata Twojego funduszu (przepisujesz je z karty) obok prostego indeksu po 3, 5 i 10 latach i opłaty ETF-u na to samo |
 | `ceny_mieszkan_miasto` | ceny transakcyjne 1 m² w 17 miastach (NBP, od 2006 r.), ile średnich pensji kosztuje mieszkanie, zmiana w rok, 5 i 10 lat, także po inflacji |
 | `policz_dywidendy_vs_etf` | te same wpłaty w spółki dywidendowe i w ETF akumulujący na zwykłym koncie, IKE, IKZE i OKI: podatek u źródła, Belka, podatek OKI, kwota na rękę |
 | `policz_rsu_espp` | akcje pracownicze RSU i ESPP: PIT przy otrzymaniu, Belka przy sprzedaży od razu i później, dzień, z którego bierzesz kurs NBP |
@@ -246,7 +246,7 @@ python -m pip install -e ".[dev,sdk-test]"
 python -m pytest
 ```
 
-839 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
+840 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
 prawdziwy proces po stdio, **każde z 33 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
@@ -280,7 +280,7 @@ Logi tylko na stderr.
 - PPK: pensja, minimalne wynagrodzenie (4 950 zł w 2027) i stopa zwrotu stałe w horyzoncie; dopłata roczna za
   ostatni rok wpływa po horyzoncie i nie jest liczona.
 - ETF: opłaty przepisane 22.12.2026 z dokumentów KID wydawców (link i data dokumentu przy każdym funduszu); podatek u źródła to szacunek ze stóp dywidend podanych przez wydawców.
-- Fundusze TFI: w danych są tylko fundusze działające dzisiaj, zlikwidowanych nie ma. Fundusze globalne często zabezpieczają kurs dolara, ETF nie.
+- Fundusze TFI: wynik i opłatę podajesz Ty, w danych są tylko indeksy. Fundusze globalne często zabezpieczają kurs dolara, ETF nie.
 - Emerytura według rocznika: płace, inflacja i waloryzacja od 2026 r. to prognoza Ministerstwa Finansów, a nie wyliczenie ZUS.
 - Koszt auta: AC, serwis, opony i spadek wartości po 5. roku są orientacyjne. Wpisz własne kwoty, jeśli je masz.
 - Leasing: oprocentowanie i wykup to założenia, podmień je na swoją ofertę. Podatek przy sprzedaży auta jest poza rachunkiem.
@@ -295,9 +295,8 @@ Pakiet nie łączy się z siecią. Dane publiczne są w nim zapisane na dzień o
 
 | plik | co zawiera | źródło |
 |---|---|---|
-| `tfi_2026_11.json` | wyniki zbiorcze czterech kategorii funduszy i indeksów do listopada 2026, bez listy funduszy | obliczenia własne z danych Bankier.pl; indeksy: GPW, Yahoo Finance, NBP |
+| `indeksy_2026_11.json` | zwroty indeksów i dwóch ETF-ów za 3, 5 i 10 lat do listopada 2026 | GPW (WIG, TBSP), Yahoo Finance (IWDA, CSPX), NBP (kurs) |
 | `mieszkania_nbp_2026_q3.json` | ceny 1 m² w 17 miastach, III kw. 2006 do III kw. 2026 | NBP (BaRN), GUS |
-| `dywidendy_gpw_2026.json` | średnie stopy dywidendy 50 spółek z GPW | BiznesRadar, kontrola Bankier.pl |
 | `etfy_2026_12.json` | cechy 50 ETF-ów (ISIN, indeks, domicyl, polityka dywidend, replikacja) | KID wydawców |
 | `etfy_kid_2026_12.json` | opłaty 78 ETF-ów i ETC oraz stopy dywidend, z linkiem i datą dokumentu | 73 dokumenty KID, 5 kart funduszy u wydawców (Xtrackers, Fidelity, iShares IUSA) |
 | `brokerzy_2027.json` | prowizje i przewalutowanie w 10 domach maklerskich | tabele opłat i strony brokerów |
@@ -320,7 +319,7 @@ Biblioteka służy do nauki i do obliczeń. Dostajesz ją w stanie, w jakim jest
 **polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 33 tools for Polish personal finance in
 2027: the new OKI investment account, IKE/IKZE retirement accounts, treasury bonds, employment vs sole trader, state pension
 gap, 50 ETFs, mortgage overpayment, buy-to-let vs ETF, PIT-38 and more. Every answer cites its statute or source, the data date and
-an educational disclaimer. No network calls, no API keys, 839 tests.
+an educational disclaimer. No network calls, no API keys, 840 tests.
 
 Claude Desktop, Cursor and Google Antigravity use the same `mcpServers` entry:
 

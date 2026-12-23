@@ -13,6 +13,9 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 - `policz_koszt_auta_tco`: bez wbudowanych średnich dla segmentów aut. Cenę, wartość na koniec, spalanie, polisę, serwis, warunki kredytu i ratę
   najmu podaje użytkownik, a brak liczby daje błąd z listą pól. Z pakietu pochodzą ceny paliw (Komisja Europejska), opłaty za badania
   techniczne (Dz.U. 2025 poz. 1223) i stopa EDO. Znikają pola `segment`, `z_ac`, `ladowanie_publiczne_pct` i `gdy_traci_wartosc`.
+- `sprawdz_fundusz_tfi`: bez wyników zbiorczych kategorii funduszy (znikają pola o typowym funduszu, medianie opłat i odsetku gorszych od indeksu).
+  Opłata ETF-u na to samo pochodzi z dokumentu KID.
+- `policz_dywidendy_vs_etf`: `stopa_dywidendy` jest wymagana, znika pole `spolki_z_gpw_w_liczbach` ze średnimi dla 50 spółek.
 - `auto_nowe_vs_uzywane_pl`: liczby obu aut są wymagane, bez wartości domyślnych.
 
 ### Dodane

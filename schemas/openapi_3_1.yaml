@@ -1573,7 +1573,7 @@ paths:
     post:
       operationId: "sprawdz_fundusz_tfi"
       summary: "Fundusz TFI kontra prosty indeks"
-      description: "Porównuje wynik i opłatę Twojego funduszu z prostym indeksem i z typowym funduszem z tej samej kategorii po 3, 5 i 10 latach. Zwrot i opłatę przepisujesz z karty funduszu. Bez nich pokazuje, ile funduszy z kategorii przegrało z indeksem. Dane zbiorcze z 22.12.2026, wyniki do listopada 2026."
+      description: "Porównuje wynik i opłatę Twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą ETF-u na to samo. Zwrot i opłatę przepisujesz z karty funduszu. Bez nich zobaczysz same wyniki indeksu. Wyniki indeksów do listopada 2026."
       requestBody:
         required: true
         content:
@@ -1671,13 +1671,15 @@ paths:
     post:
       operationId: "policz_dywidendy_vs_etf"
       summary: "Spółki dywidendowe czy ETF akumulujący"
-      description: "Porównuje te same wpłaty w spółki dywidendowe i w ETF akumulujący na zwykłym koncie, IKE, IKZE i OKI: podatek od dywidend u źródła i w Polsce, Belka przy sprzedaży, podatek OKI i kwota na rękę. Liczy też kapitał potrzebny do wybranej miesięcznej dywidendy."
+      description: "Porównuje te same wpłaty w spółki dywidendowe i w ETF akumulujący na zwykłym koncie, IKE, IKZE i OKI: podatek od dywidend u źródła i w Polsce, Belka przy sprzedaży, podatek OKI i kwota na rękę. Liczy też kapitał potrzebny do wybranej miesięcznej dywidendy. Stopę dywidendy podaje użytkownik."
       requestBody:
         required: true
         content:
           "application/json":
             schema:
               type: "object"
+              required:
+                - "stopa_dywidendy"
               properties:
                 kapital_start:
                   type: "number"
@@ -1699,8 +1701,7 @@ paths:
                   description: "% rocznie przed opłatą; domyślnie tyle samo co spółki"
                 stopa_dywidendy:
                   type: "number"
-                  default: 4
-                  description: "% wartości akcji rocznie"
+                  description: "Dywidendy Twoich spółek, % wartości akcji rocznie"
                 oplata_etf_pct:
                   type: "number"
                   default: 0.2

@@ -143,7 +143,7 @@
     {
      "nazwa": "sprawdz_fundusz_tfi",
      "tytul": "Fundusz TFI kontra prosty indeks",
-     "opis": "Twój fundusz obok prostego indeksu i podobnych funduszy.",
+     "opis": "Twój fundusz obok prostego indeksu i taniego ETF-u.",
      "kalkulator": "/audytor-tfi"
     }
    ]

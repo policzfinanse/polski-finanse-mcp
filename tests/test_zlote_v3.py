@@ -18,12 +18,9 @@ def w(narzedzie, /, **a):
 
 
 # ------------------------------------------------ kontrakt z danymi źródłowymi (≤ 0,01)
-def test_tfi_tylko_wyniki_zbiorcze():
-    """Listy funduszy nie publikujemy: ani w danych, ani we wzorcach."""
-    assert set(tfi.DANE) == {"opis", "odczyt", "koniec_okresu", "zastrzezenie", "benchmarki", "kategorie"} and "tfi_roznica_pp" not in K
-    pola = {"funduszy", "przegralo", "przegralo_proc", "przegralo_po_koszcie_etf_proc", "mediana_proc"}
-    assert all(set(h) == pola for k in tfi.DANE["kategorie"].values() for h in k["horyzonty"].values())
-    assert "bankier.pl/" not in json.dumps(tfi.DANE).lower()
+def test_tfi_w_danych_sa_tylko_indeksy():
+    assert set(tfi.DANE) == {"opis", "odczyt", "koniec_okresu", "benchmarki"} and "fundusze" not in tfi.DANE
+    assert set(tfi.DANE["benchmarki"]) == set(tfi.ETF)
 
 
 @pytest.mark.parametrize("kat", tfi.KATEGORIE)
@@ -32,16 +29,23 @@ def test_tfi_porownanie(kat):
     x = w("sprawdz_fundusz_tfi", kategoria=kat, kwota=50_000, oplata_proc=2, **a)
     ind = tfi.DANE["benchmarki"][tfi.INDEKS[kat]]["zwroty_proc"]
     for h, z in zip(tfi.HORYZONTY, a.values()):
-        r, kh = x["wyniki"][tfi.okres(h)], tfi.DANE["kategorie"][kat]["horyzonty"][h]
+        r = x["wyniki"][tfi.okres(h)]
         assert abs(r["roznica_pp"] - (z - ind[h])) <= 0.0051 and abs(r["z_kwoty_fundusz_zl"] - 500 * (100 + z)) < 0.01
         assert abs((1 + r["indeks_rocznie_proc"] / 100) ** int(h) - (1 + ind[h] / 100)) < 1e-9
-        assert r["gorszych_od_indeksu_proc"] == round(100 * kh["przegralo"] / kh["funduszy"], 1)
     assert x["oplata_zl_w_pierwszym_roku"] == 1000
+
+
+def test_tfi_oplata_etf_z_kid():
+    oczek = {"akcje_polskie": 0.46, "akcje_globalne": 0.20, "obligacje_polskie": 0.48, "mieszane": 0.47}   # KID: 0,46 i 0,48; średnia 0,47
+    for kat, ter in oczek.items():
+        x = w("sprawdz_fundusz_tfi", kategoria=kat, oplata_proc=2)
+        assert x["oplata_etf_na_to_samo_proc"] == ter and x["oplata_ponad_etf_pp"] == pytest.approx(2 - ter)
+        assert x["oplata_etf_zl_w_pierwszym_roku"] == pytest.approx(100 * ter)
 
 
 def test_tfi_bez_wyniku_i_zle_dane():
     x = w("sprawdz_fundusz_tfi", kategoria="akcje_polskie")
-    assert x["podpowiedz"] and "roznica_pp" not in x["wyniki"]["3 lata"] and x["wyniki"]["10 lat"]["gorszych_od_indeksu"] == 19
+    assert x["podpowiedz"] and "roznica_pp" not in x["wyniki"]["3 lata"]
     assert w("sprawdz_fundusz_tfi", kategoria="akcje_globalne", indeks="sp500")["wyniki"]["10 lat"]["indeks_proc"] == 273.14
     for zle in ({}, {"kategoria": "krypto"}, {"kategoria": "mieszane", "indeks": "sp500"}, {"kategoria": "mieszane", "zwrot_3_lata_proc": -100},
                 {"kategoria": "mieszane", "oplata_proc": -1}, {"kategoria": "mieszane", "kwota": 0}):
@@ -80,12 +84,12 @@ def test_mieszkania_dane_i_wejscie():
             w("ceny_mieszkan_miasto", **zle)
 
 
-def test_dywidendy_kapital_jak_w_bazie():
-    b = K["dywidendy_3000"]   # tam stopa sprzed zaokrąglenia, wynik w pełnych tysiącach
-    for konto, kap in b["kapital_zl"].items():
-        _, pl = dywidendy.stawki_dywidendy("pl", konto)
-        moj = [dywidendy.kapital_na_dochod(3000, (b["stopa_brutto_proc"] + d) / 100, 0, pl) for d in (0.005, -0.005)]
-        assert moj[0] - 500 <= kap <= moj[1] + 500
+def test_dywidendy_kapital_recznie_i_wymagana_stopa():
+    # 3 000 zł × 12 = 36 000 zł; dywidenda 5%, po Belce 4,05%
+    k = w("policz_dywidendy_vs_etf", stopa_dywidendy=5, dochod_mies=3000)["kapital_na_dochod_z_dywidend"]
+    assert k["ike"] == pytest.approx(720_000) and k["zwykle"] == pytest.approx(36_000 / 0.0405)
+    with pytest.raises(ValueError, match="stopa_dywidendy"):
+        w("policz_dywidendy_vs_etf")
 
 
 # ------------------------------------------------ dywidendy
@@ -112,11 +116,11 @@ def test_dywidendy_oki_zwolnienie_tylko_gpw():
 
 
 def test_dywidendy_bez_podatku_i_oplat_remis():
-    k = w("policz_dywidendy_vs_etf", oplata_etf_pct=0, kapital_start=50_000)["konta"]
+    k = w("policz_dywidendy_vs_etf", stopa_dywidendy=4, oplata_etf_pct=0, kapital_start=50_000)["konta"]
     assert abs(k["ike"]["etf_minus_spolki"]) < 1e-6 and abs(k["ikze"]["etf_minus_spolki"]) < 1e-6
     assert k["zwykle"]["etf_minus_spolki"] > 0 and k["zwykle"]["z_1000_zl_dywidendy_zostaje"] == 810
     with pytest.raises(ValueError):
-        w("policz_dywidendy_vs_etf", wplata_miesieczna=0)
+        w("policz_dywidendy_vs_etf", stopa_dywidendy=4, wplata_miesieczna=0)
 
 
 # ------------------------------------------------ RSU i ESPP

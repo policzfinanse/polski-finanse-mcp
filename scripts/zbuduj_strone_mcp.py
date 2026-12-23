@@ -40,7 +40,7 @@ GRUPY = {
     "Fundusze i opłaty": {
         "wyciagnij_koszty_z_kid": "Czyta KID funduszu i pokazuje, ile zjedzą jego opłaty.",
         "oplata_tfi_vs_etf_i_acc_dist_pl": "Ile kosztuje droższy fundusz w porównaniu z tanim ETF-em.",
-        "sprawdz_fundusz_tfi": "Twój fundusz obok prostego indeksu i podobnych funduszy.",
+        "sprawdz_fundusz_tfi": "Twój fundusz obok prostego indeksu i taniego ETF-u.",
     },
     "Obligacje skarbowe": {
         "porownaj_obligacje_skarbowe": "8 obligacji z oferty Ministerstwa Finansów dla Twojej kwoty i liczby lat.",

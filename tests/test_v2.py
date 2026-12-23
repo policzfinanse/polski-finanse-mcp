@@ -294,7 +294,7 @@ PRZYKLADY = {
                        lambda w: round(w["koszty_zakupu"]["razem"], 2) == 38_407.10),
     "sprawdz_fundusz_tfi": ({"kategoria": "akcje_polskie", "zwrot_3_lata_proc": 80}, lambda w: w["wyniki"]["3 lata"]["roznica_pp"] == -29.27),
     "ceny_mieszkan_miasto": ({"miasto": "warszawa"}, lambda w: w["cena_m2_zl"] == 17088.52 and round(w["pensji_netto_na_mieszkanie"], 1) == 127.9),
-    "policz_dywidendy_vs_etf": ({"dochod_mies": 3000}, lambda w: round(w["kapital_na_dochod_z_dywidend"]["ike"]) == 900_000),
+    "policz_dywidendy_vs_etf": ({"stopa_dywidendy": 4, "dochod_mies": 3000}, lambda w: round(w["kapital_na_dochod_z_dywidend"]["ike"]) == 900_000),
     "policz_rsu_espp": ({"liczba_akcji": 1000, "cena_akcji": 100, "kurs_nbp": 1, "stawka_pit": "32", "cena_sprzedazy": 130},
                         lambda w: round(w["sprzedaz_pozniej"]["na_reke_po_podatkach"], 2) == 92_300),
     "policz_leasing_co2_2027": ({"cena_netto": 185_000}, lambda w: w["wartosc_do_limitu"] == 206_275 and w["limit"] == 100_000),

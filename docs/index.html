@@ -1982,7 +1982,7 @@ finanse-pl http --port 8765</code></pre>
   </details>
   <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Najem prywatny: ryczałt 8,5% do 100 000 zł przychodu rocznie i 12,5% od nadwyżki (ustawa o ryczałcie, art. 12 ust. 1 pkt 4); PCC 2% od ceny na rynku wtórnym; PIT 19% przy sprzedaży przed upływem 5 lat od końca roku zakupu (ustawa o PIT, art. 10 ust. 1 pkt 8 i art. 30e); reguły powszechnie znane, tekstów tych ustaw nie otwierałem. Maksymalna taksa notarialna: § 3 rozporządzenia MS, Dz.U. 2024 poz. 1566 (odczyt 22.12.2026) + 23% VAT</li><li>https://www.obligacjeskarbowe.pl/ (strona główna i 8 stron /oferta/…), odczyt 18.12.2026 (oferta 2026-12)</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); 30 099 zł, https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf; odczyt 22.12.2026</li></ul></details>
 </article>
-<article class="karta" id="sprawdz_fundusz_tfi" data-szukaj="sprawdz_fundusz_tfi fundusz tfi kontra prosty indeks porównuje wynik i opłatę twojego funduszu z prostym indeksem i z typowym funduszem z tej samej kategorii po 3, 5 i 10 latach. zwrot i opłatę przepisujesz z karty funduszu. bez nich pokazuje, ile funduszy z kategorii przegrało z indeksem. dane zbiorcze z 22.12.2026, wyniki do listopada 2026. tfi">
+<article class="karta" id="sprawdz_fundusz_tfi" data-szukaj="sprawdz_fundusz_tfi fundusz tfi kontra prosty indeks porównuje wynik i opłatę twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą etf-u na to samo. zwrot i opłatę przepisujesz z karty funduszu. bez nich zobaczysz same wyniki indeksu. wyniki indeksów do listopada 2026. tfi">
   <header>
     <span class="nr">26</span>
     <div>
@@ -1990,7 +1990,7 @@ finanse-pl http --port 8765</code></pre>
       <p class="nazwa"><code>sprawdz_fundusz_tfi</code> · CLI: <code>finanse-pl tfi</code></p>
     </div>
   </header>
-  <p>Porównuje wynik i opłatę Twojego funduszu z prostym indeksem i z typowym funduszem z tej samej kategorii po 3, 5 i 10 latach. Zwrot i opłatę przepisujesz z karty funduszu. Bez nich pokazuje, ile funduszy z kategorii przegrało z indeksem. Dane zbiorcze z 22.12.2026, wyniki do listopada 2026.</p>
+  <p>Porównuje wynik i opłatę Twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą ETF-u na to samo. Zwrot i opłatę przepisujesz z karty funduszu. Bez nich zobaczysz same wyniki indeksu. Wyniki indeksów do listopada 2026.</p>
   <a class="przycisk" href="https://policzfinanse.pl/audytor-tfi" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kategoria</code> <b class="wym">wymagany</b></td><td>string: akcje_polskie | akcje_globalne | obligacje_polskie | mieszane</td><td></td><td>Rodzaj funduszu; mieszane = fundusze zrównoważone</td></tr><tr><td><code>zwrot_3_lata_proc</code></td><td>number</td><td></td><td>Łączny zwrot funduszu za 3 lata w %, z karty funduszu (nie średnia roczna)</td></tr><tr><td><code>zwrot_5_lat_proc</code></td><td>number</td><td></td><td>Łączny zwrot funduszu za 5 lat w %</td></tr><tr><td><code>zwrot_10_lat_proc</code></td><td>number</td><td></td><td>Łączny zwrot funduszu za 10 lat w %</td></tr><tr><td><code>oplata_proc</code></td><td>number</td><td></td><td>Opłata bieżąca funduszu (TER) w % rocznie, z karty albo dokumentu KID</td></tr><tr><td><code>indeks</code></td><td>string: msci_world | sp500</td><td>&quot;msci_world&quot;</td><td>Tylko dla akcje_globalne</td></tr><tr><td><code>kwota</code></td><td>number</td><td>10000</td><td>Kwota wpłacona na początku okresu, zł</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
@@ -2007,47 +2007,30 @@ finanse-pl http --port 8765</code></pre>
       &quot;indeks_proc&quot;: 109.27,
       &quot;indeks_rocznie_proc&quot;: 27.90936,
       &quot;z_kwoty_indeks_zl&quot;: 20927.0,
-      &quot;typowy_fundusz_proc&quot;: 89.22,
-      &quot;z_kwoty_typowy_fundusz_zl&quot;: 18922.0,
-      &quot;funduszy_w_kategorii&quot;: 29,
-      &quot;gorszych_od_indeksu&quot;: 29,
-      &quot;gorszych_od_indeksu_proc&quot;: 100.0,
       &quot;fundusz_proc&quot;: 80.0,
       &quot;fundusz_rocznie_proc&quot;: 21.64404,
       &quot;z_kwoty_fundusz_zl&quot;: 18000.0,
-      &quot;roznica_pp&quot;: -29.27,
-      &quot;roznica_do_typowego_pp&quot;: -9.22
+      &quot;roznica_pp&quot;: -29.27
     },
     &quot;5 lat&quot;: {
       &quot;indeks_proc&quot;: 129.17,
       &quot;indeks_rocznie_proc&quot;: 18.040639,
-      &quot;z_kwoty_indeks_zl&quot;: 22917.0,
-      &quot;typowy_fundusz_proc&quot;: 106.76,
-      &quot;z_kwoty_typowy_fundusz_zl&quot;: 20676.0,
-      &quot;funduszy_w_kategorii&quot;: 29,
-      &quot;gorszych_od_indeksu&quot;: 24,
-      &quot;gorszych_od_indeksu_proc&quot;: 82.8
+      &quot;z_kwoty_indeks_zl&quot;: 22917.0
     },
     &quot;10 lat&quot;: {
       &quot;indeks_proc&quot;: 219.66,
       &quot;indeks_rocznie_proc&quot;: 12.323035,
-      &quot;z_kwoty_indeks_zl&quot;: 31966.0,
-      &quot;typowy_fundusz_proc&quot;: 189.45,
-      &quot;z_kwoty_typowy_fundusz_zl&quot;: 28945.0,
-      &quot;funduszy_w_kategorii&quot;: 25,
-      &quot;gorszych_od_indeksu&quot;: 19,
-      &quot;gorszych_od_indeksu_proc&quot;: 76.0
+      &quot;z_kwoty_indeks_zl&quot;: 31966.0
     }
   },
-  &quot;mediana_ter_w_kategorii_proc&quot;: 2.23,
-  &quot;ter_etf_na_to_samo_proc&quot;: 0.47,
+  &quot;oplata_etf_na_to_samo_proc&quot;: 0.46,
   &quot;etf_na_to_samo&quot;: &quot;ETFBW20TR&quot;,
   &quot;kwota&quot;: 10000.0,
   &quot;koniec_okresu&quot;: &quot;2026-11&quot;,
   &quot;data_odczytu&quot;: &quot;2026-12-22&quot;
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Wyniki zbiorcze kategorii: obliczenia własne z wycen i opłat funduszy odczytanych w Bankier.pl; indeksy: GPW, Yahoo Finance × kurs NBP; odczyt 22.12.2026, wyniki do końca listopada 2026</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Opłata i wynik funduszu: podane przez użytkownika</li><li>Indeksy WIG i TBSP: GPW; ETF-y na MSCI World i S&amp;P 500: notowania z Yahoo Finance i kurs NBP; odczyt 22.12.2026, wyniki do końca listopada 2026</li><li>Opłaty ETF-ów: dokumenty KID wydawców</li></ul></details>
 </article>
 <article class="karta" id="ceny_mieszkan_miasto" data-szukaj="ceny_mieszkan_miasto ceny mieszkań w 17 miastach średnia cena transakcyjna 1 m² z danych nbp (rynek wtórny albo pierwotny), ile średnich pensji kosztuje mieszkanie i jak cena zmieniła się w rok, 5 i 10 lat, także po inflacji. bez miasta zwraca ranking 17 miast. mieszkania">
   <header>
@@ -2118,7 +2101,7 @@ finanse-pl http --port 8765</code></pre>
   </details>
   <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>NBP, badanie BaRN, ceny transakcyjne 1 m²: https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx</li><li>GUS, przeciętne wynagrodzenie w kwartale (komunikaty Prezesa GUS)</li><li>GUS, wskaźniki cen: https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultstronaopisowa/4741/1/1/miesieczne_wskazniki_cen_towarow_i_uslug_konsumpcyjnych_od_1982_roku__3.csv</li></ul></details>
 </article>
-<article class="karta" id="policz_dywidendy_vs_etf" data-szukaj="policz_dywidendy_vs_etf spółki dywidendowe czy etf akumulujący porównuje te same wpłaty w spółki dywidendowe i w etf akumulujący na zwykłym koncie, ike, ikze i oki: podatek od dywidend u źródła i w polsce, belka przy sprzedaży, podatek oki i kwota na rękę. liczy też kapitał potrzebny do wybranej miesięcznej dywidendy. dywidendy">
+<article class="karta" id="policz_dywidendy_vs_etf" data-szukaj="policz_dywidendy_vs_etf spółki dywidendowe czy etf akumulujący porównuje te same wpłaty w spółki dywidendowe i w etf akumulujący na zwykłym koncie, ike, ikze i oki: podatek od dywidend u źródła i w polsce, belka przy sprzedaży, podatek oki i kwota na rękę. liczy też kapitał potrzebny do wybranej miesięcznej dywidendy. stopę dywidendy podaje użytkownik. dywidendy">
   <header>
     <span class="nr">28</span>
     <div>
@@ -2126,13 +2109,13 @@ finanse-pl http --port 8765</code></pre>
       <p class="nazwa"><code>policz_dywidendy_vs_etf</code> · CLI: <code>finanse-pl dywidendy</code></p>
     </div>
   </header>
-  <p>Porównuje te same wpłaty w spółki dywidendowe i w ETF akumulujący na zwykłym koncie, IKE, IKZE i OKI: podatek od dywidend u źródła i w Polsce, Belka przy sprzedaży, podatek OKI i kwota na rękę. Liczy też kapitał potrzebny do wybranej miesięcznej dywidendy.</p>
+  <p>Porównuje te same wpłaty w spółki dywidendowe i w ETF akumulujący na zwykłym koncie, IKE, IKZE i OKI: podatek od dywidend u źródła i w Polsce, Belka przy sprzedaży, podatek OKI i kwota na rękę. Liczy też kapitał potrzebny do wybranej miesięcznej dywidendy. Stopę dywidendy podaje użytkownik.</p>
   <a class="przycisk" href="https://policzfinanse.pl/dywidendy-czy-etf-akumulujacy" rel="noopener">Policz w przeglądarce →</a>
-  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kapital_start</code></td><td>number</td><td>0</td><td>zł</td></tr><tr><td><code>wplata_miesieczna</code></td><td>number</td><td>1000</td><td>zł</td></tr><tr><td><code>lata</code></td><td>integer</td><td>20</td><td></td></tr><tr><td><code>zwrot_spolek</code></td><td>number</td><td>7</td><td>Wzrost kursu razem z dywidendą, % rocznie, założenie</td></tr><tr><td><code>zwrot_etf</code></td><td>number</td><td></td><td>% rocznie przed opłatą; domyślnie tyle samo co spółki</td></tr><tr><td><code>stopa_dywidendy</code></td><td>number</td><td>4</td><td>% wartości akcji rocznie</td></tr><tr><td><code>oplata_etf_pct</code></td><td>number</td><td>0.2</td><td>Opłata roczna (TER), %</td></tr><tr><td><code>rynek_spolek</code></td><td>string: pl | usa_15 | usa_30</td><td>&quot;pl&quot;</td><td>usa_15 = z formularzem W-8BEN, usa_30 = bez</td></tr><tr><td><code>etf</code></td><td>string: globalny | gpw</td><td>&quot;globalny&quot;</td><td>Decyduje o zwolnieniu na OKI</td></tr><tr><td><code>dochod_mies</code></td><td>number</td><td></td><td>Opcjonalnie: ile dywidendy na rękę chcesz co miesiąc, zł</td></tr></tbody></table></div></details>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kapital_start</code></td><td>number</td><td>0</td><td>zł</td></tr><tr><td><code>wplata_miesieczna</code></td><td>number</td><td>1000</td><td>zł</td></tr><tr><td><code>lata</code></td><td>integer</td><td>20</td><td></td></tr><tr><td><code>zwrot_spolek</code></td><td>number</td><td>7</td><td>Wzrost kursu razem z dywidendą, % rocznie, założenie</td></tr><tr><td><code>zwrot_etf</code></td><td>number</td><td></td><td>% rocznie przed opłatą; domyślnie tyle samo co spółki</td></tr><tr><td><code>stopa_dywidendy</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Dywidendy Twoich spółek, % wartości akcji rocznie</td></tr><tr><td><code>oplata_etf_pct</code></td><td>number</td><td>0.2</td><td>Opłata roczna (TER), %</td></tr><tr><td><code>rynek_spolek</code></td><td>string: pl | usa_15 | usa_30</td><td>&quot;pl&quot;</td><td>usa_15 = z formularzem W-8BEN, usa_30 = bez</td></tr><tr><td><code>etf</code></td><td>string: globalny | gpw</td><td>&quot;globalny&quot;</td><td>Decyduje o zwolnieniu na OKI</td></tr><tr><td><code>dochod_mies</code></td><td>number</td><td></td><td>Opcjonalnie: ile dywidendy na rękę chcesz co miesiąc, zł</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
-    <pre><code>finanse-pl dywidendy --dochod-mies 3000</code></pre>
-    <pre><code>{&quot;dochod_mies&quot;: 3000}</code></pre>
+    <pre><code>finanse-pl dywidendy --stopa-dywidendy 4 --dochod-mies 3000</code></pre>
+    <pre><code>{&quot;stopa_dywidendy&quot;: 4, &quot;dochod_mies&quot;: 3000}</code></pre>
     <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
     <pre class="wynik"><code>{
   &quot;wplacone&quot;: 240000.0,
@@ -2233,22 +2216,6 @@ finanse-pl http --port 8765</code></pre>
       &quot;z_1000_zl_dywidendy_zostaje&quot;: 1000.0
     }
   },
-  &quot;spolki_z_gpw_w_liczbach&quot;: {
-    &quot;odczyt&quot;: &quot;2026-12-22&quot;,
-    &quot;uwaga&quot;: &quot;W bazie są spółki notowane dzisiaj. Bankrutów i wycofanych z giełdy nie ma, więc prawdziwe ryzyko było większe, a wyniki niższe.&quot;,
-    &quot;srednia_stopa_50_spolek_brutto_proc&quot;: 3.94,
-    &quot;srednia_stopa_50_spolek_netto_proc&quot;: 3.19,
-    &quot;spolki_placace_co_roku_brutto_proc&quot;: 5.63,
-    &quot;spolki_placace_co_roku_netto_proc&quot;: 4.56,
-    &quot;ile_spolek_obniza_lub_wstrzymuje_rocznie_proc&quot;: {
-      &quot;min&quot;: 12.5,
-      &quot;max&quot;: 60.5,
-      &quot;lata&quot;: [
-        &quot;2011&quot;,
-        &quot;2025&quot;
-      ]
-    }
-  },
   &quot;kapital_na_dochod_z_dywidend&quot;: {
     &quot;na_reke_mies&quot;: 3000.0,
     &quot;zwykle&quot;: 1111111.111111,
@@ -2256,7 +2223,7 @@ finanse-pl http --port 8765</code></pre>
   }
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT, art. 30a ust. 1 pkt 4 (19% od dywidend) i ust. 9 (odliczenie podatku zapłaconego za granicą, najwyżej do 19%; organy podatkowe ograniczają je do stawki z umowy o unikaniu podwójnego opodatkowania, NSA w części wyroków uznaje odliczenie do 19% bez tego limitu: spór otwarty); art. 30a ust. 11 (wykazanie w PIT-38); odczyt artykułów prasowych i broszur podatki.gov.pl przez wyszukiwarkę 21.12.2026</li><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>Dywidendy 50 spółek z GPW: BiznesRadar, kontrola Bankier.pl; odczyt 22.12.2026</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT, art. 30a ust. 1 pkt 4 (19% od dywidend) i ust. 9 (odliczenie podatku zapłaconego za granicą, najwyżej do 19%; organy podatkowe ograniczają je do stawki z umowy o unikaniu podwójnego opodatkowania, NSA w części wyroków uznaje odliczenie do 19% bez tego limitu: spór otwarty); art. 30a ust. 11 (wykazanie w PIT-38); odczyt artykułów prasowych i broszur podatki.gov.pl przez wyszukiwarkę 21.12.2026</li><li>Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026</li><li>Stopa dywidendy: podana przez użytkownika</li></ul></details>
 </article>
 <article class="karta" id="policz_rsu_espp" data-szukaj="policz_rsu_espp podatek od akcji pracowniczych rsu i espp liczy pit w dniu otrzymania akcji i belkę przy sprzedaży, od razu i później, dla rsu albo espp z rabatem. podaje też, z którego dnia wziąć kurs nbp. uwzględnia programy motywacyjne z podatkiem dopiero przy sprzedaży. rsu">
   <header>
@@ -2506,7 +2473,7 @@ finanse-pl http --port 8765</code></pre>
       &quot;promocja_do&quot;: &quot;2028-02-29&quot;,
       &quot;koszt_roczny_po_promocji&quot;: 174.0,
       &quot;przewalutowanie_z_tabeli_brokera&quot;: true,
-      &quot;uwaga&quot;: &quot;0% za ETF-y na IKE i IKZE do 29.02.2028, w Polsce i za granicą. bossa może wprowadzić limit zleceń, zapowie go z miesięcznym wyprzedzeniem. Przewalutowanie 0,1% dotyczy USD, EUR i GBP do 31.12.2027. Prowadzenie za 0 zł przy pełnym dostępie przez internet, bez niego 5 zł miesięcznie. Stawek OKI jeszcze nie ma.&quot;,
+      &quot;uwaga&quot;: &quot;0% za ETF-y na IKE i IKZE do 29.02.2028, w Polsce i za granicą. Limit: 100 zleceń albo 1 000 000 zł miesięcznie, osobno na IKE i IKZE; zlecenie, które go przekracza, jest jeszcze bez prowizji, następne idą po zwykłej stawce. Przewalutowanie 0,1% dotyczy USD, EUR i GBP do 31.12.2027. Prowadzenie za 0 zł przy pełnym dostępie przez internet, bez niego 5 zł miesięcznie. Stawek OKI jeszcze nie ma.&quot;,
       &quot;zrodla&quot;: [
         &quot;https://bossa.pl/sites/b30/files/2026-05/document/Tabela_oplat_i_prowizji_maklerskich_-_rynek_kasowy_0.pdf&quot;,
         &quot;https://bossa.pl/oferta/oplaty-i-prowizje&quot;,
