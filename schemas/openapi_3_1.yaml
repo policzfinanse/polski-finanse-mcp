@@ -2849,7 +2849,7 @@ paths:
   "/narzedzia/czy_dostales_podwyzke_gus":
     post:
       operationId: "czy_dostales_podwyzke_gus"
-      summary: "Czy naprawdę dostałeś podwyżkę"
+      summary: "Czy pensja rośnie szybciej niż ceny"
       description: "Porównuje dawną pensję z dzisiejszą po inflacji GUS (od 1995 r., miesiąc po miesiącu): ile trzeba dziś zarabiać, żeby kupić to samo co wtedy, i o ile zmieniła się pensja po odjęciu wzrostu cen."
       requestBody:
         required: true

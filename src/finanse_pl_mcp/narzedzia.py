@@ -3168,7 +3168,7 @@ NARZEDZIA = [
     },
     {
         "name": "czy_dostales_podwyzke_gus",
-        "title": "Czy naprawdę dostałeś podwyżkę",
+        "title": "Czy pensja rośnie szybciej niż ceny",
         "description": "Porównuje dawną pensję z dzisiejszą po inflacji GUS (od 1995 r., miesiąc po miesiącu): ile trzeba dziś zarabiać, żeby kupić to samo co wtedy, "
                        "i o ile zmieniła się pensja po odjęciu wzrostu cen.",
         "inputSchema": {"type": "object", "required": ["rok_od", "pensja_kiedys", "pensja_dzis"], "properties": {

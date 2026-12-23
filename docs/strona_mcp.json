@@ -295,7 +295,7 @@
     },
     {
      "nazwa": "czy_dostales_podwyzke_gus",
-     "tytul": "Czy naprawdę dostałeś podwyżkę",
+     "tytul": "Czy pensja rośnie szybciej niż ceny",
      "opis": "Czy Twoja pensja rośnie szybciej niż ceny.",
      "kalkulator": "/zarobki-percentyl-gus"
     },
