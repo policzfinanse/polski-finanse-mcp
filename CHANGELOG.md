@@ -10,6 +10,7 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 ### Dodane
 - Sześć narzędzi, razem 39: `ulga_na_powrot`, `podatki_pensja_2027`, `krach_historyczny_pln`, `kolejnosc_zwrotow_emerytura`, `coast_fire_pl`,
   `obligacje_drabina`; aliasy CLI `powrot`, `pensja`, `krach`, `sekwencja`, `coast`, `drabina`.
+- `packages/`: wspólne wzory 2027 w Pythonie i TypeScripcie (15 funkcji, bez zależności), 254 złote wektory i skrypt sprawdzający zgodność obu języków.
 - Dane: kurs USD/PLN z ostatniego notowania NBP w roku (1999-2025) i inflacja GUS grudzień do grudnia (2000-2025).
 
 ### Zmienione

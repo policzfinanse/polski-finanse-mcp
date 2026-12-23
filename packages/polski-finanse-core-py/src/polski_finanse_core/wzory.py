@@ -1,0 +1,416 @@
+"""Wzory polskich finansów osobistych na 2027 rok: czyste funkcje `funkcja(dane, params) -> dict`.
+
+Bez sieci, plików, dat z zegara i stanu. Kwoty w złotych, stopy jako ułamek (0.05 = 5%), wyniki bez zaokrągleń.
+Zaokrąglone do pełnych złotych (Ordynacja podatkowa, art. 63) są tylko pola z końcówką `_zl`.
+Ten sam kod w TypeScripcie: `polski-finanse-core-ts/src/index.ts`. Oba pilnuje `golden_vectors_v2027.json`.
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+from datetime import date
+from pathlib import Path
+
+PARAMS = json.loads((Path(__file__).with_name("params_2027.json")).read_text(encoding="utf-8"))
+
+
+def _zl(x: float) -> int:
+    return int(math.floor(x + 0.5 + 1e-9))
+
+
+def _mies(r: float) -> float:
+    return (1 + r) ** (1 / 12) - 1
+
+
+def _wymagaj(warunek: bool, opis: str) -> None:
+    if not warunek:
+        raise ValueError(opis)
+
+
+# ---------------------------------------------------------------- OKI
+def _stawka_oki(rok: int, stopa_ref: float, p: dict) -> float:
+    o = p["oki"]
+    _wymagaj(rok >= 2027, "OKI istnieje od 2027 r.")
+    if rok == 2027:
+        return o["stawka_2027"]
+    # 19% stopy referencyjnej, w dół do 0,01 pp; pierwsze zaokrąglenie usuwa błąd zapisu liczb
+    return max(math.floor(math.floor(o["czesc_stopy"] * stopa_ref * 1e10 + 0.5) / 1e6) / 1e4, o["stawka_min"])
+
+
+def oki_podatek(d: dict, p: dict = PARAMS) -> dict:
+    """Podatek od średnich wartości z roku w trzech grupach aktywów."""
+    o = p["oki"]
+    a, b, c = d.get("oszczednosci", 0.0), d.get("inwestycje", 0.0), d.get("bez_zwolnienia", 0.0)
+    _wymagaj(min(a, b, c) >= 0, "średnie wartości nie mogą być ujemne")
+    stawka = _stawka_oki(d.get("rok", 2027), d.get("stopa_ref", o["stopa_ref"]), p)
+    zw1 = min(a, o["limit_oszczednosci"])
+    zw2 = min(b, o["limit_laczny"] - zw1)
+    podstawa = a - zw1 + b - zw2 + c
+    return {"stawka": stawka, "zwolnione": zw1 + zw2, "podstawa": podstawa, "podatek": podstawa * stawka, "podatek_zl": _zl(_zl(podstawa) * stawka)}
+
+
+def oki_po_latach(d: dict, p: dict = PARAMS) -> dict:
+    """Jedna wpłata na OKI od 2027 r. Średnia wartość w roku przy równym wzroście: r / ln(1 + r)."""
+    o, r, v = p["oki"], d["zwrot"], d["kapital"]
+    _wymagaj(r > -1, "zwrot musi być większy niż -100%")
+    grupa = d.get("grupa", "inwestycje")
+    limity = {"oszczednosci": o["limit_oszczednosci"], "inwestycje": o["limit_laczny"], "bez_zwolnienia": 0.0}
+    _wymagaj(grupa in limity, "nieznana grupa")
+    k = 1.0 if abs(r) < 1e-12 else r / math.log1p(r)
+    suma = 0.0
+    for i in range(d["lata"]):
+        podatek = _stawka_oki(2027 + i, d.get("stopa_ref", o["stopa_ref"]), p) * max(v * k - limity[grupa], 0.0)
+        v = v * (1 + r) - podatek
+        suma += podatek
+    return {"na_koniec": v, "podatki_razem": suma}
+
+
+# ---------------------------------------------------------------- IKE, IKZE i zwykłe konto
+def _zwykle(kwota: float, r: float, lata: int, p: dict) -> float:
+    v = kwota * (1 + r) ** lata
+    return v - p["pit"]["belka"] * max(v - kwota, 0.0)
+
+
+def konta_po_latach(d: dict, p: dict = PARAMS) -> dict:
+    """Ta sama wpłata raz: IKE, IKZE (zwrot PIT po roku trafia na zwykłe konto) i zwykłe konto. Wypłata po spełnieniu warunków."""
+    k, r, n, pit = d["kwota"], d["zwrot"], d["lata"], d.get("stawka_pit", p["pit"]["stawka_1"])
+    _wymagaj(k >= 0 and r > -1 and n >= 1, "kwota od 0, zwrot powyżej -100%, co najmniej 1 rok")
+    co_rok = k
+    for _ in range(n):
+        co_rok += co_rok * r - p["pit"]["belka"] * max(co_rok * r, 0.0)
+    ikze = k * (1 + r) ** n * (1 - p["ikze"]["podatek_wyplaty"])
+    zwrot = _zwykle(pit * k, r, n - 1, p)
+    return {"ike": k * (1 + r) ** n, "ikze": ikze + zwrot, "ikze_ze_zwrotu_pit": zwrot, "zwykle": _zwykle(k, r, n, p), "zwykle_podatek_co_rok": co_rok,
+            "ponad_limit_ike": max(k - p["ike"]["limit"], 0.0), "ponad_limit_ikze": max(k - p["ikze"]["limit"], 0.0)}
+
+
+# ---------------------------------------------------------------- obligacje skarbowe
+def obligacja(d: dict, p: dict = PARAMS) -> dict:
+    """Obligacje detaliczne z oferty w `params`: sztuki po 100 zł, po wykupie zakup tej samej serii, na końcu wykup (także przed terminem)."""
+    _wymagaj(d["kod"] in p["obligacje"], "nieznana obligacja")
+    o, konto, infl = p["obligacje"][d["kod"]], d.get("konto", "zwykle"), d.get("inflacja", 0.025)
+    _wymagaj(konto in ("zwykle", "ike", "oki"), "konto: zwykle, ike albo oki")
+    kwota, miesiecy, ref = d["kwota"], d["miesiecy"], d.get("stopa_ref", p["oki"]["stopa_ref"])
+    _wymagaj(kwota >= 100 and miesiecy >= 1, "co najmniej 100 zł i 1 miesiąc")
+    belka = p["pit"]["belka"] if konto == "zwykle" else 0.0
+    okres, termin, kapitalizacja = o["okres_mies"], o["miesiecy"], o["kapitalizacja"]
+    sztuki = math.floor(kwota / 100)
+    gotowka, wartosc, wiek = kwota - 100 * sztuki, 100.0, 0
+    podatek = oplaty = podatek_oki = 0.0
+
+    def stopa(rok_obligacji):
+        return o["pierwsza"] if rok_obligacji == 0 or not o["indeksowana"] else max(infl, 0.0) + o["marza"]
+
+    def dzis():
+        """Wartość jednej sztuki z odsetkami narosłymi do dziś."""
+        if okres == 1:
+            return 100.0
+        if okres == 3:
+            return 100 + 100 * o["pierwsza"] * wiek / 12
+        return (wartosc if kapitalizacja else 100.0) * (1 + stopa(wiek // 12) * (wiek % 12) / 12)
+
+    for t in range(1, miesiecy + 1):
+        wiek += 1
+        r = stopa((wiek - 1) // 12) if okres == 12 else o["pierwsza"]
+        kupon = 0.0
+        if okres == 1:
+            kupon = 100 * sztuki * r / 12
+        elif okres == 12 and wiek % 12 == 0:
+            if kapitalizacja:
+                wartosc *= 1 + r
+            else:
+                kupon = 100 * sztuki * r
+        podatek += belka * kupon
+        gotowka += kupon * (1 - belka)
+        wykup = wiek == termin
+        if wykup:
+            odsetki = sztuki * (100 * o["pierwsza"] * termin / 12 if okres == 3 else wartosc - 100)
+            podatek += belka * odsetki
+            gotowka += 100 * sztuki + odsetki * (1 - belka)
+            sztuki, wartosc, wiek = 0, 100.0, 0
+        if konto == "oki" and t % 12 == 0:
+            podatek_oki += _stawka_oki(2026 + t // 12, ref, p) * max(sztuki * dzis() + gotowka - p["oki"]["limit_oszczednosci"], 0.0)
+        if wykup and t < miesiecy:
+            sztuki = math.floor(gotowka / 100)
+            gotowka -= 100 * sztuki
+    przed_terminem = wiek > 0 and sztuki > 0
+    if przed_terminem:
+        narosle = oplata = 0.0
+        if o["oplata_tryb"] != "brak":
+            biezace = dzis() - (wartosc if kapitalizacja else 100.0)
+            narosle = dzis() - 100 if kapitalizacja else biezace
+            do_odsetek = o["oplata_tryb"] == "odsetki" or wiek < okres
+            oplata = min(o["oplata"], narosle) if do_odsetek else o["oplata"]
+        dochod = sztuki * (narosle - oplata)
+        podatek += belka * max(dochod, 0.0)
+        oplaty = sztuki * oplata
+        gotowka += 100 * sztuki + dochod - belka * max(dochod, 0.0)
+    if konto == "oki" and miesiecy % 12:
+        podatek_oki += _stawka_oki(2027 + miesiecy // 12, ref, p) * max(gotowka - p["oki"]["limit_oszczednosci"], 0.0) * (miesiecy % 12) / 12
+    koniec = gotowka - podatek_oki
+    return {"na_reke": koniec, "podatek": podatek + podatek_oki, "oplaty": oplaty, "przed_terminem": przed_terminem,
+            "po_inflacji": koniec / (1 + infl) ** (miesiecy / 12), "rocznie": (koniec / kwota) ** (12 / miesiecy) - 1}
+
+
+# ---------------------------------------------------------------- PPK
+def ppk(d: dict, p: dict = PARAMS) -> dict:
+    """PPK miesiąc po miesiącu: zostać do 60. urodzin, wypłacić wcześniej albo wypisać się i odkładać samemu na zwykłym koncie."""
+    q, belka = p["ppk"], p["pit"]["belka"]
+    pensja, lata, r = d["pensja"], d["lata"], d.get("zwrot", 0.05)
+    moja, firma, pit = d.get("wplata_pracownika", 0.02), d.get("wplata_firmy", 0.015), d.get("stawka_pit", p["pit"]["stawka_1"])
+    obnizona = moja < 0.02
+    _wymagaj(pensja > 0 and lata >= 1, "pensja powyżej 0 i co najmniej 1 rok")
+    _wymagaj(not obnizona or pensja <= 1.2 * p["placa_minimalna"], "wpłata poniżej 2% tylko przy pensji do 1,2 płacy minimalnej")
+    g, ga = _mies((1 + r) * (1 - d.get("oplata", q["oplata_max"])) - 1), _mies(r)
+    e, f = pensja * moja, pensja * firma
+    prog = 0.035 * 6 * p["placa_minimalna"] * (0.25 if obnizona else 1.0)
+    z_moich = z_firmy = z_panstwa = sam = 0.0
+    for t in range(1, 12 * lata + 1):
+        z_moich, z_firmy = z_moich * (1 + g) + e, z_firmy * (1 + g) + f
+        z_panstwa = z_panstwa * (1 + g) + (q["powitalna"] if t == 3 else 0.0)
+        if t > 12 and t % 12 == 4 and 12 * (e + f) >= prog - 1e-9:
+            z_panstwa += q["doplata_roczna"]
+        sam = sam * (1 + ga) + e + f * pit
+    n = 12 * lata
+    zysk = z_moich - n * e + 0.7 * (z_firmy - n * f)
+    wlasne = n * (e + f * pit)
+    return {"zostac_do_60": z_moich + z_firmy + z_panstwa, "wyplata_przed_60": z_moich + 0.7 * z_firmy - belka * max(zysk, 0.0),
+            "wyplata_przed_60_do_zus": 0.3 * z_firmy, "samemu": sam - belka * max(sam - wlasne, 0.0), "z_wlasnej_kieszeni": wlasne}
+
+
+# ---------------------------------------------------------------- etat, zlecenie, działalność
+def _skala(dochod: float, p: dict) -> float:
+    s, x = p["pit"], max(dochod, 0.0)
+    return max(s["stawka_1"] * min(x, s["prog"]) + s["stawka_2"] * max(x - s["prog"], 0.0) - s["kwota_zmniejszajaca"], 0.0)
+
+
+def _pensja(brutto: float, chorobowa: bool, p: dict) -> dict:
+    z = p["zus"]
+    lim = min(brutto, z["limit_roczny"])
+    spol = lim * (z["emerytalna_pracownik"] + z["rentowa_pracownik"]) + (brutto * z["chorobowa"] if chorobowa else 0.0)
+    return {"brutto": brutto, "spoleczne": spol, "zdrowotna": z["zdrowotna"] * (brutto - spol),
+            "koszt_firmy": brutto + lim * (z["emerytalna_firma"] + z["rentowa_firma"]) + brutto * (z["wypadkowa"] + z["fundusz_pracy"] + z["fgsp"])}
+
+
+def umowa_o_prace(d: dict, p: dict = PARAMS) -> dict:
+    """Rok na etacie: 12 równych pensji, podstawowe koszty uzyskania, bez PPK i ulg."""
+    _wymagaj(d["brutto_mies"] > 0, "pensja powyżej 0")
+    w = _pensja(12 * d["brutto_mies"], True, p)
+    pit = _skala(w["brutto"] - w["spoleczne"] - p["pit"]["koszty_etat"], p)
+    return {**w, "pit": pit, "na_reke": w["brutto"] - w["spoleczne"] - w["zdrowotna"] - pit}
+
+
+def umowa_zlecenie(d: dict, p: dict = PARAMS) -> dict:
+    """Rok na zleceniu jako jedynym tytule do ubezpieczeń, koszty 20%."""
+    _wymagaj(d["brutto_mies"] > 0, "kwota powyżej 0")
+    w = _pensja(12 * d["brutto_mies"], d.get("chorobowa", True), p)
+    pit = _skala((w["brutto"] - w["spoleczne"]) * (1 - p["pit"]["koszty_zlecenie"]), p)
+    return {**w, "pit": pit, "na_reke": w["brutto"] - w["spoleczne"] - w["zdrowotna"] - pit}
+
+
+def dzialalnosc(d: dict, p: dict = PARAMS) -> dict:
+    """Rok na działalności: skala, liniowy albo ryczałt. `bez_pit`: część przychodu zwolniona z PIT (ulga na powrót)."""
+    z, forma, zus = p["zus"], d["forma"], d.get("zus", "duzy")
+    _wymagaj(forma in ("skala", "liniowy", "ryczalt") and zus in ("start", "maly", "duzy"), "nieznana forma albo ZUS")
+    przychod, koszty, wolne = d["przychod"], d.get("koszty", 0.0), min(d.get("bez_pit", 0.0), d["przychod"])
+    skladki = z["emerytalna"] + z["rentowa"] + z["chorobowa"] + z["wypadkowa"]
+    if zus == "duzy":
+        spol, fp = 12 * 0.6 * z["prognoza_plac"] * skladki, 12 * 0.6 * z["prognoza_plac"] * z["fundusz_pracy"]
+    else:  # „start”: pół roku bez składek społecznych, potem pół roku małego ZUS-u
+        spol, fp = (12 if zus == "maly" else 6) * 0.3 * p["placa_minimalna"] * skladki, 0.0
+    if forma == "ryczalt":
+        x = przychod - spol
+        zdr = 12 * z["zdrowotna"] * z["srednia_iv_kw"] * (0.6 if x <= 60_000 else 1.0 if x <= 300_000 else 1.8)
+        pit = max(przychod - wolne - spol - zdr / 2, 0.0) * d.get("stawka_ryczaltu", 0.12)
+    else:
+        dochod = przychod - koszty - spol - fp
+        zdr = max((z["zdrowotna"] if forma == "skala" else z["zdrowotna_liniowy"]) * dochod, 12 * z["zdrowotna"] * p["placa_minimalna"])
+        pit = (_skala(dochod - wolne, p) if forma == "skala"
+               else max(dochod - wolne - min(zdr, z["limit_zdrowotnej_liniowy"]), 0.0) * p["pit"]["liniowy"])
+    return {"spoleczne": spol + fp, "zdrowotna": zdr, "pit": pit, "na_reke": przychod - koszty - spol - fp - zdr - pit}
+
+
+def ulga_na_powrot(d: dict, p: dict = PARAMS) -> dict:
+    """PIT bez ulgi i z ulgą (przychód do limitu bez podatku) w jednym roku oraz zysk przez wszystkie lata ulgi."""
+    u, forma = p["ulga_na_powrot"], d.get("forma", "uop")
+    if forma == "uop":
+        e = umowa_o_prace({"brutto_mies": d["kwota_mies"]}, p)
+        bez, brutto = e["pit"], e["brutto"]
+        reszta = brutto - min(brutto, u["limit"])
+        z_ulga = _skala(reszta - e["spoleczne"] * reszta / brutto - min(p["pit"]["koszty_etat"], reszta), p)
+    else:
+        wspolne = {**{k: v for k, v in d.items() if k in ("forma", "zus", "stawka_ryczaltu")},
+                   "przychod": 12 * d["kwota_mies"], "koszty": 12 * d.get("koszty_mies", 0.0)}
+        bez, z_ulga = dzialalnosc(wspolne, p)["pit"], dzialalnosc({**wspolne, "bez_pit": u["limit"]}, p)["pit"]
+    return {"pit_bez_ulgi": bez, "pit_z_ulga": z_ulga, "zysk_rocznie": bez - z_ulga, "zysk_razem": u["lat"] * (bez - z_ulga)}
+
+
+# ---------------------------------------------------------------- PIT-38
+def _data(s) -> date:
+    _wymagaj(isinstance(s, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", s) is not None, "data w formacie RRRR-MM-DD")
+    return date.fromisoformat(s)
+
+
+def pit38(d: dict, p: dict = PARAMS) -> dict:
+    """Sprzedaż papierów metodą FIFO, osobno dla rachunku i instrumentu; kwoty w walucie razy kurs NBP z dnia roboczego przed transakcją."""
+    rok, q, belka = d["rok"], p["strata"], p["pit"]["belka"]
+    kolejki: dict = {}
+    przychod = koszty = 0.0
+    ulozone = sorted((t for t in d["transakcje"] if _data(t["data"]).year <= rok), key=lambda t: t["data"])
+    for t in ulozone:
+        n, kurs, prow = t["ilosc"], t.get("kurs", 1.0), t.get("prowizja", 0.0)
+        _wymagaj(t["typ"] in ("kupno", "sprzedaz") and n > 0 and t["cena"] >= 0 and kurs > 0 and prow >= 0, "błędna transakcja")
+        partie = kolejki.setdefault((t.get("rachunek", ""), t["instrument"]), [])
+        if t["typ"] == "kupno":
+            partie.append([n, (n * t["cena"] + prow) * kurs / n])
+            continue
+        _wymagaj(sum(x[0] for x in partie) >= n - 1e-9, "sprzedaż bez wcześniejszego zakupu")
+        zostalo, koszt = n, prow * kurs
+        while zostalo > 1e-12 and partie:
+            bierz = min(partie[0][0], zostalo)
+            koszt += bierz * partie[0][1]
+            partie[0][0] -= bierz
+            zostalo -= bierz
+            if partie[0][0] <= 1e-12:
+                partie.pop(0)
+        if _data(t["data"]).year == rok:
+            przychod += n * t["cena"] * kurs
+            koszty += koszt
+    dochod, odliczono = przychod - koszty, 0.0
+    for s in sorted(d.get("straty", []), key=lambda s: s["rok"]):
+        zostaje = max(s["kwota"] - s.get("odliczono_dotad", 0.0), 0.0)
+        limit = min(zostaje, q["jednorazowo"] if s.get("jednorazowo") else q["czesc_roczna"] * s["kwota"])
+        if 1 <= rok - s["rok"] <= q["lat"]:
+            odliczono += max(min(limit, dochod - odliczono), 0.0)
+    podstawa = _zl(max(dochod - odliczono, 0.0))
+    return {"przychod": przychod, "koszty": koszty, "dochod": dochod, "odliczone_straty": odliczono, "podstawa_zl": podstawa,
+            "podatek_zl": _zl(podstawa * belka), "strata_roku": max(-dochod, 0.0)}
+
+
+def dywidenda(d: dict, p: dict = PARAMS) -> dict:
+    """Dywidenda z zagranicy: 19% minus podatek pobrany u źródła, najwyżej do `limit_odliczenia` (np. stawka z umowy) i do 19%."""
+    b, belka = d["brutto"] * d.get("kurs", 1.0), p["pit"]["belka"]
+    pobrany = b * d["pobrano"]
+    odliczenie = min(pobrany, b * min(d.get("limit_odliczenia", belka), belka))
+    return {"brutto_pln": b, "pobrany_za_granica": pobrany, "odliczenie": odliczenie, "doplata": belka * b - odliczenie,
+            "na_reke": b - pobrany - (belka * b - odliczenie)}
+
+
+# ---------------------------------------------------------------- XIRR
+def xirr(d: dict, p: dict = PARAMS) -> dict:
+    """Roczna stopa zwrotu z wpłat (minus) i wypłat (plus) o dowolnych datach, rok = 365 dni. Przy kilku rozwiązaniach: najbliższe zera."""
+    pary = [(_data(x["data"]), x["kwota"]) for x in d["przeplywy"]]
+    _wymagaj(any(k < 0 for _, k in pary) and any(k > 0 for _, k in pary), "potrzebna co najmniej jedna wpłata i jedna wypłata")
+    start = min(x for x, _ in pary)
+    lata = [((x - start).days / 365, k) for x, k in pary]
+    _wymagaj(max(t for t, _ in lata) > 0, "potrzebne co najmniej dwie różne daty")
+
+    def npv(g):
+        return sum(k * math.exp(-g * t) for t, k in lata)
+    krok, f0 = 0.05, npv(0.0)
+    if f0 == 0:
+        return {"stopa": 0.0}
+    for i in range(400):
+        for znak in (1, -1):
+            a, b = znak * i * krok, znak * (i + 1) * krok
+            fa, fb = npv(a), npv(b)
+            if (fa > 0) != (fb > 0):
+                for _ in range(100):
+                    m = (a + b) / 2
+                    if (npv(m) > 0) == (fa > 0):
+                        a = m
+                    else:
+                        b = m
+                return {"stopa": math.exp((a + b) / 2) - 1}
+    return {"stopa": None}
+
+
+# ---------------------------------------------------------------- kredyt
+def rata(kapital: float, oprocentowanie: float, miesiecy: int) -> float:
+    if kapital <= 0 or miesiecy <= 0:
+        return 0.0
+    i = oprocentowanie / 12
+    return kapital / miesiecy if i == 0 else kapital * i / (1 - (1 + i) ** -miesiecy)
+
+
+def nadplata_kredytu(d: dict, p: dict = PARAMS) -> dict:
+    """Równe raty. `tryb`: okres (rata bez zmian, krócej), rata (niższa rata), rata_plus_roznica (niższa rata, a różnicę dopłacasz)."""
+    k, r, n, tryb = d["kapital"], d["oprocentowanie"], d["miesiecy"], d.get("tryb", "okres")
+    _wymagaj(k > 0 and r >= 0 and n >= 1 and tryb in ("okres", "rata", "rata_plus_roznica"), "błędne dane kredytu")
+    rata0 = rata(k, r, n)
+
+    def splacaj(stala, raz):
+        saldo, odsetki, m = k, 0.0, 0
+        while saldo > 1e-9 and m < n:
+            m += 1
+            ods = saldo * r / 12
+            odsetki += ods
+            rt = rata0 if tryb == "okres" else rata(saldo, r, n - m + 1)
+            extra = stala + (rata0 - rt if tryb == "rata_plus_roznica" else 0.0) + (raz if m == d.get("miesiac_jednorazowej", 12) else 0.0)
+            rt = min(rt, saldo + ods)
+            saldo = saldo + ods - rt - min(max(extra, 0.0), saldo + ods - rt)
+        return m, odsetki
+    m0, o0 = splacaj(0.0, 0.0)
+    m1, o1 = splacaj(d.get("nadplata_mies", 0.0), d.get("nadplata_jednorazowa", 0.0))
+    return {"rata": rata0, "odsetki_bez_nadplaty": o0, "odsetki": o1, "oszczednosc": o0 - o1, "miesiecy": m1, "miesiecy_krocej": m0 - m1}
+
+
+# ---------------------------------------------------------------- krach w złotych
+def krach_w_zlotych(d: dict, p: dict = PARAMS) -> dict:
+    """S&P 500 z dywidendami w złotych, dane roczne z `params`: wpłaty na początku roku, bez podatku i opłat."""
+    h, start, lata = p["krach"], d["rok_startu"], d["lata"]
+    _wymagaj(lata >= 1 and str(start) in h["akcje_usd"] and str(start + lata - 1) in h["akcje_usd"], "rok poza danymi")
+    v = usd = 0.0
+    ceny = szczyt = jedna = 1.0
+    wplacone = spadek = 0.0
+    for i in range(lata):
+        r = start + i
+        wplata = d.get("wplata_roczna", 0.0) + (d.get("kwota", 0.0) if i == 0 else 0.0)
+        a, fx = 1 + h["akcje_usd"][str(r)], h["usdpln"][str(r)] / h["usdpln"][str(r - 1)]
+        v, usd = (v + wplata) * a * fx, (usd + wplata) * a
+        wplacone += wplata
+        ceny *= 1 + h["inflacja"][str(r)]
+        jedna *= a * fx
+        szczyt = max(szczyt, jedna)
+        spadek = min(spadek, jedna / szczyt - 1)
+    return {"wplacone": wplacone, "wartosc": v, "wartosc_bez_zmian_kursu": usd, "wartosc_po_inflacji": v / ceny, "najwiekszy_spadek": spadek}
+
+
+# ---------------------------------------------------------------- Coast FIRE
+def _renta(mies_kwota: float, m: float, n: int) -> float:
+    """Wartość dziś stałej kwoty wypłacanej przez `n` miesięcy, na początku miesiąca."""
+    return mies_kwota * (n if abs(m) < 1e-12 else (1 - (1 + m) ** -n) / m * (1 + m))
+
+
+def coast_fire(d: dict, p: dict = PARAMS) -> dict:
+    """Ile mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela. Kwoty w cenach z dziś, na rękę."""
+    r, konto = d.get("zwrot_realny", 0.04), d.get("konto", "ike")
+    wiek, cel, zus_od = d["wiek"], d.get("wiek_docelowy", 60), d.get("wiek_emerytury_zus", 65)
+    _wymagaj(cel > wiek and r >= 0 and konto in ("ike", "ikze", "oki", "zwykle"), "błędny wiek, zwrot albo konto")
+    if konto == "oki":
+        r = (1 + r) * (1 - _stawka_oki(2028, p["oki"]["stopa_ref"], p)) - 1
+    m, n, most = _mies(r), 12 * (cel - wiek), max(12 * (zus_od - cel), 0)
+    f = 1.0
+    if konto == "ikze":
+        f = 1 / (1 - p["ikze"]["podatek_wyplaty"])
+    elif konto == "zwykle":
+        f = 1 / (1 - p["pit"]["belka"] * max(1 - ((1 + r) * (1 + d.get("inflacja", 0.025))) ** (wiek - cel), 0.0))
+    wydatki = d["wydatki_mies"]
+    na_stale = 12 * max(wydatki - d.get("emerytura_zus_mies", 0.0), 0.0) * f / d.get("stopa_wyplaty", 0.04)
+    kapital = na_stale * (1 + m) ** -most + (_renta(wydatki * f, m, most) if most else 0.0)
+    v, za = d.get("kapital_teraz", 0.0), None
+    for t in range(n + 1):
+        if v >= kapital * (1 + m) ** (t - n) - 1e-6:
+            za = t
+            break
+        v = v * (1 + m) + d.get("wplata_mies", 0.0)
+    w = {"kapital_na_emeryture": kapital, "coast_dzis": kapital * (1 + m) ** -n, "coast_za_miesiecy": za}
+    if "dochod_barista_mies" in d:
+        w["barista_dzis"] = w["coast_dzis"] + _renta(max(wydatki - d["dochod_barista_mies"], 0.0) * f, m, n)
+    return w
+
+
+FUNKCJE = {f.__name__: f for f in (oki_podatek, oki_po_latach, konta_po_latach, obligacja, ppk, umowa_o_prace, umowa_zlecenie, dzialalnosc,
+                                   ulga_na_powrot, pit38, dywidenda, xirr, nadplata_kredytu, krach_w_zlotych, coast_fire)}
+__all__ = [*FUNKCJE, "FUNKCJE", "PARAMS", "rata"]

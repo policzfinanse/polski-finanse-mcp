@@ -1,0 +1,86 @@
+"""Wspólne wzory (packages/): aktualne pliki, zgodność Pythona, TypeScriptu i wzorca, czysty kod bez zależności."""
+import ast
+import copy
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "scripts"))
+import sprawdz_zgodnosc_core as Z  # noqa: E402
+import zbuduj_core as B  # noqa: E402
+
+PY = REPO / "packages/polski-finanse-core-py/src/polski_finanse_core"
+TS = REPO / "packages/polski-finanse-core-ts"
+
+
+def _node() -> bool:
+    if not shutil.which("node"):
+        return False
+    v = subprocess.run(["node", "--version"], capture_output=True, text=True).stdout.strip().lstrip("v").split(".")
+    return (int(v[0]), int(v[1])) >= (22, 18)
+
+
+def test_pliki_pakietow_sa_aktualne():
+    stare = [p.name for p, s in B.pliki().items() if not p.exists() or p.read_text(encoding="utf-8") != s]
+    assert stare == [], "uruchom: python scripts/zbuduj_core.py"
+
+
+def test_wektory_obejmuja_kazda_funkcje_i_kazdy_wymagany_temat():
+    w = B.wektory()["wektory"]
+    assert len(w) >= 250 and {x["funkcja"] for x in w} == set(Z.FUNKCJE)
+    assert sum(x["wzorzec"] != "serwer" for x in w) >= 50   # wzorce niezależne od jakiegokolwiek kodu z repo
+
+
+@pytest.mark.parametrize("w", B.wektory()["wektory"], ids=lambda w: w["id"])
+def test_python_zgodny_z_wzorcem(w):
+    wzor = "blad" if w.get("blad") else w["wynik"]
+    pola = None if w["wzorzec"] == "serwer" or wzor == "blad" else list(wzor)
+    assert Z.roznice(wzor, Z.python(w), pola)[0] == []
+
+
+@pytest.mark.skipif(not _node(), reason="potrzebny Node 22.18 albo nowszy")
+def test_typescript_python_i_wzorzec_zgodne():
+    d = Z.sprawdz()
+    assert d["bledy"] == [] and d["wektorow"] >= 250 and d["max_kwota"] < 0.01 and d["max_stopa"] < 0.0001
+
+
+def test_readme_podaje_prawdziwa_liczbe_wektorow():
+    n = len(B.wektory()["wektory"])
+    assert f"{n} złot" in (REPO / "README.md").read_text(encoding="utf-8") and f"{n} golden" in (REPO / "README_EN.md").read_text(encoding="utf-8")
+
+
+def test_porownanie_lapie_rozjazd():
+    a = {"na_reke": 100.0, "podatek_zl": 10, "stawka": 0.0085}
+    for pole, x in (("na_reke", 100.011), ("podatek_zl", 11), ("stawka", 0.0087), ("na_reke", float("nan")), ("na_reke", None)):
+        assert Z.roznice(a, {**a, pole: x})[0], pole
+    assert Z.roznice(a, {"na_reke": 100.0})[0] and Z.roznice(a, "blad")[0] and not Z.roznice(a, dict(a))[0]
+
+
+def test_funkcje_nie_zmieniaja_danych_ani_parametrow():
+    params = copy.deepcopy(sys.modules["polski_finanse_core"].PARAMS)
+    for w in B.wektory()["wektory"]:
+        d = copy.deepcopy(w["dane"])
+        Z.python({**w, "dane": d})
+        assert d == w["dane"], w["id"]
+    assert sys.modules["polski_finanse_core"].PARAMS == params
+
+
+def test_parametry_mozna_podmienic():
+    p = copy.deepcopy(sys.modules["polski_finanse_core"].PARAMS)
+    p["pit"]["belka"] = 0.0
+    assert Z.FUNKCJE["konta_po_latach"]({"kwota": 1000, "zwrot": 0.1, "lata": 1}, p)["zwykle"] == pytest.approx(1100)
+
+
+def test_kod_bez_zaleznosci_i_przegladarki():
+    imp = {n.name if isinstance(w, ast.Import) else w.module for w in ast.walk(ast.parse((PY / "wzory.py").read_text(encoding="utf-8")))
+           if isinstance(w, (ast.Import, ast.ImportFrom)) for n in w.names}
+    assert imp <= {"__future__", "json", "math", "re", "datetime", "pathlib"}
+    kod = (TS / "src/index.ts").read_text(encoding="utf-8")
+    assert set(re.findall(r'from "([^"]+)"', kod)) == {"./params2027.ts"}
+    assert not re.search(r"\b(window|document|fetch|localStorage|process|Date\.now|Math\.random|React)\b", kod)
+    assert '"dependencies"' not in (TS / "package.json").read_text(encoding="utf-8")

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polski-finanse-core"
+version = "0.1.0"
+description = "Wspólne wzory polskich finansów osobistych 2027: czyste funkcje bez zależności, zgodne z wersją w TypeScripcie"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Michał Gorgolewski", email = "kontakt@policzfinanse.pl" }]
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/policzfinanse/polski-finanse-mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+polski_finanse_core = ["*.json"]

@@ -24,6 +24,9 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
           cache-dependency-path: pyproject.toml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - name: Instalacja (z klientem oficjalnego SDK mcp do testów)
         run: |
           python -m pip install --upgrade pip
@@ -32,6 +35,11 @@ jobs:
         run: python scripts/eksportuj_schematy.py --sprawdz
       - name: Dokumentacja docs/ aktualna
         run: python scripts/zbuduj_docs.py --sprawdz
+      - name: Wspólne wzory, Python i TypeScript zgodne co do grosza
+        run: |
+          python scripts/zbuduj_core.py --sprawdz
+          python scripts/sprawdz_zgodnosc_core.py
+          npx -y -p typescript@5.8 tsc -p packages/polski-finanse-core-ts
       - name: Testy
         run: python -m pytest -q
       - name: Serwer odpowiada po stdio (tools/list = 39 narzędzi)

@@ -1,0 +1,71 @@
+# polski-finanse-core
+
+Wspólne wzory polskich finansów osobistych na 2027 rok. Ta sama matematyka w Pythonie i w TypeScripcie, bez zależności, bez sieci i bez plików z dysku użytkownika.
+Każda funkcja dostaje dane i parametry, a zwraca wynik: `funkcja(dane, params)`.
+
+**[English below](#english)**
+
+| funkcja (Python i wektory / TypeScript) | co liczy |
+|---|---|
+| `oki_podatek` / `okiPodatek` | podatek na OKI od średnich wartości z roku |
+| `oki_po_latach` / `okiPoLatach` | jedna wpłata na OKI po latach, z podatkiem co roku |
+| `konta_po_latach` / `kontaPoLatach` | ta sama wpłata na IKE, IKZE i zwykłym koncie |
+| `obligacja` | 8 obligacji skarbowych: wykup w terminie, przed terminem i zakup kolejnej serii; zwykłe konto, IKE, OKI |
+| `ppk` | zostać do 60. urodzin, wypłacić wcześniej albo się wypisać |
+| `umowa_o_prace` / `umowaOPrace` | rok na etacie: składki, zdrowotna, PIT, na rękę |
+| `umowa_zlecenie` / `umowaZlecenie` | rok na zleceniu |
+| `dzialalnosc` | rok na działalności: skala, liniowy, ryczałt |
+| `ulga_na_powrot` / `ulgaNaPowrot` | PIT z ulgą na powrót i bez niej |
+| `pit38` | sprzedaż akcji i ETF-ów metodą FIFO, z kursem i stratami z lat ubiegłych |
+| `dywidenda` | dopłata podatku od dywidendy z zagranicy |
+| `xirr` | roczna stopa zwrotu z wpłat i wypłat o dowolnych datach |
+| `nadplata_kredytu` / `nadplataKredytu` | ile odsetek i miesięcy oszczędza nadpłata |
+| `krach_w_zlotych` / `krachWZlotych` | akcje z USA w złotych od wybranego roku (2000-2025, dane roczne) |
+| `coast_fire` / `coastFire` | ile mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela |
+
+## Użycie
+
+Kwoty są w złotych, stopy jako ułamek (`0.05` to 5%). Wyniki nie są zaokrąglane, oprócz pól z końcówką `_zl`: to pełne złote, jak w zeznaniu podatkowym.
+
+```python
+from polski_finanse_core import umowa_o_prace
+umowa_o_prace({"brutto_mies": 10_000})["na_reke"]   # 85762.92 za rok
+```
+
+```ts
+import { umowaOPrace } from "polski-finanse-core";
+umowaOPrace({ brutto_mies: 10_000 }).na_reke; // 85762.92 za rok
+```
+
+Pakietów nie ma w PyPI ani w npm. Python: `pip install ./packages/polski-finanse-core-py`. TypeScript: skopiuj folder `polski-finanse-core-ts` do swojego projektu.
+Kod jest w plikach `.ts`: działa z Vite, esbuild i Node 22.18 albo nowszym (Node nie uruchamia plików `.ts` z folderu `node_modules`, tam potrzebny jest bundler).
+
+Inny rok albo inna oferta obligacji: przekaż własne `params` o tym samym kształcie co `PARAMS`.
+
+## Złote wektory
+
+`golden_vectors_v2027.json` to lista przypadków: dane i oczekiwany wynik. Możesz sprawdzić nimi własny kod w dowolnym języku. Pole `wzorzec` mówi, skąd jest wynik:
+`reczny` (policzony na kartce), `konstrukcja` (dane zbudowane ze znanej odpowiedzi) albo `serwer` (policzył go serwer polski-finanse-mcp, czyli osobny kod).
+
+```
+python scripts/zbuduj_core.py              # odświeża parametry i wektory
+python scripts/sprawdz_zgodnosc_core.py    # Python, TypeScript i wzorzec: różnica poniżej 0,01 zł
+```
+
+## Czego tu nie ma
+
+Średnie wynagrodzenie z IV kwartału 2026 (składka zdrowotna na ryczałcie) to szacunek. GUS poda wartość w styczniu 2027. Oferta obligacji jest z grudnia 2026.
+To obliczenia edukacyjne, nie porada inwestycyjna ani podatkowa. Licencja MIT.
+
+## English
+
+Shared formulas for Polish personal finance in 2027: the same math in Python and TypeScript, zero dependencies, pure functions `fn(input, params) -> result`.
+Covered: OKI wealth tax, IKE and IKZE retirement accounts, treasury bonds, PPK, employment, contract of mandate and sole trader taxes, relief for people moving back to Poland,
+PIT-38 capital gains (FIFO), foreign dividends, XIRR, mortgage overpayment, US stocks in PLN and Coast FIRE.
+
+Amounts are in PLN and rates are fractions (`0.05` means 5%). Results are not rounded, except fields ending in `_zl`, which are full zlotys as on a tax return.
+Field names are Polish and identical in both languages, because both read the same `golden_vectors_v2027.json`. Run `python scripts/sprawdz_zgodnosc_core.py` (Node 22.18+)
+to check that both packages match the expected values within PLN 0.01. To use another tax year or bond offer, pass your own `params` with the shape of `PARAMS`.
+
+The packages are not on PyPI or npm. Python: `pip install ./packages/polski-finanse-core-py`. TypeScript: copy `polski-finanse-core-ts` into your project; the source is `.ts`,
+so use a bundler such as Vite, or Node 22.18+ outside `node_modules`. Educational calculations, not investment or tax advice. MIT license.

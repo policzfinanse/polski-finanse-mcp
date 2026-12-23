@@ -1,0 +1,15 @@
+{
+  "name": "polski-finanse-core",
+  "version": "0.1.0",
+  "description": "Wspólne wzory polskich finansów osobistych 2027: czyste funkcje bez zależności, zgodne z wersją w Pythonie",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "files": ["src", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": { "typecheck": "tsc -p ." },
+  "devDependencies": { "typescript": "^5.8.0" },
+  "engines": { "node": ">=22.18" },
+  "repository": { "type": "git", "url": "git+https://github.com/policzfinanse/polski-finanse-mcp.git", "directory": "packages/polski-finanse-core-ts" },
+  "license": "MIT",
+  "private": true
+}
