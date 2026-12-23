@@ -5,10 +5,18 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
-- `packages/`, `dywidenda`: bez podanego limitu odliczenia funkcja nie przyjmuje już 19%, tylko prosi o stawkę z umowy podatkowej (`kraj: "USA"` to 15%). Nowe pole `doplata_zl`.
-  Narzędzie `dywidenda_zagraniczna_wht_pl` działało tak od początku i się nie zmienia.
-- Opis uproszczenia przy wykupie obligacji w trakcie okresu (pełne miesiące zamiast dni) i przypadek kontrolny na zaokrąglanie dopiero przy wypłacie.
+## [5.0.1] – 2026-12-23
 
+### Naprawione
+- Wspólne wzory z `packages/`, funkcja `dywidenda`: w 5.0.0 bez podanego limitu odliczała podatek pobrany za granicą aż do 19%. Dla dywidendy z USA, od której pobrano 30%,
+  wychodziło 0 zł dopłaty zamiast 16 zł od 400 zł. Ten sam błąd miał przypadek kontrolny `028-dywidenda` w `golden_vectors_v2027.json`. Jeśli z niego korzystasz, pobierz nowy plik.
+- Teraz `kraj: "USA"` daje limit 15% z umowy podatkowej, a dla innych krajów funkcja prosi o stawkę z umowy (`limit_odliczenia`). Kod, który nie podawał limitu, dostanie błąd z wyjaśnieniem.
+- Narzędzie serwera `dywidenda_zagraniczna_wht_pl` liczyło to poprawnie także w 5.0.0.
+
+### Zmienione
+- `dywidenda` zwraca też `doplata_zl`, czyli dopłatę w pełnych złotych (art. 63 § 1 Ordynacji podatkowej).
+- Przy wykupie obligacji w trakcie okresu odsetki liczymy z pełnych miesięcy, a listy emisyjne z dni. To uproszczenie jest teraz opisane przy wyniku.
+- 265 przypadków kontrolnych zamiast 260. Numery części z nich się przesunęły, więc porównuj po danych, nie po numerze.
 
 ## [5.0.0] – 2026-12-23
 

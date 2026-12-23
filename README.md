@@ -239,7 +239,7 @@ Prawdziwa odpowiedź (`result.structuredContent`, fragment; kwoty zaokrąglone d
   "stan_danych": "18.12.2026",
   "klauzula": "Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). …",
   "policz_w_przegladarce": "Policz w przeglądarce: https://policzfinanse.pl/rentgen-2027",
-  "serwer": "finanse-pl-mcp 5.0.0"
+  "serwer": "finanse-pl-mcp 5.0.1"
 }
 ```
 
