@@ -76,12 +76,12 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
 | `percentyl_zarobkow_gus` | share of employees in Poland earning less than you (Statistics Poland, June 2026), and your pay against the median in the country, county and age group | `/zarobki-percentyl-gus` |
 | `powiat_finanse_gus` | 380 counties: median pay, unemployment, price per m², residents of retirement age and the population forecast to 2060, with national and regional rank | `/mapa-polski-powiaty` |
 | `marza_bankow_nbp` | average rates on new deposits and loans since 2015 (NBP) and the gap between them, next to the NBP rate and EDO bonds | `/marza-bankow-nbp` |
-| `czy_dostales_podwyzke_gus` | past and present pay after Polish CPI (since 1995): what you need today to buy the same | `/zarobki-percentyl-gus` |
-| `koszt_godziny_zycia` | real hourly pay including commute and work costs, and a price in hours, days and months of work | `/koszt-czekania` |
+| `czy_dostales_podwyzke_gus` | past and present pay after Polish CPI (since 1995): what you need today to buy the same | `/czy-dostales-podwyzke` |
+| `koszt_godziny_zycia` | real hourly pay including commute and work costs, and a price in hours, days and months of work | `/ile-godzin-pracy` |
 | `kula_sniezna_vs_lawina` | several debts at once: highest rate first (avalanche) or smallest first (snowball), with interest and end dates | `/nadplata-kredytu` |
-| `koszty_tfi_oficjalne_kid` | median yearly cost in 4 fund groups from KID documents of 12 Polish fund companies (not the whole market), next to your own fund | `/audytor-tfi` |
+| `koszty_tfi_oficjalne_kid` | median yearly cost in 4 fund groups from KID documents of 12 Polish fund companies (not the whole market), next to your own fund | `/raporty/koszty-tfi-2027` |
 | `jdg_vs_spolka_2027` | sole trader (3 tax forms) next to a limited company on standard and Estonian CIT: taxes, contributions, dividend and retained profit | `/kalkulator-uop-vs-jdg-2027` |
-| `timing_vs_dca_pln` | six ways to buy US stocks in PLN since 1996: in January, monthly, best and worst month, only after a drop, never | `/backtester-pln` |
+| `timing_vs_dca_pln` | six ways to buy US stocks in PLN since 1996: in January, monthly, best and worst month, only after a drop, never | `/badania/czekanie-na-krach-vs-dca` |
 
 Rates in the input are percentages (`8` = 8%). Rates in the output are fractions (`0.0085` = 0.85%); fields ending in `_proc` are percentages.
 

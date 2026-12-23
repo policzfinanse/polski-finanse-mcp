@@ -3635,7 +3635,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Porównuje dawną pensję z dzisiejszą po inflacji GUS (od 1995 r., miesiąc po miesiącu): ile trzeba dziś zarabiać, żeby kupić to samo co wtedy, i o ile zmieniła się pensja po odjęciu wzrostu cen.</p>
-  <a class="przycisk" href="https://policzfinanse.pl/zarobki-percentyl-gus" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/czy-dostales-podwyzke" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>rok_od</code> <b class="wym">wymagany</b></td><td>integer</td><td></td><td>Rok, z którego jest dawna pensja, od 1995</td></tr><tr><td><code>miesiac_od</code></td><td>integer</td><td>1</td><td>Miesiąc dawnej pensji, 1-12</td></tr><tr><td><code>pensja_kiedys</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Dawna pensja miesięczna, zł</td></tr><tr><td><code>pensja_dzis</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Dzisiejsza pensja miesięczna, liczona tak samo (obie na rękę albo obie brutto), zł</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -3666,7 +3666,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Liczy prawdziwą stawkę za godzinę, razem z dojazdami i kosztami pracy, i przelicza cenę zakupu na godziny, dni i miesiące pracy.</p>
-  <a class="przycisk" href="https://policzfinanse.pl/koszt-czekania" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/ile-godzin-pracy" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>netto</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Pensja miesięczna na rękę, zł</td></tr><tr><td><code>godziny_tygodniowo</code></td><td>number</td><td>40</td><td>Ile godzin naprawdę pracujesz w tygodniu, z nadgodzinami</td></tr><tr><td><code>dojazd_min_dziennie</code></td><td>number</td><td>0</td><td>Dojazd tam i z powrotem, minuty dziennie</td></tr><tr><td><code>koszty_pracy_mies</code></td><td>number</td><td>0</td><td>Paliwo, bilet, jedzenie w pracy, zł miesięcznie</td></tr><tr><td><code>koszt_zakupu</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Cena rzeczy, zł</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -3755,7 +3755,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Mediana rocznego kosztu funduszy w czterech grupach, policzona z dokumentów KID 12 towarzystw (nie z całego rynku), i ile taki koszt zabiera z wpłaty po latach. Możesz podać koszt swojego funduszu z KID i porównać go z medianą. Bez nazw funduszy.</p>
-  <a class="przycisk" href="https://policzfinanse.pl/audytor-tfi" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/raporty/koszty-tfi-2027" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kategoria</code> <b class="wym">wymagany</b></td><td>string: akcje | dluzne | mieszane_i_inne | surowce_i_kryptoaktywa</td><td></td><td></td></tr><tr><td><code>oplata_funduszu</code></td><td>number</td><td></td><td>Roczny koszt Twojego funduszu z KID, %: bieżące, transakcyjne i za wynik razem</td></tr><tr><td><code>kwota</code></td><td>number</td><td>10000</td><td>Jednorazowa wpłata, zł</td></tr><tr><td><code>lata</code></td><td>integer</td><td>10</td><td></td></tr><tr><td><code>zwrot_przed_kosztami</code></td><td>number</td><td>5</td><td>Założony zysk rocznie przed kosztami, %</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -3868,7 +3868,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Ta sama kwota co roku i sześć sposobów zakupu akcji z USA w złotych od 1996 r.: w styczniu, co miesiąc, w najtańszym i najdroższym miesiącu roku, dopiero po spadku i wcale. Podaje też, jak często czekanie przegrywało dla wszystkich lat startu.</p>
-  <a class="przycisk" href="https://policzfinanse.pl/backtester-pln" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/badania/czekanie-na-krach-vs-dca" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>rok_startu</code></td><td>integer</td><td>2000</td><td>Od 1996 do 2025</td></tr><tr><td><code>lata</code></td><td>integer</td><td></td><td>Ile pełnych lat, domyślnie 15 albo do końca danych</td></tr><tr><td><code>wplata_roczna</code></td><td>number</td><td>12000</td><td>Kwota na każdy rok, zł</td></tr><tr><td><code>spadek</code></td><td>number</td><td>20</td><td>Na jaki spadek od szczytu czekasz, %</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>

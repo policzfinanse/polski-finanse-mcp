@@ -157,7 +157,7 @@
      "nazwa": "timing_vs_dca_pln",
      "tytul": "Czekać na krach czy kupować co miesiąc",
      "opis": "Czekać na spadek czy kupować co miesiąc.",
-     "kalkulator": "/backtester-pln"
+     "kalkulator": "/badania/czekanie-na-krach-vs-dca"
     }
    ]
   },
@@ -186,7 +186,7 @@
      "nazwa": "koszty_tfi_oficjalne_kid",
      "tytul": "Ile zwykle kosztuje fundusz TFI",
      "opis": "Ile zwykle kosztują fundusze akcji, dłużne i mieszane.",
-     "kalkulator": "/audytor-tfi"
+     "kalkulator": "/raporty/koszty-tfi-2027"
     }
    ]
   },
@@ -297,13 +297,13 @@
      "nazwa": "czy_dostales_podwyzke_gus",
      "tytul": "Czy pensja rośnie szybciej niż ceny",
      "opis": "Czy Twoja pensja rośnie szybciej niż ceny.",
-     "kalkulator": "/zarobki-percentyl-gus"
+     "kalkulator": "/czy-dostales-podwyzke"
     },
     {
      "nazwa": "koszt_godziny_zycia",
      "tytul": "Ile godzin pracy kosztuje zakup",
      "opis": "Ile godzin pracy kosztuje zakup, razem z dojazdami.",
-     "kalkulator": "/koszt-czekania"
+     "kalkulator": "/ile-godzin-pracy"
     }
    ]
   },

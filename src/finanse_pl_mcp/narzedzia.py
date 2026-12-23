@@ -71,12 +71,12 @@ SCIEZKI_PORTALU = {
     "percentyl_zarobkow_gus": "zarobki-percentyl-gus",
     "powiat_finanse_gus": "mapa-polski-powiaty",
     "marza_bankow_nbp": "marza-bankow-nbp",
-    "czy_dostales_podwyzke_gus": "zarobki-percentyl-gus",
-    "koszt_godziny_zycia": "koszt-czekania",
+    "czy_dostales_podwyzke_gus": "czy-dostales-podwyzke",
+    "koszt_godziny_zycia": "ile-godzin-pracy",
     "kula_sniezna_vs_lawina": "nadplata-kredytu",
-    "koszty_tfi_oficjalne_kid": "audytor-tfi",
+    "koszty_tfi_oficjalne_kid": "raporty/koszty-tfi-2027",
     "jdg_vs_spolka_2027": "kalkulator-uop-vs-jdg-2027",
-    "timing_vs_dca_pln": "backtester-pln",
+    "timing_vs_dca_pln": "badania/czekanie-na-krach-vs-dca",
 }
 
 
