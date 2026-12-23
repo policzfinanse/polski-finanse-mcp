@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>polski-finanse-mcp: 46 narzędzia polskich finansów osobistych 2027</title>
+<title>polski-finanse-mcp: 52 narzędzia polskich finansów osobistych 2027</title>
 <meta name="description" content="Deterministyczny serwer MCP i CLI: OKI, IKE, IKZE, obligacje skarbowe, PPK, PIT-38 i inne. Źródła w każdej odpowiedzi.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,10 +11,10 @@
 <div class="strona">
 <header class="naglowek">
   <h1>polski-finanse-mcp <span class="zakr">2027</span></h1>
-  <p class="lead">46 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
-  Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 5.2.1, stan danych 18.12.2026.</p>
+  <p class="lead">52 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
+  Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 6.0.0, stan danych 18.12.2026.</p>
   <ul class="tagi"><li>zero zależności</li><li>zero sieci</li><li>zero danych osobowych</li><li>MIT</li></ul>
-  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">46 narzędzia</a><a href="#testy">Metodologia testów</a>
+  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">52 narzędzia</a><a href="#testy">Metodologia testów</a>
   <a href="https://github.com/policzfinanse/polski-finanse-mcp">GitHub</a><a href="https://policzfinanse.pl">Kalkulatory w przeglądarce</a></nav>
 </header>
 
@@ -47,7 +47,7 @@ finanse-pl http --port 8765</code></pre>
 </section>
 
 <section id="katalog">
-  <h2>46 narzędzia</h2>
+  <h2>52 narzędzia</h2>
   <div class="szukaj"><label for="szukaj" class="male">Szukaj po nazwie, temacie albo słowie (np. „obligacje”, „PPK”, „dywidenda”):</label>
     <input id="szukaj" type="search" placeholder="Szukaj narzędzia…" autocomplete="off">
     <p class="licznik" id="licznik" aria-live="polite"></p></div>
@@ -3625,6 +3625,303 @@ finanse-pl http --port 8765</code></pre>
 }</code></pre>
   </details>
   <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>NBP, statystyka stóp procentowych, tabele 2 i 4 (https://static.nbp.pl/dane/statystyka/inne/stopy_proc_pl_srdW.xlsx), odczyt 23.12.2026</li><li>NBP, archiwum stóp (https://static.nbp.pl/dane/stopy/stopy_procentowe_archiwum.xml), odczyt 23.12.2026</li><li>Ministerstwo Finansów, obligacje detaliczne (https://www.gov.pl/attachment/7b775a9f-cd3b-465c-8b40-20aaec161b88), odczyt 23.12.2026</li><li>Ustawa o PIT, art. 30a ust. 1: 19% od dochodów kapitałowych (podatek Belki)</li></ul></details>
+</article>
+<article class="karta" id="czy_dostales_podwyzke_gus" data-szukaj="czy_dostales_podwyzke_gus czy naprawdę dostałeś podwyżkę porównuje dawną pensję z dzisiejszą po inflacji gus (od 1995 r., miesiąc po miesiącu): ile trzeba dziś zarabiać, żeby kupić to samo co wtedy, i o ile zmieniła się pensja po odjęciu wzrostu cen. podwyzka">
+  <header>
+    <span class="nr">47</span>
+    <div>
+      <h3>Czy naprawdę dostałeś podwyżkę</h3>
+      <p class="nazwa"><code>czy_dostales_podwyzke_gus</code> · CLI: <code>finanse-pl podwyzka</code></p>
+    </div>
+  </header>
+  <p>Porównuje dawną pensję z dzisiejszą po inflacji GUS (od 1995 r., miesiąc po miesiącu): ile trzeba dziś zarabiać, żeby kupić to samo co wtedy, i o ile zmieniła się pensja po odjęciu wzrostu cen.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/zarobki-percentyl-gus" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>rok_od</code> <b class="wym">wymagany</b></td><td>integer</td><td></td><td>Rok, z którego jest dawna pensja, od 1995</td></tr><tr><td><code>miesiac_od</code></td><td>integer</td><td>1</td><td>Miesiąc dawnej pensji, 1-12</td></tr><tr><td><code>pensja_kiedys</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Dawna pensja miesięczna, zł</td></tr><tr><td><code>pensja_dzis</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Dzisiejsza pensja miesięczna, liczona tak samo (obie na rękę albo obie brutto), zł</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl podwyzka --rok-od 2025 --miesiac-od 11 --pensja-kiedys 5000 --pensja-dzis 5155</code></pre>
+    <pre><code>{&quot;rok_od&quot;: 2025, &quot;miesiac_od&quot;: 11, &quot;pensja_kiedys&quot;: 5000, &quot;pensja_dzis&quot;: 5155}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;od&quot;: &quot;2025-11&quot;,
+  &quot;do&quot;: &quot;2026-11&quot;,
+  &quot;pensja_kiedys&quot;: 5000.0,
+  &quot;pensja_dzis&quot;: 5155.0,
+  &quot;ceny_wzrosly&quot;: 0.031,
+  &quot;potrzeba_dzis&quot;: 5155.0,
+  &quot;zmiana_po_inflacji&quot;: 0.0,
+  &quot;roznica_mies&quot;: 0.0,
+  &quot;zmiana_na_przelewie&quot;: 0.031,
+  &quot;zdanie&quot;: &quot;Za dzisiejszą pensję kupisz tyle samo co wtedy.&quot;
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>GUS, miesięczne wskaźniki cen towarów i usług konsumpcyjnych (https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultstronaopisowa/4741/1/1/miesieczne_wskazniki_cen_towarow_i_uslug_konsumpcyjnych_od_1982_roku__3.csv), odczyt 23.12.2026</li></ul></details>
+</article>
+<article class="karta" id="koszt_godziny_zycia" data-szukaj="koszt_godziny_zycia ile godzin pracy kosztuje zakup liczy prawdziwą stawkę za godzinę, razem z dojazdami i kosztami pracy, i przelicza cenę zakupu na godziny, dni i miesiące pracy. godzina">
+  <header>
+    <span class="nr">48</span>
+    <div>
+      <h3>Ile godzin pracy kosztuje zakup</h3>
+      <p class="nazwa"><code>koszt_godziny_zycia</code> · CLI: <code>finanse-pl godzina</code></p>
+    </div>
+  </header>
+  <p>Liczy prawdziwą stawkę za godzinę, razem z dojazdami i kosztami pracy, i przelicza cenę zakupu na godziny, dni i miesiące pracy.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/koszt-czekania" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>netto</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Pensja miesięczna na rękę, zł</td></tr><tr><td><code>godziny_tygodniowo</code></td><td>number</td><td>40</td><td>Ile godzin naprawdę pracujesz w tygodniu, z nadgodzinami</td></tr><tr><td><code>dojazd_min_dziennie</code></td><td>number</td><td>0</td><td>Dojazd tam i z powrotem, minuty dziennie</td></tr><tr><td><code>koszty_pracy_mies</code></td><td>number</td><td>0</td><td>Paliwo, bilet, jedzenie w pracy, zł miesięcznie</td></tr><tr><td><code>koszt_zakupu</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Cena rzeczy, zł</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl godzina --netto 6000 --godziny-tygodniowo 36 --dojazd-min-dziennie 48 --koszty-pracy-mies 800 --koszt-zakupu 1560</code></pre>
+    <pre><code>{&quot;netto&quot;: 6000, &quot;godziny_tygodniowo&quot;: 36, &quot;dojazd_min_dziennie&quot;: 48, &quot;koszty_pracy_mies&quot;: 800, &quot;koszt_zakupu&quot;: 1560}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;netto&quot;: 6000.0,
+  &quot;koszt_zakupu&quot;: 1560.0,
+  &quot;zwykla_stawka&quot;: 35.714286,
+  &quot;prawdziwa_stawka&quot;: 30.0,
+  &quot;godzin_w_miesiacu&quot;: 173.333333,
+  &quot;w_tym_dojazdy&quot;: 17.333333,
+  &quot;zakup_godzin&quot;: 52.0,
+  &quot;zakup_dni&quot;: 6.5,
+  &quot;zakup_miesiecy&quot;: 0.3,
+  &quot;warte_za_15_lat&quot;: 3243.12796
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Rachunek na danych użytkownika, bez danych zewnętrznych</li></ul></details>
+</article>
+<article class="karta" id="kula_sniezna_vs_lawina" data-szukaj="kula_sniezna_vs_lawina kilka długów: który spłacać najpierw porównuje dwa sposoby spłaty kilku długów przy tej samej kwocie co miesiąc: lawinę (najpierw najwyżej oprocentowany) i kulę śnieżną (najpierw najmniejszy). podaje odsetki, liczbę miesięcy i koniec każdego długu. dlugi">
+  <header>
+    <span class="nr">49</span>
+    <div>
+      <h3>Kilka długów: który spłacać najpierw</h3>
+      <p class="nazwa"><code>kula_sniezna_vs_lawina</code> · CLI: <code>finanse-pl dlugi</code></p>
+    </div>
+  </header>
+  <p>Porównuje dwa sposoby spłaty kilku długów przy tej samej kwocie co miesiąc: lawinę (najpierw najwyżej oprocentowany) i kulę śnieżną (najpierw najmniejszy). Podaje odsetki, liczbę miesięcy i koniec każdego długu.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/nadplata-kredytu" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>dlugi</code> <b class="wym">wymagany</b></td><td>lista (object)</td><td></td><td>Lista długów, od 1 do 30</td></tr><tr><td><code>doplata_mies</code></td><td>number</td><td>0</td><td>Ile dopłacisz co miesiąc ponad raty, zł</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl dlugi --dlugi &#x27;[{&quot;saldo&quot;: 1000, &quot;oprocentowanie&quot;: 0, &quot;rata&quot;: 100}, {&quot;saldo&quot;: 2000, &quot;oprocentowanie&quot;: 0, &quot;rata&quot;: 100}]&#x27; --doplata-mies 100</code></pre>
+    <pre><code>{&quot;dlugi&quot;: [{&quot;saldo&quot;: 1000, &quot;oprocentowanie&quot;: 0, &quot;rata&quot;: 100}, {&quot;saldo&quot;: 2000, &quot;oprocentowanie&quot;: 0, &quot;rata&quot;: 100}], &quot;doplata_mies&quot;: 100}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;co_miesiac_razem&quot;: 300.0,
+  &quot;dlug_razem&quot;: 3000.0,
+  &quot;same_raty&quot;: {
+    &quot;miesiecy&quot;: 20,
+    &quot;odsetki&quot;: 0.0,
+    &quot;ostatnia_rata&quot;: {
+      &quot;dług 1&quot;: 10,
+      &quot;dług 2&quot;: 20
+    }
+  },
+  &quot;lawina&quot;: {
+    &quot;kolejnosc&quot;: [
+      &quot;dług 1&quot;,
+      &quot;dług 2&quot;
+    ],
+    &quot;miesiecy&quot;: 10,
+    &quot;odsetki&quot;: 0.0,
+    &quot;ostatnia_rata&quot;: {
+      &quot;dług 1&quot;: 5,
+      &quot;dług 2&quot;: 10
+    },
+    &quot;pierwszy_dlug_znika_po_mies&quot;: 5
+  },
+  &quot;kula_sniezna&quot;: {
+    &quot;kolejnosc&quot;: [
+      &quot;dług 1&quot;,
+      &quot;dług 2&quot;
+    ],
+    &quot;miesiecy&quot;: 10,
+    &quot;odsetki&quot;: 0.0,
+    &quot;ostatnia_rata&quot;: {
+      &quot;dług 1&quot;: 5,
+      &quot;dług 2&quot;: 10
+    },
+    &quot;pierwszy_dlug_znika_po_mies&quot;: 5
+  },
+  &quot;lawina_taniej_o&quot;: 0.0
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Rachunek na danych użytkownika, bez danych zewnętrznych</li></ul></details>
+</article>
+<article class="karta" id="koszty_tfi_oficjalne_kid" data-szukaj="koszty_tfi_oficjalne_kid ile zwykle kosztuje fundusz tfi mediana rocznego kosztu funduszy w czterech grupach, policzona z dokumentów kid 12 towarzystw (nie z całego rynku), i ile taki koszt zabiera z wpłaty po latach. możesz podać koszt swojego funduszu z kid i porównać go z medianą. bez nazw funduszy. koszty-tfi">
+  <header>
+    <span class="nr">50</span>
+    <div>
+      <h3>Ile zwykle kosztuje fundusz TFI</h3>
+      <p class="nazwa"><code>koszty_tfi_oficjalne_kid</code> · CLI: <code>finanse-pl koszty-tfi</code></p>
+    </div>
+  </header>
+  <p>Mediana rocznego kosztu funduszy w czterech grupach, policzona z dokumentów KID 12 towarzystw (nie z całego rynku), i ile taki koszt zabiera z wpłaty po latach. Możesz podać koszt swojego funduszu z KID i porównać go z medianą. Bez nazw funduszy.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/audytor-tfi" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kategoria</code> <b class="wym">wymagany</b></td><td>string: akcje | dluzne | mieszane_i_inne | surowce_i_kryptoaktywa</td><td></td><td></td></tr><tr><td><code>oplata_funduszu</code></td><td>number</td><td></td><td>Roczny koszt Twojego funduszu z KID, %: bieżące, transakcyjne i za wynik razem</td></tr><tr><td><code>kwota</code></td><td>number</td><td>10000</td><td>Jednorazowa wpłata, zł</td></tr><tr><td><code>lata</code></td><td>integer</td><td>10</td><td></td></tr><tr><td><code>zwrot_przed_kosztami</code></td><td>number</td><td>5</td><td>Założony zysk rocznie przed kosztami, %</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl koszty-tfi --kategoria akcje --kwota 10000 --lata 1 --zwrot-przed-kosztami 0</code></pre>
+    <pre><code>{&quot;kategoria&quot;: &quot;akcje&quot;, &quot;kwota&quot;: 10000, &quot;lata&quot;: 1, &quot;zwrot_przed_kosztami&quot;: 0}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;kategoria&quot;: &quot;akcje&quot;,
+  &quot;mediana_kosztu_rocznego_proc&quot;: 2.81,
+  &quot;towarzystw_w_danych&quot;: 12,
+  &quot;kwota&quot;: 10000.0,
+  &quot;lata&quot;: 1,
+  &quot;fundusz_z_mediana&quot;: {
+    &quot;koszt_roczny&quot;: 0.0281,
+    &quot;pierwszy_rok&quot;: 281.0,
+    &quot;na_koniec&quot;: 9719.0,
+    &quot;koszt_razem&quot;: 281.0
+  },
+  &quot;mediany_wszystkich_kategorii_proc&quot;: {
+    &quot;akcje&quot;: 2.81,
+    &quot;dłużne&quot;: 1.57,
+    &quot;mieszane i inne&quot;: 2.54,
+    &quot;surowce i kryptoaktywa&quot;: 2.41
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Dokumenty KID ze stron 12 towarzystw funduszy inwestycyjnych, stan 23.12.2026; mediany policzone z tych dokumentów</li></ul></details>
+</article>
+<article class="karta" id="jdg_vs_spolka_2027" data-szukaj="jdg_vs_spolka_2027 własna firma czy spółka z o.o. w 2027 roku porównuje jeden rok w pięciu wariantach: jdg na skali, liniowym i ryczałcie oraz spółka z o.o. na zwykłym cit i na estońskim cit. uwzględnia składki, daninę solidarnościową, podatek od dywidendy, droższą księgowość i zysk zostawiony w spółce. symulacja edukacyjna, stawki z ustaw na 2027 rok. spolka">
+  <header>
+    <span class="nr">51</span>
+    <div>
+      <h3>Własna firma czy spółka z o.o. w 2027 roku</h3>
+      <p class="nazwa"><code>jdg_vs_spolka_2027</code> · CLI: <code>finanse-pl spolka</code></p>
+    </div>
+  </header>
+  <p>Porównuje jeden rok w pięciu wariantach: JDG na skali, liniowym i ryczałcie oraz spółka z o.o. na zwykłym CIT i na estońskim CIT. Uwzględnia składki, daninę solidarnościową, podatek od dywidendy, droższą księgowość i zysk zostawiony w spółce. Symulacja edukacyjna, stawki z ustaw na 2027 rok.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/kalkulator-uop-vs-jdg-2027" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>przychod_rok</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Przychód firmy w roku bez VAT, zł</td></tr><tr><td><code>koszty_rok</code></td><td>number</td><td>0</td><td>Koszty firmy w roku bez składek właściciela, zł</td></tr><tr><td><code>na_zycie_mies</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Ile chcesz mieć co miesiąc na życie, na rękę, zł</td></tr><tr><td><code>zus</code></td><td>string: start | maly | duzy</td><td>&quot;duzy&quot;</td><td>ZUS na JDG</td></tr><tr><td><code>stawka_ryczaltu</code></td><td>number</td><td>12</td><td>Stawka ryczałtu, %</td></tr><tr><td><code>wspolnicy</code></td><td>string: jeden | kilku</td><td>&quot;jeden&quot;</td><td>Jedyny wspólnik płaci ZUS i zdrowotną, przy kilku składek nie ma</td></tr><tr><td><code>ksiegowosc_spolki_mies</code></td><td>number</td><td>1200</td><td>Księgowość spółki, zł miesięcznie (założenie, wpisz swoją)</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl spolka --przychod-rok 200000 --koszty-rok 100000 --na-zycie-mies 3000 --wspolnicy kilku --ksiegowosc-spolki-mies 0</code></pre>
+    <pre><code>{&quot;przychod_rok&quot;: 200000, &quot;koszty_rok&quot;: 100000, &quot;na_zycie_mies&quot;: 3000, &quot;wspolnicy&quot;: &quot;kilku&quot;, &quot;ksiegowosc_spolki_mies&quot;: 0}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;przychod_rok&quot;: 200000.0,
+  &quot;koszty_rok&quot;: 100000.0,
+  &quot;na_zycie_rok&quot;: 36000.0,
+  &quot;warianty&quot;: {
+    &quot;skala&quot;: {
+      &quot;nazwa&quot;: &quot;JDG skala 12/32%&quot;,
+      &quot;podatki_i_skladki&quot;: 36854.380294,
+      &quot;zostaje_razem&quot;: 63145.619706,
+      &quot;na_reke_gdy_wyplacisz_wszystko&quot;: 63145.619706,
+      &quot;w_tym_po_wydatkach_na_zycie&quot;: 27145.619706,
+      &quot;brakuje_do_kwoty_na_zycie&quot;: 0.0
+    },
+    &quot;liniowy&quot;: {
+      &quot;nazwa&quot;: &quot;JDG liniowy 19%&quot;,
+      &quot;podatki_i_skladki&quot;: 43266.65865,
+      &quot;zostaje_razem&quot;: 56733.34135,
+      &quot;na_reke_gdy_wyplacisz_wszystko&quot;: 56733.34135,
+      &quot;w_tym_po_wydatkach_na_zycie&quot;: 20733.34135,
+      &quot;brakuje_do_kwoty_na_zycie&quot;: 0.0
+    },
+    &quot;ryczalt&quot;: {
+      &quot;nazwa&quot;: &quot;JDG ryczałt&quot;,
+      &quot;podatki_i_skladki&quot;: 55814.547141,
+      &quot;zostaje_razem&quot;: 44185.452859,
+      &quot;na_reke_gdy_wyplacisz_wszystko&quot;: 44185.452859,
+      &quot;w_tym_po_wydatkach_na_zycie&quot;: 8185.452859,
+      &quot;brakuje_do_kwoty_na_zycie&quot;: 0.0
+    },
+    &quot;cit&quot;: {
+      &quot;nazwa&quot;: &quot;spółka z o.o., zwykły CIT&quot;,
+      &quot;podatek_spolki&quot;: 9000.0,
+      &quot;podatek_od_dywidendy&quot;: 8444.444444,
+      &quot;podatki_i_skladki&quot;: 17444.444444,
+      &quot;dywidenda&quot;: 44444.444444,
+      &quot;w_tym_po_wydatkach_na_zycie&quot;: 46555.555556,
+      &quot;zostaje_razem&quot;: 82555.555556,
+      &quot;na_reke_gdy_wyplacisz_wszystko&quot;: 73710.0,
+      &quot;brakuje_do_kwoty_na_zycie&quot;: 0.0
+    },
+    &quot;estonski&quot;: {
+      &quot;nazwa&quot;: &quot;spółka z o.o., estoński CIT&quot;,
+      &quot;podatek_spolki&quot;: 4000.0,
+      &quot;podatek_od_dywidendy&quot;: 4000.0,
+      &quot;podatki_i_skladki&quot;: 8000.0,
+      &quot;dywidenda&quot;: 40000.0,
+      &quot;w_tym_po_wydatkach_na_zycie&quot;: 56000.0,
+      &quot;zostaje_razem&quot;: 92000.0,
+      &quot;na_reke_gdy_wyplacisz_wszystko&quot;: 81818.181818,
+      &quot;brakuje_do_kwoty_na_zycie&quot;: 0.0
+    }
+  },
+  &quot;skladki_wspolnika_rok&quot;: 0.0,
+  &quot;najwiecej_zostaje_dzis&quot;: &quot;spółka z o.o., estoński CIT&quot;,
+  &quot;najwiecej_po_wyplacie_wszystkiego&quot;: &quot;spółka z o.o., estoński CIT&quot;
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o CIT (Dz.U. 2026 poz. 554): art. 19 ust. 1 (19% i 9% do 2 mln euro przychodu), art. 4a pkt 10 (mały podatnik), art. 28j (warunki estońskiego CIT, w tym zatrudnienie), art. 28o (10% i 20%), https://api.sejm.gov.pl/eli/acts/DU/2026/554/text.pdf; zmiany od 2027 r.: Dz.U. 2026 poz. 1585, https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf; kurs euro NBP z 1.10.2026: 4,3770 zł; odczyt 23.12.2026</li><li>Ustawa o PIT (Dz.U. 2026 poz. 592), art. 30a ust. 1 pkt 4 (19% od dywidendy), ust. 19 (odliczenie 90% albo 70% estońskiego CIT) i art. 30h (danina 4% ponad 1 mln zł), https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026</li><li>Jedyny wspólnik spółki z o.o.: składki społeczne jak przedsiębiorca (Dz.U. 2026 poz. 1474, art. 8 ust. 6 pkt 4, art. 18 ust. 8; ulga z art. 18a go nie obejmuje), zdrowotna od średniej płacy z IV kwartału (Dz.U. 2025 poz. 1461, art. 81 ust. 2za), https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf, https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf; odczyt 23.12.2026</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), w 2026 r. 4 806 zł (Dz.U. 2025 poz. 1242), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li><li>Przeciętne wynagrodzenie z IV kw. 2026 (zdrowotna na ryczałcie) to SZACUNEK 9 782,77 zł: IV kw. 2025 × (III kw. 2026 / III kw. 2025), M.P. 2026 poz. 117 i 1032, M.P. 2025 poz. 1118; GUS poda wartość pod koniec stycznia 2027</li><li>Skala PIT 12% / 32% (podatki.gov.pl, „Stawki i limity”) i 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 pkt 14); odczyt 7.12.2026</li></ul></details>
+</article>
+<article class="karta" id="timing_vs_dca_pln" data-szukaj="timing_vs_dca_pln czekać na krach czy kupować co miesiąc ta sama kwota co roku i sześć sposobów zakupu akcji z usa w złotych od 1996 r.: w styczniu, co miesiąc, w najtańszym i najdroższym miesiącu roku, dopiero po spadku i wcale. podaje też, jak często czekanie przegrywało dla wszystkich lat startu. timing">
+  <header>
+    <span class="nr">52</span>
+    <div>
+      <h3>Czekać na krach czy kupować co miesiąc</h3>
+      <p class="nazwa"><code>timing_vs_dca_pln</code> · CLI: <code>finanse-pl timing</code></p>
+    </div>
+  </header>
+  <p>Ta sama kwota co roku i sześć sposobów zakupu akcji z USA w złotych od 1996 r.: w styczniu, co miesiąc, w najtańszym i najdroższym miesiącu roku, dopiero po spadku i wcale. Podaje też, jak często czekanie przegrywało dla wszystkich lat startu.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/backtester-pln" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>rok_startu</code></td><td>integer</td><td>2000</td><td>Od 1996 do 2025</td></tr><tr><td><code>lata</code></td><td>integer</td><td></td><td>Ile pełnych lat, domyślnie 15 albo do końca danych</td></tr><tr><td><code>wplata_roczna</code></td><td>number</td><td>12000</td><td>Kwota na każdy rok, zł</td></tr><tr><td><code>spadek</code></td><td>number</td><td>20</td><td>Na jaki spadek od szczytu czekasz, %</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl timing --rok-startu 2015 --lata 11</code></pre>
+    <pre><code>{&quot;rok_startu&quot;: 2015, &quot;lata&quot;: 11}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;rok_startu&quot;: 2015,
+  &quot;lata&quot;: 11,
+  &quot;wplacone&quot;: 132000.0,
+  &quot;sposoby&quot;: {
+    &quot;od_razu&quot;: {
+      &quot;opis&quot;: &quot;wszystko w styczniu&quot;,
+      &quot;na_koniec&quot;: 313851.523271,
+      &quot;po_inflacji&quot;: 199132.447962
+    },
+    &quot;co_miesiac&quot;: {
+      &quot;opis&quot;: &quot;po 1/12 co miesiąc&quot;,
+      &quot;na_koniec&quot;: 300633.131769,
+      &quot;po_inflacji&quot;: 190745.645724
+    },
+    &quot;najlepszy&quot;: {
+      &quot;opis&quot;: &quot;zawsze w najtańszym miesiącu roku&quot;,
+      &quot;na_koniec&quot;: 329594.300685,
+      &quot;po_inflacji&quot;: 209120.922039
+    },
+    &quot;najgorszy&quot;: {
+      &quot;opis&quot;: &quot;zawsze w najdroższym miesiącu roku&quot;,
+      &quot;na_koniec&quot;: 277587.49797,
+      &quot;po_inflacji&quot;: 176123.656876
+    },
+    &quot;czekanie&quot;: {
+      &quot;opis&quot;: &quot;czekanie na spadek o 20%&quot;,
+      &quot;na_koniec&quot;: 164846.009884,
+      &quot;po_inflacji&quot;: 104591.461411
+    },
+    &quot;gotowka&quot;: {
+      &quot;opis&quot;: &quot;tylko gotówka&quot;,
+      &quot;na_koniec&quot;: 164846.009884,
+      &quot;po_inflacji&quot;: 104591.461411
+    }
+  },
+  &quot;miesiecy_z_cena_po_spadku&quot;: 0,
+  &quot;ceny_wzrosly&quot;: 0.576094,
+  &quot;roznica_co_miesiac_minus_czekanie&quot;: 135787.121885,
+  &quot;wszystkie_starty_z_tyloma_latami&quot;: {
+    &quot;okresow&quot;: 20,
+    &quot;co_miesiac_lepsze_od_czekania&quot;: 12,
+    &quot;od_razu_lepsze_od_co_miesiac&quot;: 15
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Dane: Robert J. Shiller, shillerdata.com (https://shillerdata.com/)</li><li>NBP, archiwum stóp procentowych (https://static.nbp.pl/dane/stopy/stopy_procentowe_archiwum.xml)</li><li>GUS, wskaźniki cen miesiąc do miesiąca od 1995 r. (https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultstronaopisowa/4741/1/1/miesieczne_wskazniki_cen_towarow_i_uslug_konsumpcyjnych_od_1982_roku__3.csv)</li><li>NBP, cena złota od 2013 r. (https://api.nbp.pl/api/cenyzlota/{od}/{do}/)</li></ul></details>
 </article>
   </div>
 </section>

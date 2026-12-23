@@ -2741,5 +2741,258 @@
         }
       }
     }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "czy_dostales_podwyzke_gus",
+      "description": "Porównuje dawną pensję z dzisiejszą po inflacji GUS (od 1995 r., miesiąc po miesiącu): ile trzeba dziś zarabiać, żeby kupić to samo co wtedy, i o ile zmieniła się pensja po odjęciu wzrostu cen.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "rok_od",
+          "pensja_kiedys",
+          "pensja_dzis"
+        ],
+        "properties": {
+          "rok_od": {
+            "type": "integer",
+            "description": "Rok, z którego jest dawna pensja, od 1995"
+          },
+          "miesiac_od": {
+            "type": "integer",
+            "default": 1,
+            "description": "Miesiąc dawnej pensji, 1-12"
+          },
+          "pensja_kiedys": {
+            "type": "number",
+            "description": "Dawna pensja miesięczna, zł"
+          },
+          "pensja_dzis": {
+            "type": "number",
+            "description": "Dzisiejsza pensja miesięczna, liczona tak samo (obie na rękę albo obie brutto), zł"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "koszt_godziny_zycia",
+      "description": "Liczy prawdziwą stawkę za godzinę, razem z dojazdami i kosztami pracy, i przelicza cenę zakupu na godziny, dni i miesiące pracy.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "netto",
+          "koszt_zakupu"
+        ],
+        "properties": {
+          "netto": {
+            "type": "number",
+            "description": "Pensja miesięczna na rękę, zł"
+          },
+          "godziny_tygodniowo": {
+            "type": "number",
+            "default": 40,
+            "description": "Ile godzin naprawdę pracujesz w tygodniu, z nadgodzinami"
+          },
+          "dojazd_min_dziennie": {
+            "type": "number",
+            "default": 0,
+            "description": "Dojazd tam i z powrotem, minuty dziennie"
+          },
+          "koszty_pracy_mies": {
+            "type": "number",
+            "default": 0,
+            "description": "Paliwo, bilet, jedzenie w pracy, zł miesięcznie"
+          },
+          "koszt_zakupu": {
+            "type": "number",
+            "description": "Cena rzeczy, zł"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "kula_sniezna_vs_lawina",
+      "description": "Porównuje dwa sposoby spłaty kilku długów przy tej samej kwocie co miesiąc: lawinę (najpierw najwyżej oprocentowany) i kulę śnieżną (najpierw najmniejszy). Podaje odsetki, liczbę miesięcy i koniec każdego długu.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "dlugi"
+        ],
+        "properties": {
+          "dlugi": {
+            "type": "array",
+            "description": "Lista długów, od 1 do 30",
+            "items": {
+              "type": "object",
+              "required": [
+                "saldo",
+                "oprocentowanie",
+                "rata"
+              ],
+              "properties": {
+                "nazwa": {
+                  "type": "string"
+                },
+                "saldo": {
+                  "type": "number",
+                  "description": "Ile zostało do spłaty, zł"
+                },
+                "oprocentowanie": {
+                  "type": "number",
+                  "description": "Rocznie, % (raty 0% = 0)"
+                },
+                "rata": {
+                  "type": "number",
+                  "description": "Dzisiejsza rata miesięczna, zł"
+                }
+              }
+            }
+          },
+          "doplata_mies": {
+            "type": "number",
+            "default": 0,
+            "description": "Ile dopłacisz co miesiąc ponad raty, zł"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "koszty_tfi_oficjalne_kid",
+      "description": "Mediana rocznego kosztu funduszy w czterech grupach, policzona z dokumentów KID 12 towarzystw (nie z całego rynku), i ile taki koszt zabiera z wpłaty po latach. Możesz podać koszt swojego funduszu z KID i porównać go z medianą. Bez nazw funduszy.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "kategoria"
+        ],
+        "properties": {
+          "kategoria": {
+            "type": "string",
+            "enum": [
+              "akcje",
+              "dluzne",
+              "mieszane_i_inne",
+              "surowce_i_kryptoaktywa"
+            ]
+          },
+          "oplata_funduszu": {
+            "type": "number",
+            "description": "Roczny koszt Twojego funduszu z KID, %: bieżące, transakcyjne i za wynik razem"
+          },
+          "kwota": {
+            "type": "number",
+            "default": 10000,
+            "description": "Jednorazowa wpłata, zł"
+          },
+          "lata": {
+            "type": "integer",
+            "default": 10
+          },
+          "zwrot_przed_kosztami": {
+            "type": "number",
+            "default": 5,
+            "description": "Założony zysk rocznie przed kosztami, %"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "jdg_vs_spolka_2027",
+      "description": "Porównuje jeden rok w pięciu wariantach: JDG na skali, liniowym i ryczałcie oraz spółka z o.o. na zwykłym CIT i na estońskim CIT. Uwzględnia składki, daninę solidarnościową, podatek od dywidendy, droższą księgowość i zysk zostawiony w spółce. Symulacja edukacyjna, stawki z ustaw na 2027 rok.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "przychod_rok",
+          "na_zycie_mies"
+        ],
+        "properties": {
+          "przychod_rok": {
+            "type": "number",
+            "description": "Przychód firmy w roku bez VAT, zł"
+          },
+          "koszty_rok": {
+            "type": "number",
+            "default": 0,
+            "description": "Koszty firmy w roku bez składek właściciela, zł"
+          },
+          "na_zycie_mies": {
+            "type": "number",
+            "description": "Ile chcesz mieć co miesiąc na życie, na rękę, zł"
+          },
+          "zus": {
+            "type": "string",
+            "enum": [
+              "start",
+              "maly",
+              "duzy"
+            ],
+            "default": "duzy",
+            "description": "ZUS na JDG"
+          },
+          "stawka_ryczaltu": {
+            "type": "number",
+            "default": 12,
+            "description": "Stawka ryczałtu, %"
+          },
+          "wspolnicy": {
+            "type": "string",
+            "enum": [
+              "jeden",
+              "kilku"
+            ],
+            "default": "jeden",
+            "description": "Jedyny wspólnik płaci ZUS i zdrowotną, przy kilku składek nie ma"
+          },
+          "ksiegowosc_spolki_mies": {
+            "type": "number",
+            "default": 1200,
+            "description": "Księgowość spółki, zł miesięcznie (założenie, wpisz swoją)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "timing_vs_dca_pln",
+      "description": "Ta sama kwota co roku i sześć sposobów zakupu akcji z USA w złotych od 1996 r.: w styczniu, co miesiąc, w najtańszym i najdroższym miesiącu roku, dopiero po spadku i wcale. Podaje też, jak często czekanie przegrywało dla wszystkich lat startu.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "rok_startu": {
+            "type": "integer",
+            "default": 2000,
+            "description": "Od 1996 do 2025"
+          },
+          "lata": {
+            "type": "integer",
+            "description": "Ile pełnych lat, domyślnie 15 albo do końca danych"
+          },
+          "wplata_roczna": {
+            "type": "number",
+            "default": 12000,
+            "description": "Kwota na każdy rok, zł"
+          },
+          "spadek": {
+            "type": "number",
+            "default": 20,
+            "description": "Na jaki spadek od szczytu czekasz, %"
+          }
+        }
+      }
+    }
   }
 ]

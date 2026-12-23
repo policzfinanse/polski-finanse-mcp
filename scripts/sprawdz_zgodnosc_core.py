@@ -16,9 +16,9 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "packages/polski-finanse-core-py/src"))
 from polski_finanse_core import FUNKCJE  # noqa: E402
 
-STOPY = {"dsti_dzis", "dsti_po_zmianie", "percentyl", "percentyl_bez_poprawki_na_ceny", "a_starcza_na_lat", "b_starcza_na_lat", "c_starcza_na_lat", "akcje_obligacje", "akcje_zloto", "akcje_gotowka", "obligacje_zloto", "obligacje_gotowka", "zloto_gotowka", "strata_realna", "zabraklo",
+STOPY = {"mnoznik_cen", "realnie", "kwotowo", "mediana", "oplata", "dsti_dzis", "dsti_po_zmianie", "percentyl", "percentyl_bez_poprawki_na_ceny", "a_starcza_na_lat", "b_starcza_na_lat", "c_starcza_na_lat", "akcje_obligacje", "akcje_zloto", "akcje_gotowka", "obligacje_zloto", "obligacje_gotowka", "zloto_gotowka", "strata_realna", "zabraklo",
          "spadek_typowy", "spadek_trudny", "spadek_w_historii", "stawka", "stopa", "rocznie", "najwiekszy_spadek"}
-CALE = {"doplata_zl", "podatek_zl", "podstawa_zl", "miesiecy", "miesiecy_krocej", "coast_za_miesiecy"}
+CALE = {"doplata_zl", "podatek_zl", "podstawa_zl", "miesiecy", "miesiecy_krocej", "coast_za_miesiecy", "raty_miesiecy", "lawina_miesiecy", "kula_miesiecy", "miesiecy_po_spadku"}
 
 
 def python(w: dict):

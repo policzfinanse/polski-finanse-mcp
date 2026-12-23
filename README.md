@@ -20,7 +20,7 @@ emerytalną, porównanie ETF i mieszkanie na wynajem. **Deterministycznie:** ten
 odpowiedź ma artykuł ustawy albo źródło, datę danych i klauzulę edukacyjną.
 
 Zwykły czat zgaduje: myli koszyki 25/100 tys. zł, zapomina, że stawka od 2028 jest zaokrąglana w dół, liczy średnią
-z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (1329 testy, w tym złote przypadki
+z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (1556 testów, w tym złote przypadki
 policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
 
 - Python 3.10+, **zero zależności** (biblioteka standardowa). PDF z KID: opcjonalnie `pypdf`.
@@ -30,7 +30,7 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 > **Nota edukacyjna (KNF / ESMA).** To narzędzie liczy mechanizmy i przepisy na założeniach, które podajesz. Nie jest
 > rekomendacją inwestycyjną, doradztwem podatkowym ani ofertą. Przepisy i oferty sprawdzaj u źródła.
 
-## 46 narzędzi
+## 52 narzędzia
 
 | narzędzie | co liczy |
 |---|---|
@@ -80,6 +80,12 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 | `percentyl_zarobkow_gus` | jaka część zatrudnionych zarabia mniej od Ciebie (GUS, czerwiec 2026) i ile Ci brakuje do mediany w kraju, powiecie i grupie wieku |
 | `powiat_finanse_gus` | 380 powiatów: mediana pensji, bezrobocie, cena metra, mieszkańcy w wieku emerytalnym i prognoza ludności do 2060 r., z miejscem w kraju i województwie |
 | `marza_bankow_nbp` | średnie oprocentowanie nowych lokat i kredytów od 2015 r. (NBP) i różnica między nimi, obok stopy NBP i obligacji EDO |
+| `czy_dostales_podwyzke_gus` | dawna i dzisiejsza pensja po inflacji GUS (od 1995 r.): ile trzeba dziś zarabiać, żeby kupić to samo |
+| `koszt_godziny_zycia` | prawdziwa stawka za godzinę z dojazdami i kosztami pracy oraz cena zakupu w godzinach, dniach i miesiącach pracy |
+| `kula_sniezna_vs_lawina` | kilka długów naraz: najpierw najdroższy (lawina) albo najmniejszy (kula śnieżna), z odsetkami i końcem każdego długu |
+| `koszty_tfi_oficjalne_kid` | mediana kosztu rocznego funduszy w 4 grupach z dokumentów KID 12 towarzystw (nie z całego rynku) i porównanie z Twoim funduszem |
+| `jdg_vs_spolka_2027` | JDG na skali, liniowym i ryczałcie obok spółki z o.o. na zwykłym i estońskim CIT: podatki, składki, dywidenda i zysk zostawiony w spółce |
+| `timing_vs_dca_pln` | sześć sposobów zakupu akcji z USA w złotych od 1996 r.: w styczniu, co miesiąc, w najlepszym i najgorszym miesiącu, dopiero po spadku i wcale |
 
 Stopy w wejściu podajesz w procentach (`8` = 8%). W wyniku stopy są ułamkami (`0.0085` = 0,85%), a pola z końcówką `_proc` podają procenty.
 
@@ -104,7 +110,7 @@ Ustawienia → Developer → Edit Config, plik `claude_desktop_config.json`:
 }
 ```
 
-Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawią się 46 narzędzi `finanse-pl`.
+Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawią się 52 narzędzia `finanse-pl`.
 
 ### Claude Code
 
@@ -155,7 +161,7 @@ W konfiguracji klienta zostaje wtedy samo `"command": "polski-finanse-mcp"`. Bez
 
 ### CLI w terminalu
 
-Te same 46 narzędzi, parametry ze schematów MCP:
+Te same 52 narzędzia, parametry ze schematów MCP:
 
 ```bash
 finanse-pl lista                                    # narzędzia i ich aliasy
@@ -177,12 +183,12 @@ obligacjach i zasadzie KNF/ESMA. Gdy MCP nie jest podpięty, Skill podaje dokła
 
 ## Dokumentacja
 
-Strona z katalogiem 46 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
+Strona z katalogiem 52 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
 Settings → Pages → Deploy from a branch → `main` / `docs`.
 
 ## Claude, ChatGPT, Gemini i inni agenci
 
-Te same 46 narzędzi poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
+Te same 52 narzędzia poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
 
 | plik w `schemas/` | do czego |
 |---|---|
@@ -204,7 +210,7 @@ Custom GPT potrzebuje publicznego adresu HTTPS: postaw `finanse-pl http` za wła
 
 ## Wspólne wzory dla programistów
 
-W folderze [`packages/`](packages/README.md) są te same wzory jako czyste funkcje w Pythonie i TypeScripcie oraz 361 złotych wektorów w JSON,
+W folderze [`packages/`](packages/README.md) są te same wzory jako czyste funkcje w Pythonie i TypeScripcie oraz 510 złotych wektorów w JSON,
 którymi sprawdzisz własny kod. Zgodność obu języków co do grosza pilnuje `python scripts/sprawdz_zgodnosc_core.py`.
 
 ## Przykładowe prompty
@@ -246,7 +252,7 @@ Prawdziwa odpowiedź (`result.structuredContent`, fragment; kwoty zaokrąglone d
   "stan_danych": "18.12.2026",
   "klauzula": "Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). …",
   "policz_w_przegladarce": "Policz w przeglądarce: https://policzfinanse.pl/rentgen-2027",
-  "serwer": "finanse-pl-mcp 5.2.1"
+  "serwer": "finanse-pl-mcp 6.0.0"
 }
 ```
 
@@ -264,10 +270,10 @@ python -m pip install -e ".[dev,sdk-test]"
 python -m pytest
 ```
 
-1329 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
+1556 testów sprawdza liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
-prawdziwy proces po stdio, **każde z 46 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
+prawdziwy proces po stdio, **każde z 52 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
 **Złote testy** (`tests/test_zlote_ustawa_mf.py`, 26 przypadków) nie porównują kodu z kodem: każda liczba jest
 policzona ręcznie z artykułu ustawy OKI (art. 23, 25, 26, 43), ustawy o IKE/IKZE (art. 13, 13a, 34, 34a) albo ze
 strony oferty MF (opłaty EDO 3 zł, COI 2 zł, TOS 1 zł, ROR 0,50 zł i ich pułapy), z rachunkiem w komentarzu.
@@ -298,7 +304,8 @@ Logi tylko na stderr.
 - PPK: pensja, minimalne wynagrodzenie (4 950 zł w 2027) i stopa zwrotu stałe w horyzoncie; dopłata roczna za
   ostatni rok wpływa po horyzoncie i nie jest liczona.
 - ETF: opłaty przepisane 22.12.2026 z dokumentów KID wydawców (link i data dokumentu przy każdym funduszu); podatek u źródła to szacunek ze stóp dywidend podanych przez wydawców.
-- Fundusze TFI: wynik i opłatę podajesz Ty, w danych są tylko indeksy. Fundusze globalne często zabezpieczają kurs dolara, ETF nie.
+- Spółka z o.o.: jeden rok, ze spółki tylko dywidenda. Księgowość 1200 zł miesięcznie to założenie. Zanim zmienisz formę firmy, porozmawiaj z doradcą podatkowym.
+- Fundusze TFI: wynik i opłatę podajesz Ty, w danych są tylko indeksy i mediany kosztów z KID 12 towarzystw, a nie z całego rynku. Fundusze globalne często zabezpieczają kurs dolara, ETF nie.
 - Emerytura według rocznika: płace, inflacja i waloryzacja od 2026 r. to prognoza Ministerstwa Finansów, a nie wyliczenie ZUS.
 - Koszt auta: AC, serwis, opony i spadek wartości po 5. roku są orientacyjne. Wpisz własne kwoty, jeśli je masz.
 - Leasing: oprocentowanie i wykup to założenia, podmień je na swoją ofertę. Podatek przy sprzedaży auta jest poza rachunkiem.
@@ -316,6 +323,7 @@ Pakiet nie łączy się z siecią. Dane publiczne są w nim zapisane na dzień o
 | `mieszkania_nbp_2026_q3.json` | ceny 1 m² w 17 miastach, III kw. 2006 do III kw. 2026 | NBP (BaRN), GUS |
 | `etfy_2026_12.json` | cechy 50 ETF-ów (ISIN, indeks, domicyl, polityka dywidend, replikacja) | KID wydawców |
 | `bootstrap_pln_1995_2026.json` | miesięczne zwroty akcji z USA, obligacji EDO, złota i gotówki w złotych oraz inflacja | Robert J. Shiller ([shillerdata.com](https://shillerdata.com/)), NBP, GUS, Ministerstwo Finansów, Eurostat, Bank Światowy |
+| `ceny_gus_1995_2026.json` | miesięczne wskaźniki cen: do poprzedniego miesiąca i rok do roku, 1995-01 do 2026-11 | GUS |
 | `majatek_netto_2016.json` | majątek netto gospodarstw domowych w Polsce i strefie euro, jesień 2016 r.; złotówki to nasze przeliczenie | EBC (HFCS 2017), badanie w Polsce: NBP i GUS; kurs NBP |
 | `eurostat_polska_ue_2005_2025.json` | sześć wskaźników dla Polski, pięciu krajów i Unii, 2005-2025 | Eurostat (CC BY 4.0) |
 | `etfy_kid_2026_12.json` | opłaty 78 ETF-ów i ETC oraz stopy dywidend, z linkiem i datą dokumentu | 73 dokumenty KID, 5 kart funduszy u wydawców (Xtrackers, Fidelity, iShares IUSA) |
@@ -338,10 +346,10 @@ Biblioteka służy do nauki i do obliczeń. Dostajesz ją w stanie, w jakim jest
 
 ## English summary
 
-**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 46 tools for Polish personal finance in
+**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 52 tools for Polish personal finance in
 2027: the new OKI investment account, IKE/IKZE retirement accounts, treasury bonds, employment vs sole trader, state pension
 gap, 50 ETFs, mortgage overpayment, buy-to-let vs ETF, PIT-38 and more. Every answer cites its statute or source, the data date and
-an educational disclaimer. No network calls, no API keys, 1329 tests.
+an educational disclaimer. No network calls, no API keys, 1556 tests.
 
 Claude Desktop, Cursor and Google Antigravity use the same `mcpServers` entry:
 

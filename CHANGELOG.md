@@ -5,7 +5,14 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+## [6.0.0] – 2026-12-23
+
 ### Dodane
+- Sześć narzędzi, razem 52: `czy_dostales_podwyzke_gus`, `koszt_godziny_zycia`, `kula_sniezna_vs_lawina`, `koszty_tfi_oficjalne_kid`, `jdg_vs_spolka_2027`, `timing_vs_dca_pln`;
+  aliasy CLI `podwyzka`, `godzina`, `dlugi`, `koszty-tfi`, `spolka`, `timing`.
+- `koszty_tfi_oficjalne_kid` podaje tylko mediany z dokumentów KID 12 towarzystw. To nie jest cały rynek, a nazw funduszy tu nie ma.
+- `packages/` 0.4.0: te same sześć wzorów w Pythonie i TypeScripcie (`podwyzka`, `godzina_zycia`, `splata_dlugow`, `koszty_tfi`, `jdg_vs_spolka`, `timing_vs_dca`). 510 przypadków kontrolnych.
+- Miesięczne wskaźniki cen GUS od 1995 r. w `dane/ceny_gus_1995_2026.json`.
 - Trzy narzędzia na danych GUS i NBP, razem 46: `percentyl_zarobkow_gus`, `powiat_finanse_gus`, `marza_bankow_nbp`; aliasy CLI `zarobki`, `powiat`, `banki`.
   W powiecie GUS podaje tylko medianę i średnią, więc miejsce pensji liczymy dla całego kraju.
 

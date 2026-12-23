@@ -19,7 +19,7 @@ from finanse_pl_mcp import emerytura as E, narzedzia as N, obligacje as O, ppk, 
 from finanse_pl_mcp.narzedzia import FUNKCJE, NARZEDZIA
 
 SRC = str(Path(__file__).resolve().parents[1] / "src")
-LICZBA_NARZEDZI = 46   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6; v3.0: +7; v4.0: +1; v5.0: +6; v5.2: +4; potem +3 (GUS i NBP)
+LICZBA_NARZEDZI = 52   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6; v3.0: +7; v4.0: +1; v5.0: +6; v5.2: +4; potem +3 (GUS i NBP)
 WZ_E = json.loads((Path(__file__).parent / "wzorce" / "wzorzec_emerytura_ts.json").read_text(encoding="utf-8"))
 
 
@@ -319,6 +319,13 @@ PRZYKLADY = {
     "percentyl_zarobkow_gus": ({"kwota": 7574.76}, lambda w: round(w["miejsce_w_polsce"]["zarabia_mniej"], 9) == 0.5),
     "powiat_finanse_gus": ({"powiat": "Kraków"}, lambda w: w["mediana_pensji_brutto_zl"]["wartosc"] == 9090 and w["mediana_pensji_brutto_zl"]["miejsce_w_kraju"] == 2),
     "marza_bankow_nbp": ({}, lambda w: w["ostatni"]["roznica_pp"] == 3.07 and round(w["rok_odsetek_od_kwoty"]["lokata_po_belce"], 2) == 241.38),
+    "czy_dostales_podwyzke_gus": ({"rok_od": 2025, "miesiac_od": 11, "pensja_kiedys": 5000, "pensja_dzis": 5155}, lambda w: abs(w["zmiana_po_inflacji"]) < 1e-9),
+    "koszt_godziny_zycia": ({"netto": 6000, "godziny_tygodniowo": 36, "dojazd_min_dziennie": 48, "koszty_pracy_mies": 800, "koszt_zakupu": 1560}, lambda w: round(w["prawdziwa_stawka"], 9) == 30),
+    "kula_sniezna_vs_lawina": ({"dlugi": [{"saldo": 1000, "oprocentowanie": 0, "rata": 100}, {"saldo": 2000, "oprocentowanie": 0, "rata": 100}], "doplata_mies": 100}, lambda w: w["lawina"]["miesiecy"] == 10),
+    "koszty_tfi_oficjalne_kid": ({"kategoria": "akcje", "kwota": 10_000, "lata": 1, "zwrot_przed_kosztami": 0}, lambda w: round(w["fundusz_z_mediana"]["koszt_razem"], 6) == 281),
+    "jdg_vs_spolka_2027": ({"przychod_rok": 200_000, "koszty_rok": 100_000, "na_zycie_mies": 3000, "wspolnicy": "kilku", "ksiegowosc_spolki_mies": 0},
+                           lambda w: round(w["warianty"]["estonski"]["zostaje_razem"], 6) == 92_000),
+    "timing_vs_dca_pln": ({"rok_startu": 2015, "lata": 11}, lambda w: w["miesiecy_z_cena_po_spadku"] == 0 and w["sposoby"]["czekanie"]["na_koniec"] == w["sposoby"]["gotowka"]["na_koniec"]),
 }
 STAN = {n: N.STAN_23 if i >= 33 else N.STAN_21 if i >= 19 else N.STAN_DANYCH for i, n in enumerate(FUNKCJE)}
 

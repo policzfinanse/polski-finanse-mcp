@@ -41,11 +41,13 @@ GRUPY = {
         "coast_fire_pl": "Ile mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela.",
         "kolejnosc_wyplat_emerytura_60_90": "Z którego konta najpierw wypłacać na emeryturze: zwykłe, OKI, IKZE czy IKE.",
         "prog_odwrocenia_porownania": "Przy jakiej liczbie wynik się odwraca, np. ile musi zarobić ETF, żeby wygrał z nadpłatą kredytu.",
+        "timing_vs_dca_pln": "Czekać na spadek czy kupować co miesiąc.",
     },
     "Fundusze i opłaty": {
         "wyciagnij_koszty_z_kid": "Czyta KID funduszu i pokazuje, ile zjedzą jego opłaty.",
         "oplata_tfi_vs_etf_i_acc_dist_pl": "Ile kosztuje droższy fundusz w porównaniu z tanim ETF-em.",
         "sprawdz_fundusz_tfi": "Twój fundusz obok prostego indeksu i taniego ETF-u.",
+        "koszty_tfi_oficjalne_kid": "Ile zwykle kosztują fundusze akcji, dłużne i mieszane.",
     },
     "Obligacje skarbowe": {
         "porownaj_obligacje_skarbowe": "8 obligacji z oferty Ministerstwa Finansów dla Twojej kwoty i liczby lat.",
@@ -53,11 +55,12 @@ GRUPY = {
         "zerwij_czy_trzymaj_obligacje": "Ile dostaniesz dziś za jedną obligację i czy lepiej ją trzymać.",
         "obligacje_drabina": "Jak kupować obligacje, żeby po latach co miesiąc dostawać pieniądze.",
     },
-    "Kredyt i mieszkanie": {
+    "Kredyt, długi i mieszkanie": {
         "refinansowanie_kredytu_pl": "Czy opłaca się przenieść kredyt do innego banku. Możesz podać marżę i WIBOR albo POLSTR.",
         "nadplata_kredytu_vs_etf": "Nadpłacać kredyt czy inwestować.",
         "wynajem_vs_etf": "Mieszkanie na wynajem czy te same pieniądze w ETF albo obligacjach.",
         "ceny_mieszkan_miasto": "Ceny mieszkań w miastach z danych NBP i ile to pensji.",
+        "kula_sniezna_vs_lawina": "Który z kilku długów spłacać najpierw.",
     },
     "Praca, PPK i emerytura": {
         "policz_ppk_zostac_czy_wypisac": "PPK: zostać czy się wypisać, razem z ponownym zapisem 1 kwietnia 2027.",
@@ -66,6 +69,8 @@ GRUPY = {
         "cztery_piate_etatu_pl": "Ile kosztuje czterodniowy tydzień pracy, dziś i na emeryturze.",
         "luka_emerytalna_zus": "Ile zabraknie Ci do emerytury, którą chcesz mieć.",
         "policz_luke_zus": "Prognoza emerytury z ZUS dla roczników 1965–2005.",
+        "czy_dostales_podwyzke_gus": "Czy Twoja pensja rośnie szybciej niż ceny.",
+        "koszt_godziny_zycia": "Ile godzin pracy kosztuje zakup, razem z dojazdami.",
     },
     "Podatki": {
         "pit38_fifo_pl": "PIT-38 z listy transakcji, także w obcych walutach.",
@@ -74,6 +79,7 @@ GRUPY = {
         "podatki_pensja_2027": "Gdzie idzie Twoja pensja: składki, PIT i to, co zostaje na rękę.",
         "ulga_na_powrot": "Ile PIT zostaje w kieszeni po powrocie z zagranicy.",
         "policz_leasing_co2_2027": "Auto w firmie: leasing, kredyt czy gotówka przy nowych limitach.",
+        "jdg_vs_spolka_2027": "Własna firma czy spółka z o.o., także na estońskim CIT.",
     },
     "Rodzina i auto": {
         "osiemset_plus_18_lat_pl": "Ile uzbiera dziecko do 18. urodzin, jeśli odkładasz 800+.",

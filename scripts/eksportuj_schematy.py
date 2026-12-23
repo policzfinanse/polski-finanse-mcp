@@ -1,4 +1,4 @@
-"""Generuje schemas/ ze schematów 46 narzędzi: openai_tools.json, gemini_declarations.json, openapi_3_1.yaml.
+"""Generuje schemas/ ze schematów 52 narzędzi: openai_tools.json, gemini_declarations.json, openapi_3_1.yaml.
 
     python scripts/eksportuj_schematy.py            # zapis do schemas/
     python scripts/eksportuj_schematy.py --sprawdz  # exit 1, gdy pliki w schemas/ są nieaktualne (CI)

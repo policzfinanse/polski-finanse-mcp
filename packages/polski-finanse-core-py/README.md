@@ -29,6 +29,12 @@ Każda funkcja dostaje dane i parametry, a zwraca wynik: `funkcja(dane, params)`
 | `stres_raty` / `stresRaty` | rata i jej udział w dochodzie po zmianie stóp, także po końcu stałego oprocentowania |
 | `majatek_percentyl` / `majatekPercentyl` | majątek na tle gospodarstw domowych z badania NBP i GUS z 2016 r. (dane: EBC, przeliczenie na złote nasze) |
 | `minuty_pracy` / `minutyPracy` | cena w minutach pracy |
+| `podwyzka` | dawna i dzisiejsza pensja po inflacji GUS od 1995 r. |
+| `godzina_zycia` / `godzinaZycia` | stawka za godzinę z dojazdami i kosztami pracy, cena zakupu w godzinach |
+| `splata_dlugow` / `splataDlugow` | kilka długów: same raty, lawina i kula śnieżna przy tej samej kwocie co miesiąc |
+| `koszty_tfi` / `kosztyTfi` | ile po latach zabiera fundusz z kosztem jak mediana kategorii (KID 12 towarzystw, nie cały rynek) albo z podaną opłatą |
+| `jdg_vs_spolka` / `jdgVsSpolka` | działalność w trzech formach obok spółki z o.o. na zwykłym i estońskim CIT |
+| `timing_vs_dca` / `timingVsDca` | sześć sposobów zakupu akcji z USA w złotych: od razu, co miesiąc, w najlepszym i najgorszym miesiącu, po spadku i wcale |
 
 ## Użycie
 
@@ -93,7 +99,7 @@ To obliczenia edukacyjne, nie porada inwestycyjna ani podatkowa. Licencja MIT.
 
 Shared formulas for Polish personal finance in 2027: the same math in Python and TypeScript, zero dependencies, pure functions `fn(input, params) -> result`.
 Covered: OKI wealth tax, IKE and IKZE retirement accounts, treasury bonds, PPK, employment, contract of mandate and sole trader taxes, relief for people moving back to Poland,
-PIT-38 capital gains (FIFO), foreign dividends, XIRR, mortgage overpayment, US stocks in PLN, Coast FIRE and a block bootstrap of a PLN portfolio (US stocks, inflation-linked bonds, gold, cash; monthly data since 1995).
+PIT-38 capital gains (FIFO), foreign dividends, XIRR, mortgage overpayment, US stocks in PLN, Coast FIRE, pay after inflation, debt avalanche and snowball, sole trader vs limited company, waiting for a crash vs monthly buying, and a block bootstrap of a PLN portfolio (US stocks, inflation-linked bonds, gold, cash; monthly data since 1995).
 
 Amounts are in PLN and rates are fractions (`0.05` means 5%). Results are not rounded, except fields ending in `_zl`, which are full zlotys as on a tax return.
 Field names are Polish and identical in both languages, because both read the same `golden_vectors_v2027.json`. Run `python scripts/sprawdz_zgodnosc_core.py` (Node 22.18+)

@@ -84,6 +84,14 @@ ZRODLA_OKI = {
                         "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf; odczyt 23.12.2026",
     "PIT-ZLECENIE": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 22 ust. 9 pkt 4 (koszty 20%), art. 27 (skala), "
                     "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026",
+    "CIT": "Ustawa o CIT (Dz.U. 2026 poz. 554): art. 19 ust. 1 (19% i 9% do 2 mln euro przychodu), art. 4a pkt 10 (mały podatnik), art. 28j (warunki estońskiego CIT, w tym "
+           "zatrudnienie), art. 28o (10% i 20%), https://api.sejm.gov.pl/eli/acts/DU/2026/554/text.pdf; zmiany od 2027 r.: Dz.U. 2026 poz. 1585, "
+           "https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf; kurs euro NBP z 1.10.2026: 4,3770 zł; odczyt 23.12.2026",
+    "PIT-SPOLKA": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 30a ust. 1 pkt 4 (19% od dywidendy), ust. 19 (odliczenie 90% albo 70% estońskiego CIT) i art. 30h (danina 4% ponad "
+                  "1 mln zł), https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026",
+    "ZUS-WSPOLNIK": "Jedyny wspólnik spółki z o.o.: składki społeczne jak przedsiębiorca (Dz.U. 2026 poz. 1474, art. 8 ust. 6 pkt 4, art. 18 ust. 8; ulga z art. 18a go nie "
+                    "obejmuje), zdrowotna od średniej płacy z IV kwartału (Dz.U. 2025 poz. 1461, art. 81 ust. 2za), https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf, "
+                    "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf; odczyt 23.12.2026",
     "ZLECENIE": "Profile 20/50/100/250/500 tys. zł i stopa 8% w przykładach: założenia porównania, nie dane rynkowe",
 }
 
@@ -106,6 +114,12 @@ PIT_PROG_1 = 0.12               # PIT
 PIT_PROG_2 = 0.32               # PIT
 IKZE_PODATEK_WYPLATY = 0.10     # PIT
 DNI_ROKU = 365
+# spółka z o.o. (v6.0)
+CIT, CIT_MALY = 0.19, 0.09                  # CIT, art. 19 ust. 1
+ESTONSKI, ESTONSKI_MALY = 0.20, 0.10        # CIT, art. 28o ust. 1
+ESTONSKI_ODLICZENIE, ESTONSKI_ODLICZENIE_MALY = 0.70, 0.90      # PIT-SPOLKA, art. 30a ust. 19
+LIMIT_2_MLN_EUR_2027 = 8_754_000.00         # 2 000 000 × 4,3770 (NBP 1.10.2026), w zaokrągleniu do 1000 zł: mały podatnik i limit ryczałtu
+DANINA_PROG, DANINA_STAWKA = 1_000_000.00, 0.04                 # PIT-SPOLKA, art. 30h
 # kredyt hipoteczny (refinansowanie, v1.1)
 WPIS_HIPOTEKI = 200.00          # UKSC-42: wpis hipoteki do księgi wieczystej
 WYKRESLENIE_HIPOTEKI = 100.00   # UKSC-42: wykreślenie hipoteki

@@ -1,13 +1,13 @@
 {
  "adres": "https://policzfinanse.pl/mcp",
- "wersja": "5.2.1",
- "liczba_narzedzi": 46,
+ "wersja": "6.0.0",
+ "liczba_narzedzi": 52,
  "seo": {
   "title": "Polskie finanse w Twoim AI: darmowy serwer MCP",
-  "description": "46 narzędzi do polskich finansów dla Claude, Cursor i VS Code: OKI, IKE, IKZE, PPK, obligacje, kredyt, PIT-38. Otwarty kod MIT, działa na Twoim komputerze."
+  "description": "52 narzędzia do polskich finansów dla Claude, Cursor i VS Code: OKI, IKE, IKZE, PPK, obligacje, kredyt, PIT-38. Otwarty kod MIT, działa na Twoim komputerze."
  },
  "naglowek": "Policz polskie finanse prosto w swoim AI",
- "wstep": "To darmowy dodatek do Claude, Cursor i VS Code. Pytasz zwykłym zdaniem, a odpowiedź liczy kod, nie model. Serwer ma 46 narzędzi, zna polskie przepisy na 2027 rok i przy każdym wyniku podaje źródło.",
+ "wstep": "To darmowy dodatek do Claude, Cursor i VS Code. Pytasz zwykłym zdaniem, a odpowiedź liczy kod, nie model. Serwer ma 52 narzędzia, zna polskie przepisy na 2027 rok i przy każdym wyniku podaje źródło.",
  "zalety": [
   "Przy każdym wyniku dostajesz źródło danych i datę, z której pochodzą.",
   "Serwer liczy na Twoim komputerze i niczego nie wysyła. Samo pytanie widzi jednak Twój asystent AI, tak jak każdą rozmowę.",
@@ -152,6 +152,12 @@
      "tytul": "Kiedy wynik się odwraca",
      "opis": "Przy jakiej liczbie wynik się odwraca, np. ile musi zarobić ETF, żeby wygrał z nadpłatą kredytu.",
      "kalkulator": "/nadplata-kredytu"
+    },
+    {
+     "nazwa": "timing_vs_dca_pln",
+     "tytul": "Czekać na krach czy kupować co miesiąc",
+     "opis": "Czekać na spadek czy kupować co miesiąc.",
+     "kalkulator": "/backtester-pln"
     }
    ]
   },
@@ -174,6 +180,12 @@
      "nazwa": "sprawdz_fundusz_tfi",
      "tytul": "Fundusz TFI kontra prosty indeks",
      "opis": "Twój fundusz obok prostego indeksu i taniego ETF-u.",
+     "kalkulator": "/audytor-tfi"
+    },
+    {
+     "nazwa": "koszty_tfi_oficjalne_kid",
+     "tytul": "Ile zwykle kosztuje fundusz TFI",
+     "opis": "Ile zwykle kosztują fundusze akcji, dłużne i mieszane.",
      "kalkulator": "/audytor-tfi"
     }
    ]
@@ -208,7 +220,7 @@
    ]
   },
   {
-   "nazwa": "Kredyt i mieszkanie",
+   "nazwa": "Kredyt, długi i mieszkanie",
    "narzedzia": [
     {
      "nazwa": "refinansowanie_kredytu_pl",
@@ -233,6 +245,12 @@
      "tytul": "Ceny mieszkań w 17 miastach",
      "opis": "Ceny mieszkań w miastach z danych NBP i ile to pensji.",
      "kalkulator": "/ceny-mieszkan-17-miast"
+    },
+    {
+     "nazwa": "kula_sniezna_vs_lawina",
+     "tytul": "Kilka długów: który spłacać najpierw",
+     "opis": "Który z kilku długów spłacać najpierw.",
+     "kalkulator": "/nadplata-kredytu"
     }
    ]
   },
@@ -274,6 +292,18 @@
      "tytul": "Prognoza emerytury z ZUS według rocznika",
      "opis": "Prognoza emerytury z ZUS dla roczników 1965–2005.",
      "kalkulator": "/kalkulator-emerytura-zus-luka"
+    },
+    {
+     "nazwa": "czy_dostales_podwyzke_gus",
+     "tytul": "Czy naprawdę dostałeś podwyżkę",
+     "opis": "Czy Twoja pensja rośnie szybciej niż ceny.",
+     "kalkulator": "/zarobki-percentyl-gus"
+    },
+    {
+     "nazwa": "koszt_godziny_zycia",
+     "tytul": "Ile godzin pracy kosztuje zakup",
+     "opis": "Ile godzin pracy kosztuje zakup, razem z dojazdami.",
+     "kalkulator": "/koszt-czekania"
     }
    ]
   },
@@ -315,6 +345,12 @@
      "tytul": "Auto w firmie 2027: leasing, kredyt czy gotówka",
      "opis": "Auto w firmie: leasing, kredyt czy gotówka przy nowych limitach.",
      "kalkulator": "/nowe-czy-uzywane-auto"
+    },
+    {
+     "nazwa": "jdg_vs_spolka_2027",
+     "tytul": "Własna firma czy spółka z o.o. w 2027 roku",
+     "opis": "Własna firma czy spółka z o.o., także na estońskim CIT.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
     }
    ]
   },

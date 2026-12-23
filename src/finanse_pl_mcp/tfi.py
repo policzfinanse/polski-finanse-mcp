@@ -7,6 +7,11 @@ from __future__ import annotations
 
 from . import etfy
 
+# mediana kosztu rocznego z dokumentów KID funduszy 12 towarzystw: koszty bieżące, transakcyjne i opłata za wynik razem; stan 23.12.2026
+MEDIANY = {"akcje": 0.0281, "dluzne": 0.0157, "mieszane_i_inne": 0.0254, "surowce_i_kryptoaktywa": 0.0241}
+NAZWY_MEDIAN = {"akcje": "akcje", "dluzne": "dłużne", "mieszane_i_inne": "mieszane i inne", "surowce_i_kryptoaktywa": "surowce i kryptoaktywa"}
+TOWARZYSTW = 12
+
 HORYZONTY = ("3", "5", "10")
 NAZWY = {"akcje_polskie": "Akcje polskie", "akcje_globalne": "Akcje globalne i USA", "obligacje_polskie": "Obligacje skarbowe", "mieszane": "Zrównoważone"}
 KATEGORIE = tuple(NAZWY)
@@ -59,3 +64,10 @@ def porownaj(kategoria: str, zwroty: dict, zwroty_indeksu: dict, oplata: float |
         d |= {"oplata_biezaca_ter_proc": oplata, "oplata_ponad_etf_pp": round(oplata - etf, 4),
               "oplata_zl_w_pierwszym_roku": kwota * oplata / 100, "oplata_etf_zl_w_pierwszym_roku": kwota * etf / 100}
     return d
+
+
+def koszt_po_latach(oplata: float, kwota: float, lata: int, zwrot: float) -> dict:
+    """Jedna wpłata, zwrot przed kosztami, koszt odejmowany na koniec każdego roku."""
+    bez = kwota * (1 + zwrot) ** lata
+    z = kwota * ((1 + zwrot) * (1 - oplata)) ** lata
+    return {"koszt_roczny": oplata, "pierwszy_rok": kwota * (1 + zwrot) * oplata, "na_koniec": z, "koszt_razem": bez - z}

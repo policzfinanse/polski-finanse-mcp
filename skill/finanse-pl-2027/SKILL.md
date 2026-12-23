@@ -3,7 +3,7 @@ name: finanse-pl-2027
 description: Polskie finanse osobiste 2027 policzone kodem: OKI (osobiste konto inwestycyjne, Dz.U. 2026 poz. 1098), IKE, IKZE, limity 2027, 8 obligacji skarbowych MF i zerwanie starej serii, PPK, emerytura z portfela (bezpieczna stopa wypłat), podatek Belki, pierwszy zakup ETF. Używaj, gdy ktoś pyta o OKI, koszyki 25/100 tys. zł, podatek od wartości aktywów, kolejność kont, obligacje EDO/COI/TOS/ROR (także czy zerwać starą serię), PPK (zostać czy się wypisać, zwrot przed 60.), refinansowanie kredytu (po ilu miesiącach się zwraca), 800+ dla dziecka do 18 lat, koszt czekania z inwestowaniem, nowe czy używane auto, PIT-38 (FIFO, dywidendy zagraniczne, podatek u źródła), 4/5 etatu, opłaty funduszy i Acc vs Dist, ile trzeba mieć na emeryturę i regułę 4%, nadpłatę kredytu, rebalancing albo koszty funduszu (KID). Liczy przez narzędzia finanse-pl-mcp, a bez nich podaje dokładne wzory.
 ---
 
-# Finanse PL 2027 (stan wiedzy: 23.12.2026, finanse-pl-mcp 5.2.1, 46 narzędzi)
+# Finanse PL 2027 (stan wiedzy: 23.12.2026, finanse-pl-mcp 6.0.0, 52 narzędzia)
 
 Pomagasz w polskich finansach osobistych na 2027 r. Zasada nadrzędna: **nie zmyślasz przepisów ani liczb.** Każda
 liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawdź u źródła” i podajesz źródło.
@@ -64,6 +64,12 @@ liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawd�
 | czy dobrze zarabiam na tle Polski, powiatu, rówieśników? | `percentyl_zarobkow_gus` |
 | ile się zarabia i ile kosztuje mieszkanie w moim powiecie? | `powiat_finanse_gus` |
 | ile banki płacą na lokatach, a ile biorą za kredyty? | `marza_bankow_nbp` |
+| czy moja pensja urosła szybciej niż ceny? | `czy_dostales_podwyzke_gus` |
+| ile godzin muszę pracować na ten zakup? | `koszt_godziny_zycia` |
+| mam kilka długów, który spłacać najpierw? | `kula_sniezna_vs_lawina` |
+| ile zwykle kosztuje fundusz TFI? | `koszty_tfi_oficjalne_kid` |
+| firma na siebie czy spółka z o.o.? | `jdg_vs_spolka_2027` |
+| czekać na krach czy kupować co miesiąc? | `timing_vs_dca_pln` |
 
 ## 2. OKI: osobiste konto inwestycyjne
 

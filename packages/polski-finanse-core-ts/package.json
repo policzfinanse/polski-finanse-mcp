@@ -1,6 +1,6 @@
 {
   "name": "polski-finanse-core",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Wspólne wzory polskich finansów osobistych 2027: czyste funkcje bez zależności, zgodne z wersją w Pythonie",
   "type": "module",
   "exports": "./src/index.ts",

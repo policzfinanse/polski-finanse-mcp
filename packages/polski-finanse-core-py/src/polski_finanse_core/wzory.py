@@ -609,8 +609,185 @@ def minuty_pracy(d: dict, p: dict = PARAMS) -> dict:
     return {"placa_za_godzine": godzina, "minuty": 60 * d["cena"] / godzina}
 
 
+# ---------------------------------------------------------------- pensja kontra ceny, zakup w godzinach pracy
+def podwyzka(d: dict, p: dict = PARAMS) -> dict:
+    """Pensja na tle cen GUS od miesiąca `rok_od`-`miesiac_od` do ostatniego w danych. Pełne lata ze wskaźnika rok do roku, reszta z miesięcznych."""
+    c = p["ceny"]
+    rok, mies = d["rok_od"], d.get("miesiac_od", 1)
+    i, koniec = 12 * (rok - int(c["od"][:4])) + mies - 1, len(c["mm"]) - 1
+    _wymagaj(1 <= mies <= 12 and 0 <= i < koniec, "miesiąc poza danymi GUS")
+    _wymagaj(d["wtedy"] > 0 and d["dzis"] >= 0, "pensja musi być większa od zera")
+    m = 1.0
+    while i + 12 <= koniec:
+        i += 12
+        m *= 1 + c["rr"][i] / 100
+    while i < koniec:
+        i += 1
+        m *= 1 + c["mm"][i] / 100
+    trzeba = d["wtedy"] * m
+    return {"mnoznik_cen": m, "potrzeba": trzeba, "realnie": d["dzis"] / trzeba - 1, "roznica": d["dzis"] - trzeba, "kwotowo": d["dzis"] / d["wtedy"] - 1}
+
+
+def godzina_zycia(d: dict, p: dict = PARAMS) -> dict:
+    """Stawka za godzinę razem z dojazdami i kosztami pracy oraz cena zakupu w godzinach, dniach i miesiącach. Tydzień: 5 dni pracy."""
+    tygodni, netto, cena = 52 / 12, d["netto"], d.get("koszt_zakupu", 0.0)
+    _wymagaj(netto > 0 and d["godziny_tyg"] > 0 and d.get("dojazd_min", 0) >= 0 and d.get("koszty_mies", 0) >= 0 and cena >= 0, "pensja i godziny większe od zera, reszta od zera")
+    zostaje = netto - d.get("koszty_mies", 0.0)
+    _wymagaj(zostaje > 0, "koszty pracy zjadają całą pensję")
+    dojazdy = d.get("dojazd_min", 0) / 60 * 5 * tygodni
+    czas = d["godziny_tyg"] * tygodni + dojazdy
+    stawka = zostaje / czas
+    godziny = cena / stawka
+    return {"zwykla_stawka": netto / 168, "prawdziwa_stawka": stawka, "godziny_mies": czas, "dojazdy_mies": dojazdy, "zakup_godzin": godziny,
+            "zakup_dni": godziny / (czas / (5 * tygodni)), "zakup_miesiecy": cena / zostaje}
+
+
+# ---------------------------------------------------------------- kilka długów: lawina i kula śnieżna
+def splata_dlugow(d: dict, p: dict = PARAMS) -> dict:
+    """Same raty, lawina (najpierw najdroższy) i kula (najpierw najmniejszy) przy stałej kwocie co miesiąc. Odsetki do grosza. null: dług dalej jest po 50 latach."""
+    dlugi, doplata = d["dlugi"], d.get("doplata_mies", 0.0)
+    _wymagaj(len(dlugi) > 0 and doplata >= 0 and all(x["saldo"] > 0 and x["oprocentowanie"] >= 0 and x["rata"] >= 0 for x in dlugi), "błędne dane długów")
+    saldo0, raty = [_grosz(x["saldo"]) for x in dlugi], [_grosz(x["rata"]) for x in dlugi]
+    budzet = _grosz(sum(raty) + _grosz(doplata))
+    nr = range(len(dlugi))
+
+    def przebieg(kolejka):
+        saldo, konce, odsetki, m = list(saldo0), [0] * len(dlugi), 0.0, 0
+        while any(s > 0 for s in saldo):
+            if m == 600:
+                return None, None, None
+            m, pula = m + 1, budzet
+            for i in nr:
+                if saldo[i] > 0:
+                    o = _grosz(saldo[i] * dlugi[i]["oprocentowanie"] / 12)
+                    w = min(raty[i], _grosz(saldo[i] + o))
+                    saldo[i], odsetki, pula = _grosz(saldo[i] + o - w), odsetki + o, _grosz(pula - w)
+            for i in kolejka:
+                w = min(saldo[i], pula)
+                saldo[i], pula = _grosz(saldo[i] - w), _grosz(pula - w)
+            for i in nr:
+                if saldo[i] <= 0 and not konce[i]:
+                    konce[i] = m
+        return m, _grosz(odsetki), konce
+    wynik = {"budzet": budzet}
+    for nazwa, kolejka in (("raty", []), ("lawina", sorted(nr, key=lambda i: (-dlugi[i]["oprocentowanie"], dlugi[i]["saldo"]))),
+                           ("kula", sorted(nr, key=lambda i: (dlugi[i]["saldo"], -dlugi[i]["oprocentowanie"])))):
+        wynik[f"{nazwa}_miesiecy"], wynik[f"{nazwa}_odsetki"], wynik[f"{nazwa}_konce"] = przebieg(kolejka)
+    a, b = wynik["lawina_odsetki"], wynik["kula_odsetki"]
+    return {**wynik, "lawina_taniej": None if a is None or b is None else b - a}
+
+
+# ---------------------------------------------------------------- koszty funduszy
+def koszty_tfi(d: dict, p: dict = PARAMS) -> dict:
+    """Jedna wpłata w funduszu z kosztem jak mediana kategorii (KID 12 towarzystw) albo z podaną `oplata`. Koszt schodzi na koniec każdego roku."""
+    mediany = p["koszty_tfi"]["mediany"]
+    _wymagaj(d["kategoria"] in mediany, "nieznana kategoria funduszy")
+    mediana = mediany[d["kategoria"]]
+    k, z, lata, oplata = d["kwota"], d.get("zwrot", 0.05), d["lata"], d.get("oplata", mediana)
+    _wymagaj(k >= 0 and z > -1 and lata >= 0 and 0 <= oplata < 1, "błędna kwota, zwrot albo opłata")
+    bez = funduszu = typowy = k
+    for _ in range(lata):
+        bez, funduszu, typowy = bez * (1 + z), funduszu * (1 + z) * (1 - oplata), typowy * (1 + z) * (1 - mediana)
+    return {"mediana": mediana, "oplata": oplata, "bez_kosztow": bez, "na_koniec": funduszu, "koszt_razem": bez - funduszu, "na_koniec_mediana": typowy, "roznica_do_mediany": funduszu - typowy}
+
+
+# ---------------------------------------------------------------- własna firma czy spółka z o.o.
+def jdg_vs_spolka(d: dict, p: dict = PARAMS) -> dict:
+    """Rok w pięciu wariantach. `majatek`: kieszeń i pieniądze w spółce, `po_wyplacie`: gdyby wypłacić wszystko dziś, `brak`: ile brakuje do kwoty na życie.
+
+    Ze spółki tylko dywidenda. `wspolnicy`: jeden (pełny ZUS i zdrowotna od średniej płacy) albo kilku (bez składek). Ryczałt null: przychód ponad limit.
+    """
+    przychod, koszty, na_zycie = d["przychod"], d.get("koszty", 0.0), 12 * d.get("na_zycie_mies", 0.0)
+    ksiegowosc, wspolnicy = d.get("ksiegowosc_mies", 1200.0), d.get("wspolnicy", "jeden")
+    _wymagaj(min(przychod, koszty, na_zycie, ksiegowosc) >= 0 and wspolnicy in ("jeden", "kilku"), "kwoty od zera, wspólnicy: jeden albo kilku")
+    c, z, belka = p["spolka"], p["zus"], p["pit"]["belka"]
+    maly = przychod <= c["limit_2_mln_eur"]
+    w, majatek, po = {}, {}, {}
+    for forma in ("skala", "liniowy", "ryczalt"):
+        if forma == "ryczalt" and not maly:
+            w |= {f"ryczalt_{k}": None for k in ("podatki", "majatek", "po_wyplacie", "zostaje", "brak")}
+            continue
+        x = dzialalnosc({"forma": forma, "przychod": przychod, "koszty": koszty, "zus": d.get("zus", "duzy"), "stawka_ryczaltu": d.get("stawka_ryczaltu", 0.12)}, p)
+        danina = 0.0
+        if forma != "ryczalt":
+            podstawa = przychod - koszty - x["spoleczne"]
+            if forma == "liniowy":
+                podstawa -= min(x["zdrowotna"], z["limit_zdrowotnej_liniowy"])
+            danina = c["danina"] * max(podstawa - c["danina_prog"], 0.0)
+        netto = x["na_reke"] - danina
+        majatek[forma] = po[forma] = netto
+        w |= {f"{forma}_podatki": przychod - koszty - netto, f"{forma}_majatek": netto, f"{forma}_po_wyplacie": netto,
+              f"{forma}_zostaje": max(netto - na_zycie, 0.0), f"{forma}_brak": max(na_zycie - netto, 0.0)}
+    skladki = 0.0
+    if wspolnicy == "jeden":
+        stopy = z["emerytalna"] + z["rentowa"] + z["chorobowa"] + z["wypadkowa"] + z["fundusz_pracy"]
+        skladki = 12 * (0.6 * z["prognoza_plac"] * stopy + z["zdrowotna"] * z["srednia_iv_kw"])
+    zysk = przychod - koszty - 12 * ksiegowosc
+    r, ulga = (c["estonski_maly"], c["odliczenie_maly"]) if maly else (c["estonski"], c["odliczenie"])
+    for forma in ("cit", "estonski"):
+        cit = max(zysk, 0.0) * (c["cit_maly"] if maly else c["cit"]) if forma == "cit" else 0.0
+        pit = belka if forma == "cit" else belka - ulga * r
+        mnoznik = 1.0 if forma == "cit" else 1 + r          # ile zysku schodzi na 1 zł dywidendy
+        limit = max(zysk - cit, 0.0) / mnoznik
+        dywidenda = min((na_zycie + skladki) / (1 - pit), limit)
+        reszta = zysk - cit - dywidenda * mnoznik
+        netto = dywidenda * (1 - pit) - skladki
+        majatek[forma], po[forma] = netto + reszta, limit * (1 - pit) - skladki + min(zysk - cit, 0.0)
+        w |= {f"{forma}_podatki": cit + dywidenda * (mnoznik - 1) + dywidenda * pit + skladki, f"{forma}_majatek": majatek[forma], f"{forma}_po_wyplacie": po[forma],
+              f"{forma}_zostaje": reszta, f"{forma}_brak": max(na_zycie - netto, 0.0), f"{forma}_dywidenda": dywidenda}
+
+    def pierwsza(x):
+        naj = None
+        for k, v in x.items():
+            if naj is None or v > x[naj] + 1e-9:
+                naj = k
+        return naj
+    return {**w, "skladki_wspolnika": skladki, "najlepsza_teraz": pierwsza(majatek), "najlepsza_po_wyplacie": pierwsza(po)}
+
+
+# ---------------------------------------------------------------- czekanie na krach czy regularne kupowanie
+def timing_vs_dca(d: dict, h: dict = HISTORIA_PLN) -> dict:
+    """Ta sama kwota co roku w styczniu, sześć sposobów zakupu akcji z USA w złotych. Przed zakupem pieniądze zarabiają stopę NBP.
+
+    `czekanie`: kupuje dopiero, gdy cena jest o `spadek` niżej od szczytu od początku okresu. Bez podatku i opłat. Drugi argument to historia, jak w `block_bootstrap_pln`.
+    """
+    akcje, stopa, inflacja = h["zwroty"]["akcje"], h["zwroty"]["gotowka"], h["inflacja"]
+    lata, wplata, spadek = d["lata"], d["wplata_roczna"], d.get("spadek", 0.2)
+    a = 12 * (d["rok_startu"] - int(h["od"][:4])) + 1 - int(h["od"][5:])
+    _wymagaj(lata >= 1 and a >= 0 and a + 12 * lata <= len(akcje), "okres poza danymi")
+    _wymagaj(wplata > 0 and 0 < spadek < 1, "wpłata większa od zera, spadek między 0 a 1")
+    nazwy = ("od_razu", "co_miesiac", "najlepszy", "najgorszy", "czekanie", "gotowka")
+    konto, etf = dict.fromkeys(nazwy, 0.0), dict.fromkeys(nazwy, 0.0)
+    cena = szczyt = ceny = 1.0
+    po_spadku = tani = drogi = 0
+    for t in range(12 * lata):
+        m = t % 12
+        if m == 0:
+            for k in nazwy:
+                konto[k] += wplata
+            x = najnizsza = najwyzsza = cena
+            tani = drogi = 0
+            for j in range(1, 12):
+                x *= 1 + akcje[a + t + j - 1]
+                if x < najnizsza:
+                    najnizsza, tani = x, j
+                if x > najwyzsza:
+                    najwyzsza, drogi = x, j
+        szczyt = max(szczyt, cena)
+        okazja = cena <= (1 - spadek) * szczyt
+        po_spadku += okazja
+        czesc = {"od_razu": 1.0, "co_miesiac": 1 / (12 - m), "najlepszy": float(m == tani), "najgorszy": float(m == drogi), "czekanie": float(okazja), "gotowka": 0.0}
+        for k in nazwy:
+            kup = konto[k] * czesc[k]
+            konto[k], etf[k] = (konto[k] - kup) * (1 + stopa[a + t]), (etf[k] + kup) * (1 + akcje[a + t])
+        cena *= 1 + akcje[a + t]
+        ceny *= 1 + inflacja[a + t]
+    return {**{k: konto[k] + etf[k] for k in nazwy}, "wplacone": wplata * lata, "mnoznik_cen": ceny, "miesiecy_po_spadku": po_spadku}
+
+
 FUNKCJE = {f.__name__: f for f in (oki_podatek, oki_po_latach, konta_po_latach, obligacja, ppk, umowa_o_prace, umowa_zlecenie, dzialalnosc,
                                    ulga_na_powrot, pit38, dywidenda, xirr, nadplata_kredytu, krach_w_zlotych, coast_fire,
                                    block_bootstrap_pln, korelacje_pln, kolejnosc_wyplat, prog_odwrocenia, stres_raty,
-                                   majatek_percentyl, minuty_pracy)}
+                                   majatek_percentyl, minuty_pracy, podwyzka, godzina_zycia, splata_dlugow, koszty_tfi,
+                                   jdg_vs_spolka, timing_vs_dca)}
 __all__ = [*FUNKCJE, "FUNKCJE", "HISTORIA_PLN", "PARAMS", "rata"]

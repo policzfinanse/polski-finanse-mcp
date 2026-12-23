@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-from finanse_pl_mcp import coast, emerytura, krach, kredyt, mapa_pensji, obligacje, oki, pit38, ppk, progi, tlo, ulga_powrot, uop_jdg, wyplaty  # noqa: E402
+from finanse_pl_mcp import coast, dlugi, emerytura, krach, kredyt, mapa_pensji, obligacje, oki, pit38, podwyzka, ppk, progi, spolka, tfi, timing, tlo, ulga_powrot, uop_jdg, wyplaty  # noqa: E402
 import wzorzec_bootstrap  # noqa: E402
 from finanse_pl_mcp.narzedzia import UPO_DYWIDENDY, zl_pelne  # noqa: E402
 
@@ -50,6 +50,11 @@ def parametry() -> dict:
                                  "pierwsza": o["pierwsza"], "marza": o["marza"] or 0, "odsetki_wykup": o.get("odsetkiWykup", 0), "oplata": o["oplata"], "oplata_tryb": o["oplataTryb"]}
                       for o in obligacje.OBLIGACJE},
         "majatek_2016": {"decyle_zl": [round(x, 2) for x in tlo.DECYLE], "ceny_od_badania": round(tlo.ceny_od_badania(), 6), "ceny_do": tlo.CENY_STAN},
+        "spolka": {"cit": oki.CIT, "cit_maly": oki.CIT_MALY, "estonski": oki.ESTONSKI, "estonski_maly": oki.ESTONSKI_MALY, "odliczenie": oki.ESTONSKI_ODLICZENIE,
+                   "odliczenie_maly": oki.ESTONSKI_ODLICZENIE_MALY, "limit_2_mln_eur": oki.LIMIT_2_MLN_EUR_2027, "danina": oki.DANINA_STAWKA, "danina_prog": oki.DANINA_PROG},
+        "koszty_tfi": {"opis": "Mediana kosztu rocznego z dokumentów KID funduszy 12 towarzystw (bieżące, transakcyjne i opłata za wynik). To nie jest cały rynek.",
+                       "stan": "2026-12-23", "mediany": dict(tfi.MEDIANY)},
+        "ceny": {k: podwyzka.D[k] for k in ("od", "do", "zrodlo", "mm", "rr")},
         "krach": {"akcje_usd": {str(r): round(krach.USA[r], 6) for r in lata}, "usdpln": {str(r): krach.KURS[r] for r in range(krach.OD - 1, krach.DO + 1)},
                   "inflacja": {str(r): round(krach.CPI[r] / 100, 6) for r in lata}},
     }
@@ -196,11 +201,47 @@ def w_minuty(cena, placa_mies, godziny_mies=168):
     return {"placa_za_godzine": placa_mies / godziny_mies, "minuty": cena * godziny_mies * 60 / placa_mies}
 
 
+def w_podwyzka(rok_od, wtedy, dzis, miesiac_od=1):
+    x = podwyzka.policz(rok_od, miesiac_od, wtedy, dzis)
+    return {"mnoznik_cen": 1 + x["ceny_wzrosly"], "potrzeba": x["potrzeba_dzis"], "realnie": x["zmiana_po_inflacji"], "roznica": x["roznica_mies"], "kwotowo": x["zmiana_na_przelewie"]}
+
+
+def w_godzina(netto, godziny_tyg, dojazd_min=0, koszty_mies=0, koszt_zakupu=0):
+    x = podwyzka.godzina(netto, godziny_tyg, dojazd_min, koszty_mies, koszt_zakupu)
+    return {**{k: x[k] for k in ("zwykla_stawka", "prawdziwa_stawka", "zakup_godzin", "zakup_dni", "zakup_miesiecy")}, "godziny_mies": x["godzin_w_miesiacu"], "dojazdy_mies": x["w_tym_dojazdy"]}
+
+
+def w_dlugi(doplata_mies=0.0, **d):
+    x, w = dlugi.porownaj(d["dlugi"], doplata_mies), {}
+    for n in ("raty", "lawina", "kula"):
+        w |= {f"{n}_{k}": x[n] and x[n][k] for k in ("miesiecy", "odsetki", "konce")}
+    return {"budzet": x["budzet"], **w, "lawina_taniej": x["kula"]["odsetki"] - x["lawina"]["odsetki"] if x["lawina"] and x["kula"] else None}
+
+
+def w_tfi(kategoria, kwota, lata, zwrot=0.05, oplata=None):
+    med = tfi.MEDIANY[kategoria]
+    x, y = (tfi.koszt_po_latach(o, kwota, lata, zwrot) for o in (med if oplata is None else oplata, med))
+    return {"mediana": med, "oplata": x["koszt_roczny"], "bez_kosztow": x["na_koniec"] + x["koszt_razem"], "na_koniec": x["na_koniec"], "koszt_razem": x["koszt_razem"],
+            "na_koniec_mediana": y["na_koniec"], "roznica_do_mediany": x["na_koniec"] - y["na_koniec"]}
+
+
+def w_spolka(przychod, koszty=0.0, na_zycie_mies=0.0, zus="duzy", stawka_ryczaltu=0.12, wspolnicy="jeden", ksiegowosc_mies=1200.0):
+    x = spolka.porownaj(przychod, koszty, na_zycie_mies, zus, stawka_ryczaltu, wspolnicy, ksiegowosc_mies)
+    w = {f"{f}_{k}": v and v[k] for f, v in x["warianty"].items() for k in ("podatki", "majatek", "po_wyplacie", "zostaje", "brak") + (("dywidenda",) if f in ("cit", "estonski") else ())}
+    return {**w, **{k: x[k] for k in ("skladki_wspolnika", "najlepsza_teraz", "najlepsza_po_wyplacie")}}
+
+
+def w_timing(rok_startu, lata, wplata_roczna, spadek=0.2):
+    x = timing.policz(rok_startu, lata, wplata_roczna, spadek)
+    return {**{k: v for k, v in x.items() if k != "ceny_wzrosly"}, "mnoznik_cen": 1 + x["ceny_wzrosly"]}
+
+
 SERWER = {"block_bootstrap_pln": wzorzec_bootstrap.bootstrap, "korelacje_pln": wzorzec_bootstrap.korelacje, "oki_podatek": w_oki_podatek, "oki_po_latach": w_oki_po_latach, "konta_po_latach": w_konta_po_latach, "obligacja": w_obligacja, "ppk": w_ppk,
           "umowa_o_prace": lambda brutto_mies: _etat(uop_jdg.rok_etatu(brutto_mies)),
           "umowa_zlecenie": lambda brutto_mies, chorobowa=True: _etat(mapa_pensji.rok_zlecenia(brutto_mies, chorobowa)),
           "dzialalnosc": w_dzialalnosc, "ulga_na_powrot": w_ulga, "pit38": w_pit38, "dywidenda": w_dywidenda, "nadplata_kredytu": w_nadplata,
-          "krach_w_zlotych": w_krach, "coast_fire": w_coast, "kolejnosc_wyplat": w_wyplaty, "prog_odwrocenia": w_prog, "stres_raty": w_stres, "majatek_percentyl": w_majatek, "minuty_pracy": w_minuty}
+          "krach_w_zlotych": w_krach, "coast_fire": w_coast, "kolejnosc_wyplat": w_wyplaty, "prog_odwrocenia": w_prog, "stres_raty": w_stres, "majatek_percentyl": w_majatek, "minuty_pracy": w_minuty,
+          "podwyzka": w_podwyzka, "godzina_zycia": w_godzina, "splata_dlugow": w_dlugi, "koszty_tfi": w_tfi, "jdg_vs_spolka": w_spolka, "timing_vs_dca": w_timing}
 
 
 # ================================================================ przypadki
@@ -268,6 +309,25 @@ RECZNE = [
     ("stres_raty", {"kapital": 120_000, "oprocentowanie": 0, "miesiecy": 120, "zmiana": 0, "dochod_mies": 4000, "stala_mies": 60, "nadplata_mies": 500}, {"rata_dzis": 1000, "saldo_przy_zmianie": 42_000, "rata_po_zmianie": 700},
      "120 000 - 60 × 1 000 - 36 × 500 = 42 000; / 60"),
     ("krach_w_zlotych", {"rok_startu": 2008, "lata": 1, "kwota": 10_000}, {"wartosc_bez_zmian_kursu": 6345, "wartosc": 7717.708830}, "0,6345 × 2,9618 / 2,4350"),
+    ("podwyzka", {"rok_od": 2025, "miesiac_od": 11, "wtedy": 5000, "dzis": 5155}, {"potrzeba": 5155, "roznica": 0, "kwotowo": 0.031}, "ceny w listopadzie 2026: +3,1% rok do roku"),
+    ("podwyzka", {"rok_od": 2026, "miesiac_od": 9, "wtedy": 10_000, "dzis": 10_000}, {"potrzeba": 9940.08}, "październik -0,4%, listopad -0,2%: 10 000 × 0,996 × 0,998"),
+    ("podwyzka", {"rok_od": 2025, "miesiac_od": 10, "wtedy": 1000, "dzis": 2000}, {"potrzeba": 1032.93, "kwotowo": 1}, "październik +3,5% rok do roku, potem -0,2%: 1 000 × 1,035 × 0,998"),
+    ("godzina_zycia", {"netto": 6000, "godziny_tyg": 36, "dojazd_min": 48, "koszty_mies": 800, "koszt_zakupu": 1560}, {"godziny_mies": 173.333333, "prawdziwa_stawka": 30, "zakup_godzin": 52, "zakup_dni": 6.5, "zakup_miesiecy": 0.3},
+     "40 godzin tygodniowo × 52 / 12; 5 200 zł za 173,33 godziny; 1 560 / 5 200"),
+    ("godzina_zycia", {"netto": 8400, "godziny_tyg": 40}, {"zwykla_stawka": 50, "dojazdy_mies": 0, "zakup_godzin": 0}, "8 400 / 168"),
+    ("splata_dlugow", {"dlugi": [{"saldo": 1000, "oprocentowanie": 0, "rata": 100}, {"saldo": 2000, "oprocentowanie": 0, "rata": 100}], "doplata_mies": 100},
+     {"budzet": 300, "raty_miesiecy": 20, "lawina_miesiecy": 10, "kula_miesiecy": 10, "lawina_odsetki": 0, "lawina_taniej": 0}, "3 000 zł po 300 zł"),
+    ("splata_dlugow", {"dlugi": [{"saldo": 1000, "oprocentowanie": 0.12, "rata": 510}]}, {"raty_miesiecy": 2, "raty_odsetki": 15}, "10,00 + 1% z 500,00; druga rata 505,00"),
+    ("splata_dlugow", {"dlugi": [{"saldo": 1000, "oprocentowanie": 0.12, "rata": 10}]}, {"raty_miesiecy": None, "lawina_odsetki": None, "lawina_taniej": None}, "rata równa odsetkom: dług nie maleje"),
+    ("koszty_tfi", {"kategoria": "akcje", "kwota": 10_000, "lata": 1, "zwrot": 0}, {"mediana": 0.0281, "koszt_razem": 281, "na_koniec": 9719}, "2,81% z 10 000"),
+    ("koszty_tfi", {"kategoria": "dluzne", "kwota": 10_000, "lata": 2, "zwrot": 0, "oplata": 0.01}, {"na_koniec": 9801, "na_koniec_mediana": 9688.4649, "roznica_do_mediany": 112.5351}, "0,99² i 0,9843²"),
+    ("jdg_vs_spolka", {"przychod": 200_000, "koszty": 100_000, "wspolnicy": "kilku", "ksiegowosc_mies": 0, "na_zycie_mies": 0},
+     {"cit_podatki": 9000, "cit_majatek": 91_000, "cit_po_wyplacie": 73_710, "estonski_podatki": 0, "estonski_majatek": 100_000, "estonski_po_wyplacie": 81_818.181818, "skladki_wspolnika": 0},
+     "9% × 100 000; 91 000 × 81%; estoński: 100 000 / 1,1 × 90%"),
+    ("jdg_vs_spolka", {"przychod": 10_000_000, "koszty": 9_880_000, "wspolnicy": "kilku", "ksiegowosc_mies": 0, "na_zycie_mies": 1_000_000},
+     {"cit_po_wyplacie": 78_732, "estonski_dywidenda": 100_000, "estonski_po_wyplacie": 95_000, "ryczalt_majatek": None}, "120 000 × 81% × 81%; 120 000 / 1,2 = 100 000, PIT 19% - 70% × 20% = 5%"),
+    ("jdg_vs_spolka", {"przychod": 200_000, "koszty": 100_000, "wspolnicy": "kilku", "ksiegowosc_mies": 0, "na_zycie_mies": 3000},
+     {"estonski_dywidenda": 40_000, "estonski_podatki": 8000, "estonski_zostaje": 56_000, "estonski_brak": 0}, "36 000 / 0,9 = 40 000; 4 000 CIT i 4 000 PIT; 100 000 - 44 000"),
     ("coast_fire", {"wiek": 40, "wydatki_mies": 1000, "zwrot_realny": 0}, {"coast_dzis": 360_000}, "60 × 1 000 + 12 000 / 4%"),
     ("coast_fire", {"wiek": 40, "wydatki_mies": 900, "zwrot_realny": 0, "konto": "ikze"}, {"coast_dzis": 360_000}, "10% podatku od wypłaty"),
     ("coast_fire", {"wiek": 40, "wydatki_mies": 1000, "zwrot_realny": 0, "kapital_teraz": 300_000, "wplata_mies": 1000}, {"coast_za_miesiecy": 60}, "brakuje 60 000"),
@@ -284,6 +344,12 @@ BLEDY = [
     ("block_bootstrap_pln", {"udzialy": {"akcje": 0}, "lata": 10, "start": 1000}), ("block_bootstrap_pln", {"udzialy": {"akcje": 1}, "lata": 10}), ("korelacje_pln", {"okno": 0}), ("kolejnosc_wyplat", {"wyplata_mies": 1000, "wiek": 59, "ike": 1000}), ("kolejnosc_wyplat", {"wyplata_mies": 1000, "ike": -1}),
     ("prog_odwrocenia", {"typ": "inny"}), ("stres_raty", {"kapital": 1000, "oprocentowanie": 0.05, "miesiecy": 12, "zmiana": 0.01, "dochod_mies": 5000, "stala_mies": 12}),
     ("majatek_percentyl", {"aktywa": -5}), ("minuty_pracy", {"cena": 5, "placa_mies": 0}),
+    ("podwyzka", {"rok_od": 1994, "miesiac_od": 12, "wtedy": 1, "dzis": 1}), ("podwyzka", {"rok_od": 2026, "miesiac_od": 11, "wtedy": 1, "dzis": 1}), ("podwyzka", {"rok_od": 2020, "miesiac_od": 13, "wtedy": 1, "dzis": 1}),
+    ("podwyzka", {"rok_od": 2020, "wtedy": 0, "dzis": 1}), ("godzina_zycia", {"netto": 5000, "godziny_tyg": 40, "koszty_mies": 5000}), ("godzina_zycia", {"netto": 5000, "godziny_tyg": 0}),
+    ("splata_dlugow", {"dlugi": []}), ("splata_dlugow", {"dlugi": [{"saldo": 0, "oprocentowanie": 0.1, "rata": 100}]}), ("splata_dlugow", {"dlugi": [{"saldo": 100, "oprocentowanie": 0.1, "rata": 10}], "doplata_mies": -1}),
+    ("koszty_tfi", {"kategoria": "nieruchomosci", "kwota": 1000, "lata": 5}), ("koszty_tfi", {"kategoria": "akcje", "kwota": 1000, "lata": 5, "oplata": 1}),
+    ("jdg_vs_spolka", {"przychod": -1}), ("jdg_vs_spolka", {"przychod": 1000, "wspolnicy": "zero"}),
+    ("timing_vs_dca", {"rok_startu": 1995, "lata": 5, "wplata_roczna": 1}), ("timing_vs_dca", {"rok_startu": 2020, "lata": 7, "wplata_roczna": 1}), ("timing_vs_dca", {"rok_startu": 2010, "lata": 5, "wplata_roczna": 1, "spadek": 0}),
 ]
 
 
@@ -382,6 +448,36 @@ def siatka() -> list:
     w += [("majatek_percentyl", {"aktywa": a, "dlugi": b}) for a, b in ((0, 0), (0, 50_000), (12_000, 0), (300_000, 0), (900_000, 350_000), (431_000, 0), (1_200_000, 0), (3_000_000, 100_000))]
     w += [("minuty_pracy", {"cena": c, "placa_mies": m, **d}) for c, m, d in ((6.05, 9500, {}), (4.1, 2380, {"godziny_mies": 160}), (110, 4806, {}))]
     w += [("korelacje_pln", {"okno": o}) for o in (1, 12, 36)]
+    w += [("podwyzka", {"rok_od": r, "miesiac_od": m, "wtedy": k, "dzis": n}) for r, m, k, n in (
+        (1995, 1, 500, 7000), (1996, 12, 800.5, 6200), (1998, 7, 1200, 9000), (2000, 1, 1500, 5500), (2003, 5, 1700, 4000), (2007, 11, 2100, 7146.91), (2010, 2, 2500, 6000), (2013, 11, 3000, 4500),
+        (2015, 1, 3200, 12_000), (2017, 6, 3500, 5300), (2019, 12, 4000, 6500), (2020, 1, 4100, 6000), (2021, 1, 5000, 8000), (2022, 3, 5200, 7000), (2023, 11, 6000, 6400), (2024, 10, 6500, 0), (2025, 12, 7000, 7000), (2026, 10, 7000, 7100))]
+    w += [("godzina_zycia", {"netto": n, "godziny_tyg": g, "dojazd_min": m, "koszty_mies": k, "koszt_zakupu": c}) for n, g, m, k, c in (
+        (8000, 40, 60, 500, 4500), (4500, 40, 120, 350, 80_000), (15_000, 55, 0, 0, 10_000), (3000, 20, 45, 99.99, 249.5), (25_000, 37.5, 90, 2500, 1_200_000), (6200, 48, 30, 6199, 1), (7146.91, 40, 75, 412.3, 0))]
+    dl = lambda *x: [{"saldo": s, "oprocentowanie": o, "rata": r} for s, o, r in x]      # noqa: E731
+    w += [("splata_dlugow", {"dlugi": d, "doplata_mies": e}) for d, e in (
+        (dl((3000, 0, 300), (20_000, 0.12, 600), (6000, 0.1444, 250)), 500), (dl((350_000, 0.0685, 2600), (12_000, 0.145, 400), (4200, 0, 350)), 1000), (dl((5000, 0.145, 40)), 0), (dl((5000, 0.145, 40)), 300),
+        (dl((10_000, 0.1, 300), (10_000, 0.1, 300)), 200), (dl((1000, 0.05, 100), (9000, 0.14, 250), (2500, 0.09, 80), (30_000, 0.079, 700), (700, 0, 70)), 450.55), (dl((99_999.99, 0.0999, 1500.01), (0.01, 0.1, 5)), 0.01),
+        (dl((8000, 0.145, 97), (15_000, 0.03, 200)), 0), (dl((50, 0.1, 1000), (60, 0.2, 1000)), 0), (dl((1_000_000, 0.07, 7000), (45_000, 0.11, 900)), 2500), (dl((2000, 0.145, 0), (3000, 0.1, 0)), 400), (dl((10_000_000, 0.09, 1)), 0))]
+    for _ in range(18):
+        x = []
+        for _ in range(los.randint(2, 7)):
+            s, o = los.randrange(200, 90_000), los.choice((0, 0.045, 0.0725, 0.0999, 0.12, 0.145))
+            x.append((s, o, round(s * (o / 12 + los.uniform(0.008, 0.1)), 2)))
+        w.append(("splata_dlugow", {"dlugi": dl(*x), "doplata_mies": los.choice((0, 150, 500, 1234.56))}))
+    for kat in tfi.MEDIANY:
+        w += [("koszty_tfi", {"kategoria": kat, **d}) for d in ({"kwota": 100_000, "lata": 20}, {"kwota": 25_000, "lata": 10, "zwrot": 0.07, "oplata": 0.005}, {"kwota": 5000.5, "lata": 3, "zwrot": -0.08}, {"kwota": 1, "lata": 0})]
+    w += [("jdg_vs_spolka", {"przychod": p, "koszty": k, "na_zycie_mies": n, **d}) for p, k, n, d in (
+        (150_000, 10_000, 6000, {}), (150_000, 10_000, 20_000, {}), (250_000, 50_000, 8000, {"stawka_ryczaltu": 0.085}), (300_000, 60_000, 8000, {"wspolnicy": "kilku"}), (400_000, 380_000, 5000, {}),
+        (400_000, 450_000, 5000, {}), (500_000, 100_000, 10_000, {"ksiegowosc_mies": 2000}), (600_000, 60_000, 0, {}), (750_000, 200_000, 15_000, {"zus": "maly"}), (1_000_000, 300_000, 15_000, {"zus": "start", "stawka_ryczaltu": 0.03}),
+        (1_200_000, 100_000, 25_000, {}), (1_500_000, 200_000, 20_000, {"wspolnicy": "kilku"}), (2_000_000, 400_000, 30_000, {}), (2_500_000, 500_000, 120_000, {}), (5_000_000, 3_000_000, 40_000, {}),
+        (8_754_000, 5_000_000, 30_000, {}), (8_754_000.01, 5_000_000, 30_000, {}), (12_000_000, 9_000_000, 50_000, {"wspolnicy": "kilku"}), (20_000_000, 19_990_000, 10_000, {}), (0, 0, 3000, {}))]
+    for _ in range(14):
+        p = los.randrange(100_000, 12_000_000, 1000)
+        w.append(("jdg_vs_spolka", {"przychod": p, "koszty": round(p * los.uniform(0, 0.95), 2), "na_zycie_mies": los.randrange(0, 60_000, 500), "zus": los.choice(uop_jdg.ZUS), "wspolnicy": los.choice(("jeden", "kilku")),
+                                    "stawka_ryczaltu": los.choice(oki.STAWKI_RYCZALTU), "ksiegowosc_mies": los.choice((0, 800, 1200, 2500))}))
+    w += [("timing_vs_dca", {"rok_startu": r, "lata": n, "wplata_roczna": k, "spadek": s}) for r, n, k, s in (
+        (1996, 30, 12_000, 0.2), (1996, 10, 12_000, 0.2), (2000, 10, 12_000, 0.2), (2000, 26, 6000, 0.3), (2001, 15, 1000, 0.1), (2003, 20, 24_000, 0.2), (2007, 3, 10_000, 0.4), (2008, 18, 12_000, 0.2),
+        (2009, 10, 12_000, 0.1), (2012, 14, 5000, 0.05), (2015, 11, 12_000, 0.2), (2020, 6, 100_000, 0.1), (2022, 1, 7777.77, 0.1), (2025, 1, 12_000, 0.05), (1999, 27, 1, 0.5))]
     return w
 
 
@@ -414,8 +510,13 @@ def wektory() -> dict:
             "tolerancja": {"kwoty_zl": 0.01, "stopy": 0.0001}, "wektory": [{"id": f"{i:03d}-{x['funkcja']}", **x} for i, x in enumerate(lista, 1)]}
 
 
+def _w_linii(s: str) -> str:
+    """Listy liczb w jednej linii."""
+    return re.sub(r"\[\s+([-\d.e,\s]+?)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m[1]) + "]", s)
+
+
 def pliki() -> dict:
-    p = json.dumps(parametry(), ensure_ascii=False, indent=1) + "\n"
+    p = _w_linii(json.dumps(parametry(), ensure_ascii=False, indent=1)) + "\n"
     typ = ("export interface ParametryObligacji {\n  miesiecy: number; okres_mies: number; kapitalizacja: boolean; typ: string; pierwsza: number;\n"
            "  marza: number; odsetki_wykup: number; oplata: number; oplata_tryb: string;\n}\n\n")
     ts = ("// Plik zbudowany przez scripts/zbuduj_core.py, nie edytuj ręcznie.\n" + typ + "const DANE = " + p.rstrip() + ";\n\n"
@@ -425,8 +526,7 @@ def pliki() -> dict:
     glowa = json.dumps({k: v for k, v in w.items() if k != "wektory"}, ensure_ascii=False, indent=1)[:-2]
     gv = glowa + ',\n "wektory": [\n' + ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in w["wektory"]) + "\n ]\n}\n"
     d = {PACZKI / "polski-finanse-core-py/src/polski_finanse_core/params_2027.json": p, PACZKI / "polski-finanse-core-ts/src/params2027.ts": ts, WEKTORY: gv}
-    h = json.dumps({k: v for k, v in wzorzec_bootstrap.H.items()}, ensure_ascii=False, indent=1)
-    h = re.sub(r"\[\s+([-\d.e,\s]+?)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m[1]) + "]", h)      # liczby w jednej linii
+    h = _w_linii(json.dumps({k: v for k, v in wzorzec_bootstrap.H.items()}, ensure_ascii=False, indent=1))
     d[PACZKI / "polski-finanse-core-py/src/polski_finanse_core/historia_pln.json"] = h + "\n"
     d[PACZKI / "polski-finanse-core-ts/src/historiaPln.ts"] = (
         "// Plik zbudowany przez scripts/zbuduj_core.py, nie edytuj ręcznie. Źródła i podpisy autorów są w danych.\n"

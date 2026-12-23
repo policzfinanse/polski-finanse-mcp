@@ -7,9 +7,9 @@ from __future__ import annotations
 
 import math
 
-from . import (akcje_pracownicze, aktywa, auto_tco, broker, coast, drabina, dywidendy, emerytura, etat_koszty, etfy, kid, kolejnosc_zwrotow, krach,
-               kredyt, leasing, luka_zus, mapa_pensji, mieszkania, najem, obligacje, oki, pit38, plan_kont, ppk, progi, rebalancing,
-               refinansowanie, rejestry, tfi, tlo, ulga_powrot, uop_jdg, wyplaty, zamiana, zycie, zus_rocznik)
+from . import (akcje_pracownicze, aktywa, auto_tco, broker, coast, dlugi, drabina, dywidendy, emerytura, etat_koszty, etfy, kid, kolejnosc_zwrotow, krach,
+               kredyt, leasing, luka_zus, mapa_pensji, mieszkania, najem, obligacje, oki, pit38, plan_kont, podwyzka, ppk, progi, rebalancing,
+               refinansowanie, rejestry, spolka, tfi, timing, tlo, ulga_powrot, uop_jdg, wyplaty, zamiana, zycie, zus_rocznik)
 from . import __version__
 
 STAN_DANYCH = "18.12.2026"
@@ -71,6 +71,12 @@ SCIEZKI_PORTALU = {
     "percentyl_zarobkow_gus": "zarobki-percentyl-gus",
     "powiat_finanse_gus": "mapa-polski-powiaty",
     "marza_bankow_nbp": "marza-bankow-nbp",
+    "czy_dostales_podwyzke_gus": "zarobki-percentyl-gus",
+    "koszt_godziny_zycia": "koszt-czekania",
+    "kula_sniezna_vs_lawina": "nadplata-kredytu",
+    "koszty_tfi_oficjalne_kid": "audytor-tfi",
+    "jdg_vs_spolka_2027": "kalkulator-uop-vs-jdg-2027",
+    "timing_vs_dca_pln": "backtester-pln",
 }
 
 
@@ -2022,6 +2028,155 @@ def marza_bankow_nbp(args: dict) -> dict:
                         f"Ministerstwo Finansów, obligacje detaliczne ({b['zrodlo_obligacji']}), odczyt 23.12.2026", oki.ZRODLA_OKI["BELKA"]], uwagi, STAN_23)
 
 
+# ================================================================ 47. czy_dostales_podwyzke_gus
+@_z_portalem
+def czy_dostales_podwyzke_gus(args: dict) -> dict:
+    rok = _calkowita(args, "rok_od", minimum=podwyzka.OD_ROKU, maksimum=int(podwyzka.DO[:4]))
+    mies = _calkowita(args, "miesiac_od", 1, 1, 12)
+    wtedy, dzis = _liczba(args, "pensja_kiedys", minimum=1, maksimum=1e7), _liczba(args, "pensja_dzis", minimum=0, maksimum=1e7)
+    x = podwyzka.policz(rok, mies, wtedy, dzis)
+    r = x["zmiana_po_inflacji"]
+    ile = "tyle samo co wtedy" if abs(r) < 0.0005 else f"o {_proc(100 * abs(r))}% {'więcej' if r > 0 else 'mniej'} niż wtedy"
+    wynik = {"od": f"{rok}-{mies:02d}", "do": podwyzka.DO, "pensja_kiedys": wtedy, "pensja_dzis": dzis, **x, "zdanie": f"Za dzisiejszą pensję kupisz {ile}."}
+    uwagi = ["Podaj obie kwoty tak samo: obie na rękę albo obie brutto.",
+             "Ceny to średni koszyk GUS. Jeśli wydajesz głównie na jedzenie albo czynsz, Twoje ceny mogły rosnąć inaczej.",
+             "Pełne lata liczymy ze wskaźnika GUS rok do roku, a resztę miesięcy ze wskaźników miesięcznych."]
+    return _odp(wynik, [f"GUS, miesięczne wskaźniki cen towarów i usług konsumpcyjnych ({podwyzka.D['zrodlo']}), odczyt 23.12.2026"], uwagi, STAN_23)
+
+
+# ================================================================ 48. koszt_godziny_zycia
+@_z_portalem
+def koszt_godziny_zycia(args: dict) -> dict:
+    netto = _liczba(args, "netto", minimum=1, maksimum=1e7)
+    godziny = _liczba(args, "godziny_tygodniowo", 40, minimum=1, maksimum=120)
+    dojazd = _liczba(args, "dojazd_min_dziennie", 0, minimum=0, maksimum=600)
+    koszty = _liczba(args, "koszty_pracy_mies", 0, minimum=0, maksimum=1e7)
+    cena = _liczba(args, "koszt_zakupu", minimum=0, maksimum=1e9)
+    wynik = {"netto": netto, "koszt_zakupu": cena, **podwyzka.godzina(netto, godziny, dojazd, koszty, cena)}
+    uwagi = ["Zwykła stawka to pensja podzielona przez 168 godzin. Prawdziwa odejmuje od pensji koszty pracy i dolicza dojazdy do czasu.",
+             "Miesiąc ma średnio 52/12 tygodnia, a tydzień 5 dni pracy. Dzień to dzień pracy razem z dojazdem.",
+             "`warte_za_15_lat`: ta sama kwota po 15 latach przy zysku 5% rocznie ponad inflację. To założenie, nie prognoza."]
+    return _odp(wynik, ["Rachunek na danych użytkownika, bez danych zewnętrznych"], uwagi, STAN_23)
+
+
+# ================================================================ 49. kula_sniezna_vs_lawina
+def _dlugi(args) -> list:
+    v = args.get("dlugi")
+    if not isinstance(v, list) or not 1 <= len(v) <= 30 or not all(isinstance(x, dict) for x in v):
+        raise ValueError("`dlugi`: lista od 1 do 30 długów, np. [{\"nazwa\": \"karta\", \"saldo\": 6000, \"oprocentowanie\": 14.5, \"rata\": 250}]")
+    w = []
+    for i, x in enumerate(v, 1):
+        try:
+            w.append({"nazwa": str(x.get("nazwa") or f"dług {i}")[:60], "saldo": round(_liczba(x, "saldo", minimum=0.01, maksimum=1e8), 2),
+                      "oprocentowanie": round(_stopa(_liczba(x, "oprocentowanie", minimum=0, maksimum=100)), 8), "rata": round(_liczba(x, "rata", minimum=0, maksimum=1e8), 2)})
+        except ValueError as e:
+            raise ValueError(f"dług {i}: {e}") from None
+    return w
+
+
+@_z_portalem
+def kula_sniezna_vs_lawina(args: dict) -> dict:
+    lista = _dlugi(args)
+    doplata = round(_liczba(args, "doplata_mies", 0, minimum=0, maksimum=1e8), 2)
+    x = dlugi.porownaj(lista, doplata)
+
+    def opis(w, kolejka=None):
+        if w is None:
+            return None
+        d = {"miesiecy": w["miesiecy"], "odsetki": w["odsetki"], "ostatnia_rata": {lista[i]["nazwa"] if len({y["nazwa"] for y in lista}) == len(lista) else f"{i + 1}. {lista[i]['nazwa']}": k for i, k in enumerate(w["konce"])}}
+        return d if kolejka is None else {"kolejnosc": [lista[i]["nazwa"] for i in kolejka], **d, "pierwszy_dlug_znika_po_mies": min(w["konce"])}
+    lawina, kula = opis(x["lawina"], x["kolejnosc_lawina"]), opis(x["kula"], x["kolejnosc_kula"])
+    wynik = {"co_miesiac_razem": x["budzet"], "dlug_razem": round(sum(d["saldo"] for d in lista), 2), "same_raty": opis(x["raty"]), "lawina": lawina, "kula_sniezna": kula,
+             "lawina_taniej_o": round(kula["odsetki"] - lawina["odsetki"], 2) if lawina and kula else None}
+    uwagi = ["Lawina: dopłata idzie najpierw na najwyżej oprocentowany dług. Kula śnieżna: najpierw na najmniejszy. W obu co miesiąc płacisz tyle samo, a rata spłaconego długu idzie na następny.",
+             "`same_raty`: bez dopłaty i bez przenoszenia rat na kolejny dług.", "Oprocentowanie stałe, bez opłat i prowizji. Zanim nadpłacisz, sprawdź w umowie, czy bank bierze za to opłatę.",
+             "Lawina zwykle kosztuje mniej, a kula śnieżna szybciej kończy pierwszy dług."]
+    rosna = [d["nazwa"] for d in lista if d["rata"] <= round(d["saldo"] * d["oprocentowanie"] / 12, 2)]
+    if rosna:
+        uwagi.insert(0, "Rata nie pokrywa odsetek albo pokrywa tylko odsetki: " + ", ".join(rosna) + ". Bez dopłaty ten dług nie maleje.")
+    if not (lawina and kula):
+        uwagi.insert(0, "Przy tej kwocie co miesiąc długi nie kończą się nawet po 50 latach.")
+    return _odp(wynik, ["Rachunek na danych użytkownika, bez danych zewnętrznych"], uwagi, STAN_23)
+
+
+# ================================================================ 50. koszty_tfi_oficjalne_kid
+@_z_portalem
+def koszty_tfi_oficjalne_kid(args: dict) -> dict:
+    kat = args.get("kategoria")
+    if not isinstance(kat, str) or kat not in tfi.MEDIANY:
+        raise ValueError("`kategoria`: " + " | ".join(tfi.MEDIANY) + ". Pojedynczych funduszy tu nie ma: koszt swojego przepisz z jego KID do `oplata_funduszu`")
+    kwota = _liczba(args, "kwota", 10_000, minimum=1, maksimum=1e9)
+    lata = _calkowita(args, "lata", 10, 1, 50)
+    zwrot = _stopa(_liczba(args, "zwrot_przed_kosztami", 5, minimum=-50, maksimum=50))
+    med = tfi.koszt_po_latach(tfi.MEDIANY[kat], kwota, lata, zwrot)
+    wynik = {"kategoria": tfi.NAZWY_MEDIAN[kat], "mediana_kosztu_rocznego_proc": round(100 * tfi.MEDIANY[kat], 2), "towarzystw_w_danych": tfi.TOWARZYSTW, "kwota": kwota, "lata": lata,
+             "fundusz_z_mediana": med, "mediany_wszystkich_kategorii_proc": {tfi.NAZWY_MEDIAN[k]: round(100 * v, 2) for k, v in tfi.MEDIANY.items()}}
+    if _jest(args, "oplata_funduszu"):
+        moj = tfi.koszt_po_latach(_stopa(_liczba(args, "oplata_funduszu", minimum=0, maksimum=30)), kwota, lata, zwrot)
+        wynik |= {"twoj_fundusz": moj, "twoj_koszt_minus_mediana_pp": round(100 * (moj["koszt_roczny"] - med["koszt_roczny"]), 4), "twoj_koszt_razem_minus_mediana_zl": moj["koszt_razem"] - med["koszt_razem"]}
+    uwagi = ["To mediany z funduszy 12 towarzystw, a nie z całego rynku. Połowa tych funduszy kosztuje więcej, połowa mniej.",
+             "Koszt roczny to koszty bieżące, transakcyjne i opłata za wynik razem, z dokumentów KID. Bez opłaty za wejście i wyjście.",
+             "Koszt swojego funduszu znajdziesz w jego KID, w tabeli „Struktura kosztów”. KID jest na stronie towarzystwa.",
+             f"Zwrot przed kosztami {_proc(100 * zwrot)}% rocznie to założenie. Bez podatku."]
+    return _odp(wynik, ["Dokumenty KID ze stron 12 towarzystw funduszy inwestycyjnych, stan 23.12.2026; mediany policzone z tych dokumentów"], uwagi, STAN_23)
+
+
+# ================================================================ 51. jdg_vs_spolka_2027
+@_z_portalem
+def jdg_vs_spolka_2027(args: dict) -> dict:
+    przychod = _liczba(args, "przychod_rok", minimum=1, maksimum=1e8)
+    koszty = _liczba(args, "koszty_rok", 0, minimum=0, maksimum=1e8)
+    na_zycie = _liczba(args, "na_zycie_mies", minimum=0, maksimum=1e7)
+    ksiegowosc = _liczba(args, "ksiegowosc_spolki_mies", 1200, minimum=0, maksimum=1e6)
+    wspolnicy = _wybor(args, "wspolnicy", ("jeden", "kilku"), "jeden")
+    _, zus, stawka = _jdg_opcje(args, "ryczalt")
+    x = spolka.porownaj(przychod, koszty, na_zycie, zus, stawka, wspolnicy, ksiegowosc)
+    pola = {"podatki": "podatki_i_skladki", "majatek": "zostaje_razem", "zostaje": "w_tym_po_wydatkach_na_zycie", "po_wyplacie": "na_reke_gdy_wyplacisz_wszystko", "brak": "brakuje_do_kwoty_na_zycie",
+            "podatek_spolki": "podatek_spolki", "podatek_od_dywidendy": "podatek_od_dywidendy", "dywidenda": "dywidenda"}
+    wynik = {"przychod_rok": przychod, "koszty_rok": koszty, "na_zycie_rok": 12 * na_zycie,
+             "warianty": {k: None if v is None else {"nazwa": spolka.NAZWY[k], **{pola[a]: b for a, b in v.items()}} for k, v in x["warianty"].items()},
+             "skladki_wspolnika_rok": x["skladki_wspolnika"], "najwiecej_zostaje_dzis": spolka.NAZWY[x["najlepsza_teraz"]],
+             "najwiecej_po_wyplacie_wszystkiego": spolka.NAZWY[x["najlepsza_po_wyplacie"]]}
+    uwagi = ["Symulacja edukacyjna na jeden rok. Zanim zmienisz formę firmy, porozmawiaj z doradcą podatkowym.",
+             "`zostaje_razem` to pieniądze na życie razem z zyskiem zostawionym w firmie. Zysk w spółce nie jest jeszcze Twój: przy wypłacie zapłacisz podatek. Dlatego patrz też na `na_reke_gdy_wyplacisz_wszystko`.",
+             "Ze spółki wypłacasz tu tylko dywidendę, bez pensji i umów ze spółką. Zwykle dostajesz ją dopiero po zamknięciu roku.",
+             "Estoński CIT ma warunki, między innymi zatrudnienie: zwykle 3 osoby na etat, mała firma na start 1 osobę, a nowa firma ma czas na zatrudnianie. Pensje wpisz w koszty. Wybierzesz go tylko od początku roku podatkowego.",
+             "Estoński CIT 10% to podatek od wypłaconej dywidendy. Razem z PIT wychodzi 20% dywidendy, czyli ok. 18% zysku (dla dużych firm 25% i ok. 21%).",
+             f"Księgowość spółki {ksiegowosc:g} zł miesięcznie to założenie, doliczone do kosztów. Jeśli w kosztach masz już księgowość firmy, odejmij ją.",
+             "Jedyny wspólnik płaci pełny ZUS i zdrowotną od średniej płacy, bez ulgi na start. Przy kilku wspólnikach składek nie ma, ale ZUS może uznać, że wspólnik z symbolicznym udziałem to tylko pozór.",
+             "CIT 9% i estoński 10% zależą od limitu 2 mln euro. Liczymy 8 754 000 zł po kursie NBP z 1.10.2026. Limit przychodu dla CIT 9% liczy się po kursie z pierwszego dnia roboczego 2027 r., więc może wyjść trochę inny. "
+             "O tym, czy firma jest mała, decyduje sprzedaż z VAT z poprzedniego roku. Tu porównujemy z limitem przychód z tego roku.",
+             f"JDG: {_ZUS_JDG[zus]}, stawka ryczałtu {100 * stawka:g}%. Stawka zależy od rodzaju usług."]
+    if x["warianty"]["ryczalt"] is None:
+        uwagi.append("Ryczałtu nie ma, bo przychód jest ponad limit 2 mln euro.")
+    z = oki.ZRODLA_OKI
+    return _odp(wynik, [z["CIT"], z["PIT-SPOLKA"], z["ZUS-WSPOLNIK"], z["ZUS-2027"], z["GUS-SREDNIA"], z["PIT"]], uwagi, STAN_23)
+
+
+# ================================================================ 52. timing_vs_dca_pln
+@_z_portalem
+def timing_vs_dca_pln(args: dict) -> dict:
+    start = _calkowita(args, "rok_startu", 2000, timing.OD, timing.DO)
+    lata = _calkowita(args, "lata", min(15, timing.DO - start + 1), 1, timing.DO - timing.OD + 1)
+    if start + lata - 1 > timing.DO:
+        raise ValueError(f"pełne lata danych kończą się na {timing.DO} r., więc dla startu w {start} r. podaj najwyżej {timing.DO - start + 1} lat")
+    wplata = _liczba(args, "wplata_roczna", 12_000, minimum=1, maksimum=1e9)
+    spadek = _stopa(_liczba(args, "spadek", 20, minimum=1, maksimum=90))
+    x = timing.policz(start, lata, wplata, spadek)
+    ceny = 1 + x["ceny_wzrosly"]
+    wynik = {"rok_startu": start, "lata": lata, "wplacone": x["wplacone"], "sposoby": {k: {"opis": n + (f" o {_proc(100 * spadek)}%" if k == "czekanie" else ""), "na_koniec": x[k], "po_inflacji": x[k] / ceny} for k, n in timing.SPOSOBY.items()},
+             "miesiecy_z_cena_po_spadku": x["miesiecy_po_spadku"], "ceny_wzrosly": x["ceny_wzrosly"], "roznica_co_miesiac_minus_czekanie": x["co_miesiac"] - x["czekanie"],
+             "wszystkie_starty_z_tyloma_latami": timing.wszystkie_starty(lata, spadek)}
+    uwagi = ["Co roku w styczniu dostajesz tę samą kwotę. Zanim kupisz, pieniądze zarabiają stopę NBP. Zwykłe konto w banku płaciło mniej.",
+             "Akcje to S&P 500 z dywidendami w złotych, na średnich miesięcznych. Dołka i szczytu z jednego dnia tu nie widać.",
+             "Najtańszy i najdroższy miesiąc roku znamy dopiero po fakcie. To granice, a nie plan.",
+             "Czekanie: kupujesz za wszystko, gdy cena jest niżej od szczytu z całego okresu o podany procent. Jeśli spadku nie było, pieniądze zostają w gotówce.",
+             "`wszystkie_starty_z_tyloma_latami`: okresy nakładają się na siebie, więc nie są niezależnymi próbami.",
+             "Bez podatku, opłat i kosztów wymiany waluty. Wyniki z przeszłości nie gwarantują przyszłych."]
+    h = timing.H
+    return _odp(wynik, [f"{h['podpis_autora']['tekst']} ({h['podpis_autora']['link']})", *[f"{z['instytucja']}, {z['co']} ({z['url']})" for z in h["zrodla"] if z["instytucja"] in ("NBP", "GUS")]], uwagi, STAN_23)
+
+
 # ================================================================ 40. kolejnosc_wyplat_emerytura_60_90
 _ZWOLNIENIE_OKI = {"akcje_i_etf_z_gpw": oki.LIMIT_LACZNY, "obligacje_i_lokaty": oki.LIMIT_OSZCZ, "bez_zwolnienia": 0.0}
 
@@ -3011,6 +3166,82 @@ NARZEDZIA = [
             "kwota": {**_LICZBA, "default": 10000, "description": "Od tej kwoty liczymy rok odsetek, zł"},
         }},
     },
+    {
+        "name": "czy_dostales_podwyzke_gus",
+        "title": "Czy naprawdę dostałeś podwyżkę",
+        "description": "Porównuje dawną pensję z dzisiejszą po inflacji GUS (od 1995 r., miesiąc po miesiącu): ile trzeba dziś zarabiać, żeby kupić to samo co wtedy, "
+                       "i o ile zmieniła się pensja po odjęciu wzrostu cen.",
+        "inputSchema": {"type": "object", "required": ["rok_od", "pensja_kiedys", "pensja_dzis"], "properties": {
+            "rok_od": {"type": "integer", "description": "Rok, z którego jest dawna pensja, od 1995"},
+            "miesiac_od": {"type": "integer", "default": 1, "description": "Miesiąc dawnej pensji, 1-12"},
+            "pensja_kiedys": {**_LICZBA, "description": "Dawna pensja miesięczna, zł"},
+            "pensja_dzis": {**_LICZBA, "description": "Dzisiejsza pensja miesięczna, liczona tak samo (obie na rękę albo obie brutto), zł"},
+        }},
+    },
+    {
+        "name": "koszt_godziny_zycia",
+        "title": "Ile godzin pracy kosztuje zakup",
+        "description": "Liczy prawdziwą stawkę za godzinę, razem z dojazdami i kosztami pracy, i przelicza cenę zakupu na godziny, dni i miesiące pracy.",
+        "inputSchema": {"type": "object", "required": ["netto", "koszt_zakupu"], "properties": {
+            "netto": {**_LICZBA, "description": "Pensja miesięczna na rękę, zł"},
+            "godziny_tygodniowo": {**_LICZBA, "default": 40, "description": "Ile godzin naprawdę pracujesz w tygodniu, z nadgodzinami"},
+            "dojazd_min_dziennie": {**_LICZBA, "default": 0, "description": "Dojazd tam i z powrotem, minuty dziennie"},
+            "koszty_pracy_mies": {**_LICZBA, "default": 0, "description": "Paliwo, bilet, jedzenie w pracy, zł miesięcznie"},
+            "koszt_zakupu": {**_LICZBA, "description": "Cena rzeczy, zł"},
+        }},
+    },
+    {
+        "name": "kula_sniezna_vs_lawina",
+        "title": "Kilka długów: który spłacać najpierw",
+        "description": "Porównuje dwa sposoby spłaty kilku długów przy tej samej kwocie co miesiąc: lawinę (najpierw najwyżej oprocentowany) i kulę śnieżną (najpierw najmniejszy). "
+                       "Podaje odsetki, liczbę miesięcy i koniec każdego długu.",
+        "inputSchema": {"type": "object", "required": ["dlugi"], "properties": {
+            "dlugi": {"type": "array", "description": "Lista długów, od 1 do 30", "items": {"type": "object", "required": ["saldo", "oprocentowanie", "rata"], "properties": {
+                "nazwa": {"type": "string"}, "saldo": {**_LICZBA, "description": "Ile zostało do spłaty, zł"},
+                "oprocentowanie": {**_LICZBA, "description": "Rocznie, % (raty 0% = 0)"}, "rata": {**_LICZBA, "description": "Dzisiejsza rata miesięczna, zł"}}}},
+            "doplata_mies": {**_LICZBA, "default": 0, "description": "Ile dopłacisz co miesiąc ponad raty, zł"},
+        }},
+    },
+    {
+        "name": "koszty_tfi_oficjalne_kid",
+        "title": "Ile zwykle kosztuje fundusz TFI",
+        "description": "Mediana rocznego kosztu funduszy w czterech grupach, policzona z dokumentów KID 12 towarzystw (nie z całego rynku), i ile taki koszt zabiera z wpłaty po latach. "
+                       "Możesz podać koszt swojego funduszu z KID i porównać go z medianą. Bez nazw funduszy.",
+        "inputSchema": {"type": "object", "required": ["kategoria"], "properties": {
+            "kategoria": {"type": "string", "enum": list(tfi.MEDIANY)},
+            "oplata_funduszu": {**_LICZBA, "description": "Roczny koszt Twojego funduszu z KID, %: bieżące, transakcyjne i za wynik razem"},
+            "kwota": {**_LICZBA, "default": 10000, "description": "Jednorazowa wpłata, zł"},
+            "lata": {"type": "integer", "default": 10},
+            "zwrot_przed_kosztami": {**_LICZBA, "default": 5, "description": "Założony zysk rocznie przed kosztami, %"},
+        }},
+    },
+    {
+        "name": "jdg_vs_spolka_2027",
+        "title": "Własna firma czy spółka z o.o. w 2027 roku",
+        "description": "Porównuje jeden rok w pięciu wariantach: JDG na skali, liniowym i ryczałcie oraz spółka z o.o. na zwykłym CIT i na estońskim CIT. Uwzględnia składki, daninę solidarnościową, "
+                       "podatek od dywidendy, droższą księgowość i zysk zostawiony w spółce. Symulacja edukacyjna, stawki z ustaw na 2027 rok.",
+        "inputSchema": {"type": "object", "required": ["przychod_rok", "na_zycie_mies"], "properties": {
+            "przychod_rok": {**_LICZBA, "description": "Przychód firmy w roku bez VAT, zł"},
+            "koszty_rok": {**_LICZBA, "default": 0, "description": "Koszty firmy w roku bez składek właściciela, zł"},
+            "na_zycie_mies": {**_LICZBA, "description": "Ile chcesz mieć co miesiąc na życie, na rękę, zł"},
+            "zus": {"type": "string", "enum": list(_ZUS_JDG), "default": "duzy", "description": "ZUS na JDG"},
+            "stawka_ryczaltu": {**_LICZBA, "default": 12, "description": "Stawka ryczałtu, %"},
+            "wspolnicy": {"type": "string", "enum": ["jeden", "kilku"], "default": "jeden", "description": "Jedyny wspólnik płaci ZUS i zdrowotną, przy kilku składek nie ma"},
+            "ksiegowosc_spolki_mies": {**_LICZBA, "default": 1200, "description": "Księgowość spółki, zł miesięcznie (założenie, wpisz swoją)"},
+        }},
+    },
+    {
+        "name": "timing_vs_dca_pln",
+        "title": "Czekać na krach czy kupować co miesiąc",
+        "description": "Ta sama kwota co roku i sześć sposobów zakupu akcji z USA w złotych od 1996 r.: w styczniu, co miesiąc, w najtańszym i najdroższym miesiącu roku, dopiero po spadku i wcale. "
+                       "Podaje też, jak często czekanie przegrywało dla wszystkich lat startu.",
+        "inputSchema": {"type": "object", "properties": {
+            "rok_startu": {"type": "integer", "default": 2000, "description": f"Od {timing.OD} do {timing.DO}"},
+            "lata": {"type": "integer", "description": "Ile pełnych lat, domyślnie 15 albo do końca danych"},
+            "wplata_roczna": {**_LICZBA, "default": 12000, "description": "Kwota na każdy rok, zł"},
+            "spadek": {**_LICZBA, "default": 20, "description": "Na jaki spadek od szczytu czekasz, %"},
+        }},
+    },
 ]
 
 FUNKCJE = {
@@ -3060,4 +3291,10 @@ FUNKCJE = {
     "percentyl_zarobkow_gus": percentyl_zarobkow_gus,
     "powiat_finanse_gus": powiat_finanse_gus,
     "marza_bankow_nbp": marza_bankow_nbp,
+    "czy_dostales_podwyzke_gus": czy_dostales_podwyzke_gus,
+    "koszt_godziny_zycia": koszt_godziny_zycia,
+    "kula_sniezna_vs_lawina": kula_sniezna_vs_lawina,
+    "koszty_tfi_oficjalne_kid": koszty_tfi_oficjalne_kid,
+    "jdg_vs_spolka_2027": jdg_vs_spolka_2027,
+    "timing_vs_dca_pln": timing_vs_dca_pln,
 }

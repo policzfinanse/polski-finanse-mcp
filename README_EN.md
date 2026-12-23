@@ -12,11 +12,11 @@ Claude Skill that compute Poland's new OKI personal investment account (Journal 
 retirement accounts, the 8 retail treasury bonds and whether to break an old series, the PPK employee capital plan,
 retirement capital with historical safe withdrawal rates, mortgage overpayment vs ETF and refinancing, no-sell
 rebalancing, fund costs from a KID document, PIT-38 capital gains by FIFO, foreign dividend tax, 800+ child savings,
-cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, the state pension gap, 50 ETFs, mutual funds vs index, home prices, RSU/ESPP, company cars and buy-to-let vs ETF (46 tools).
+cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, the state pension gap, 50 ETFs, mutual funds vs index, home prices, RSU/ESPP, company cars and buy-to-let vs ETF (52 tools).
 
 **Why:** a general chat model guesses. It mixes up the 25k / 100k PLN OKI exemption baskets, forgets that the tax rate
 from 2028 is rounded *down*, or divides the average by the days you held the account. This server does not guess:
-it runs code covered by 1329 tests, including *golden* cases computed by hand straight from the statute text, the Ministry of
+it runs code covered by 1556 tests, including *golden* cases computed by hand straight from the statute text, the Ministry of
 Finance bond tables and our research cards (`tests/test_zlote_*.py`), so the tests do not just check the code
 against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unhandled errors, no NaN, no negative tax.
 
@@ -26,7 +26,7 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
   (educational disclaimer) and `zalozenia_i_uwagi` (model assumptions).
 - Educational tool. Not investment, tax or legal advice (KNF / ESMA rules).
 
-## 46 tools
+## 52 tools
 
 | tool | what it computes | browser calculator |
 |---|---|---|
@@ -76,6 +76,12 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
 | `percentyl_zarobkow_gus` | share of employees in Poland earning less than you (Statistics Poland, June 2026), and your pay against the median in the country, county and age group | `/zarobki-percentyl-gus` |
 | `powiat_finanse_gus` | 380 counties: median pay, unemployment, price per m², residents of retirement age and the population forecast to 2060, with national and regional rank | `/mapa-polski-powiaty` |
 | `marza_bankow_nbp` | average rates on new deposits and loans since 2015 (NBP) and the gap between them, next to the NBP rate and EDO bonds | `/marza-bankow-nbp` |
+| `czy_dostales_podwyzke_gus` | past and present pay after Polish CPI (since 1995): what you need today to buy the same | `/zarobki-percentyl-gus` |
+| `koszt_godziny_zycia` | real hourly pay including commute and work costs, and a price in hours, days and months of work | `/koszt-czekania` |
+| `kula_sniezna_vs_lawina` | several debts at once: highest rate first (avalanche) or smallest first (snowball), with interest and end dates | `/nadplata-kredytu` |
+| `koszty_tfi_oficjalne_kid` | median yearly cost in 4 fund groups from KID documents of 12 Polish fund companies (not the whole market), next to your own fund | `/audytor-tfi` |
+| `jdg_vs_spolka_2027` | sole trader (3 tax forms) next to a limited company on standard and Estonian CIT: taxes, contributions, dividend and retained profit | `/kalkulator-uop-vs-jdg-2027` |
+| `timing_vs_dca_pln` | six ways to buy US stocks in PLN since 1996: in January, monthly, best and worst month, only after a drop, never | `/backtester-pln` |
 
 Rates in the input are percentages (`8` = 8%). Rates in the output are fractions (`0.0085` = 0.85%); fields ending in `_proc` are percentages.
 
@@ -137,4 +143,4 @@ Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) (in Polish). Security: [SECURIT
 
 ## Shared formulas for developers
 
-[`packages/`](packages/README.md#english) holds the same math as pure functions in Python and TypeScript, plus 361 golden vectors in JSON to test your own code.
+[`packages/`](packages/README.md#english) holds the same math as pure functions in Python and TypeScript, plus 510 golden vectors in JSON to test your own code.

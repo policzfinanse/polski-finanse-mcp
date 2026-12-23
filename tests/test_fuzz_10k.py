@@ -115,6 +115,9 @@ def _tablica(rnd, nazwa, prop, zly=True):
                  "stawka_upo_pct": rnd.choice([None, 0, 15, 19, 50])} for _ in range(rnd.randint(0, 4))]
     if nazwa == "oprocentowanie_okresow":
         return [rnd.choice([0, 5.5, 7.25, -3, 200]) for _ in range(rnd.randint(0, 12))]
+    if nazwa == "dlugi":
+        return [{"nazwa": rnd.choice(["karta", "", None, 5]), "saldo": rnd.choice([1, 0.01, 5000, 1e8] + ([0, -1, "x"] if zly else [])), "oprocentowanie": rnd.choice([0, 14.5, 100, 7.25] + ([-1, 200] if zly else [])),
+                 "rata": rnd.choice([0, 0.01, 300, 1e6] + ([-1, None] if zly else []))} for _ in range(rnd.randint(0 if zly else 1, 6))]
     if nazwa == "etfy":
         return [rnd.choice(["VWCE", "sxr8", "IE00BK5BQT80", "XYZ", "", 5]) for _ in range(rnd.randint(0, 4))]
     if nazwa in ("lata", "dywidendy_pct"):
@@ -202,7 +205,7 @@ PRZYPADKI = przypadki()
 
 def test_jest_10000_przypadkow_dla_wszystkich_narzedzi():
     assert len(PRZYPADKI) == LACZNIE
-    assert {n for n, _ in PRZYPADKI} == set(FUNKCJE) and len(FUNKCJE) == 46
+    assert {n for n, _ in PRZYPADKI} == set(FUNKCJE) and len(FUNKCJE) == 52
 
 
 @pytest.mark.parametrize("nazwa", sorted(FUNKCJE))
