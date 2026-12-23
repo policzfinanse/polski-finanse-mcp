@@ -12,6 +12,8 @@ export { PARAMS };
 export type { Params };
 
 const zl = (x: number): number => Math.floor(x + 0.5 + 1e-9);
+/** Do dwóch miejsc po przecinku, połówki w górę, jak odsetki w tabelach Ministerstwa Finansów. */
+const grosz = (x: number): number => Math.floor(x * 100 + 0.5 + 1e-7) / 100;
 const mies = (r: number): number => (1 + r) ** (1 / 12) - 1;
 
 function wymagaj(warunek: boolean, opis: string): asserts warunek {
@@ -83,7 +85,10 @@ export function kontaPoLatach(d: KontaPoLatach, p: Params = PARAMS) {
 // ---------------------------------------------------------------- obligacje skarbowe
 export interface Obligacja { kod: string; kwota: number; miesiecy: number; inflacja?: number; konto?: "zwykle" | "ike" | "oki"; stopa_ref?: number }
 
-/** Obligacje detaliczne z oferty w `params`: sztuki po 100 zł, po wykupie zakup tej samej serii, na końcu wykup (także przed terminem). */
+/**
+ * Obligacje detaliczne z oferty w `params`: sztuki po 100 zł, po wykupie zakup tej samej serii, na końcu wykup (także przed terminem).
+ * Według listów emisyjnych MF: kwota z jednej sztuki do grosza, potem razy liczba sztuk; ROR i DOR od 2. miesiąca: `stopa_ref` + marża.
+ */
 export function obligacja(d: Obligacja, p: Params = PARAMS) {
   const o = p.obligacje[d.kod];
   wymagaj(o !== undefined, "nieznana obligacja");
@@ -96,28 +101,29 @@ export function obligacja(d: Obligacja, p: Params = PARAMS) {
   let sztuki = Math.floor(kwota / 100), gotowka = kwota - 100 * sztuki, wartosc = 100, wiek = 0;
   let podatek = 0, oplaty = 0, podatekOki = 0;
 
-  const stopa = (rok: number): number => (rok === 0 || !o.indeksowana ? o.pierwsza : Math.max(infl, 0) + o.marza);
+  /** Oprocentowanie w okresie odsetkowym `nr` (0 = pierwszy); w ROR i DOR okres to miesiąc. */
+  const stopa = (nr: number): number => (nr === 0 || o.typ === "staly" ? o.pierwsza : Math.max(o.typ === "zmienny" ? ref : infl, 0) + o.marza);
   /** Wartość jednej sztuki z odsetkami narosłymi do dziś. */
   const dzis = (): number => {
     if (okres === 1) return 100;
-    if (okres === 3) return 100 + (100 * o.pierwsza * wiek) / 12;
-    return (kapitalizacja ? wartosc : 100) * (1 + (stopa(Math.floor(wiek / 12)) * (wiek % 12)) / 12);
+    if (okres === 3) return 100 + grosz((o.odsetki_wykup * wiek) / termin);
+    return grosz(wartosc * (1 + (stopa(Math.floor(wiek / 12)) * (wiek % 12)) / 12));
   };
 
   for (let t = 1; t <= miesiecy; t++) {
     wiek++;
-    const r = okres === 12 ? stopa(Math.floor((wiek - 1) / 12)) : o.pierwsza;
+    const r = stopa(Math.floor((wiek - 1) / okres));
     let kupon = 0;
-    if (okres === 1) kupon = (100 * sztuki * r) / 12;
+    if (okres === 1) kupon = sztuki * grosz((100 * r) / 12);
     else if (okres === 12 && wiek % 12 === 0) {
       if (kapitalizacja) wartosc *= 1 + r;
-      else kupon = 100 * sztuki * r;
+      else kupon = sztuki * grosz(100 * r);
     }
     podatek += belka * kupon;
     gotowka += kupon * (1 - belka);
     const wykup = wiek === termin;
     if (wykup) {
-      const odsetki = sztuki * (okres === 3 ? (100 * o.pierwsza * termin) / 12 : wartosc - 100);
+      const odsetki = sztuki * (okres === 3 ? o.odsetki_wykup : grosz(wartosc) - 100);
       podatek += belka * odsetki;
       gotowka += 100 * sztuki + odsetki * (1 - belka);
       sztuki = 0; wartosc = 100; wiek = 0;
@@ -132,8 +138,7 @@ export function obligacja(d: Obligacja, p: Params = PARAMS) {
   if (przedTerminem) {
     let narosle = 0, oplata = 0;
     if (o.oplata_tryb !== "brak") {
-      const biezace = dzis() - (kapitalizacja ? wartosc : 100);
-      narosle = kapitalizacja ? dzis() - 100 : biezace;
+      narosle = dzis() - 100;
       oplata = o.oplata_tryb === "odsetki" || wiek < okres ? Math.min(o.oplata, narosle) : o.oplata;
     }
     const dochod = sztuki * (narosle - oplata);
@@ -218,7 +223,7 @@ export interface Dzialalnosc {
   forma: "skala" | "liniowy" | "ryczalt"; przychod: number; koszty?: number; zus?: "start" | "maly" | "duzy"; stawka_ryczaltu?: number; bez_pit?: number;
 }
 
-/** Rok na działalności: skala, liniowy albo ryczałt. `bez_pit`: część przychodu zwolniona z PIT (ulga na powrót). */
+/** Rok na działalności: skala, liniowy albo ryczałt. `bez_pit`: część przychodu zwolniona z PIT (ulga na powrót). Najniższa zdrowotna za rok kalendarzowy: styczeń od płacy minimalnej z 2026 r., od lutego z 2027 r. */
 export function dzialalnosc(d: Dzialalnosc, p: Params = PARAMS) {
   const z = p.zus, forma = d.forma, zus = d.zus ?? "duzy";
   wymagaj(["skala", "liniowy", "ryczalt"].includes(forma) && ["start", "maly", "duzy"].includes(zus), "nieznana forma albo ZUS");
@@ -234,7 +239,7 @@ export function dzialalnosc(d: Dzialalnosc, p: Params = PARAMS) {
     pit = Math.max(przychod - wolne - spol - zdrowotna / 2, 0) * (d.stawka_ryczaltu ?? 0.12);
   } else {
     const dochod = przychod - koszty - spol - fp;
-    zdrowotna = Math.max((forma === "skala" ? z.zdrowotna : z.zdrowotna_liniowy) * dochod, 12 * z.zdrowotna * p.placa_minimalna);
+    zdrowotna = Math.max((forma === "skala" ? z.zdrowotna : z.zdrowotna_liniowy) * dochod, z.zdrowotna_min_rok);
     pit = forma === "skala" ? skala(dochod - wolne, p) : Math.max(dochod - wolne - Math.min(zdrowotna, z.limit_zdrowotnej_liniowy), 0) * p.pit.liniowy;
   }
   return { spoleczne: spol + fp, zdrowotna, pit, na_reke: przychod - koszty - spol - fp - zdrowotna - pit };

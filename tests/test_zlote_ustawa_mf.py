@@ -167,11 +167,11 @@ def _wykup(kod, mies):
 
 
 def test_mf_edo_oplata_nie_wyzsza_niz_odsetki():
-    # EDO po 1 mies.: odsetki 100 × 5,35% × 1/12 = 0,4458 zł < 3,00 zł → opłata = 0,4458 zł, dochód 0, Belka 0.
+    # EDO po 1 mies.: odsetki 100 × 5,35% × 1/12 = 0,45 zł < 3,00 zł → opłata = 0,45 zł, dochód 0, Belka 0.
     # Dostajesz 100,00 zł (nie 97,45 zł).
     r = _wykup("EDO", 1)
     assert r["przedterminowo"] and grosz(r["koniec"], 100.00) and grosz(r["podatek"], 0.0)
-    assert grosz(r["oplaty_wykupu"], 100 * 0.0535 / 12)
+    assert grosz(r["oplaty_wykupu"], 0.45)
     # EDO po 12 mies.: odsetki 5,35 zł ≥ 3,00 zł → opłata 3,00; dochód 2,35; Belka 2,35 × 19% = 0,4465 zł.
     # 100 + 5,35 − 3,00 − 0,4465 = 101,9035 zł.
     r = _wykup("EDO", 12)
@@ -189,17 +189,29 @@ def test_mf_coi_pulap_tylko_w_pierwszym_okresie():
     # COI po 3 mies. (1. okres): odsetki 100 × 4,75% × 3/12 = 1,1875 zł < 2,00 zł → opłata 1,1875; zwrot 100,00 zł.
     assert grosz(_wykup("COI", 3)["koniec"], 100.00)
     # COI po 15 mies. (2. okres, pełna opłata): kupon za rok 1: 4,75 zł − Belka 0,9025 = 3,8475 zł.
-    # Rok 2: inflacja 3% + marża 1,50% = 4,50%; narosłe 100 × 4,50% × 3/12 = 1,125 zł < 2,00 zł, ale opłata pełna:
-    # 2,00 zł (z należności). Dochód 1,125 − 2,00 < 0 → Belka 0. Wykup: 100 + 1,125 − 2,00 = 99,125.
-    # Razem: 3,8475 + 99,125 = 102,9725 zł.
-    assert grosz(_wykup("COI", 15)["koniec"], 102.9725)
+    # Rok 2: inflacja 3% + marża 1,50% = 4,50%; narosłe 100 × 4,50% × 3/12 = 1,13 zł < 2,00 zł, ale opłata pełna:
+    # 2,00 zł (z należności). Dochód 1,13 − 2,00 < 0 → Belka 0. Wykup: 100 + 1,13 − 2,00 = 99,13.
+    # Razem: 3,8475 + 99,13 = 102,9775 zł.
+    assert grosz(_wykup("COI", 15)["koniec"], 102.9775)
 
 
 def test_mf_ror_050_zl_od_drugiego_okresu_z_kapitalu():
-    # ROR, wykup po 3 mies.: 3 kupony po 100 × 4,00% / 12 = 0,3333 zł, każdy po Belce × 0,81 = 0,27 zł → 0,81 zł.
-    # Opłata od 2. okresu w pełnej wysokości z należności: 100 − 0,50 = 99,50 zł. Razem 100,31 zł.
+    # ROR, wykup po 3 mies.: kupony 0,33 zł (4,00%) i 2 × 0,31 zł (stopa NBP 3,75%), razem 0,95 zł, po Belce 0,7695 zł.
+    # Opłata od 2. okresu w pełnej wysokości z należności: 100 − 0,50 = 99,50 zł. Razem 100,2695 zł.
     r = _wykup("ROR", 3)
-    assert grosz(r["oplaty_wykupu"], 0.50) and grosz(r["koniec"], 100.31)
+    assert grosz(r["oplaty_wykupu"], 0.50) and grosz(r["koniec"], 100.2695)
+
+
+@pytest.mark.parametrize("stopa, odsetki", [(0.0525, 0.44), (0.06, 0.5), (0.065, 0.54), (0.0675, 0.56), (0.0575, 0.48), (0.045, 0.38), (0.0425, 0.35), (0.04, 0.33), (0.0375, 0.31)])
+def test_mf_odsetki_miesieczne_ror_z_tabeli_ministerstwa(stopa, odsetki):
+    # „Dane dotyczące obligacji detalicznych” (xls, gov.pl), arkusz ROR, serie ROR0623-ROR1126: oprocentowanie i odsetki w zł
+    assert obligacje.do_grosza(100 * stopa / 12) == odsetki
+
+
+def test_mf_ror_od_drugiego_miesiaca_stopa_nbp():
+    # list emisyjny nr 116/2026, ust. 15-16: 4,00% tylko w 1. okresie, potem stopa referencyjna + 0,00%
+    r = [obligacje.symuluj_obligacje(obligacje.obligacja("ROR"), 10_000, 12, 0.03, "ike", s)["koniec"] for s in (0.0375, 0.0525, 0.0)]
+    assert [round(x, 2) for x in r] == [10_374, 10_517, 10_033]
 
 
 # ================================================================ strażnik stałych: jedno miejsce, bez 2026

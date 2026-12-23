@@ -220,7 +220,7 @@ finanse-pl http --port 8765</code></pre>
   </header>
   <p>Porównuje 8 detalicznych obligacji skarbowych z oferty MF z grudnia 2026 (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z Belką, OKI (limit 25 tys. zł) i IKE, z opłatą za wcześniejszy wykup. Opcjonalnie dokłada lokatę do rankingu.</p>
   <a class="przycisk" href="https://policzfinanse.pl/obligacje-skarbowe" rel="noopener">Policz w przeglądarce →</a>
-  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>zł</td></tr><tr><td><code>horyzont_lata</code></td><td>number</td><td>1</td><td></td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Zamiast lat, np. 18</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji rocznej, %</td></tr><tr><td><code>lokata</code></td><td>number</td><td></td><td>Opcjonalnie: oprocentowanie lokaty, %</td></tr><tr><td><code>stopa_ref_nbp</code></td><td>number</td><td>3.75</td><td>Stopa referencyjna NBP z 31.10 dla podatku OKI od 2028 r., % (założenie)</td></tr></tbody></table></div></details>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>zł</td></tr><tr><td><code>horyzont_lata</code></td><td>number</td><td>1</td><td></td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Zamiast lat, np. 18</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji rocznej, %</td></tr><tr><td><code>lokata</code></td><td>number</td><td></td><td>Opcjonalnie: oprocentowanie lokaty, %</td></tr><tr><td><code>stopa_ref_nbp</code></td><td>number</td><td>3.75</td><td>Stopa referencyjna NBP, % (założenie, bez zmian): od 2. miesiąca oprocentowanie ROR i DOR, od 2028 r. podatek OKI</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
     <pre><code>finanse-pl obligacje --kwota 10000 --horyzont-lata 1 --inflacja 3</code></pre>
@@ -243,13 +243,13 @@ finanse-pl http --port 8765</code></pre>
       &quot;tylko_800_plus&quot;: false,
       &quot;przedterminowy_wykup&quot;: false,
       &quot;oplaty_wykupu&quot;: 0.0,
-      &quot;zwykle_konto_po_Belce&quot;: 10324.0,
-      &quot;podatek_Belki&quot;: 76.0,
-      &quot;OKI_25&quot;: 10400.0,
+      &quot;zwykle_konto_po_Belce&quot;: 10302.94,
+      &quot;podatek_Belki&quot;: 71.06,
+      &quot;OKI_25&quot;: 10374.0,
       &quot;podatek_OKI&quot;: 0.0,
-      &quot;IKE&quot;: 10400.0,
-      &quot;srednio_rocznie_zwykle&quot;: 0.0324,
-      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 10023.300971
+      &quot;IKE&quot;: 10374.0,
+      &quot;srednio_rocznie_zwykle&quot;: 0.030294,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 10002.854369
     },
     {
       &quot;kod&quot;: &quot;TOS&quot;,
@@ -271,13 +271,13 @@ finanse-pl http --port 8765</code></pre>
       &quot;tylko_800_plus&quot;: false,
       &quot;przedterminowy_wykup&quot;: true,
       &quot;oplaty_wykupu&quot;: 70.0,
-      &quot;zwykle_konto_po_Belce&quot;: 10266.15,
-      &quot;podatek_Belki&quot;: 78.85,
-      &quot;OKI_25&quot;: 10345.0,
+      &quot;zwykle_konto_po_Belce&quot;: 10252.38,
+      &quot;podatek_Belki&quot;: 75.62,
+      &quot;OKI_25&quot;: 10328.0,
       &quot;podatek_OKI&quot;: 0.0,
-      &quot;IKE&quot;: 10345.0,
-      &quot;srednio_rocznie_zwykle&quot;: 0.026615,
-      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9967.135922
+      &quot;IKE&quot;: 10328.0,
+      &quot;srednio_rocznie_zwykle&quot;: 0.025238,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9953.76699
     },
     {
       &quot;kod&quot;: &quot;ROS&quot;,
@@ -341,13 +341,13 @@ finanse-pl http --port 8765</code></pre>
       &quot;tylko_800_plus&quot;: false,
       &quot;przedterminowy_wykup&quot;: false,
       &quot;oplaty_wykupu&quot;: 0.0,
-      &quot;zwykle_konto_po_Belce&quot;: 10162.405,
-      &quot;podatek_Belki&quot;: 38.095,
-      &quot;OKI_25&quot;: 10201.0,
+      &quot;zwykle_konto_po_Belce&quot;: 10159.1569,
+      &quot;podatek_Belki&quot;: 37.3331,
+      &quot;OKI_25&quot;: 10196.49,
       &quot;podatek_OKI&quot;: 0.0,
-      &quot;IKE&quot;: 10201.0,
-      &quot;srednio_rocznie_zwykle&quot;: 0.016241,
-      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9866.412621
+      &quot;IKE&quot;: 10196.49,
+      &quot;srednio_rocznie_zwykle&quot;: 0.015916,
+      &quot;realnie_zwykle_dzisiejsze_zl&quot;: 9863.259126
     }
   ],
   &quot;oferta_mf&quot;: [
@@ -581,7 +581,7 @@ finanse-pl http --port 8765</code></pre>
   </header>
   <p>Liczy, czy opłaca się przedterminowo wykupić starą serię obligacji skarbowych (np. EDO, COI, TOS kupioną lata temu) i kupić nową z oferty MF z grudnia 2026: koszt zerwania (opłata za wykup + Belka 19%), wartość obu ścieżek na gotówkę do wykupu starej serii i miesiąc break-even, od którego zamiana wygrywa. Użyj, gdy ktoś pyta, czy przenieść stare obligacje do nowych.</p>
   <a class="przycisk" href="https://policzfinanse.pl/obligacje-skarbowe" rel="noopener">Policz w przeglądarce →</a>
-  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>stara_kod</code> <b class="wym">wymagany</b></td><td>string: OTS | ROR | DOR | TOS | COI | EDO | ROS | ROD</td><td></td><td></td></tr><tr><td><code>kwota_nominalna</code></td><td>number</td><td></td><td>Wartość nominalna starej serii, zł (100 zł = 1 sztuka)</td></tr><tr><td><code>sztuk</code></td><td>integer</td><td></td><td>Zamiast kwoty: liczba obligacji</td></tr><tr><td><code>miesiace_od_zakupu</code> <b class="wym">wymagany</b></td><td>integer</td><td></td><td>Ile pełnych miesięcy minęło od zakupu starej serii</td></tr><tr><td><code>oprocentowanie_okresow</code></td><td>lista (number)</td><td></td><td>Oprocentowanie każdego rozpoczętego rocznego okresu starej serii w %, od roku 1 (z tabeli odsetkowej), np. [7.25, 6.8, 5.5]</td></tr><tr><td><code>marza_starej</code></td><td>number</td><td></td><td>Marża starej serii ponad inflację, % (np. 1,25 dla EDO z 2023)</td></tr><tr><td><code>oplata_wykupu_starej_zl</code></td><td>number</td><td></td><td>Opłata za wcześniejszy wykup starej serii, zł/szt. (z listu emisyjnego)</td></tr><tr><td><code>nowa_kod</code></td><td>string: OTS | ROR | DOR | TOS | COI | EDO | ROS | ROD</td><td></td><td>Nowa seria z bieżącej oferty (domyślnie ta sama co stara)</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji rocznej, %</td></tr><tr><td><code>konto</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Domyślnie do wykupu starej serii</td></tr></tbody></table></div></details>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>stara_kod</code> <b class="wym">wymagany</b></td><td>string: OTS | ROR | DOR | TOS | COI | EDO | ROS | ROD</td><td></td><td></td></tr><tr><td><code>kwota_nominalna</code></td><td>number</td><td></td><td>Wartość nominalna starej serii, zł (100 zł = 1 sztuka)</td></tr><tr><td><code>sztuk</code></td><td>integer</td><td></td><td>Zamiast kwoty: liczba obligacji</td></tr><tr><td><code>miesiace_od_zakupu</code> <b class="wym">wymagany</b></td><td>integer</td><td></td><td>Ile pełnych miesięcy minęło od zakupu starej serii</td></tr><tr><td><code>oprocentowanie_okresow</code></td><td>lista (number)</td><td></td><td>Oprocentowanie każdego rozpoczętego rocznego okresu starej serii w %, od roku 1 (z tabeli odsetkowej), np. [7.25, 6.8, 5.5]. ROR i DOR: oprocentowanie bieżącego miesiąca</td></tr><tr><td><code>marza_starej</code></td><td>number</td><td></td><td>Marża starej serii ponad inflację, a dla ROR i DOR ponad stopę NBP, % (np. 1,25 dla EDO z 2023)</td></tr><tr><td><code>oplata_wykupu_starej_zl</code></td><td>number</td><td></td><td>Opłata za wcześniejszy wykup starej serii, zł/szt. (z listu emisyjnego)</td></tr><tr><td><code>nowa_kod</code></td><td>string: OTS | ROR | DOR | TOS | COI | EDO | ROS | ROD</td><td></td><td>Nowa seria z bieżącej oferty (domyślnie ta sama co stara)</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji rocznej, %</td></tr><tr><td><code>stopa_ref_nbp</code></td><td>number</td><td>3.75</td><td>Stopa referencyjna NBP dla ROR i DOR od następnego miesiąca, % (założenie)</td></tr><tr><td><code>konto</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Domyślnie do wykupu starej serii</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
     <pre><code>finanse-pl zamiana --stara-kod EDO --kwota-nominalna 20000 --miesiace-od-zakupu 30 --oprocentowanie-okresow &#x27;[7.25, 6.25, 5.0]&#x27; --marza-starej 1.25 --oplata-wykupu-starej-zl 2</code></pre>
@@ -612,59 +612,59 @@ finanse-pl http --port 8765</code></pre>
   &quot;horyzont_miesiace&quot;: 90,
   &quot;pozostalo_do_wykupu_starej&quot;: 90,
   &quot;zerwanie_dzis&quot;: {
-    &quot;wartosc_przed_oplata&quot;: 23360.390625,
+    &quot;wartosc_przed_oplata&quot;: 23360.0,
     &quot;oplata_za_wykup&quot;: 400.0,
-    &quot;podatek_belki&quot;: 562.474219,
-    &quot;koszt_zerwania&quot;: 962.474219,
-    &quot;gotowka_na_nowa&quot;: 22397.916406,
+    &quot;podatek_belki&quot;: 562.4,
+    &quot;koszt_zerwania&quot;: 962.4,
+    &quot;gotowka_na_nowa&quot;: 22397.6,
     &quot;sztuk_nowej&quot;: 223,
-    &quot;reszta_w_gotowce&quot;: 97.916406
+    &quot;reszta_w_gotowce&quot;: 97.6
   },
-  &quot;trzymaj_stara&quot;: 29739.58351,
-  &quot;zamien_na_nowa&quot;: 29931.732268,
-  &quot;roznica_zamiana_minus_trzymanie&quot;: 192.148758,
+  &quot;trzymaj_stara&quot;: 29739.44,
+  &quot;zamien_na_nowa&quot;: 29931.6773,
+  &quot;roznica_zamiana_minus_trzymanie&quot;: 192.2373,
   &quot;wygrywa&quot;: &quot;zamiana&quot;,
   &quot;break_even_miesiac&quot;: 54,
   &quot;co_12_miesiecy&quot;: [
     {
       &quot;miesiac&quot;: 12,
-      &quot;trzymaj&quot;: 23271.324377,
-      &quot;zamien&quot;: 22822.396906
+      &quot;trzymaj&quot;: 23270.78,
+      &quot;zamien&quot;: 22822.0805
     },
     {
       &quot;miesiac&quot;: 24,
-      &quot;trzymaj&quot;: 24112.625663,
-      &quot;zamien&quot;: 23773.865431
+      &quot;trzymaj&quot;: 24113.18,
+      &quot;zamien&quot;: 23774.0006
     },
     {
       &quot;miesiac&quot;: 36,
-      &quot;trzymaj&quot;: 24989.682254,
-      &quot;zamien&quot;: 24772.907383
+      &quot;trzymaj&quot;: 24989.6,
+      &quot;zamien&quot;: 24772.8845
     },
     {
       &quot;miesiac&quot;: 48,
-      &quot;trzymaj&quot;: 25904.013749,
-      &quot;zamien&quot;: 25821.901431
+      &quot;trzymaj&quot;: 25903.28,
+      &quot;zamien&quot;: 25822.3448
     },
     {
       &quot;miesiac&quot;: 60,
-      &quot;trzymaj&quot;: 26857.204334,
-      &quot;zamien&quot;: 26923.345183
+      &quot;trzymaj&quot;: 26857.46,
+      &quot;zamien&quot;: 26922.3815
     },
     {
       &quot;miesiac&quot;: 72,
-      &quot;trzymaj&quot;: 27850.905518,
-      &quot;zamien&quot;: 28079.861121
+      &quot;trzymaj&quot;: 27850.52,
+      &quot;zamien&quot;: 28080.2198
     },
     {
       &quot;miesiac&quot;: 84,
-      &quot;trzymaj&quot;: 28886.839002,
-      &quot;zamien&quot;: 29294.202857
+      &quot;trzymaj&quot;: 28887.32,
+      &quot;zamien&quot;: 29294.0534
     },
     {
       &quot;miesiac&quot;: 90,
-      &quot;trzymaj&quot;: 29739.58351,
-      &quot;zamien&quot;: 29931.732268
+      &quot;trzymaj&quot;: 29739.44,
+      &quot;zamien&quot;: 29931.6773
     }
   ]
 }</code></pre>
@@ -1515,7 +1515,7 @@ finanse-pl http --port 8765</code></pre>
   }
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li><li>Przeciętne wynagrodzenie z IV kw. 2026 (zdrowotna na ryczałcie) to SZACUNEK 9 782,77 zł: IV kw. 2025 × (III kw. 2026 / III kw. 2025), M.P. 2026 poz. 117 i 1032, M.P. 2025 poz. 1118; GUS poda wartość pod koniec stycznia 2027</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li><li>Skala PIT 12%/32%, próg 120 000 zł, kwota zmniejszająca 3 600 zł (ustawa o PIT, art. 27 ust. 1); liniowy 19% (art. 30c); stawki ryczałtu: ustawa o ryczałcie, art. 12</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), w 2026 r. 4 806 zł (Dz.U. 2025 poz. 1242), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li><li>Przeciętne wynagrodzenie z IV kw. 2026 (zdrowotna na ryczałcie) to SZACUNEK 9 782,77 zł: IV kw. 2025 × (III kw. 2026 / III kw. 2025), M.P. 2026 poz. 117 i 1032, M.P. 2025 poz. 1118; GUS poda wartość pod koniec stycznia 2027</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li><li>Skala PIT 12%/32%, próg 120 000 zł, kwota zmniejszająca 3 600 zł (ustawa o PIT, art. 27 ust. 1); liniowy 19% (art. 30c); stawki ryczałtu: ustawa o ryczałcie, art. 12</li></ul></details>
 </article>
 <article class="karta" id="luka_emerytalna_zus" data-szukaj="luka_emerytalna_zus luka emerytalna: ile da zus i ile dołożyć szacuje przyszłą emeryturę z zus po uwzględnieniu inflacji (etat albo jdg), stopę zastąpienia, lukę do kwoty, którą chcesz mieć na rękę, i miesięczną wpłatę, która ją zamyka, od dziś oraz ze startem za 5 i 10 lat. luka">
   <header>
@@ -1564,7 +1564,7 @@ finanse-pl http --port 8765</code></pre>
   }
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>GUS, tablica średniego dalszego trwania życia (komunikat z 25.03.2026, obowiązuje 1.04.2026–31.03.2027): 60 lat = 268,9 mies., 65 lat = 222,7 mies. (M.P. 2026 poz. 319, https://api.sejm.gov.pl/eli/acts/MP/2026/319/text.pdf)</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li><li>Najniższa emerytura 1 978,49 zł brutto od 1.03.2026: M.P. 2026 poz. 220; odczyt 22.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); 30 099 zł, https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf; odczyt 22.12.2026</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>GUS, tablica średniego dalszego trwania życia (komunikat z 25.03.2026, obowiązuje 1.04.2026–31.03.2027): 60 lat = 268,9 mies., 65 lat = 222,7 mies. (M.P. 2026 poz. 319, https://api.sejm.gov.pl/eli/acts/MP/2026/319/text.pdf)</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), w 2026 r. 4 806 zł (Dz.U. 2025 poz. 1242), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li><li>Najniższa emerytura 1 978,49 zł brutto od 1.03.2026: M.P. 2026 poz. 220; odczyt 22.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); 30 099 zł, https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf; odczyt 22.12.2026</li><li>Obwieszczenie MRPiPS z 27.10.2026, M.P. 2026 poz. 1062: IKZE 2027 = 12 039,60 zł (art. 13a ust. 1), 18 059,40 zł (ust. 1a, prowadzący działalność), https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf; odczyt 17.12.2026</li></ul></details>
 </article>
 <article class="karta" id="porownaj_etf_pl" data-szukaj="porownaj_etf_pl porównywarka etf dla polskiego inwestora katalog 50 etf-ów (41 ucits i 9 beta etf z gpw) z isin, ter, polityką dywidend, szacunkiem podatku u źródła i statusem na oki. opłaty z dokumentów kid wydawców. porównuje podane tickery lub isin albo filtruje po rynku i koszcie, i liczy koszt w złotych po latach. etf">
   <header>
@@ -1782,7 +1782,7 @@ finanse-pl http --port 8765</code></pre>
   </header>
   <p>Dla posiadanej serii obligacji skarbowych liczy na 1 sztukę: odsetki, opłatę za wcześniejszy wykup (z ochroną kapitału), Belkę 19% albo 0% na IKE i kwotę na rękę dziś, a potem porównuje trzymanie z każdą z 8 nowych serii MF i lokatą. Podaje próg oprocentowania, od którego zerwanie się opłaca.</p>
   <a class="przycisk" href="https://policzfinanse.pl/zrywanie-obligacji-edo-tos-kiedy-sie-oplaca" rel="noopener">Policz w przeglądarce →</a>
-  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>seria</code> <b class="wym">wymagany</b></td><td>string: OTS | ROR | DOR | TOS | COI | EDO | ROS | ROD</td><td></td><td></td></tr><tr><td><code>sztuk</code></td><td>integer</td><td>100</td><td></td></tr><tr><td><code>data_zakupu</code></td><td>string</td><td></td><td>RRRR-MM-DD, razem z `data_wyceny`</td></tr><tr><td><code>data_wyceny</code></td><td>string</td><td></td><td>RRRR-MM-DD, zwykle dzisiejsza data</td></tr><tr><td><code>miesiace_od_zakupu</code></td><td>integer</td><td></td><td>Zamiast dat: pełne miesiące od zakupu</td></tr><tr><td><code>oprocentowanie_okresow</code></td><td>lista (number)</td><td></td><td>Oprocentowanie każdego rozpoczętego roku serii, %, np. [6.8, 5.5]</td></tr><tr><td><code>marza</code></td><td>number</td><td></td><td>Marża serii ponad inflację, % (z listu emisyjnego)</td></tr><tr><td><code>oplata_zl</code></td><td>number</td><td></td><td>Opłata za wcześniejszy wykup, zł/szt. (z listu emisyjnego)</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji, %</td></tr><tr><td><code>konto</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr><tr><td><code>lokata</code></td><td>number</td><td></td><td>Opcjonalnie: oprocentowanie lokaty do porównania, %</td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Domyślnie do wykupu serii</td></tr><tr><td><code>ma_800_plus</code></td><td>boolean</td><td>false</td><td>Czy możesz kupić ROS i ROD</td></tr></tbody></table></div></details>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>seria</code> <b class="wym">wymagany</b></td><td>string: OTS | ROR | DOR | TOS | COI | EDO | ROS | ROD</td><td></td><td></td></tr><tr><td><code>sztuk</code></td><td>integer</td><td>100</td><td></td></tr><tr><td><code>data_zakupu</code></td><td>string</td><td></td><td>RRRR-MM-DD, razem z `data_wyceny`</td></tr><tr><td><code>data_wyceny</code></td><td>string</td><td></td><td>RRRR-MM-DD, zwykle dzisiejsza data</td></tr><tr><td><code>miesiace_od_zakupu</code></td><td>integer</td><td></td><td>Zamiast dat: pełne miesiące od zakupu</td></tr><tr><td><code>oprocentowanie_okresow</code></td><td>lista (number)</td><td></td><td>Oprocentowanie każdego rozpoczętego roku serii, %, np. [6.8, 5.5]. ROR i DOR: bieżący miesiąc</td></tr><tr><td><code>marza</code></td><td>number</td><td></td><td>Marża serii ponad inflację, a dla ROR i DOR ponad stopę NBP, % (z listu emisyjnego)</td></tr><tr><td><code>oplata_zl</code></td><td>number</td><td></td><td>Opłata za wcześniejszy wykup, zł/szt. (z listu emisyjnego)</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>3</td><td>Prognoza średniej inflacji, %</td></tr><tr><td><code>stopa_ref_nbp</code></td><td>number</td><td>3.75</td><td>Stopa referencyjna NBP dla ROR i DOR od następnego miesiąca, % (założenie)</td></tr><tr><td><code>konto</code></td><td>string: zwykle | ike</td><td>&quot;zwykle&quot;</td><td></td></tr><tr><td><code>lokata</code></td><td>number</td><td></td><td>Opcjonalnie: oprocentowanie lokaty do porównania, %</td></tr><tr><td><code>horyzont_miesiace</code></td><td>integer</td><td></td><td>Domyślnie do wykupu serii</td></tr><tr><td><code>ma_800_plus</code></td><td>boolean</td><td>false</td><td>Czy możesz kupić ROS i ROD</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
     <pre><code>finanse-pl zerwij --seria EDO --data-zakupu 2026-07-01 --data-wyceny 2026-12-22 --oprocentowanie-okresow &#x27;[9.984]&#x27; --oplata-zl 2</code></pre>
@@ -1811,77 +1811,77 @@ finanse-pl http --port 8765</code></pre>
     &quot;oplata&quot;: 200.0,
     &quot;podatek_belki&quot;: 41.04
   },
-  &quot;trzymaj_do_horyzontu_na_reke&quot;: 15720.323883,
+  &quot;trzymaj_do_horyzontu_na_reke&quot;: 15720.22,
   &quot;najlepsza_nowa_seria&quot;: {
     &quot;seria&quot;: &quot;EDO&quot;,
-    &quot;na_reke&quot;: 14853.651047,
-    &quot;roznica_wobec_trzymania&quot;: -866.672836,
+    &quot;na_reke&quot;: 14853.6739,
+    &quot;roznica_wobec_trzymania&quot;: -866.5461,
     &quot;tylko_800_plus&quot;: false,
     &quot;dostepna&quot;: true
   },
-  &quot;przewaga_zerwania_zl&quot;: -866.672836,
+  &quot;przewaga_zerwania_zl&quot;: -866.5461,
   &quot;lokata&quot;: null,
   &quot;ranking_nowych_serii&quot;: [
     {
       &quot;seria&quot;: &quot;ROD&quot;,
-      &quot;na_reke&quot;: 15432.268081,
-      &quot;roznica_wobec_trzymania&quot;: -288.055802,
+      &quot;na_reke&quot;: 15432.0706,
+      &quot;roznica_wobec_trzymania&quot;: -288.1494,
       &quot;tylko_800_plus&quot;: true,
       &quot;dostepna&quot;: false
     },
     {
       &quot;seria&quot;: &quot;EDO&quot;,
-      &quot;na_reke&quot;: 14853.651047,
-      &quot;roznica_wobec_trzymania&quot;: -866.672836,
+      &quot;na_reke&quot;: 14853.6739,
+      &quot;roznica_wobec_trzymania&quot;: -866.5461,
       &quot;tylko_800_plus&quot;: false,
       &quot;dostepna&quot;: true
     },
     {
       &quot;seria&quot;: &quot;ROS&quot;,
-      &quot;na_reke&quot;: 14748.12675,
-      &quot;roznica_wobec_trzymania&quot;: -972.197133,
+      &quot;na_reke&quot;: 14748.2767,
+      &quot;roznica_wobec_trzymania&quot;: -971.9433,
       &quot;tylko_800_plus&quot;: true,
       &quot;dostepna&quot;: false
     },
     {
       &quot;seria&quot;: &quot;TOS&quot;,
-      &quot;na_reke&quot;: 14137.759939,
-      &quot;roznica_wobec_trzymania&quot;: -1582.563944,
+      &quot;na_reke&quot;: 14138.3224,
+      &quot;roznica_wobec_trzymania&quot;: -1581.8976,
       &quot;tylko_800_plus&quot;: false,
       &quot;dostepna&quot;: true
     },
     {
       &quot;seria&quot;: &quot;COI&quot;,
-      &quot;na_reke&quot;: 13961.81125,
-      &quot;roznica_wobec_trzymania&quot;: -1758.512633,
+      &quot;na_reke&quot;: 13962.3499,
+      &quot;roznica_wobec_trzymania&quot;: -1757.8701,
       &quot;tylko_800_plus&quot;: false,
       &quot;dostepna&quot;: true
     },
     {
       &quot;seria&quot;: &quot;DOR&quot;,
-      &quot;na_reke&quot;: 13785.672125,
-      &quot;roznica_wobec_trzymania&quot;: -1934.651758,
+      &quot;na_reke&quot;: 13614.7014,
+      &quot;roznica_wobec_trzymania&quot;: -2105.5186,
       &quot;tylko_800_plus&quot;: false,
       &quot;dostepna&quot;: true
     },
     {
       &quot;seria&quot;: &quot;ROR&quot;,
-      &quot;na_reke&quot;: 13732.21,
-      &quot;roznica_wobec_trzymania&quot;: -1988.113883,
+      &quot;na_reke&quot;: 13463.3968,
+      &quot;roznica_wobec_trzymania&quot;: -2256.8232,
       &quot;tylko_800_plus&quot;: false,
       &quot;dostepna&quot;: true
     },
     {
       &quot;seria&quot;: &quot;OTS&quot;,
-      &quot;na_reke&quot;: 11855.71,
-      &quot;roznica_wobec_trzymania&quot;: -3864.613883,
+      &quot;na_reke&quot;: 11819.3167,
+      &quot;roznica_wobec_trzymania&quot;: -3900.9033,
       &quot;tylko_800_plus&quot;: false,
       &quot;dostepna&quot;: true
     }
   ],
   &quot;prog_oplacalnosci&quot;: {
-    &quot;na_reke_rocznie&quot;: 0.04644,
-    &quot;lokata_brutto_rocznie&quot;: 0.057333,
+    &quot;na_reke_rocznie&quot;: 0.046439,
+    &quot;lokata_brutto_rocznie&quot;: 0.057332,
     &quot;opis&quot;: &quot;Tyle musi dawać nowa inwestycja (lokata odnawiana co rok), żeby zerwanie wyszło na zero.&quot;
   }
 }</code></pre>
@@ -2256,7 +2256,7 @@ finanse-pl http --port 8765</code></pre>
   &quot;akcji_do_sprzedania_na_pit&quot;: 320.0
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT (Dz.U. 2026 poz. 592), art. 11 ust. 2 i 2b, art. 11a ust. 1, art. 22 ust. 1d, art. 24 ust. 11-12a, art. 27 i 30b, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 22.12.2026</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT (Dz.U. 2026 poz. 592), art. 11 ust. 2 i 2b, art. 11a ust. 1, art. 22 ust. 1d, art. 24 ust. 11-12a, art. 27 i 30b, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 22.12.2026</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), w 2026 r. 4 806 zł (Dz.U. 2025 poz. 1242), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li></ul></details>
 </article>
 <article class="karta" id="policz_leasing_co2_2027" data-szukaj="policz_leasing_co2_2027 auto w firmie 2027: leasing, kredyt czy gotówka dla jdg porównuje leasing operacyjny, kredyt i gotówkę przy limitach kosztów 100, 150 i 225 tys. zł zależnych od emisji co2: ile wartości auta nie wejdzie do kosztów, rata, vat, oszczędność na pit i zdrowotnej oraz koszt na rękę. leasing">
   <header>
@@ -2327,7 +2327,7 @@ finanse-pl http --port 8765</code></pre>
   }
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT (Dz.U. 2026 poz. 592), art. 23 ust. 1 pkt 4, 46a, 47 i 47a oraz ust. 5a, 5c i 5e: limity 100 000 / 150 000 / 225 000 zł zależne od emisji CO2, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 22.12.2026</li><li>Ustawa o VAT, Dz.U. 2026 poz. 1263: art. 86a (odliczenie 50% przy użytku mieszanym, 100% przy wyłącznie firmowym) i art. 146ef (stawka 23%)</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT (Dz.U. 2026 poz. 592), art. 23 ust. 1 pkt 4, 46a, 47 i 47a oraz ust. 5a, 5c i 5e: limity 100 000 / 150 000 / 225 000 zł zależne od emisji CO2, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 22.12.2026</li><li>Ustawa o VAT, Dz.U. 2026 poz. 1263: art. 86a (odliczenie 50% przy użytku mieszanym, 100% przy wyłącznie firmowym) i art. 146ef (stawka 23%)</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), w 2026 r. 4 806 zł (Dz.U. 2025 poz. 1242), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li></ul></details>
 </article>
 <article class="karta" id="policz_luke_zus" data-szukaj="policz_luke_zus prognoza emerytury z zus według rocznika prognozuje emeryturę z zus dla roczników 1965–2005: rok po roku składki i waloryzacja, stopa zastąpienia (emerytura do ostatnich zarobków), luka co miesiąc i wariant przy dłuższym życiu. kwoty brutto nominalnie i po inflacji. użyj, gdy ktoś podaje rok urodzenia; `luka_emerytalna_zus` liczy wpłatę, która zamyka lukę. rocznik">
   <header>
@@ -2633,7 +2633,7 @@ finanse-pl http --port 8765</code></pre>
   &quot;zysk_przez_4_lata&quot;: 41053.44
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT (Dz.U. 2026 poz. 592), art. 21 ust. 1 pkt 152 oraz ust. 39, 43 i 44, art. 22 ust. 3a i 3b, art. 26 ust. 1 pkt 2, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026</li><li>Ustawa o świadczeniach opieki zdrowotnej (Dz.U. 2025 poz. 1461), art. 81 ust. 2zd pkt 2 i art. 83 ust. 2a i 2b, https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf; odczyt 23.12.2026</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT (Dz.U. 2026 poz. 592), art. 21 ust. 1 pkt 152 oraz ust. 39, 43 i 44, art. 22 ust. 3a i 3b, art. 26 ust. 1 pkt 2, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026</li><li>Ustawa o świadczeniach opieki zdrowotnej (Dz.U. 2025 poz. 1461), art. 81 ust. 2zd pkt 2 i art. 83 ust. 2a i 2b, https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf; odczyt 23.12.2026</li><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), w 2026 r. 4 806 zł (Dz.U. 2025 poz. 1242), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li></ul></details>
 </article>
 <article class="karta" id="podatki_pensja_2027" data-szukaj="podatki_pensja_2027 gdzie idzie twoja pensja w 2027 roku rozkłada cały koszt pracy na składki pracodawcy, zus, zdrowotną, pit i kwotę na rękę: w roku, średnio na miesiąc i z każdych 100 zł. etat, zlecenie, skala, liniowy i ryczałt, z progiem 120 000 zł i limitem składek. opcjonalnie vat w zakupach. pensja">
   <header>
@@ -2682,7 +2682,7 @@ finanse-pl http --port 8765</code></pre>
   &quot;z_podwyzki_o_100_zl_na_reke&quot;: 68.1691
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li><li>Ustawa o PIT (Dz.U. 2026 poz. 592), art. 22 ust. 9 pkt 4 (koszty 20%), art. 27 (skala), https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026</li><li>Przeciętne wynagrodzenie z IV kw. 2026 (zdrowotna na ryczałcie) to SZACUNEK 9 782,77 zł: IV kw. 2025 × (III kw. 2026 / III kw. 2025), M.P. 2026 poz. 117 i 1032, M.P. 2025 poz. 1118; GUS poda wartość pod koniec stycznia 2027</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca minimalna 4 950 zł (Dz.U. 2026 poz. 1213), w 2026 r. 4 806 zł (Dz.U. 2025 poz. 1242), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł (M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); odczyt 22.12.2026</li><li>Ustawa o PIT (Dz.U. 2026 poz. 592), art. 22 ust. 9 pkt 4 (koszty 20%), art. 27 (skala), https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026</li><li>Przeciętne wynagrodzenie z IV kw. 2026 (zdrowotna na ryczałcie) to SZACUNEK 9 782,77 zł: IV kw. 2025 × (III kw. 2026 / III kw. 2025), M.P. 2026 poz. 117 i 1032, M.P. 2025 poz. 1118; GUS poda wartość pod koniec stycznia 2027</li></ul></details>
 </article>
 <article class="karta" id="krach_historyczny_pln" data-szukaj="krach_historyczny_pln start tuż przed krachem, w złotych co by było, gdyby zacząć inwestować w akcje z usa w wybranym roku, np. 2000, 2008 albo 2022: wartość rok po roku w złotych, największy spadek w złotych i w dolarach, wpływ kursu dolara, wynik po inflacji i koszt sprzedaży w panice. krach">
   <header>
@@ -2928,14 +2928,14 @@ finanse-pl http --port 8765</code></pre>
       &quot;sztuk&quot;: 100,
       &quot;kwota&quot;: 10000.0,
       &quot;wykup_po_miesiacach&quot;: 3,
-      &quot;na_reke_przy_wykupie&quot;: 10040.5
+      &quot;na_reke_przy_wykupie&quot;: 10039.69
     },
     {
       &quot;kod&quot;: &quot;TOS&quot;,
       &quot;sztuk&quot;: 100,
       &quot;kwota&quot;: 10000.0,
       &quot;wykup_po_miesiacach&quot;: 36,
-      &quot;na_reke_przy_wykupie&quot;: 11116.93479
+      &quot;na_reke_przy_wykupie&quot;: 11116.99
     },
     {
       &quot;kod&quot;: &quot;COI&quot;,
@@ -2949,7 +2949,7 @@ finanse-pl http --port 8765</code></pre>
       &quot;sztuk&quot;: 100,
       &quot;kwota&quot;: 10000.0,
       &quot;wykup_po_miesiacach&quot;: 120,
-      &quot;na_reke_przy_wykupie&quot;: 14581.369966
+      &quot;na_reke_przy_wykupie&quot;: 14581.36
     }
   ],
   &quot;gotowka_reszta&quot;: 0.0,
@@ -2960,7 +2960,7 @@ finanse-pl http --port 8765</code></pre>
       {
         &quot;kod&quot;: &quot;OTS&quot;,
         &quot;sztuk&quot;: 80,
-        &quot;na_reke&quot;: 8032.4,
+        &quot;na_reke&quot;: 8031.752,
         &quot;oplata&quot;: 0.0
       }
     ],

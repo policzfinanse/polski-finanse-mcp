@@ -51,7 +51,12 @@ def test_stopa_nbp_to_jawny_parametr():
 
 def test_stopa_nbp_nie_rusza_zwyklego_konta_i_ike():
     a, b = obl(kwota=100_000, horyzont_lata=10), obl(kwota=100_000, horyzont_lata=10, stopa_ref_nbp=8)
-    for x, y in zip(a["ranking_zwykle_konto"], b["ranking_zwykle_konto"]):
+    b = {x["kod"]: x for x in b["ranking_zwykle_konto"]}
+    for x in a["ranking_zwykle_konto"]:
+        y = b[x["kod"]]
+        if x["kod"] in ("ROR", "DOR"):   # ich oprocentowanie idzie za stopą NBP
+            assert x["IKE"] < y["IKE"]
+            continue
         assert (x["zwykle_konto_po_Belce"], x["IKE"]) == (y["zwykle_konto_po_Belce"], y["IKE"])
         assert x["OKI_25"] > y["OKI_25"]
 

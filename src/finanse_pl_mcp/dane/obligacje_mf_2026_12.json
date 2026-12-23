@@ -14,6 +14,8 @@
       "kapitalizacja": false,
       "wyplata": "wykup",
       "pierwsza": 0.02,
+      "odsetkiWykup": 0.49,
+      "odsetkiZrodlo": "List emisyjny Ministra Finansów i Gospodarki dla OTS0327, ust. 14: odsetki w dniu wykupu 0,49 zł",
       "marza": 0,
       "oplata": 0,
       "oplataTryb": "brak",

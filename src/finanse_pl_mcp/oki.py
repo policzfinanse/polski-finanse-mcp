@@ -58,7 +58,7 @@ ZRODLA_OKI = {
                    "60 lat = 268,9 mies., 65 lat = 222,7 mies. (M.P. 2026 poz. 319, "
                    "https://api.sejm.gov.pl/eli/acts/MP/2026/319/text.pdf)",
     "ZUS-2027": "Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca "
-                "minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł "
+                "minimalna 4 950 zł (Dz.U. 2026 poz. 1213), w 2026 r. 4 806 zł (Dz.U. 2025 poz. 1242), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł "
                 "(M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); "
                 "odczyt 22.12.2026",
     "GUS-SREDNIA": "Przeciętne wynagrodzenie z IV kw. 2026 (zdrowotna na ryczałcie) to SZACUNEK 9 782,77 zł: IV kw. 2025 × "
@@ -123,6 +123,9 @@ TRWANIE_ZYCIA_65 = 222.7        # GUS-TRWANIE: tablica 1.04.2026–31.03.2027, 6
 TRWANIE_ZYCIA_60 = 268.9        # GUS-TRWANIE: 60 lat
 # UoP kontra JDG i emerytura z ZUS (v2.1, odczyt 22.12.2026)
 PLACA_MINIMALNA_2027 = 4950.00  # ZUS-2027: Dz.U. 2026 poz. 1213
+PLACA_MINIMALNA_2026 = 4806.00  # ZUS-2027: Dz.U. 2025 poz. 1242
+# Najniższa zdrowotna w roku kalendarzowym 2027 (skala, liniowy): styczeń należy do roku składkowego 2026/2027, od lutego płaca z 2027 r.
+ZDROWOTNA_MIN_ROK_2027 = SKLADKA_ZDROWOTNA * (PLACA_MINIMALNA_2026 + 11 * PLACA_MINIMALNA_2027)   # 5 333,04 zł
 PROGNOZA_PLAC_2027 = 10_033.00  # ZUS-2027: prognozowane przeciętne wynagrodzenie, M.P. 2026 poz. 1098
 LIMIT_30_KROTNOSCI_2027 = 300_990.00  # ZUS-2027: M.P. 2026 poz. 1098 (30 × 10 033)
 LIMIT_ZDROWOTNEJ_LINIOWY_2027 = 15_100.00  # ZUS-2027: M.P. 2026 poz. 1163

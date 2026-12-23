@@ -10,11 +10,11 @@ Każda funkcja dostaje dane i parametry, a zwraca wynik: `funkcja(dane, params)`
 | `oki_podatek` / `okiPodatek` | podatek na OKI od średnich wartości z roku |
 | `oki_po_latach` / `okiPoLatach` | jedna wpłata na OKI po latach, z podatkiem co roku |
 | `konta_po_latach` / `kontaPoLatach` | ta sama wpłata na IKE, IKZE i zwykłym koncie |
-| `obligacja` | 8 obligacji skarbowych: wykup w terminie, przed terminem i zakup kolejnej serii; zwykłe konto, IKE, OKI |
+| `obligacja` | 8 obligacji skarbowych według listów emisyjnych: wykup w terminie, przed terminem i zakup kolejnej serii; zwykłe konto, IKE, OKI |
 | `ppk` | zostać do 60. urodzin, wypłacić wcześniej albo się wypisać |
 | `umowa_o_prace` / `umowaOPrace` | rok na etacie: składki, zdrowotna, PIT, na rękę |
 | `umowa_zlecenie` / `umowaZlecenie` | rok na zleceniu |
-| `dzialalnosc` | rok na działalności: skala, liniowy, ryczałt |
+| `dzialalnosc` | rok na działalności: skala, liniowy, ryczałt; najniższa zdrowotna w roku kalendarzowym 2027 to 5333,04 zł (styczeń od 4806 zł, od lutego od 4950 zł) |
 | `ulga_na_powrot` / `ulgaNaPowrot` | PIT z ulgą na powrót i bez niej |
 | `pit38` | sprzedaż akcji i ETF-ów metodą FIFO, z kursem i stratami z lat ubiegłych |
 | `dywidenda` | dopłata podatku od dywidendy z zagranicy |
@@ -55,6 +55,8 @@ python scripts/sprawdz_zgodnosc_core.py    # Python, TypeScript i wzorzec: róż
 ## Czego tu nie ma
 
 Średnie wynagrodzenie z IV kwartału 2026 (składka zdrowotna na ryczałcie) to szacunek. GUS poda wartość w styczniu 2027. Oferta obligacji jest z grudnia 2026.
+Zwroty S&P 500 z dywidendami w `krach_w_zlotych`: Aswath Damodaran (NYU Stern), [Historical Returns on Stocks, Bonds and Bills](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html). Kursy: NBP. Inflacja: GUS.
+Licencja MIT dotyczy kodu, nie danych źródeł.
 To obliczenia edukacyjne, nie porada inwestycyjna ani podatkowa. Licencja MIT.
 
 ## English
@@ -68,4 +70,4 @@ Field names are Polish and identical in both languages, because both read the sa
 to check that both packages match the expected values within PLN 0.01. To use another tax year or bond offer, pass your own `params` with the shape of `PARAMS`.
 
 The packages are not on PyPI or npm. Python: `pip install ./packages/polski-finanse-core-py`. TypeScript: copy `polski-finanse-core-ts` into your project; the source is `.ts`,
-so use a bundler such as Vite, or Node 22.18+ outside `node_modules`. Educational calculations, not investment or tax advice. MIT license.
+so use a bundler such as Vite, or Node 22.18+ outside `node_modules`. S&P 500 returns: Aswath Damodaran, NYU Stern ([source](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html)). Educational calculations, not investment or tax advice. MIT license.

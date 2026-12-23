@@ -66,7 +66,7 @@ def rok_jdg(forma: str, przychod: float, koszty: float, zus: str, stawka: float 
     else:
         dochod = przychod - koszty - spol - fp
         zdr = max((oki.SKLADKA_ZDROWOTNA if forma == "skala" else oki.ZDROWOTNA_LINIOWY) * dochod,
-                  12 * oki.SKLADKA_ZDROWOTNA * oki.PLACA_MINIMALNA_2027)
+                  oki.ZDROWOTNA_MIN_ROK_2027)
         podstawa = max(dochod if forma == "skala" else dochod - min(zdr, oki.LIMIT_ZDROWOTNEJ_LINIOWY_2027), 0.0)
 
         def podatek(p):

@@ -10,7 +10,11 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 ### Dodane
 - Sześć narzędzi, razem 39: `ulga_na_powrot`, `podatki_pensja_2027`, `krach_historyczny_pln`, `kolejnosc_zwrotow_emerytura`, `coast_fire_pl`,
   `obligacje_drabina`; aliasy CLI `powrot`, `pensja`, `krach`, `sekwencja`, `coast`, `drabina`.
-- `packages/`: wspólne wzory 2027 w Pythonie i TypeScripcie (15 funkcji, bez zależności), 254 złote wektory i skrypt sprawdzający zgodność obu języków.
+- Poprawka obligacji ROR i DOR: stopa z oferty obowiązuje tylko w pierwszym miesiącu, od drugiego stopa referencyjna NBP plus marża. Wcześniejsze wersje (także 4.0.1)
+  liczyły pierwszą stopę przez cały czas i zawyżały wynik. Nowy parametr `stopa_ref_nbp` także w `policz_zamiane_obligacji` i `zerwij_czy_trzymaj_obligacje`.
+- Odsetki z jednej obligacji zaokrąglane do grosza, a OTS po 0,49 zł, jak w listach emisyjnych na grudzień 2026.
+- Najniższa składka zdrowotna na skali i liniowym liczona za rok kalendarzowy 2027: 5333,04 zł (styczeń jeszcze od płacy minimalnej z 2026 r.).
+- `packages/`: wspólne wzory 2027 w Pythonie i TypeScripcie (15 funkcji, bez zależności), 260 złote wektory i skrypt sprawdzający zgodność obu języków.
 - Dane: kurs USD/PLN z ostatniego notowania NBP w roku (1999-2025) i inflacja GUS grudzień do grudnia (2000-2025).
 
 ### Zmienione

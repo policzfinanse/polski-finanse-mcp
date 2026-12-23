@@ -20,7 +20,7 @@ emerytalną, porównanie ETF i mieszkanie na wynajem. **Deterministycznie:** ten
 odpowiedź ma artykuł ustawy albo źródło, datę danych i klauzulę edukacyjną.
 
 Zwykły czat zgaduje: myli koszyki 25/100 tys. zł, zapomina, że stawka od 2028 jest zaokrąglana w dół, liczy średnią
-z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (1169 testy, w tym złote przypadki
+z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (1186 testy, w tym złote przypadki
 policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
 
 - Python 3.10+, **zero zależności** (biblioteka standardowa). PDF z KID: opcjonalnie `pypdf`.
@@ -197,7 +197,7 @@ Custom GPT potrzebuje publicznego adresu HTTPS: postaw `finanse-pl http` za wła
 
 ## Wspólne wzory dla programistów
 
-W folderze [`packages/`](packages/README.md) są te same wzory jako czyste funkcje w Pythonie i TypeScripcie oraz 254 złote wektory w JSON,
+W folderze [`packages/`](packages/README.md) są te same wzory jako czyste funkcje w Pythonie i TypeScripcie oraz 260 złote wektory w JSON,
 którymi sprawdzisz własny kod. Zgodność obu języków co do grosza pilnuje `python scripts/sprawdz_zgodnosc_core.py`.
 
 ## Przykładowe prompty
@@ -257,7 +257,7 @@ python -m pip install -e ".[dev,sdk-test]"
 python -m pytest
 ```
 
-1169 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
+1186 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
 prawdziwy proces po stdio, **każde z 39 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
@@ -312,6 +312,8 @@ Pakiet nie łączy się z siecią. Dane publiczne są w nim zapisane na dzień o
 | `brokerzy_2027.json` | prowizje i przewalutowanie w 10 domach maklerskich | tabele opłat i strony brokerów |
 | `wskazniki_kredytowe_2026_11.json` | WIBOR 3M, WIBOR 6M i POLSTR, średnie z listopada 2026 | Eurostat, GPW Benchmark |
 | `obligacje_mf_2026_12.json` | oferta grudzień 2026 | obligacjeskarbowe.pl |
+| `usa_1928_2025.json` | roczne zwroty S&P 500 z dywidendami i inflacja w USA, 1928-2025 | Aswath Damodaran (NYU Stern), [Historical Returns](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html); FRED, [CPIAUCNS](https://fred.stlouisfed.org/series/CPIAUCNS) |
+| `pln_1999_2025.json` | kurs USD/PLN na koniec roku i inflacja w Polsce | NBP, GUS |
 | `zus_prognoza_2026.json` | waloryzacja kont, płace i limit składek 1999–2071 (od 2026 r. prognoza), tablica GUS | ZUS, GUS, Ministerstwo Finansów, Eurostat |
 | `paliwa_ke_2026_12.json` | średnie ceny Pb95, ON i LPG w Polsce z 14.12.2026 i ceny bez obniżki podatków, wyliczone ze składników | Komisja Europejska (Weekly Oil Bulletin), Dz.U. 2026 poz. 412, M.P. 2026 poz. 1132 |
 
@@ -329,7 +331,7 @@ Biblioteka służy do nauki i do obliczeń. Dostajesz ją w stanie, w jakim jest
 **polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 39 tools for Polish personal finance in
 2027: the new OKI investment account, IKE/IKZE retirement accounts, treasury bonds, employment vs sole trader, state pension
 gap, 50 ETFs, mortgage overpayment, buy-to-let vs ETF, PIT-38 and more. Every answer cites its statute or source, the data date and
-an educational disclaimer. No network calls, no API keys, 1169 tests.
+an educational disclaimer. No network calls, no API keys, 1186 tests.
 
 Claude Desktop, Cursor and Google Antigravity use the same `mcpServers` entry:
 

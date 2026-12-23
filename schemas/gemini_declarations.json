@@ -116,7 +116,7 @@
           },
           "stopa_ref_nbp": {
             "type": "NUMBER",
-            "description": "Stopa referencyjna NBP z 31.10 dla podatku OKI od 2028 r., % (założenie) (domyślnie 3.75)"
+            "description": "Stopa referencyjna NBP, % (założenie, bez zmian): od 2. miesiąca oprocentowanie ROR i DOR, od 2028 r. podatek OKI (domyślnie 3.75)"
           }
         },
         "required": [
@@ -272,14 +272,14 @@
           },
           "oprocentowanie_okresow": {
             "type": "ARRAY",
-            "description": "Oprocentowanie każdego rozpoczętego rocznego okresu starej serii w %, od roku 1 (z tabeli odsetkowej), np. [7.25, 6.8, 5.5]",
+            "description": "Oprocentowanie każdego rozpoczętego rocznego okresu starej serii w %, od roku 1 (z tabeli odsetkowej), np. [7.25, 6.8, 5.5]. ROR i DOR: oprocentowanie bieżącego miesiąca",
             "items": {
               "type": "NUMBER"
             }
           },
           "marza_starej": {
             "type": "NUMBER",
-            "description": "Marża starej serii ponad inflację, % (np. 1,25 dla EDO z 2023)"
+            "description": "Marża starej serii ponad inflację, a dla ROR i DOR ponad stopę NBP, % (np. 1,25 dla EDO z 2023)"
           },
           "oplata_wykupu_starej_zl": {
             "type": "NUMBER",
@@ -302,6 +302,10 @@
           "inflacja": {
             "type": "NUMBER",
             "description": "Prognoza średniej inflacji rocznej, % (domyślnie 3)"
+          },
+          "stopa_ref_nbp": {
+            "type": "NUMBER",
+            "description": "Stopa referencyjna NBP dla ROR i DOR od następnego miesiąca, % (założenie) (domyślnie 3.75)"
           },
           "konto": {
             "type": "STRING",
@@ -1199,14 +1203,14 @@
           },
           "oprocentowanie_okresow": {
             "type": "ARRAY",
-            "description": "Oprocentowanie każdego rozpoczętego roku serii, %, np. [6.8, 5.5]",
+            "description": "Oprocentowanie każdego rozpoczętego roku serii, %, np. [6.8, 5.5]. ROR i DOR: bieżący miesiąc",
             "items": {
               "type": "NUMBER"
             }
           },
           "marza": {
             "type": "NUMBER",
-            "description": "Marża serii ponad inflację, % (z listu emisyjnego)"
+            "description": "Marża serii ponad inflację, a dla ROR i DOR ponad stopę NBP, % (z listu emisyjnego)"
           },
           "oplata_zl": {
             "type": "NUMBER",
@@ -1215,6 +1219,10 @@
           "inflacja": {
             "type": "NUMBER",
             "description": "Prognoza średniej inflacji, % (domyślnie 3)"
+          },
+          "stopa_ref_nbp": {
+            "type": "NUMBER",
+            "description": "Stopa referencyjna NBP dla ROR i DOR od następnego miesiąca, % (założenie) (domyślnie 3.75)"
           },
           "konto": {
             "type": "STRING",

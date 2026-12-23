@@ -272,7 +272,7 @@ def porownaj_obligacje_skarbowe(args: dict) -> dict:
     lok = args.get("lokata")
     lok = _stopa(_liczba(args, "lokata", minimum=-10, maksimum=100)) if lok not in (None, "") else None
     stopa_ref = _stopa(_liczba(args, "stopa_ref_nbp", 3.75, minimum=0, maksimum=100))
-    zwykle = obligacje.ranking(kwota, mies, infl, "zwykle", lok)
+    zwykle = obligacje.ranking(kwota, mies, infl, "zwykle", lok, stopa_ref)
     pozostale = {k: {x["kod"]: x for x in obligacje.ranking(kwota, mies, infl, k, lok, stopa_ref)} for k in ("oki", "ike")}
     tabela = []
     for x in zwykle:
@@ -294,11 +294,12 @@ def porownaj_obligacje_skarbowe(args: dict) -> dict:
              "ranking_zwykle_konto": tabela, "oferta_mf": oferta, "miesiac_oferty": obligacje.OFERTA["miesiac"]}
     uwagi = ["Kwota dzielona na pełne obligacje po 100 zł; reszta zostaje w gotówce bez odsetek.",
              "Po wykupie w terminie pieniądze idą w nową serię na tych samych warunkach (ZAŁOŻENIE).",
-             "ROR i DOR: oprocentowanie zmienne przyjęte stałe jak w 1. miesiącu (stopa NBP bez zmian, ZAŁOŻENIE).",
+             f"ROR i DOR: stopa z oferty obowiązuje tylko w 1. miesiącu, od 2. miesiąca stopa referencyjna NBP (tu {100 * stopa_ref:.2f}%, ZAŁOŻENIE: bez zmian) + marża.",
+             "Odsetki z jednej obligacji zaokrąglone do grosza, jak w listach emisyjnych. Miesiące liczone równo, bank liczy dni.",
              "Indeksowane (COI, EDO, ROS, ROD): od 2. roku max(inflacja, 0) + marża; inflacja = Twoja prognoza, stała.",
              "Opłata za wcześniejszy wykup: TOS/EDO/ROS/ROD najwyżej do wysokości odsetek; COI w 1. roku do wysokości "
              "odsetek, potem pełna; ROR/DOR w 2. i dalszych miesiącach pełna (także z kapitału); OTS bez opłaty i bez "
-             "odsetek.",
+             "odsetek. Na IKE też ją odejmujemy, ale przy wypłacie z IKE (nie przy zwrocie) emitent jej nie pobiera.",
              "OKI: zwolnienie do 25 000 zł średniej (art. 26 ust. 1 pkt 1 lit. b), nadwyżka 0,85% w 2027 r. "
              "(art. 43), od 2028 r. 19% stopy ref. NBP z 31.10, w dół do 0,01 pp (art. 25 ust. 1; stopa to ZAŁOŻENIE, "
              "domyślnie 3,75% → 0,71%). Horyzont liczony od początku 2027 r. Średnia przybliżona wartością na koniec roku, podatek płacony z innych pieniędzy. IKE: bez podatku po spełnieniu "
@@ -462,7 +463,8 @@ def policz_zamiane_obligacji(args: dict) -> dict:
         raise ValueError("`konto`: zwykle | ike")
     hor = args.get("horyzont_miesiace")
     hor = int(_liczba(args, "horyzont_miesiace", minimum=1, maksimum=1200)) if hor not in (None, "") else None
-    w = zamiana.porownaj(stara, k0, n, stopy, nowa, infl, konto, hor, oplata_starej)
+    ref = _stopa(_liczba(args, "stopa_ref_nbp", 3.75, minimum=0, maksimum=100))
+    w = zamiana.porownaj(stara, k0, n, stopy, nowa, infl, konto, hor, oplata_starej, ref)
     wynik = {"stara": {"kod": stara["kod"], "sztuk": n, "miesiace_od_zakupu": k0,
                        "oprocentowanie_okresow": stopy, "marza_dalej": stara["marza"],
                        "oplata_za_wykup_zl_szt": stara["oplata"] if oplata_starej is None else oplata_starej},
@@ -479,7 +481,7 @@ def policz_zamiane_obligacji(args: dict) -> dict:
              "Starsze serie mają inne marże i opłaty niż oferta z grudnia 2026: podaj `marza_starej` i "
              "`oplata_wykupu_starej_zl` z listu emisyjnego swojej serii, inaczej narzędzie przyjmie wartości z "
              "bieżącej oferty (ZAŁOŻENIE).",
-             "Inflacja = Twoja prognoza, stała; ROR/DOR przy stałej stopie NBP (ZAŁOŻENIE).",
+             "Inflacja = Twoja prognoza, stała; ROR/DOR od następnego miesiąca: stopa NBP + marża, bez zmian (ZAŁOŻENIE).",
              "Belka 19% bez zaokrągleń do grosza (MF zaokrągla podatek; różnica w groszach)."]
     return _odp(wynik, [obligacje.OFERTA["zrodlo"] + f" (oferta {obligacje.OFERTA['miesiac']})",
                         "Zasady przedterminowego wykupu i zamiany: listy emisyjne MF na obligacjeskarbowe.pl "
@@ -980,7 +982,10 @@ def kalkulator_uop_vs_jdg_2027(args: dict) -> dict:
              "ZUS „start”: 6 miesięcy ulgi na start (tylko zdrowotna), potem 6 miesięcy małego ZUS-u. „duzy”: podstawa 60% "
              "prognozowanej przeciętnej płacy, z dobrowolną chorobową.",
              "Zdrowotna na ryczałcie liczona od przeciętnej płacy z IV kw. 2026: to SZACUNEK do publikacji GUS w styczniu "
-             "2027. Na skali 9%, na liniowym 4,9% dochodu, nie mniej niż od płacy minimalnej.",
+             "2027. Na skali 9%, na liniowym 4,9% dochodu z 2027 r.",
+             "Najniższa zdrowotna na skali i liniowym w roku kalendarzowym 2027: 5 333,04 zł, czyli 9% od 4 806 zł za styczeń (432,54 zł) i "
+             "od 4 950 zł za każdy miesiąc od lutego (445,50 zł). W rozliczeniu rocznym dochodu z 2027 r. ZUS bierze rok składkowy od lutego 2027 do "
+             "stycznia 2028, więc minimum wynosi wtedy 5 346 zł (ustawa o świadczeniach opieki zdrowotnej, art. 81 ust. 2 i 2b).",
              "`faktura_rowna_etatowi_mies`: najniższa faktura (co 10 zł), przy której JDG daje na rękę tyle co etat; "
              "None = powyżej 150 000 zł.",
              "Bez PPK, ulg, wspólnego rozliczenia, daniny solidarnościowej i VAT. Stawkę ryczałtu wyznacza PKWiU usługi. "
@@ -1216,7 +1221,7 @@ def zerwij_czy_trzymaj_obligacje(args: dict) -> dict:
         raise ValueError(f"`oprocentowanie_okresow`: podaj oprocentowanie każdego rozpoczętego okresu ({potrzeba}), masz "
                          f"{len(stopy)}; tabela odsetkowa serii jest na obligacjeskarbowe.pl")
     zalozenia = []
-    if stara["typ"] == "inflacja":
+    if stara["typ"] != "staly":
         if _jest(args, "marza"):
             stara["marza"] = _stopa(_liczba(args, "marza", minimum=0, maksimum=10))
         else:
@@ -1233,10 +1238,11 @@ def zerwij_czy_trzymaj_obligacje(args: dict) -> dict:
     rodzina = _tak(args, "ma_800_plus", False)
     szt = zamiana.stan_sztuki(stara, k, stopy, infl)
     zerw = zamiana.wykup_teraz(stara, k, n, stopy, infl, konto)
-    trzymaj = zamiana.sciezka_starej(stara, k, n, stopy, infl, konto, H)["gotowka"]
+    ref = _stopa(_liczba(args, "stopa_ref_nbp", 3.75, minimum=0, maksimum=100))
+    trzymaj = zamiana.sciezka_starej(stara, k, n, stopy, infl, konto, H, stopa_ref=ref)["gotowka"]
     ranking = []
     for o in obligacje.OBLIGACJE:
-        s = obligacje.symuluj_obligacje(o, zerw["gotowka"], H, infl, konto)
+        s = obligacje.symuluj_obligacje(o, zerw["gotowka"], H, infl, konto, ref)
         ranking.append({"seria": o["kod"], "na_reke": s["koniec"], "roznica_wobec_trzymania": s["koniec"] - trzymaj,
                         "tylko_800_plus": o["tylko800"], "dostepna": rodzina or not o["tylko800"]})
     ranking.sort(key=lambda x: (-x["na_reke"], x["seria"]))
@@ -1270,7 +1276,7 @@ def zerwij_czy_trzymaj_obligacje(args: dict) -> dict:
         "Podatek przy zerwaniu: 19% od (odsetki minus opłata), na IKE 0%. Na IKE pieniądze z wykupu zostają na koncie IKE: "
         "przelew na zwykłe konto to zwrot z IKE i Belka.",
         "Obie ścieżki wycenione na gotówkę w tym samym dniu; nowa seria przed terminem też płaci opłatę. Nowe serie: oferta "
-        f"{obligacje.OFERTA['miesiac']}, pełne sztuki po 100 zł. Kupony (COI, ROR, DOR) leżą bez odsetek.",
+        f"{obligacje.OFERTA['miesiac']}, pełne sztuki po 100 zł. Kupony (COI, ROR, DOR) leżą bez odsetek. ROR i DOR od następnego miesiąca: stopa NBP + marża.",
         "Liczymy pełne miesiące, bank liczy dni: różnica do kilkudziesięciu groszy na obligacji. Inflacja stała = Twoja prognoza.",
         "Różnicę w czasie (miesiąc, od którego zamiana wygrywa) pokazuje `policz_zamiane_obligacji`."]
     return _odp(wynik, [obligacje.OFERTA["zrodlo"] + f" (oferta {obligacje.OFERTA['miesiac']})",
@@ -1909,7 +1915,7 @@ NARZEDZIA = [
             "horyzont_miesiace": {"type": "integer", "description": "Zamiast lat, np. 18"},
             "inflacja": {**_LICZBA, "default": 3, "description": "Prognoza średniej inflacji rocznej, %"},
             "lokata": {**_LICZBA, "description": "Opcjonalnie: oprocentowanie lokaty, %"},
-            "stopa_ref_nbp": {**_LICZBA, "default": 3.75, "description": "Stopa referencyjna NBP z 31.10 dla podatku OKI od 2028 r., % (założenie)"},
+            "stopa_ref_nbp": {**_LICZBA, "default": 3.75, "description": "Stopa referencyjna NBP, % (założenie, bez zmian): od 2. miesiąca oprocentowanie ROR i DOR, od 2028 r. podatek OKI"},
         }},
     },
     {
@@ -1967,12 +1973,13 @@ NARZEDZIA = [
             "sztuk": {"type": "integer", "description": "Zamiast kwoty: liczba obligacji"},
             "miesiace_od_zakupu": {"type": "integer", "description": "Ile pełnych miesięcy minęło od zakupu starej serii"},
             "oprocentowanie_okresow": {"type": "array", "items": _LICZBA,
-                                       "description": "Oprocentowanie każdego rozpoczętego rocznego okresu starej serii w %, od roku 1 (z tabeli odsetkowej), np. [7.25, 6.8, 5.5]"},
-            "marza_starej": {**_LICZBA, "description": "Marża starej serii ponad inflację, % (np. 1,25 dla EDO z 2023)"},
+                                       "description": "Oprocentowanie każdego rozpoczętego rocznego okresu starej serii w %, od roku 1 (z tabeli odsetkowej), np. [7.25, 6.8, 5.5]. ROR i DOR: oprocentowanie bieżącego miesiąca"},
+            "marza_starej": {**_LICZBA, "description": "Marża starej serii ponad inflację, a dla ROR i DOR ponad stopę NBP, % (np. 1,25 dla EDO z 2023)"},
             "oplata_wykupu_starej_zl": {**_LICZBA, "description": "Opłata za wcześniejszy wykup starej serii, zł/szt. (z listu emisyjnego)"},
             "nowa_kod": {"type": "string", "enum": ["OTS", "ROR", "DOR", "TOS", "COI", "EDO", "ROS", "ROD"],
                          "description": "Nowa seria z bieżącej oferty (domyślnie ta sama co stara)"},
             "inflacja": {**_LICZBA, "default": 3, "description": "Prognoza średniej inflacji rocznej, %"},
+            "stopa_ref_nbp": {**_LICZBA, "default": 3.75, "description": "Stopa referencyjna NBP dla ROR i DOR od następnego miesiąca, % (założenie)"},
             "konto": {"type": "string", "enum": ["zwykle", "ike"], "default": "zwykle"},
             "horyzont_miesiace": {"type": "integer", "description": "Domyślnie do wykupu starej serii"},
         }},
@@ -2274,10 +2281,11 @@ NARZEDZIA = [
             "data_wyceny": {"type": "string", "description": "RRRR-MM-DD, zwykle dzisiejsza data"},
             "miesiace_od_zakupu": {"type": "integer", "description": "Zamiast dat: pełne miesiące od zakupu"},
             "oprocentowanie_okresow": {"type": "array", "items": _LICZBA,
-                                       "description": "Oprocentowanie każdego rozpoczętego roku serii, %, np. [6.8, 5.5]"},
-            "marza": {**_LICZBA, "description": "Marża serii ponad inflację, % (z listu emisyjnego)"},
+                                       "description": "Oprocentowanie każdego rozpoczętego roku serii, %, np. [6.8, 5.5]. ROR i DOR: bieżący miesiąc"},
+            "marza": {**_LICZBA, "description": "Marża serii ponad inflację, a dla ROR i DOR ponad stopę NBP, % (z listu emisyjnego)"},
             "oplata_zl": {**_LICZBA, "description": "Opłata za wcześniejszy wykup, zł/szt. (z listu emisyjnego)"},
             "inflacja": {**_LICZBA, "default": 3, "description": "Prognoza średniej inflacji, %"},
+            "stopa_ref_nbp": {**_LICZBA, "default": 3.75, "description": "Stopa referencyjna NBP dla ROR i DOR od następnego miesiąca, % (założenie)"},
             "konto": {"type": "string", "enum": ["zwykle", "ike"], "default": "zwykle"},
             "lokata": {**_LICZBA, "description": "Opcjonalnie: oprocentowanie lokaty do porównania, %"},
             "horyzont_miesiace": {"type": "integer", "description": "Domyślnie do wykupu serii"},

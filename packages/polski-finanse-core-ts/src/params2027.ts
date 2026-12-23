@@ -1,11 +1,11 @@
 // Plik zbudowany przez scripts/zbuduj_core.py, nie edytuj ręcznie.
 export interface ParametryObligacji {
-  miesiecy: number; okres_mies: number; kapitalizacja: boolean; indeksowana: boolean; pierwsza: number;
-  marza: number; oplata: number; oplata_tryb: string;
+  miesiecy: number; okres_mies: number; kapitalizacja: boolean; typ: string; pierwsza: number;
+  marza: number; odsetki_wykup: number; oplata: number; oplata_tryb: string;
 }
 
 const DANE = {
- "opis": "Parametry na 2027 rok. Źródła: ustawy i obwieszczenia opisane w src/finanse_pl_mcp/oki.py (ZRODLA_OKI).",
+ "opis": "Parametry na 2027 rok. Źródła: ustawy i obwieszczenia opisane w src/finanse_pl_mcp/oki.py (ZRODLA_OKI). Zwroty akcji: A. Damodaran (NYU Stern), https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html, kursy: NBP, inflacja: GUS.",
  "placa_minimalna": 4950.0,
  "pit": {
   "stawka_1": 0.12,
@@ -29,6 +29,7 @@ const DANE = {
   "emerytalna_firma": 0.0976,
   "rentowa_firma": 0.065,
   "zdrowotna": 0.09,
+  "zdrowotna_min_rok": 5333.04,
   "zdrowotna_liniowy": 0.049,
   "limit_zdrowotnej_liniowy": 15100.0,
   "limit_roczny": 300990.0,
@@ -70,9 +71,10 @@ const DANE = {
    "miesiecy": 3,
    "okres_mies": 3,
    "kapitalizacja": false,
-   "indeksowana": false,
+   "typ": "staly",
    "pierwsza": 0.02,
    "marza": 0,
+   "odsetki_wykup": 0.49,
    "oplata": 0,
    "oplata_tryb": "brak"
   },
@@ -80,9 +82,10 @@ const DANE = {
    "miesiecy": 12,
    "okres_mies": 1,
    "kapitalizacja": false,
-   "indeksowana": false,
+   "typ": "zmienny",
    "pierwsza": 0.04,
    "marza": 0,
+   "odsetki_wykup": 0,
    "oplata": 0.5,
    "oplata_tryb": "pierwszyOkres"
   },
@@ -90,9 +93,10 @@ const DANE = {
    "miesiecy": 24,
    "okres_mies": 1,
    "kapitalizacja": false,
-   "indeksowana": false,
+   "typ": "zmienny",
    "pierwsza": 0.0415,
    "marza": 0.0015,
+   "odsetki_wykup": 0,
    "oplata": 0.7,
    "oplata_tryb": "pierwszyOkres"
   },
@@ -100,9 +104,10 @@ const DANE = {
    "miesiecy": 36,
    "okres_mies": 12,
    "kapitalizacja": true,
-   "indeksowana": false,
+   "typ": "staly",
    "pierwsza": 0.044,
    "marza": 0,
+   "odsetki_wykup": 0,
    "oplata": 1,
    "oplata_tryb": "odsetki"
   },
@@ -110,9 +115,10 @@ const DANE = {
    "miesiecy": 48,
    "okres_mies": 12,
    "kapitalizacja": false,
-   "indeksowana": true,
+   "typ": "inflacja",
    "pierwsza": 0.0475,
    "marza": 0.015,
+   "odsetki_wykup": 0,
    "oplata": 2,
    "oplata_tryb": "pierwszyOkres"
   },
@@ -120,9 +126,10 @@ const DANE = {
    "miesiecy": 120,
    "okres_mies": 12,
    "kapitalizacja": true,
-   "indeksowana": true,
+   "typ": "inflacja",
    "pierwsza": 0.0535,
    "marza": 0.02,
+   "odsetki_wykup": 0,
    "oplata": 3,
    "oplata_tryb": "odsetki"
   },
@@ -130,9 +137,10 @@ const DANE = {
    "miesiecy": 72,
    "okres_mies": 12,
    "kapitalizacja": true,
-   "indeksowana": true,
+   "typ": "inflacja",
    "pierwsza": 0.05,
    "marza": 0.02,
+   "odsetki_wykup": 0,
    "oplata": 2,
    "oplata_tryb": "odsetki"
   },
@@ -140,9 +148,10 @@ const DANE = {
    "miesiecy": 144,
    "okres_mies": 12,
    "kapitalizacja": true,
-   "indeksowana": true,
+   "typ": "inflacja",
    "pierwsza": 0.056,
    "marza": 0.025,
+   "odsetki_wykup": 0,
    "oplata": 3,
    "oplata_tryb": "odsetki"
   }

@@ -52,6 +52,12 @@ def test_brutto_z_kosztu_1do1(c):
 def test_jdg_1do1_z_wzorcem(c):
     przychod = 12 * c["faktura"] * (1 - c["dni"] / uop_jdg.DNI_PRACY)
     w = uop_jdg.rok_jdg(c["forma"], przychod, 12 * c["koszty"], c["zus"], c["stawka"] or 0.12)
+    c = dict(c)
+    if c["forma"] != "ryczalt" and blisko(c["zdrow"], 12 * 445.50):   # wzorzec ma minimum za rok składkowy, my za kalendarzowy
+        c["zdrow"] -= 12.96
+        ulga = 0.19 * 12.96 if c["forma"] == "liniowy" and c["pit"] > 0 else 0.0   # na liniowym zdrowotna obniża dochód
+        c["pit"] += ulga
+        c["netto"] += 12.96 - ulga
     for a, b in (("netto", "netto"), ("pit", "pit"), ("spoleczne", "spol"), ("zdrowotna", "zdrow")):
         assert blisko(w[a], c[b]), a
 
@@ -500,3 +506,9 @@ def test_oplata_nie_zmienia_oferty_w_pamieci():
     przed = json.dumps(obligacje.OBLIGACJE)
     _zerwij(oplata_zl=0.5, marza=9)
     assert json.dumps(obligacje.OBLIGACJE) == przed and zamiana.BELKA == oki.BELKA
+
+
+def test_najnizsza_zdrowotna_za_rok_kalendarzowy_2027():
+    # styczeń 9% × 4 806 = 432,54 zł, od lutego 11 × 9% × 4 950 = 11 × 445,50 = 4 900,50 zł; razem 5 333,04 zł
+    for forma in ("skala", "liniowy"):
+        assert uop_jdg.rok_jdg(forma, 30_000, 20_000, "duzy")["zdrowotna"] == pytest.approx(432.54 + 4_900.50, abs=0.005)

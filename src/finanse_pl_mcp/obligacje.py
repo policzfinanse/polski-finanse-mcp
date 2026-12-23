@@ -1,13 +1,15 @@
 """Porównanie 8 detalicznych obligacji skarbowych (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) i lokaty.
 
-Port 1:1 z porównywarki obligacji (projekt policzfinanse.pl, kalkulator #14, src/math/obligacje.ts,
-stan 18.12.2026). Parametry ofert: dane/obligacje_mf_2026_12.json (obligacjeskarbowe.pl, oferta grudzień 2026,
+Zasady z listów emisyjnych Ministra Finansów i Gospodarki na grudzień 2026 (nr 116/2026 ROR1227, 117/2026 DOR1228
+i pozostałe sześć). Parametry ofert: dane/obligacje_mf_2026_12.json (obligacjeskarbowe.pl, oferta grudzień 2026,
 odczyt 18.12.2026).
 
 Symulacja miesiąc po miesiącu na sztukach po 100 zł:
-- OTS: odsetki przy wykupie po 3 mies.; przedterminowo bez opłaty i bez odsetek (zwrot 100 zł).
-- ROR, DOR: odsetki co miesiąc (wypłacane, nie reinwestowane); oprocentowanie zmienne = stopa NBP + marża,
-  tu stałe jak w 1. miesiącu (ZAŁOŻENIE: stopa NBP bez zmian). Opłata za wcześniejszy wykup w 2. i dalszych
+- Odsetki i należność z jednej obligacji są zaokrąglane do grosza (załączniki do listów), dopiero potem mnożone przez
+  liczbę sztuk. W obligacjach z kapitalizacją zaokrągla się wartość przy wykupie, a nie każdy rok.
+- OTS: 0,49 zł odsetek z jednej obligacji przy wykupie po 3 mies. (kwota z listu); przedterminowo bez opłaty i bez odsetek (zwrot 100 zł).
+- ROR, DOR: odsetki co miesiąc (wypłacane, nie reinwestowane). Stopa z oferty obowiązuje tylko w 1. miesiącu, od 2.
+  jest to stopa referencyjna NBP + marża (`stopa_ref`, ZAŁOŻENIE: bez zmian przez cały okres). Opłata za wcześniejszy wykup w 2. i dalszych
   okresach w pełnej wysokości, także z kapitału.
 - TOS, EDO, ROS, ROD: kapitalizacja roczna, wypłata przy wykupie; opłata najwyżej do wysokości narosłych odsetek.
 - COI: odsetki co rok (wypłacane), opłata w 1. roku do wysokości odsetek, później w pełnej wysokości.
@@ -48,11 +50,16 @@ def stawka_oki(rok: int, stopa_ref: float = STOPA_REF_31_10_2026) -> float:
     return stawka(2027 + max(0, rok), stopa_ref)
 
 
-def stopa_okresu(o: dict, p: int, inflacja: float) -> float:
-    """Oprocentowanie roczne w okresie odsetkowym p (0 = pierwszy)."""
-    if p == 0 or o["typ"] != "inflacja":
+def do_grosza(x: float) -> float:
+    """Dwa miejsca po przecinku, połówki w górę: tak wychodzą odsetki w tabelach MF (4,50% / 12 = 0,375 → 0,38 zł)."""
+    return math.floor(x * 100 + 0.5 + 1e-7) / 100
+
+
+def stopa_okresu(o: dict, p: int, inflacja: float, stopa_ref: float = STOPA_REF_31_10_2026) -> float:
+    """Oprocentowanie roczne w okresie odsetkowym p (0 = pierwszy); ROR i DOR: okres to miesiąc."""
+    if p == 0 or o["typ"] == "staly":
         return o["pierwsza"]
-    return max(inflacja, 0.0) + (o["marza"] or 0.0)
+    return max(stopa_ref if o["typ"] == "zmienny" else inflacja, 0.0) + (o["marza"] or 0.0)
 
 
 def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, konto: str,
@@ -75,12 +82,12 @@ def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, kon
     def wartosc_sztuki():
         p = k // 12
         if o["kod"] == "OTS":
-            return NOMINAL + NOMINAL * o["pierwsza"] * (k / 12)
+            return NOMINAL + do_grosza(o["odsetkiWykup"] * k / o["miesiecy"])
         if okres == 1:
             return NOMINAL
         r = stopa_okresu(o, p, inflacja)
         czesc = (k % 12) / 12
-        return V * (1 + r * czesc) if o["kapitalizacja"] else NOMINAL + NOMINAL * r * czesc
+        return do_grosza((V if o["kapitalizacja"] else NOMINAL) * (1 + r * czesc))
 
     def oki_rok(rok):
         nonlocal podatek_oki
@@ -92,9 +99,9 @@ def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, kon
     for t in range(1, miesiecy + 1):
         k += 1
         p = (k - 1) // okres
-        r = stopa_okresu(o, p if okres == 12 else 0, inflacja)
+        r = stopa_okresu(o, p, inflacja, stopa_ref)
         if okres == 1:
-            kupon = n * NOMINAL * (r / 12)
+            kupon = n * do_grosza(NOMINAL * r / 12)
             pod = tax(kupon)
             podatek += pod
             gotowka += kupon - pod
@@ -102,16 +109,16 @@ def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, kon
             if o["kapitalizacja"]:
                 V *= 1 + r
             else:
-                kupon = n * NOMINAL * r
+                kupon = n * do_grosza(NOMINAL * r)
                 pod = tax(kupon)
                 podatek += pod
                 gotowka += kupon - pod
         if k == o["miesiecy"]:
             odsetki = 0.0
             if o["kod"] == "OTS":
-                odsetki = n * NOMINAL * o["pierwsza"] * (o["miesiecy"] / 12)
+                odsetki = n * o["odsetkiWykup"]
             elif o["kapitalizacja"]:
-                odsetki = n * (V - NOMINAL)
+                odsetki = n * (do_grosza(V) - NOMINAL)
             pod = tax(odsetki)
             podatek += pod
             gotowka += n * NOMINAL + odsetki - pod
@@ -130,13 +137,12 @@ def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, kon
         if o["oplataTryb"] == "brak":
             narosle = oplata = 0.0
         else:
-            biezace = 0.0 if okres == 1 else wartosc_sztuki() - (V if o["kapitalizacja"] else NOMINAL)
-            narosle = wartosc_sztuki() - NOMINAL if o["kapitalizacja"] else biezace
+            narosle = wartosc_sztuki() - NOMINAL
             w_pierwszym = k < okres
             if o["oplataTryb"] == "odsetki":
                 oplata = min(o["oplata"], narosle)
             else:
-                oplata = min(o["oplata"], biezace) if w_pierwszym else o["oplata"]
+                oplata = min(o["oplata"], narosle) if w_pierwszym else o["oplata"]
         dochod = n * (narosle - oplata)
         pod = tax(dochod)
         podatek += pod

@@ -15,6 +15,11 @@ from pathlib import Path
 PARAMS = json.loads((Path(__file__).with_name("params_2027.json")).read_text(encoding="utf-8"))
 
 
+def _grosz(x: float) -> float:
+    """Do dwóch miejsc po przecinku, połówki w górę, jak odsetki w tabelach Ministerstwa Finansów."""
+    return math.floor(x * 100 + 0.5 + 1e-7) / 100
+
+
 def _zl(x: float) -> int:
     return int(math.floor(x + 0.5 + 1e-9))
 
@@ -87,7 +92,10 @@ def konta_po_latach(d: dict, p: dict = PARAMS) -> dict:
 
 # ---------------------------------------------------------------- obligacje skarbowe
 def obligacja(d: dict, p: dict = PARAMS) -> dict:
-    """Obligacje detaliczne z oferty w `params`: sztuki po 100 zł, po wykupie zakup tej samej serii, na końcu wykup (także przed terminem)."""
+    """Obligacje detaliczne z oferty w `params`: sztuki po 100 zł, po wykupie zakup tej samej serii, na końcu wykup (także przed terminem).
+
+    Według listów emisyjnych MF: kwota z jednej sztuki do grosza, potem razy liczba sztuk; ROR i DOR od 2. miesiąca: `stopa_ref` + marża.
+    """
     _wymagaj(d["kod"] in p["obligacje"], "nieznana obligacja")
     o, konto, infl = p["obligacje"][d["kod"]], d.get("konto", "zwykle"), d.get("inflacja", 0.025)
     _wymagaj(konto in ("zwykle", "ike", "oki"), "konto: zwykle, ike albo oki")
@@ -99,33 +107,34 @@ def obligacja(d: dict, p: dict = PARAMS) -> dict:
     gotowka, wartosc, wiek = kwota - 100 * sztuki, 100.0, 0
     podatek = oplaty = podatek_oki = 0.0
 
-    def stopa(rok_obligacji):
-        return o["pierwsza"] if rok_obligacji == 0 or not o["indeksowana"] else max(infl, 0.0) + o["marza"]
+    def stopa(nr):
+        """Oprocentowanie w okresie odsetkowym `nr` (0 = pierwszy); w ROR i DOR okres to miesiąc."""
+        return o["pierwsza"] if nr == 0 or o["typ"] == "staly" else max(ref if o["typ"] == "zmienny" else infl, 0.0) + o["marza"]
 
     def dzis():
         """Wartość jednej sztuki z odsetkami narosłymi do dziś."""
         if okres == 1:
             return 100.0
         if okres == 3:
-            return 100 + 100 * o["pierwsza"] * wiek / 12
-        return (wartosc if kapitalizacja else 100.0) * (1 + stopa(wiek // 12) * (wiek % 12) / 12)
+            return 100 + _grosz(o["odsetki_wykup"] * wiek / termin)
+        return _grosz(wartosc * (1 + stopa(wiek // 12) * (wiek % 12) / 12))
 
     for t in range(1, miesiecy + 1):
         wiek += 1
-        r = stopa((wiek - 1) // 12) if okres == 12 else o["pierwsza"]
+        r = stopa((wiek - 1) // okres)
         kupon = 0.0
         if okres == 1:
-            kupon = 100 * sztuki * r / 12
+            kupon = sztuki * _grosz(100 * r / 12)
         elif okres == 12 and wiek % 12 == 0:
             if kapitalizacja:
                 wartosc *= 1 + r
             else:
-                kupon = 100 * sztuki * r
+                kupon = sztuki * _grosz(100 * r)
         podatek += belka * kupon
         gotowka += kupon * (1 - belka)
         wykup = wiek == termin
         if wykup:
-            odsetki = sztuki * (100 * o["pierwsza"] * termin / 12 if okres == 3 else wartosc - 100)
+            odsetki = sztuki * (o["odsetki_wykup"] if okres == 3 else _grosz(wartosc) - 100)
             podatek += belka * odsetki
             gotowka += 100 * sztuki + odsetki * (1 - belka)
             sztuki, wartosc, wiek = 0, 100.0, 0
@@ -138,8 +147,7 @@ def obligacja(d: dict, p: dict = PARAMS) -> dict:
     if przed_terminem:
         narosle = oplata = 0.0
         if o["oplata_tryb"] != "brak":
-            biezace = dzis() - (wartosc if kapitalizacja else 100.0)
-            narosle = dzis() - 100 if kapitalizacja else biezace
+            narosle = dzis() - 100
             do_odsetek = o["oplata_tryb"] == "odsetki" or wiek < okres
             oplata = min(o["oplata"], narosle) if do_odsetek else o["oplata"]
         dochod = sztuki * (narosle - oplata)
@@ -210,7 +218,7 @@ def umowa_zlecenie(d: dict, p: dict = PARAMS) -> dict:
 
 
 def dzialalnosc(d: dict, p: dict = PARAMS) -> dict:
-    """Rok na działalności: skala, liniowy albo ryczałt. `bez_pit`: część przychodu zwolniona z PIT (ulga na powrót)."""
+    """Rok na działalności: skala, liniowy albo ryczałt. `bez_pit`: część przychodu zwolniona z PIT (ulga na powrót). Najniższa zdrowotna za rok kalendarzowy: styczeń od płacy minimalnej z 2026 r., od lutego z 2027 r."""
     z, forma, zus = p["zus"], d["forma"], d.get("zus", "duzy")
     _wymagaj(forma in ("skala", "liniowy", "ryczalt") and zus in ("start", "maly", "duzy"), "nieznana forma albo ZUS")
     przychod, koszty, wolne = d["przychod"], d.get("koszty", 0.0), min(d.get("bez_pit", 0.0), d["przychod"])
@@ -225,7 +233,7 @@ def dzialalnosc(d: dict, p: dict = PARAMS) -> dict:
         pit = max(przychod - wolne - spol - zdr / 2, 0.0) * d.get("stawka_ryczaltu", 0.12)
     else:
         dochod = przychod - koszty - spol - fp
-        zdr = max((z["zdrowotna"] if forma == "skala" else z["zdrowotna_liniowy"]) * dochod, 12 * z["zdrowotna"] * p["placa_minimalna"])
+        zdr = max((z["zdrowotna"] if forma == "skala" else z["zdrowotna_liniowy"]) * dochod, z["zdrowotna_min_rok"])
         pit = (_skala(dochod - wolne, p) if forma == "skala"
                else max(dochod - wolne - min(zdr, z["limit_zdrowotnej_liniowy"]), 0.0) * p["pit"]["liniowy"])
     return {"spoleczne": spol + fp, "zdrowotna": zdr, "pit": pit, "na_reke": przychod - koszty - spol - fp - zdr - pit}

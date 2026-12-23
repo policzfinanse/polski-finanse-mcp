@@ -120,15 +120,15 @@ IKZE daje zwrot PIT dziś (12% albo 32% wpłaty), IKE zero podatku po 60 r.ż., 
 | kod | okres | 1. okres | potem | odsetki | opłata za wcześniejszy wykup |
 |---|---|---|---|---|---|
 | OTS | 3 mies. | 2,00% | stałe | przy wykupie | brak (bez odsetek) |
-| ROR | 1 rok | 4,00% | stopa ref. NBP | co miesiąc | 0,50 zł |
-| DOR | 2 lata | 4,15% | stopa ref. NBP + 0,15 pp | co miesiąc | 0,70 zł |
+| ROR | 1 rok | 4,00% (tylko 1. miesiąc) | stopa ref. NBP | co miesiąc | 0,50 zł |
+| DOR | 2 lata | 4,15% (tylko 1. miesiąc) | stopa ref. NBP + 0,15 pp | co miesiąc | 0,70 zł |
 | TOS | 3 lata | 4,40% | stałe | kapitalizacja roczna | 1,00 zł (do wys. odsetek) |
 | COI | 4 lata | 4,75% | inflacja + 1,50 pp | co rok (wypłata) | 2,00 zł |
 | EDO | 10 lat | 5,35% | inflacja + 2,00 pp | kapitalizacja roczna | 3,00 zł (do wys. odsetek) |
 | ROS | 6 lat (800+) | 5,00% | inflacja + 2,00 pp | kapitalizacja roczna | 2,00 zł (do wys. odsetek) |
 | ROD | 12 lat (800+) | 5,60% | inflacja + 2,50 pp | kapitalizacja roczna | 3,00 zł (do wys. odsetek) |
 
-Przykład (wyliczenie narzędzia, 10 000 zł, wyjście po 12 miesiącach, inflacja 3%, zwykłe konto): ROR 10 324 zł,
+Przykład (wyliczenie narzędzia, 10 000 zł, wyjście po 12 miesiącach, inflacja 3%, zwykłe konto): ROR 10 303 zł,
 EDO 10 190 zł (opłata 300 zł za 100 sztuk). Przy krótkim horyzoncie opłata stała w złotych zjada odsetki.
 Obligacje detaliczne na OKI są w koszyku **z limitem 25 tys. zł**. Oferta zmienia się co miesiąc: podaj miesiąc oferty.
 

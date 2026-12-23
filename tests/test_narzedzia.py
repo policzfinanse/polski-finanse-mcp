@@ -162,12 +162,18 @@ def test_obligacje_1_do_1_z_kalkulatorem(klucz):
     lok = {"50000|18": 0.04, "40000|30": 0.035, "200000|60": 0.045}.get(f"{kw}|{m}")
     wynik = obligacje.ranking(float(kw), int(m), float(inf), konto, lok)
     oczek = WZ_TS[klucz]
-    assert [x["kod"] for x in wynik] == [x[0] for x in oczek]
-    for x, (kod, koniec, podatek, oplaty, przed) in zip(wynik, oczek):
-        assert blisko(x["koniec"], koniec, 1e-6), kod
-        assert blisko(x["podatek"], podatek, 1e-6), kod
-        assert blisko(x["oplaty_wykupu"], oplaty, 1e-6), kod
+    # wzorzec sprzed poprawek z listów emisyjnych: bez zaokrąglania sztuki do grosza, z ROR i DOR po stopie 1. miesiąca i OTS po 0,50 zł
+    wynik = {x["kod"]: x for x in wynik}
+    for kod, koniec, podatek, oplaty, przed in oczek:
+        x = wynik[kod]
         assert x["przedterminowo"] == przed
+        if kod in ("ROR", "DOR", "OTS"):
+            assert x["koniec"] < koniec, kod
+            continue
+        grosze = 0 if kod == "LOKATA" else 0.005 * (float(kw) / 100 + 100) * (int(m) // 12 + 2)
+        assert blisko(x["koniec"], koniec, 1e-6 + grosze), kod
+        assert blisko(x["podatek"], podatek, 1e-6 + grosze), kod
+        assert blisko(x["oplaty_wykupu"], oplaty, 1e-6 + grosze), kod
 
 
 def test_progi_wykupu_edo_tos_coi_rok_1():
@@ -177,7 +183,7 @@ def test_progi_wykupu_edo_tos_coi_rok_1():
     assert t["EDO"]["przedterminowy_wykup"] and t["EDO"]["oplaty_wykupu"] == 300
     assert t["TOS"]["oplaty_wykupu"] == 100
     assert t["COI"]["oplaty_wykupu"] == 200
-    assert t["ROR"]["zwykle_konto_po_Belce"] == pytest.approx(10_324)
+    assert t["ROR"]["zwykle_konto_po_Belce"] == pytest.approx(10_302.94)
     assert t["EDO"]["zwykle_konto_po_Belce"] == pytest.approx(10_190.35)
     # limit 25 tys. zł i IKE: bez Belki (10 000 zł < 25 000 zł zwolnienia)
     assert t["EDO"]["OKI_25"] == pytest.approx(10_235) and t["EDO"]["IKE"] == pytest.approx(10_235)

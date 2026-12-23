@@ -26,13 +26,14 @@ WEKTORY = PACZKI / "golden_vectors_v2027.json"
 def parametry() -> dict:
     lata = range(krach.OD, krach.DO + 1)
     return {
-        "opis": "Parametry na 2027 rok. Źródła: ustawy i obwieszczenia opisane w src/finanse_pl_mcp/oki.py (ZRODLA_OKI).",
+        "opis": "Parametry na 2027 rok. Źródła: ustawy i obwieszczenia opisane w src/finanse_pl_mcp/oki.py (ZRODLA_OKI). "
+                "Zwroty akcji: A. Damodaran (NYU Stern), https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html, kursy: NBP, inflacja: GUS.",
         "placa_minimalna": oki.PLACA_MINIMALNA_2027,
         "pit": {"stawka_1": oki.PIT_PROG_1, "stawka_2": oki.PIT_PROG_2, "prog": oki.PIT_PROG_KWOTA, "kwota_zmniejszajaca": oki.KWOTA_ZMNIEJSZAJACA,
                 "koszty_etat": oki.KUP_ETAT_ROK, "koszty_zlecenie": mapa_pensji.KUP_ZLECENIE, "liniowy": oki.PIT_LINIOWY, "belka": oki.BELKA},
         "zus": {"emerytalna": 0.1952, "rentowa": 0.08, "chorobowa": 0.0245, "wypadkowa": 0.0167, "fundusz_pracy": oki.FUNDUSZ_PRACY, "fgsp": 0.001,
                 "emerytalna_pracownik": 0.0976, "rentowa_pracownik": 0.015, "emerytalna_firma": 0.0976, "rentowa_firma": 0.065,
-                "zdrowotna": oki.SKLADKA_ZDROWOTNA, "zdrowotna_liniowy": oki.ZDROWOTNA_LINIOWY, "limit_zdrowotnej_liniowy": oki.LIMIT_ZDROWOTNEJ_LINIOWY_2027,
+                "zdrowotna": oki.SKLADKA_ZDROWOTNA, "zdrowotna_min_rok": round(oki.ZDROWOTNA_MIN_ROK_2027, 2), "zdrowotna_liniowy": oki.ZDROWOTNA_LINIOWY, "limit_zdrowotnej_liniowy": oki.LIMIT_ZDROWOTNEJ_LINIOWY_2027,
                 "limit_roczny": oki.LIMIT_30_KROTNOSCI_2027, "prognoza_plac": oki.PROGNOZA_PLAC_2027, "srednia_iv_kw": oki.SREDNIA_IV_KW_2026},
         "oki": {"stawka_2027": oki.STAWKA_2027, "czesc_stopy": oki.WSP_STAWKI, "stawka_min": oki.STAWKA_MIN, "stopa_ref": oki.STOPA_REF_31_10_2026,
                 "limit_oszczednosci": oki.LIMIT_OSZCZ, "limit_laczny": oki.LIMIT_LACZNY},
@@ -41,8 +42,8 @@ def parametry() -> dict:
         "ppk": {"powitalna": ppk.POWITALNA, "doplata_roczna": ppk.DOPLATA_ROCZNA, "oplata_max": ppk.OPLATA_MAX},
         "strata": {"lat": oki.STRATA_LAT, "czesc_roczna": oki.STRATA_CZESC_ROCZNA, "jednorazowo": oki.STRATA_JEDNORAZOWO},
         "ulga_na_powrot": {"limit": ulga_powrot.LIMIT, "lat": ulga_powrot.LAT},
-        "obligacje": {o["kod"]: {"miesiecy": o["miesiecy"], "okres_mies": o["okresMies"], "kapitalizacja": o["kapitalizacja"], "indeksowana": o["typ"] == "inflacja",
-                                 "pierwsza": o["pierwsza"], "marza": o["marza"] or 0, "oplata": o["oplata"], "oplata_tryb": o["oplataTryb"]}
+        "obligacje": {o["kod"]: {"miesiecy": o["miesiecy"], "okres_mies": o["okresMies"], "kapitalizacja": o["kapitalizacja"], "typ": o["typ"],
+                                 "pierwsza": o["pierwsza"], "marza": o["marza"] or 0, "odsetki_wykup": o.get("odsetkiWykup", 0), "oplata": o["oplata"], "oplata_tryb": o["oplataTryb"]}
                       for o in obligacje.OBLIGACJE},
         "krach": {"akcje_usd": {str(r): round(krach.USA[r], 6) for r in lata}, "usdpln": {str(r): krach.KURS[r] for r in range(krach.OD - 1, krach.DO + 1)},
                   "inflacja": {str(r): round(krach.CPI[r] / 100, 6) for r in lata}},
@@ -153,12 +154,18 @@ RECZNE = [
     ("oki_podatek", {"bez_zwolnienia": 10_000, "rok": 2029, "stopa_ref": 0.001}, {"stawka": 0.001, "podatek_zl": 10}, "19% × 0,1% to mniej niż najniższa stawka 0,1%"),
     ("konta_po_latach", {"kwota": 10_000, "zwrot": 0.1, "lata": 1}, {"ike": 11_000, "ikze": 11_100, "zwykle": 10_810, "zwykle_podatek_co_rok": 10_810}, "IKZE: 11 000 × 90% + 1 200 zwrotu PIT"),
     ("konta_po_latach", {"kwota": 40_000, "zwrot": 0, "lata": 5, "stawka_pit": 0.32}, {"ike": 40_000, "ikze": 48_800, "ponad_limit_ike": 9_901, "ponad_limit_ikze": 27_960.40}, "36 000 + 12 800"),
-    ("obligacja", {"kod": "OTS", "kwota": 10_000, "miesiecy": 3}, {"na_reke": 10_040.50, "podatek": 9.50, "oplaty": 0}, "100 × 0,50 zł odsetek minus 19%"),
-    ("obligacja", {"kod": "TOS", "kwota": 100, "miesiecy": 2}, {"na_reke": 100, "oplaty": 0.733333}, "opłata nie większa niż odsetki 0,73 zł"),
-    ("obligacja", {"kod": "TOS", "kwota": 1000, "miesiecy": 36, "konto": "ike"}, {"na_reke": 1137.893184, "podatek": 0}, "1000 × 1,044³"),
+    ("obligacja", {"kod": "OTS", "kwota": 10_000, "miesiecy": 3}, {"na_reke": 10_039.69, "podatek": 9.31, "oplaty": 0}, "100 × 0,49 zł odsetek z listu emisyjnego minus 19%"),
+    ("obligacja", {"kod": "TOS", "kwota": 100, "miesiecy": 2}, {"na_reke": 100, "oplaty": 0.73}, "opłata nie większa niż odsetki 0,73 zł"),
+    ("obligacja", {"kod": "TOS", "kwota": 1000, "miesiecy": 36, "konto": "ike"}, {"na_reke": 1137.90, "podatek": 0}, "10 × 113,79 zł; 100 × 1,044³ = 113,789 zł"),
+    ("obligacja", {"kod": "ROR", "kwota": 10_000, "miesiecy": 12}, {"na_reke": 10_302.94, "podatek": 71.06}, "100 × (0,33 + 11 × 0,31) = 374 zł minus 19%; od 2. miesiąca 3,75%"),
+    ("obligacja", {"kod": "ROR", "kwota": 10_000, "miesiecy": 3, "konto": "ike"}, {"na_reke": 10_045, "oplaty": 50}, "100 × (0,33 + 2 × 0,31) minus 50 zł opłaty"),
+    ("obligacja", {"kod": "ROR", "kwota": 10_000, "miesiecy": 12, "konto": "ike", "stopa_ref": 0.0525}, {"na_reke": 10_517}, "100 × (0,33 + 11 × 0,44)"),
+    ("obligacja", {"kod": "DOR", "kwota": 10_000, "miesiecy": 24, "konto": "ike"}, {"na_reke": 10_794}, "100 × (0,35 + 23 × 0,33); 3,75% + 0,15 pp"),
+    ("obligacja", {"kod": "COI", "kwota": 1000, "miesiecy": 24, "konto": "ike", "inflacja": 0.03}, {"na_reke": 1072.50, "oplaty": 20}, "47,50 + 45,00 minus 20 zł opłaty"),
     ("obligacja", {"kod": "EDO", "kwota": 100, "miesiecy": 12, "konto": "ike"}, {"na_reke": 102.35, "oplaty": 3}, "105,35 minus 3 zł opłaty"),
     ("umowa_o_prace", {"brutto_mies": 10_000}, {"spoleczne": 16_452, "zdrowotna": 9_319.32, "pit": 8_465.76, "na_reke": 85_762.92}, "13,71%; 9% × 103 548; 12% × 100 548 - 3 600"),
     ("umowa_zlecenie", {"brutto_mies": 5000, "chorobowa": False}, {"spoleczne": 6_756, "zdrowotna": 4_791.96, "pit": 1_511.424}, "12% × 80% × 53 244 - 3 600"),
+    ("dzialalnosc", {"forma": "skala", "przychod": 30_000, "koszty": 20_000}, {"zdrowotna": 5333.04}, "9% × (4 806 + 11 × 4 950)"),
     ("ulga_na_powrot", {"kwota_mies": 20_000, "forma": "ryczalt"}, {"zysk_rocznie": 10_263.36, "zysk_razem": 41_053.44}, "85 528 × 12%"),
     ("ulga_na_powrot", {"kwota_mies": 20_000, "forma": "liniowy"}, {"zysk_rocznie": 16_250.32}, "85 528 × 19%"),
     ("ulga_na_powrot", {"kwota_mies": 7000}, {"pit_z_ulga": 0}, "84 000 zł mieści się w limicie"),
@@ -283,8 +290,8 @@ def wektory() -> dict:
 
 def pliki() -> dict:
     p = json.dumps(parametry(), ensure_ascii=False, indent=1) + "\n"
-    typ = ("export interface ParametryObligacji {\n  miesiecy: number; okres_mies: number; kapitalizacja: boolean; indeksowana: boolean; pierwsza: number;\n"
-           "  marza: number; oplata: number; oplata_tryb: string;\n}\n\n")
+    typ = ("export interface ParametryObligacji {\n  miesiecy: number; okres_mies: number; kapitalizacja: boolean; typ: string; pierwsza: number;\n"
+           "  marza: number; odsetki_wykup: number; oplata: number; oplata_tryb: string;\n}\n\n")
     ts = ("// Plik zbudowany przez scripts/zbuduj_core.py, nie edytuj ręcznie.\n" + typ + "const DANE = " + p.rstrip() + ";\n\n"
           'export type Params = Omit<typeof DANE, "obligacje" | "krach"> & {\n  obligacje: Record<string, ParametryObligacji>;\n'
           "  krach: { akcje_usd: Record<string, number>; usdpln: Record<string, number>; inflacja: Record<string, number> };\n};\n\nexport const PARAMS: Params = DANE;\n")

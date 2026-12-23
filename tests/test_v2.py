@@ -62,7 +62,7 @@ def test_edo_z_marza_1_25_koszt_zerwania_i_break_even():
     z = w["zerwanie_dzis"]
     narosle = 100 * 1.0725 * 1.0625 * 1.025 - 100
     assert z["oplata_za_wykup"] == 400
-    assert blisko(z["podatek_belki"], 0.19 * 200 * (narosle - 2))
+    assert blisko(z["podatek_belki"], 0.19 * 200 * (round(narosle, 2) - 2))
     assert z["sztuk_nowej"] == 223 and w["horyzont_miesiace"] == 90
     assert w["wygrywa"] == "zamiana" and w["break_even_miesiac"] == 54
     # od break-even do końca horyzontu zamiana nie przegrywa
@@ -79,9 +79,9 @@ def test_wyzsza_marza_starej_serii_trzymanie_wygrywa():
 def test_coi_po_pierwszym_roku_pelna_oplata_nawet_ponad_odsetki():
     coi = O.obligacja("COI")
     s = Z.stan_sztuki(coi, 13, [0.0475, 0.045], 0.03)      # miesiąc po kuponie: narosło 0,375 zł
-    assert blisko(s["narosle"], 100 * 0.045 / 12) and s["oplata"] == 2
+    assert blisko(s["narosle"], 0.38) and s["oplata"] == 2
     s1 = Z.stan_sztuki(coi, 5, [0.0475], 0.03)            # 1. rok: opłata do wysokości odsetek
-    assert blisko(s1["oplata"], min(2, 100 * 0.0475 * 5 / 12))
+    assert blisko(s1["oplata"], min(2, 1.98))
 
 
 def test_zerwanie_na_ike_bez_belki():

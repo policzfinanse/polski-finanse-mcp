@@ -15,6 +15,8 @@ from __future__ import annotations
 import math
 
 from . import obligacje
+from .obligacje import do_grosza
+from .oki import STOPA_REF_31_10_2026
 
 NOMINAL = 100.0
 BELKA = obligacje.BELKA
@@ -22,8 +24,8 @@ CENA_ZAMIANY = 99.90
 
 
 def _stopa(o: dict, p: int, stopy: list, inflacja: float) -> float:
-    """Oprocentowanie okresu p (0 = pierwszy): z listy, gdy okres już się zaczął; dalej indeksowane =
-    max(inflacja, 0) + marża, stałe = ostatnia znana."""
+    """Oprocentowanie rocznego okresu p (0 = pierwszy): z listy, gdy okres już się zaczął; dalej indeksowane =
+    max(inflacja, 0) + marża, stałe = ostatnia znana. ROR i DOR liczy `sciezka_starej`."""
     if p < len(stopy):
         return stopy[p]
     if o["typ"] == "inflacja":
@@ -31,11 +33,16 @@ def _stopa(o: dict, p: int, stopy: list, inflacja: float) -> float:
     return stopy[-1]
 
 
+def _ots(o: dict, stopy: list) -> float:
+    """Odsetki z 1 OTS w dniu wykupu: kwota z listu bieżącej serii, a dla innej stopy z liczby dni (90/365)."""
+    return o["odsetkiWykup"] if abs(stopy[0] - o["pierwsza"]) < 1e-9 else do_grosza(NOMINAL * stopy[0] * 90 / 365)
+
+
 def stan_sztuki(o: dict, k: int, stopy: list, inflacja: float) -> dict:
     """Wartość 1 obligacji po k miesiącach od zakupu (k < okres serii): narosłe odsetki i opłata przy wykupie teraz."""
     okres = o["okresMies"]
     if o["kod"] == "OTS":
-        narosle = NOMINAL * stopy[0] * (k / 12)
+        narosle = _ots(o, stopy) * k / o["miesiecy"]
     elif okres == 1:
         narosle = 0.0
     else:
@@ -49,6 +56,7 @@ def stan_sztuki(o: dict, k: int, stopy: list, inflacja: float) -> dict:
             narosle = V * (1 + r * czesc) - NOMINAL
         else:
             narosle = NOMINAL * r * czesc
+    narosle = do_grosza(narosle)
     if o["oplataTryb"] == "brak":
         oplata = 0.0
         narosle = 0.0 if o["kod"] == "OTS" else narosle    # OTS przedterminowo: zwrot 100 zł, bez odsetek
@@ -64,14 +72,14 @@ def wykup_teraz(o: dict, k: int, n: int, stopy: list, inflacja: float, konto: st
     o = dict(o, oplata=o["oplata"] if oplata_zl is None else oplata_zl)
     if k >= o["miesiecy"]:
         if o["kod"] == "OTS":
-            ods = NOMINAL * stopy[0] * (o["miesiecy"] / 12)
+            ods = _ots(o, stopy)
         elif o["kapitalizacja"]:
             V = NOMINAL
             for i in range(o["miesiecy"] // 12):
                 V *= 1 + _stopa(o, i, stopy, inflacja)
-            ods = V - NOMINAL
+            ods = do_grosza(V) - NOMINAL
         elif o["okresMies"] == 12:                       # COI: ostatni kupon roczny
-            ods = NOMINAL * _stopa(o, o["miesiecy"] // 12 - 1, stopy, inflacja)
+            ods = do_grosza(NOMINAL * _stopa(o, o["miesiecy"] // 12 - 1, stopy, inflacja))
         else:
             ods = 0.0                                    # ROR/DOR: ostatni kupon miesięczny liczony w ścieżce
         pod = BELKA * max(0.0, n * ods) if konto == "zwykle" else 0.0
@@ -84,8 +92,9 @@ def wykup_teraz(o: dict, k: int, n: int, stopy: list, inflacja: float, konto: st
 
 
 def sciezka_starej(o: dict, k0: int, n: int, stopy: list, inflacja: float, konto: str, m: int,
-                   oplata_zl: float | None = None) -> dict:
+                   oplata_zl: float | None = None, stopa_ref: float = STOPA_REF_31_10_2026) -> dict:
     """Gotówka po m miesiącach od dziś, gdy trzymasz starą serię i wtedy ją wykupujesz (k0 + m ≤ miesiecy).
+    ROR/DOR: ostatnia podana stopa to bieżący miesiąc, od następnego stopa referencyjna NBP + marża.
     Kupony po dziś (COI rocznie, ROR/DOR miesięcznie) po Belce trafiają do gotówki bez odsetek."""
     if k0 + m > o["miesiecy"]:
         raise ValueError("horyzont dłuższy niż czas do wykupu starej serii")
@@ -93,9 +102,10 @@ def sciezka_starej(o: dict, k0: int, n: int, stopy: list, inflacja: float, konto
     zwykle = konto == "zwykle"
     for k in range(k0 + 1, k0 + m + 1):
         if o["okresMies"] == 1:
-            kupon = n * NOMINAL * _stopa(o, 0, stopy, inflacja) / 12
+            r = stopy[-1] if k == k0 + 1 else max(stopa_ref, 0.0) + (o["marza"] or 0.0)
+            kupon = n * do_grosza(NOMINAL * r / 12)
         elif o["okresMies"] == 12 and not o["kapitalizacja"] and k % 12 == 0 and k < o["miesiecy"]:
-            kupon = n * NOMINAL * _stopa(o, k // 12 - 1, stopy, inflacja)
+            kupon = n * do_grosza(NOMINAL * _stopa(o, k // 12 - 1, stopy, inflacja))
         else:
             kupon = 0.0
         pod = BELKA * kupon if zwykle else 0.0
@@ -106,7 +116,7 @@ def sciezka_starej(o: dict, k0: int, n: int, stopy: list, inflacja: float, konto
 
 
 def porownaj(stara: dict, k0: int, n: int, stopy: list, nowa: dict, inflacja: float, konto: str,
-             horyzont: int | None = None, oplata_starej: float | None = None) -> dict:
+             horyzont: int | None = None, oplata_starej: float | None = None, stopa_ref: float = STOPA_REF_31_10_2026) -> dict:
     """Trzymaj starą vs zerwij dziś i kup nową (pełne sztuki po 100 zł, reszta w gotówce)."""
     pozostalo = stara["miesiecy"] - k0
     if pozostalo <= 0:
@@ -119,8 +129,8 @@ def porownaj(stara: dict, k0: int, n: int, stopy: list, nowa: dict, inflacja: fl
     wartosc_dzis = n * NOMINAL + n * stan_sztuki(stara, k0, stopy, inflacja)["narosle"]
     tab = []
     for m in range(1, H + 1):
-        a = sciezka_starej(stara, k0, n, stopy, inflacja, konto, m, oplata_starej)["gotowka"]
-        b = obligacje.symuluj_obligacje(nowa, kapital_nowej, m, inflacja, konto)["koniec"]
+        a = sciezka_starej(stara, k0, n, stopy, inflacja, konto, m, oplata_starej, stopa_ref)["gotowka"]
+        b = obligacje.symuluj_obligacje(nowa, kapital_nowej, m, inflacja, konto, stopa_ref)["koniec"]
         tab.append((m, a, b))
     a_H, b_H = tab[-1][1], tab[-1][2]
     break_even = None
