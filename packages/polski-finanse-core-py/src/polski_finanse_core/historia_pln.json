@@ -29,8 +29,8 @@
   },
   {
    "instytucja": "GUS",
-   "co": "system wag CPI (Dziedzinowa Baza Wiedzy)",
-   "url": "https://api-dbw.stat.gov.pl/api/1.1.0/variable/variable-data-section?id-zmienna=304&id-przekroj={738|1698}&id-rok={rok}&id-okres=282&ile-na-stronie=5000&numer-strony=0&lang=pl",
+   "co": "wskaźniki cen miesiąc do miesiąca od 1995 r.",
+   "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultstronaopisowa/4741/1/1/miesieczne_wskazniki_cen_towarow_i_uslug_konsumpcyjnych_od_1982_roku__3.csv",
    "pobrano": "2026-12-23",
    "licencja": "stat.gov.pl/copyright: wolno kopiować do własnych opracowań pod warunkiem podania źródła; baza BDL na licencji CC BY 4.0"
   },

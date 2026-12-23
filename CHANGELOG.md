@@ -7,6 +7,7 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ### Zmienione
 - Inflacja w USA w `usa_1928_2025.json` pochodzi teraz prosto z urzędu BLS (seria CUUR0000SA0), a nie z FRED. Wszystkie wartości są takie same, więc wyniki się nie zmieniają.
+- Dane do losowania historii (`HISTORIA_PLN`) podają właściwy plik GUS przy inflacji: wskaźniki miesiąc do miesiąca. Wcześniej był tam adres wag koszyka. Liczby bez zmian.
 
 ## [5.2.1] – 2026-12-23
 
