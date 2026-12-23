@@ -323,5 +323,5 @@ def test_kazda_odpowiedz_ma_zrodlo_date_klauzule():
     assert set(wsady) == set(N.FUNKCJE)
     for nazwa, wsad in wsady.items():
         d = N.FUNKCJE[nazwa](wsad)
-        assert d["zrodla"] and d["stan_danych"] in ("18.12.2026", "22.12.2026") and "nie stanowią porady" in d["klauzula"], nazwa
+        assert d["zrodla"] and d["stan_danych"] in ("18.12.2026", "22.12.2026", "23.12.2026") and "nie stanowią porady" in d["klauzula"], nazwa
         json.dumps(d, ensure_ascii=False)   # da się zserializować

@@ -1,13 +1,13 @@
 {
  "adres": "https://policzfinanse.pl/mcp",
- "wersja": "4.0.1",
- "liczba_narzedzi": 33,
+ "wersja": "5.0.0",
+ "liczba_narzedzi": 39,
  "seo": {
   "title": "Polskie finanse w Twoim AI: darmowy serwer MCP",
-  "description": "33 narzędzia do polskich finansów dla Claude, Cursor i VS Code: OKI, IKE, IKZE, PPK, obligacje, kredyt, PIT-38. Otwarty kod MIT, działa na Twoim komputerze."
+  "description": "39 narzędzi do polskich finansów dla Claude, Cursor i VS Code: OKI, IKE, IKZE, PPK, obligacje, kredyt, PIT-38. Otwarty kod MIT, działa na Twoim komputerze."
  },
  "naglowek": "Policz polskie finanse prosto w swoim AI",
- "wstep": "To darmowy dodatek do Claude, Cursor i VS Code. Pytasz zwykłym zdaniem, a odpowiedź liczy kod, nie model. Serwer ma 33 narzędzia, zna polskie przepisy na 2027 rok i przy każdym wyniku podaje źródło.",
+ "wstep": "To darmowy dodatek do Claude, Cursor i VS Code. Pytasz zwykłym zdaniem, a odpowiedź liczy kod, nie model. Serwer ma 39 narzędzi, zna polskie przepisy na 2027 rok i przy każdym wyniku podaje źródło.",
  "zalety": [
   "Przy każdym wyniku dostajesz źródło danych i datę, z której pochodzą.",
   "Serwer liczy na Twoim komputerze i niczego nie wysyła. Samo pytanie widzi jednak Twój asystent AI, tak jak każdą rozmowę.",
@@ -122,6 +122,24 @@
      "tytul": "Koszt czekania z inwestowaniem",
      "opis": "Ile kosztuje każdy rok odkładania startu na później.",
      "kalkulator": "/koszt-czekania"
+    },
+    {
+     "nazwa": "krach_historyczny_pln",
+     "tytul": "Start tuż przed krachem, w złotych",
+     "opis": "Start tuż przed krachem 2000, 2008 albo 2022, policzony w złotych.",
+     "kalkulator": "/czekanie-na-krach-vs-regularne-wplaty-pln"
+    },
+    {
+     "nazwa": "kolejnosc_zwrotow_emerytura",
+     "tytul": "Emerytura z portfela, gdy krach przychodzi na początku",
+     "opis": "Czy pieniędzy na emeryturze wystarczy, gdy krach przyjdzie na początku.",
+     "kalkulator": "/poduszka-gotowkowa-a-emerytura-sekwencja-stop"
+    },
+    {
+     "nazwa": "coast_fire_pl",
+     "tytul": "Coast FIRE i Barista FIRE z ZUS",
+     "opis": "Ile mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela.",
+     "kalkulator": "/emerytura-4-procent"
     }
    ]
   },
@@ -168,6 +186,12 @@
      "tytul": "Zerwać obligacje przed terminem czy trzymać",
      "opis": "Ile dostaniesz dziś za jedną obligację i czy lepiej ją trzymać.",
      "kalkulator": "/zrywanie-obligacji-edo-tos-kiedy-sie-oplaca"
+    },
+    {
+     "nazwa": "obligacje_drabina",
+     "tytul": "Drabina obligacji skarbowych",
+     "opis": "Jak kupować obligacje, żeby po latach co miesiąc dostawać pieniądze.",
+     "kalkulator": "/obligacje-skarbowe"
     }
    ]
   },
@@ -261,6 +285,18 @@
      "tytul": "Podatek od akcji pracowniczych RSU i ESPP",
      "opis": "Podatek od akcji, które dostajesz od pracodawcy.",
      "kalkulator": "/kalkulator-rsu-espp"
+    },
+    {
+     "nazwa": "podatki_pensja_2027",
+     "tytul": "Gdzie idzie Twoja pensja w 2027 roku",
+     "opis": "Gdzie idzie Twoja pensja: składki, PIT i to, co zostaje na rękę.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "ulga_na_powrot",
+     "tytul": "Ulga na powrót: ile PIT zostaje w kieszeni",
+     "opis": "Ile PIT zostaje w kieszeni po powrocie z zagranicy.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
     },
     {
      "nazwa": "policz_leasing_co2_2027",

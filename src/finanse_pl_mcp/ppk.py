@@ -28,10 +28,9 @@ ZRODLO_USTAWA = ("Ustawa z 4.10.2018 o pracowniczych planach kapitałowych, teks
                  "(https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf), odczyt art. 26, 27, 31, 32, 49, 99, 105: "
                  "18.12.2026")
 ZRODLO_MINIMALNE = ("Rozporządzenie Rady Ministrów z 14.09.2026 w sprawie minimalnego wynagrodzenia w 2027 r., "
-                    "Dz.U. 2026 poz. 1213 (https://eli.gov.pl/eli/DU/2026/1213/ogl/pol): 4 950 zł; kwotę "
-                    "potwierdzają wyniki wyszukiwania z 18.12.2026, tekstu rozporządzenia nie otwierałem")
+                    "Dz.U. 2026 poz. 1213, § 1: 4 950 zł, https://api.sejm.gov.pl/eli/acts/DU/2026/1213/text.pdf; odczyt 23.12.2026")
 ZRODLO_PIT = ("Ustawa o PIT: wpłata pracodawcy do PPK jest przychodem pracownika ze stosunku pracy i podlega PIT wg skali "
-              "(art. 12 ust. 1; reguła ogólna, tekstu nie otwierałem w tym repozytorium); Belka 19% (art. 30a ust. 1)")
+              "(art. 12 ust. 1); Belka 19% (art. 30a ust. 1)")
 
 
 def miesieczna(r: float) -> float:

@@ -23,7 +23,8 @@ def test_kazde_narzedzie_ma_sciezke():
              "pit-38-etf-fifo-dywidendy", "oplaty-ter", "kalkulator-uop-vs-jdg-2027", "kalkulator-emerytura-zus-luka",
              "zrywanie-obligacji-edo-tos-kiedy-sie-oplaca",
              "mieszkanie-na-wynajem-vs-edo-i-etf-polska", "audytor-tfi", "ceny-mieszkan-17-miast",
-             "dywidendy-czy-etf-akumulujacy", "kalkulator-rsu-espp"}  # adresy portalu, sprawdzone HTTP 200 22.12.2026
+             "dywidendy-czy-etf-akumulujacy", "kalkulator-rsu-espp",
+             "czekanie-na-krach-vs-regularne-wplaty-pln", "poduszka-gotowkowa-a-emerytura-sekwencja-stop"}  # sprawdzone HTTP 200 23.12.2026
     assert set(N.SCIEZKI_PORTALU.values()) <= znane
 
 

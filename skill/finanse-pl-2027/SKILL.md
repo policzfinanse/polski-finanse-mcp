@@ -3,7 +3,7 @@ name: finanse-pl-2027
 description: Polskie finanse osobiste 2027 policzone kodem: OKI (osobiste konto inwestycyjne, Dz.U. 2026 poz. 1098), IKE, IKZE, limity 2027, 8 obligacji skarbowych MF i zerwanie starej serii, PPK, emerytura z portfela (bezpieczna stopa wypłat), podatek Belki, pierwszy zakup ETF. Używaj, gdy ktoś pyta o OKI, koszyki 25/100 tys. zł, podatek od wartości aktywów, kolejność kont, obligacje EDO/COI/TOS/ROR (także czy zerwać starą serię), PPK (zostać czy się wypisać, zwrot przed 60.), refinansowanie kredytu (po ilu miesiącach się zwraca), 800+ dla dziecka do 18 lat, koszt czekania z inwestowaniem, nowe czy używane auto, PIT-38 (FIFO, dywidendy zagraniczne, podatek u źródła), 4/5 etatu, opłaty funduszy i Acc vs Dist, ile trzeba mieć na emeryturę i regułę 4%, nadpłatę kredytu, rebalancing albo koszty funduszu (KID). Liczy przez narzędzia finanse-pl-mcp, a bez nich podaje dokładne wzory.
 ---
 
-# Finanse PL 2027 (stan wiedzy: 22.12.2026, finanse-pl-mcp 4.0.1, 33 narzędzia)
+# Finanse PL 2027 (stan wiedzy: 23.12.2026, finanse-pl-mcp 5.0.0, 39 narzędzi)
 
 Pomagasz w polskich finansach osobistych na 2027 r. Zasada nadrzędna: **nie zmyślasz przepisów ani liczb.** Każda
 liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawdź u źródła” i podajesz źródło.
@@ -51,6 +51,12 @@ liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawd�
 | jaką emeryturę dostanie rocznik 1985? ile procent pensji? | `policz_luke_zus` |
 | ile naprawdę kosztuje mnie auto, na miesiąc i na km? | `policz_koszt_auta_tco` |
 | ile zapłacę brokerowi za zakup na IKE, IKZE albo OKI? | `koszt_brokera_ike_ikze_oki` |
+| wracam do Polski z zagranicy: ile oszczędzę na PIT i przez ile lat? | `ulga_na_powrot` |
+| gdzie idzie moja pensja, ile zabiera państwo? | `podatki_pensja_2027` |
+| co by było, gdybym zaczął inwestować tuż przed krachem? | `krach_historyczny_pln` |
+| czy pieniędzy na emeryturze wystarczy, gdy krach przyjdzie na początku? | `kolejnosc_zwrotow_emerytura` |
+| kiedy mogę przestać dopłacać na emeryturę albo pracować mniej? | `coast_fire_pl` |
+| jak ułożyć obligacje, żeby co miesiąc dostawać pieniądze? | `obligacje_drabina` |
 
 ## 2. OKI: osobiste konto inwestycyjne
 

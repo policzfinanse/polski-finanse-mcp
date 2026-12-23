@@ -1856,6 +1856,319 @@
           "kwota"
         ]
       }
+    },
+    {
+      "name": "ulga_na_powrot",
+      "description": "Dla osoby, która przeprowadziła się do Polski: PIT z ulgą i bez niej, zysk w roku i przez 4 lata, lata do wyboru i warunki z ustawy. Etat, skala, liniowy i ryczałt. Składka zdrowotna i ZUS zostają. Użyj przy pytaniach o powrót z zagranicy i PIT-0.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "kwota_mies": {
+            "type": "NUMBER",
+            "description": "Etat: pensja brutto; działalność: faktura netto, zł miesięcznie"
+          },
+          "forma": {
+            "type": "STRING",
+            "enum": [
+              "uop",
+              "skala",
+              "liniowy",
+              "ryczalt"
+            ],
+            "description": "(domyślnie \"uop\")"
+          },
+          "rok_przeprowadzki": {
+            "type": "INTEGER",
+            "description": "Rok, w którym przenosisz miejsce zamieszkania do Polski (domyślnie 2027)"
+          },
+          "rok_wyjazdu": {
+            "type": "INTEGER",
+            "description": "Ostatni rok, w którym mieszkałeś w Polsce; pozwala sprawdzić warunek trzech lat"
+          },
+          "koszty_firmowe_mies": {
+            "type": "NUMBER",
+            "description": "Działalność: koszty netto miesięcznie, zł (domyślnie 0)"
+          },
+          "zus": {
+            "type": "STRING",
+            "enum": [
+              "start",
+              "maly",
+              "duzy"
+            ],
+            "description": "Działalność: start = ulga na start, potem mały ZUS (domyślnie \"duzy\")"
+          },
+          "stawka_ryczaltu": {
+            "type": "NUMBER",
+            "description": "Ryczałt: stawka, % (dozwolone: 8.5, 12, 14, 15, 17) (domyślnie 12)"
+          }
+        },
+        "required": [
+          "kwota_mies"
+        ]
+      }
+    },
+    {
+      "name": "podatki_pensja_2027",
+      "description": "Rozkłada cały koszt pracy na składki pracodawcy, ZUS, zdrowotną, PIT i kwotę na rękę: w roku, średnio na miesiąc i z każdych 100 zł. Etat, zlecenie, skala, liniowy i ryczałt, z progiem 120 000 zł i limitem składek. Opcjonalnie VAT w zakupach.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "kwota_mies": {
+            "type": "NUMBER",
+            "description": "Etat i zlecenie: brutto; działalność: faktura netto, zł miesięcznie"
+          },
+          "forma": {
+            "type": "STRING",
+            "enum": [
+              "uop",
+              "zlecenie",
+              "skala",
+              "liniowy",
+              "ryczalt"
+            ],
+            "description": "(domyślnie \"uop\")"
+          },
+          "skladka_chorobowa": {
+            "type": "BOOLEAN",
+            "description": "Zlecenie: dobrowolna składka chorobowa (domyślnie true)"
+          },
+          "wydatki_mies": {
+            "type": "NUMBER",
+            "description": "Do VAT-u w zakupach: ile wydajesz miesięcznie, zł"
+          },
+          "srednia_stawka_vat": {
+            "type": "NUMBER",
+            "description": "Średnia stawka VAT w Twoich wydatkach, % (0-23)"
+          },
+          "koszty_firmowe_mies": {
+            "type": "NUMBER",
+            "description": "Działalność: koszty netto miesięcznie, zł (domyślnie 0)"
+          },
+          "zus": {
+            "type": "STRING",
+            "enum": [
+              "start",
+              "maly",
+              "duzy"
+            ],
+            "description": "Działalność: start = ulga na start, potem mały ZUS (domyślnie \"duzy\")"
+          },
+          "stawka_ryczaltu": {
+            "type": "NUMBER",
+            "description": "Ryczałt: stawka, % (dozwolone: 8.5, 12, 14, 15, 17) (domyślnie 12)"
+          }
+        },
+        "required": [
+          "kwota_mies"
+        ]
+      }
+    },
+    {
+      "name": "krach_historyczny_pln",
+      "description": "Co by było, gdyby zacząć inwestować w akcje z USA w wybranym roku, np. 2000, 2008 albo 2022: wartość rok po roku w złotych, największy spadek w złotych i w dolarach, wpływ kursu dolara, wynik po inflacji i koszt sprzedaży w panice.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "rok_startu": {
+            "type": "INTEGER",
+            "description": "Wpłata na początku tego roku (domyślnie 2000)"
+          },
+          "lata": {
+            "type": "INTEGER",
+            "description": "Ile lat trzymasz; domyślnie 15 albo do końca danych"
+          },
+          "kwota": {
+            "type": "NUMBER",
+            "description": "Wpłata na start, zł (domyślnie 10000)"
+          },
+          "wplata_roczna": {
+            "type": "NUMBER",
+            "description": "Kolejna wpłata na początku każdego roku, także pierwszego, zł (domyślnie 0)"
+          },
+          "powrot_po_latach": {
+            "type": "INTEGER",
+            "description": "Sprzedaż w panice: po ilu latach wracasz (domyślnie 2)"
+          }
+        }
+      }
+    },
+    {
+      "name": "kolejnosc_zwrotow_emerytura",
+      "description": "Te same stopy zwrotu w dwóch kolejnościach: czy pieniędzy wystarczy, gdy słabe lata są na początku emerytury albo na końcu. Porównuje same akcje, bufor w obligacjach, stały podział i wypłaty w paśmie 15%, także na wszystkich startach z historii USA od 1928 r.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "kapital": {
+            "type": "NUMBER",
+            "description": "Oszczędności na start emerytury, zł"
+          },
+          "wyplata_mies": {
+            "type": "NUMBER",
+            "description": "Wypłata miesięczna w cenach z dziś, zł (albo `stopa_wyplaty`)"
+          },
+          "stopa_wyplaty": {
+            "type": "NUMBER",
+            "description": "% kapitału w pierwszym roku, potem ta sama kwota po inflacji (domyślnie 4)"
+          },
+          "lata": {
+            "type": "INTEGER",
+            "description": "(domyślnie 30)"
+          },
+          "rok_startu": {
+            "type": "INTEGER",
+            "description": "Początek emerytury w historii USA, od 1928; domyślnie 1966"
+          },
+          "zwroty_realne": {
+            "type": "ARRAY",
+            "description": "Własne stopy zwrotu ponad inflację, rok po roku, % (zamiast historii)",
+            "items": {
+              "type": "NUMBER"
+            }
+          },
+          "lat_bufora": {
+            "type": "INTEGER",
+            "description": "Ile lat wypłat trzymasz w obligacjach (domyślnie 3)"
+          },
+          "zwrot_obligacji_realny": {
+            "type": "NUMBER",
+            "description": "% ponad inflację, założenie (domyślnie 2)"
+          }
+        },
+        "required": [
+          "kapital"
+        ]
+      }
+    },
+    {
+      "name": "coast_fire_pl",
+      "description": "Ile musisz mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela, i za ile lat to osiągniesz. Uwzględnia emeryturę z ZUS, lata przed ZUS i podatek na IKE, IKZE, OKI albo zwykłym koncie. Opcjonalnie: od kiedy wystarczy mniejszy dochód z pracy.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "wiek": {
+            "type": "INTEGER"
+          },
+          "wydatki_mies": {
+            "type": "NUMBER",
+            "description": "Ile chcesz wydawać na emeryturze, zł na rękę w cenach z dziś"
+          },
+          "kapital_teraz": {
+            "type": "NUMBER",
+            "description": "(domyślnie 0)"
+          },
+          "wplata_mies": {
+            "type": "NUMBER",
+            "description": "(domyślnie 0)"
+          },
+          "wiek_docelowy": {
+            "type": "INTEGER",
+            "description": "Od kiedy żyjesz z portfela (domyślnie 60)"
+          },
+          "wiek_emerytury_zus": {
+            "type": "INTEGER",
+            "description": "(domyślnie 65)"
+          },
+          "emerytura_zus_mies": {
+            "type": "NUMBER",
+            "description": "Na rękę, w cenach z dziś; policzysz ją w policz_luke_zus (domyślnie 0)"
+          },
+          "zwrot_realny": {
+            "type": "NUMBER",
+            "description": "% ponad inflację, założenie (domyślnie 4)"
+          },
+          "stopa_wyplaty": {
+            "type": "NUMBER",
+            "description": "% kapitału rocznie od emerytury z ZUS (domyślnie 4)"
+          },
+          "konto": {
+            "type": "STRING",
+            "enum": [
+              "ike",
+              "ikze",
+              "oki",
+              "zwykle"
+            ],
+            "description": "(domyślnie \"ike\")"
+          },
+          "inflacja": {
+            "type": "NUMBER",
+            "description": "% rocznie; potrzebna do Belki na zwykłym koncie (domyślnie 2.5)"
+          },
+          "dochod_barista_mies": {
+            "type": "NUMBER",
+            "description": "Barista: dochód na rękę z lżejszej pracy, zł"
+          }
+        },
+        "required": [
+          "wiek",
+          "wydatki_mies"
+        ]
+      }
+    },
+    {
+      "name": "obligacje_drabina",
+      "description": "Dwa rachunki. Stały dopływ: ile obligacji kupować co miesiąc, żeby po latach co miesiąc dostawać wybraną kwotę. Rozłożona kwota: podział na serie z różnymi terminami, kwoty z wykupów i koszt nagłego wydatku, obok wariantu z całością w najdłuższej serii.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "doplyw_mies": {
+            "type": "NUMBER",
+            "description": "Ile chcesz dostawać co miesiąc na rękę, w cenach z dziś, zł"
+          },
+          "kod": {
+            "type": "STRING",
+            "enum": [
+              "OTS",
+              "ROR",
+              "DOR",
+              "TOS",
+              "COI",
+              "EDO"
+            ],
+            "description": "Stały dopływ: seria kupowana co miesiąc (domyślnie \"EDO\")"
+          },
+          "kwota": {
+            "type": "NUMBER",
+            "description": "Kwota do rozłożenia, zł (zamiast `doplyw_mies`)"
+          },
+          "kody": {
+            "type": "ARRAY",
+            "description": "Rozłożona kwota: serie; domyślnie OTS, TOS, COI, EDO",
+            "items": {
+              "type": "STRING",
+              "enum": [
+                "OTS",
+                "ROR",
+                "DOR",
+                "TOS",
+                "COI",
+                "EDO"
+              ]
+            }
+          },
+          "nagly_wydatek": {
+            "type": "NUMBER",
+            "description": "Ile nagle potrzebujesz, zł; domyślnie 20% kwoty"
+          },
+          "wydatek_po_miesiacach": {
+            "type": "INTEGER",
+            "description": "(domyślnie 12)"
+          },
+          "inflacja": {
+            "type": "NUMBER",
+            "description": "% rocznie, założenie (domyślnie 2.5)"
+          },
+          "konto": {
+            "type": "STRING",
+            "enum": [
+              "zwykle",
+              "ike"
+            ],
+            "description": "(domyślnie \"zwykle\")"
+          }
+        }
+      }
     }
   ]
 }

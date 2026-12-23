@@ -7,8 +7,9 @@ from __future__ import annotations
 
 import math
 
-from . import (akcje_pracownicze, aktywa, auto_tco, broker, dywidendy, emerytura, etat_koszty, etfy, kid, kredyt, leasing, luka_zus, mieszkania, najem,
-               obligacje, oki, pit38, plan_kont, ppk, rebalancing, refinansowanie, tfi, uop_jdg, zamiana, zycie, zus_rocznik)
+from . import (akcje_pracownicze, aktywa, auto_tco, broker, coast, drabina, dywidendy, emerytura, etat_koszty, etfy, kid, kolejnosc_zwrotow, krach,
+               kredyt, leasing, luka_zus, mapa_pensji, mieszkania, najem, obligacje, oki, pit38, plan_kont, ppk, rebalancing, refinansowanie, tfi,
+               ulga_powrot, uop_jdg, zamiana, zycie, zus_rocznik)
 from . import __version__
 
 STAN_DANYCH = "18.12.2026"
@@ -16,8 +17,8 @@ UWAGA = "Obliczenie edukacyjne, nie porada inwestycyjna ani podatkowa"
 KLAUZULA = ("Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). Wynik zależy od założeń "
             "podanych w wejściu. Przepisy i oferty sprawdzaj u źródła.")
 USTAWA = "Ustawa o osobistych kontach inwestycyjnych z 3.07.2026, Dz.U. 2026 poz. 1098 (https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf), odczyt 17–18.12.2026"
-ZAOKR = ("Ordynacja podatkowa, art. 63 § 1: podstawę i podatek zaokrągla się do pełnych złotych (końcówki < 50 gr "
-         "pomija się, ≥ 50 gr podwyższa); reguła ogólna, tekstu nie otwierałem w tym repozytorium")
+ZAOKR = ("Ordynacja podatkowa (Dz.U. 2026 poz. 622), art. 63 § 1: podstawy opodatkowania i podatki do pełnych złotych (poniżej 50 gr "
+         "w dół, od 50 gr w górę), https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf; odczyt 23.12.2026")
 # Portal kalkulatorów (adres tymczasowy, stan 18.12.2026). Sam adres, bez dopisków, w osobnej linijce: po zakupie
 # domeny podmienia go animacje/tools/podmien_domene.py, a link do narzędzia to zawsze f"{PORTAL}/{ścieżka}".
 PORTAL = "https://policzfinanse.pl"
@@ -57,6 +58,12 @@ SCIEZKI_PORTALU = {
     "policz_luke_zus": "kalkulator-emerytura-zus-luka",
     "policz_koszt_auta_tco": "nowe-czy-uzywane-auto",
     "koszt_brokera_ike_ikze_oki": "porownywarka-brokerow",
+    "ulga_na_powrot": "kalkulator-uop-vs-jdg-2027",
+    "podatki_pensja_2027": "kalkulator-uop-vs-jdg-2027",
+    "krach_historyczny_pln": "czekanie-na-krach-vs-regularne-wplaty-pln",
+    "kolejnosc_zwrotow_emerytura": "poduszka-gotowkowa-a-emerytura-sekwencja-stop",
+    "coast_fire_pl": "emerytura-4-procent",
+    "obligacje_drabina": "obligacje-skarbowe",
 }
 
 
@@ -801,7 +808,7 @@ def pit38_fifo_pl(args: dict) -> dict:
 
 
 # ================================================================ 17. dywidenda_zagraniczna_wht_pl
-UPO_DYWIDENDY = {"USA": 0.15}   # UPO Polska–USA z 8.10.1974, art. 11: 15% (reguła powszechnie znana, tekstu umowy nie otwierałem)
+UPO_DYWIDENDY = {"USA": 0.15}   # umowa Polska-USA z 8.10.1974, art. 11 ust. 2 lit. b (Dz.U. 1976 nr 31 poz. 178)
 
 
 @_z_portalem
@@ -838,9 +845,10 @@ def dywidenda_zagraniczna_wht_pl(args: dict) -> dict:
     wynik = {"limit_odliczenia": tryb, "dywidendy": pozycje, "razem": suma, "doplata_pit38_zl": zl_pelne(suma["doplata"])}
     uwagi = ["Dywidenda w PLN po średnim kursie NBP z ostatniego dnia roboczego przed wypłatą (D−1, art. 11a), kurs "
              "podajesz sam. Polski podatek 19% (art. 30a ust. 1 pkt 4) minus podatek pobrany u źródła (ust. 9).",
-             "`limit_odliczenia`='upo' (domyślnie, praktyka organów podatkowych): odliczasz najwyżej stawkę z umowy o "
+             "`limit_odliczenia`='upo' (domyślnie, ostrożnie): odliczasz najwyżej stawkę z umowy o "
              "unikaniu podwójnego opodatkowania; nadwyżkę (np. USA bez W-8BEN: 30% − 15%) odzyskujesz za granicą. "
-             "'19': linia części wyroków NSA (odliczenie do 19% bez limitu umowy); spór otwarty, sprawdź u doradcy.",
+             "'19': sam limit z ustawy (art. 30a ust. 9), bez limitu umowy. Ten spór trafił do NSA (wyrok II FSK 1171/22, znajdziesz go "
+             "w orzeczenia.nsa.gov.pl; jego tekstu nie sprawdziliśmy), więc przed takim rozliczeniem potwierdź je w interpretacji.",
              "Stawki UPO w tabeli narzędzia: tylko USA 15% (umowa z 1974 r., art. 11). Inne kraje: wpisz `stawka_upo_pct` "
              "z tekstu umowy.", "Dopłatę wykazujesz w PIT-38 (art. 30a ust. 11), zaokrągloną do pełnych złotych."]
     return _odp(wynik, [oki.ZRODLA_OKI["PIT-WHT"], ZAOKR], uwagi)
@@ -1642,6 +1650,211 @@ def koszt_brokera_ike_ikze_oki(args: dict) -> dict:
     return _odp(wynik, zrodla or [broker.DANE["opis"]], uwagi, STAN_21)
 
 
+# ================================================================ 34. ulga_na_powrot
+STAN_23 = "23.12.2026"     # narzędzia 34-39
+_ZUS_JDG = {"start": "ulga na start 6 miesięcy, potem mały ZUS", "maly": "mały ZUS", "duzy": "pełny ZUS"}
+
+
+def _jdg_opcje(args, forma):
+    """Pola, które mają sens tylko na działalności: koszty, ZUS i stawka ryczałtu."""
+    if forma not in uop_jdg.FORMY:
+        for k in ("koszty_firmowe_mies", "zus", "stawka_ryczaltu"):
+            if _jest(args, k):
+                raise ValueError(f"`{k}` podajesz tylko dla działalności (skala, liniowy, ryczalt)")
+    stawka = _stopa(_liczba(args, "stawka_ryczaltu", 12))
+    if round(stawka, 4) not in oki.STAWKI_RYCZALTU:
+        raise ValueError("`stawka_ryczaltu`: " + ", ".join(f"{100 * x:g}" for x in oki.STAWKI_RYCZALTU) + " (%)")
+    return _liczba(args, "koszty_firmowe_mies", 0, minimum=0, maksimum=1e7), _wybor(args, "zus", tuple(_ZUS_JDG), "duzy"), round(stawka, 4)
+
+
+@_z_portalem
+def ulga_na_powrot(args: dict) -> dict:
+    forma = _wybor(args, "forma", ulga_powrot.FORMY, "uop")
+    kwota = _liczba(args, "kwota_mies", minimum=1500 if forma == "uop" else 1, maksimum=1e7)
+    koszty, zus, stawka = _jdg_opcje(args, forma)
+    rok = _calkowita(args, "rok_przeprowadzki", 2027, 2023, 2040)
+    wyjazd = _calkowita(args, "rok_wyjazdu", minimum=1950, maksimum=rok) if _jest(args, "rok_wyjazdu") else None
+    war = ulga_powrot.warunki(rok, wyjazd)
+    wynik = {"forma": forma, "kwota_mies": kwota, "limit_przychodu_bez_pit": ulga_powrot.LIMIT, **war,
+             **ulga_powrot.policz(forma, kwota, koszty, zus, stawka)}
+    uwagi = ["Bez PIT jest przychód do 85 528 zł w roku, przez 4 kolejne lata: od roku przeprowadzki albo od następnego. Limit jest wspólny z "
+             "ulgą dla młodych, dla rodzin 4+ i dla pracujących seniorów.",
+             "Warunki: po przeprowadzce masz w Polsce nieograniczony obowiązek podatkowy; nie mieszkałeś w Polsce przez trzy pełne lata "
+             "kalendarzowe przed rokiem przeprowadzki ani w tym roku do dnia przeprowadzki; masz obywatelstwo polskie, Kartę Polaka, "
+             "obywatelstwo kraju UE, EOG albo Szwajcarii, albo spełniasz warunek wcześniejszego zamieszkania z art. 21 ust. 43 pkt 3 lit. b; "
+             "masz certyfikat rezydencji albo inny dowód; nie korzystałeś już z tej ulgi.",
+             "Składki ZUS i zdrowotna zostają, także od przychodu bez PIT.",
+             "Na etacie liczymy stałą pensję przez cały rok, stawki 2027 przez wszystkie 4 lata i brak innych dochodów. Składek od zwolnionej części "
+             "pensji nie odliczasz, a koszty uzyskania obejmują tylko część opodatkowaną."]
+    if forma in uop_jdg.FORMY:
+        uwagi.append("Na działalności zakładamy, że wszystkie składki społeczne i koszty obniżają opodatkowaną część przychodu. Ustawa nie pozwala "
+                     "odliczyć składek, których podstawą jest przychód zwolniony, więc tę część potwierdź z księgową.")
+    if war["trzy_lata_za_granica"] is False:
+        uwagi.insert(0, f"Przy wyjeździe w {wyjazd} r. nie ma trzech pełnych lat kalendarzowych bez zamieszkania w Polsce "
+                        f"({war['lata_bez_zamieszkania_w_polsce']}), więc ulga nie przysługuje. Kwoty pokazują, ile byłaby warta.")
+    return _odp(wynik, [oki.ZRODLA_OKI["PIT-POWROT"], oki.ZRODLA_OKI["ZDROWOTNA-POWROT"], oki.ZRODLA_OKI["ZUS-2027"]], uwagi, STAN_23)
+
+
+# ================================================================ 35. podatki_pensja_2027
+@_z_portalem
+def podatki_pensja_2027(args: dict) -> dict:
+    forma = _wybor(args, "forma", mapa_pensji.FORMY, "uop")
+    kwota = _liczba(args, "kwota_mies", minimum=1, maksimum=1e7)
+    koszty, zus, stawka = _jdg_opcje(args, forma)
+    if _jest(args, "skladka_chorobowa") and forma != "zlecenie":
+        raise ValueError("`skladka_chorobowa` wybierasz tylko na zleceniu")
+    d = mapa_pensji.policz(forma, kwota, koszty, zus, stawka, _tak(args, "skladka_chorobowa", True))
+    wynik = {"forma": forma, "kwota_mies": kwota, **d}
+    if _jest(args, "wydatki_mies") != _jest(args, "srednia_stawka_vat"):
+        raise ValueError("VAT w zakupach policzymy, gdy podasz razem `wydatki_mies` i `srednia_stawka_vat`")
+    uwagi = ["Etat i zlecenie: `kwota_mies` to pensja brutto, a całość to pełny koszt pracodawcy. Działalność: `kwota_mies` to faktura netto.",
+             "Kwoty miesięczne to średnia z roku. Po przekroczeniu 120 000 zł dochodu PIT rośnie do 32%, a po 300 990 zł pensji w roku nie "
+             "płacisz już składki emerytalnej i rentowej, więc wypłaty w ciągu roku się różnią.",
+             "Etat: 12 równych pensji, koszty uzyskania 3 000 zł w roku, bez PPK i ulg. Składka emerytalna trafia na Twoje konto w ZUS.",
+             "`z_podwyzki_o_100_zl_na_reke`: ile zostaje, gdy miesięczna kwota rośnie o 100 zł."]
+    if forma == "zlecenie":
+        uwagi.append("Zlecenie: jedyny tytuł do ubezpieczeń, koszty uzyskania 20%. Student do 26 lat nie płaci od zlecenia składek ani PIT "
+                     "do limitu, więc ten rachunek go nie dotyczy.")
+    if _jest(args, "wydatki_mies"):
+        st = _stopa(_liczba(args, "srednia_stawka_vat", minimum=0, maksimum=23))
+        v = mapa_pensji.vat(_liczba(args, "wydatki_mies", minimum=0, maksimum=1e7), st)
+        wynik["vat_w_zakupach_mies"] = v
+        wynik["podatki_z_vat_proc"] = 100 * (d["podatki_i_skladki_rok"] + 12 * v) / d["rok"]["calosc"]
+        uwagi.append("VAT liczymy od Twoich wydatków i średniej stawki, którą podajesz (podstawowe stawki to 23%, 8% i 5%). Pieniądze "
+                     "odłożone nie mają w sobie VAT-u. Akcyzy nie liczymy.")
+    return _odp(wynik, [oki.ZRODLA_OKI["ZUS-2027"], oki.ZRODLA_OKI["PIT-ZLECENIE"], oki.ZRODLA_OKI["GUS-SREDNIA"]], uwagi, STAN_23)
+
+
+# ================================================================ 36. krach_historyczny_pln
+@_z_portalem
+def krach_historyczny_pln(args: dict) -> dict:
+    start = _calkowita(args, "rok_startu", 2000, krach.OD, krach.DO)
+    lata = _calkowita(args, "lata", min(15, krach.DO - start + 1), 1, krach.DO - krach.OD + 1)
+    if start + lata - 1 > krach.DO:
+        raise ValueError(f"dane kończą się na {krach.DO} r., więc dla startu w {start} r. podaj najwyżej {krach.DO - start + 1} lat")
+    kwota = _liczba(args, "kwota", 10_000, minimum=0, maksimum=1e9)
+    wplata = _liczba(args, "wplata_roczna", 0, minimum=0, maksimum=1e9)
+    if kwota + wplata <= 0:
+        raise ValueError("podaj `kwota` albo `wplata_roczna` większą od zera")
+    przerwa = _calkowita(args, "powrot_po_latach", 2, 1, 10)
+    wynik = {"rok_startu": start, "ile_lat": lata, "kwota": kwota, "wplata_roczna": wplata, **krach.policz(start, lata, kwota, wplata, przerwa)}
+    uwagi = ["Akcje to S&P 500 z dywidendami, przeliczony na złote po kursie NBP z końca roku. Wpłata jest na początku roku.",
+             "Dane są roczne. Krach, który mieści się w jednym roku, jak w lutym i marcu 2020, tu nie widać, a najgłębszy dołek w ciągu "
+             "roku był niższy niż pokazany.",
+             "`dolar_zlagodzil_spadek_o_pp`: wartość dodatnia oznacza, że w złotych spadek był płytszy niż w dolarach, a ujemna, że głębszy.",
+             "Sprzedaż w panice: wszystko sprzedane na koniec najgorszego roku, w przerwie i nowe wpłaty leżą w złotówkach bez odsetek, "
+             "powrót na początku roku.",
+             "Bez podatku, prowizji i opłaty funduszu. Inflacja: GUS, grudzień do grudnia.",
+             "Wyniki z przeszłości nie gwarantują przyszłych."]
+    return _odp(wynik, [emerytura.ZRODLA_DANYCH[0], krach.D["zrodla"]["kurs"], krach.D["zrodla"]["inflacja"]], uwagi, STAN_23)
+
+
+# ================================================================ 37. kolejnosc_zwrotow_emerytura
+@_z_portalem
+def kolejnosc_zwrotow_emerytura(args: dict) -> dict:
+    kapital = _liczba(args, "kapital", minimum=1000, maksimum=1e9)
+    if _jest(args, "wyplata_mies") and _jest(args, "stopa_wyplaty"):
+        raise ValueError("podaj `wyplata_mies` albo `stopa_wyplaty`, nie oba naraz")
+    roczna = (12 * _liczba(args, "wyplata_mies", minimum=1, maksimum=1e8) if _jest(args, "wyplata_mies")
+              else kapital * _stopa(_liczba(args, "stopa_wyplaty", 4, minimum=0.5, maksimum=20)))
+    if roczna > 0.5 * kapital:
+        raise ValueError("roczna wypłata to ponad połowa kapitału, więc pieniądze skończą się w dwa lata")
+    bufor = _calkowita(args, "lat_bufora", 3, 1, 10)
+    obl = _stopa(_liczba(args, "zwrot_obligacji_realny", 2, minimum=-5, maksimum=10))
+    m = emerytura.realne_usa(1.0)
+    if args.get("zwroty_realne") not in (None, "", []):
+        if _jest(args, "rok_startu") or _jest(args, "lata"):
+            raise ValueError("podaj `zwroty_realne` albo `rok_startu` i `lata`, nie oba naraz")
+        zw = [_stopa(x) for x in _lista_liczb(args, "zwroty_realne", [], minimum=-95, maksimum=300)]
+        if not 2 <= len(zw) <= 60:
+            raise ValueError("`zwroty_realne`: od 2 do 60 lat")
+        start, lata = None, len(zw)
+    else:
+        lata = _calkowita(args, "lata", 30, 2, 60)
+        start = _calkowita(args, "rok_startu", max(min(1966, max(m) - lata + 1), min(m)), min(m), max(m))
+        if start + lata - 1 > max(m):
+            raise ValueError(f"dane kończą się na {max(m)} r., więc dla {lata} lat start najpóźniej w {max(m) - lata + 1} r.")
+        zw = [m[start + k] for k in range(lata)]
+    wynik = {"kapital": kapital, "wyplata_rok": roczna, "wyplata_mies": roczna / 12, "stopa_wyplaty": roczna / kapital, "lata": lata, "rok_startu": start,
+             "sredni_zwrot_realny_rocznie": math.prod(1 + r for r in zw) ** (1 / lata) - 1, "zwroty_realne_proc": [100 * r for r in zw],
+             "strategie": kolejnosc_zwrotow.porownaj(zw, kapital, roczna, bufor, obl),
+             "wszystkie_starty_z_historii_USA": kolejnosc_zwrotow.okna(lata, kapital, roczna, bufor, obl)}
+    uwagi = ["Obie kolejności mają te same stopy zwrotu i tę samą średnią. Różni je tylko to, czy słabe lata są na początku, czy na końcu.",
+             "Kwoty po inflacji, wypłata na początku roku, co roku tyle samo. Bez podatku i opłat, czyli jak na IKE po 60. urodzinach.",
+             f"`bufor_obligacji`: w obligacjach leżą wypłaty na {bufor} {'rok' if bufor == 1 else 'lata' if bufor < 5 else 'lat'}; po roku spadku akcji wypłata idzie z bufora, po roku wzrostu akcje go "
+             "uzupełniają. `staly_podzial`: tyle samo obligacji na starcie, ale proporcja wraca co roku.",
+             "`pasmo_wyplat`: wypłata rośnie i spada razem z portfelem, najwyżej o 15% od pierwszej.",
+             "Obligacje dają stały zwrot ponad inflację. To założenie, nie historia.",
+             "Historia to akcje i inflacja w USA, w dolarach. Dla złotego nie ma tak długich danych. Przeszłość nie gwarantuje przyszłości."]
+    return _odp(wynik, emerytura.ZRODLA_DANYCH, uwagi, STAN_23)
+
+
+# ================================================================ 38. coast_fire_pl
+@_z_portalem
+def coast_fire_pl(args: dict) -> dict:
+    wiek = _calkowita(args, "wiek", None, 16, 74)
+    cel = _calkowita(args, "wiek_docelowy", 60, 30, 75)
+    w_zus = _calkowita(args, "wiek_emerytury_zus", 65, 60, 75)
+    if cel <= wiek:
+        raise ValueError("`wiek_docelowy` musi być wyższy niż `wiek`")
+    konto = _wybor(args, "konto", coast.KONTA, "ike")
+    barista = _liczba(args, "dochod_barista_mies", minimum=0, maksimum=1e7) if _jest(args, "dochod_barista_mies") else None
+    wydatki = _liczba(args, "wydatki_mies", minimum=1, maksimum=1e7)
+    zus = _liczba(args, "emerytura_zus_mies", 0, minimum=0, maksimum=1e6)
+    d = coast.policz(wiek, cel, w_zus, wydatki, zus, _liczba(args, "kapital_teraz", 0, minimum=0, maksimum=1e10),
+                     _liczba(args, "wplata_mies", 0, minimum=0, maksimum=1e8), _stopa(_liczba(args, "zwrot_realny", 4, minimum=0, maksimum=12)),
+                     _stopa(_liczba(args, "stopa_wyplaty", 4, minimum=1, maksimum=10)), konto, _stopa(_liczba(args, "inflacja", 2.5, minimum=0, maksimum=20)), barista)
+    wynik = {"wiek": wiek, "wiek_docelowy": cel, "wiek_emerytury_zus": w_zus, "wydatki_mies": wydatki, "emerytura_zus_mies": zus, "konto": konto, **d}
+    uwagi = ["Wszystkie kwoty są w cenach z dziś i na rękę. Zwrot realny to zwrot ponad inflację, stały co roku. To założenie, nie prognoza.",
+             "`coast_dzis`: tyle musisz mieć teraz, żeby bez nowych wpłat dojść do kapitału na emeryturę.",
+             f"Od {cel} do {w_zus} lat portfel pokrywa całe wydatki, a potem tylko to, czego nie da ZUS." if cel < w_zus
+             else "Portfel pokrywa to, czego nie da ZUS.",
+             "Emeryturę na rękę podajesz Ty, najlepiej policzoną w `policz_luke_zus`. Gdy wcześniej przestaniesz płacić składki, będzie niższa.",
+             {"ike": "IKE: bez podatku po 60. urodzinach. Limit wpłat w 2027 r. to 30 099 zł, tego nie pilnujemy.",
+              "ikze": "IKZE: 10% od wypłaty po 65. urodzinach. Ulgi w PIT przy wpłatach nie doliczamy, limitu wpłat nie pilnujemy.",
+              "oki": "OKI: podatek 0,71% rocznie od całej wartości, bez zwolnienia do 100 000 zł, więc wynik jest ostrożny.",
+              "zwykle": "Zwykłe konto: Belka 19% od zysku przy wypłacie. Dzisiejszy kapitał liczymy jako wpłacony w całości."}[konto]]
+    if barista is not None:
+        uwagi.append("Barista: do wieku docelowego pracujesz za podany dochód, portfel dopłaca brakującą część wydatków, a nowych wpłat już nie ma.")
+    if (konto == "ike" and cel < 60) or (konto == "ikze" and cel < 65):
+        uwagi.append(f"Uwaga: z {konto.upper()} bez utraty korzyści podatkowych wypłacisz dopiero po {60 if konto == 'ike' else 65}. urodzinach.")
+    return _odp(wynik, [oki.ZRODLA_OKI["PIT"], oki.ZRODLA_OKI["BELKA"], oki.ZRODLA_OKI["ART25"], "Reguła stałej stopy wypłat: Bengen (1994)"], uwagi, STAN_23)
+
+
+# ================================================================ 39. obligacje_drabina
+@_z_portalem
+def obligacje_drabina(args: dict) -> dict:
+    if _jest(args, "doplyw_mies") == _jest(args, "kwota"):
+        raise ValueError("podaj jedno z dwojga: `doplyw_mies` (ile chcesz dostawać co miesiąc) albo `kwota` (do rozłożenia na raty wykupów)")
+    infl = _stopa(_liczba(args, "inflacja", 2.5, minimum=0, maksimum=20))
+    konto = _wybor(args, "konto", ("zwykle", "ike"), "zwykle")
+    if _jest(args, "doplyw_mies"):
+        kod = _wybor(args, "kod", drabina.BEZ_800, "EDO")
+        wynik = {"tryb": "staly_doplyw", "konto": konto, "inflacja": infl, "doplyw_mies": _liczba(args, "doplyw_mies", minimum=1, maksimum=1e6),
+                 **drabina.na_doplyw(kod, _liczba(args, "doplyw_mies"), infl, konto)}
+        uwagi = ["Kupujesz co miesiąc tyle samo sztuk. Gdy pierwsza seria dojdzie do wykupu, co miesiąc wraca kolejna.",
+                 "`wydajesz_caly_wykup`: dopływ trwa tak długo, jak długo kupowałeś. `drabina_odnawia_sie_sama`: kapitał powiększony o inflację wraca "
+                 "w nowe obligacje, a wydajesz tylko zysk ponad inflację. Puste pole oznacza, że po inflacji i podatku zysku nie ma."]
+        if obligacje.obligacja(kod)["wyplata"] != "wykup":
+            uwagi.append(f"{kod} wypłaca odsetki po drodze. Tu doliczamy je do wykupu, bez dalszego oprocentowania.")
+    else:
+        kwota = _liczba(args, "kwota", minimum=100, maksimum=1e9)
+        kody = args.get("kody") or ["OTS", "TOS", "COI", "EDO"]
+        if not isinstance(kody, list) or not all(isinstance(k, str) and k in drabina.BEZ_800 for k in kody) or len(set(kody)) != len(kody):
+            raise ValueError(f"`kody`: lista bez powtórzeń z {', '.join(drabina.BEZ_800)}")
+        if kwota < 100 * len(kody):
+            raise ValueError("za mała kwota: na każdą serię potrzeba co najmniej 100 zł")
+        wydatek = _liczba(args, "nagly_wydatek", 0.2 * kwota, minimum=0, maksimum=1e9)
+        wynik = {"tryb": "rozlozona_kwota", "konto": konto, "inflacja": infl, "kwota": kwota,
+                 **drabina.rozloz(kwota, kody, infl, konto, wydatek, _calkowita(args, "wydatek_po_miesiacach", 12, 1, 120))}
+        uwagi = ["Kwota dzieli się na równe części, po jednej na serię. Przy nagłym wydatku najpierw idą obligacje z najniższą opłatą za wykup.",
+                 "Serię, która skończyła się przed wydatkiem, liczymy po kwocie z wykupu, bez odsetek za czas po nim."]
+    uwagi += ["Wszystkie zakupy na warunkach z oferty na grudzień 2026. Oferta zmienia się co miesiąc, a inflacja to Twoje założenie.",
+              "Belkę pobiera bank przy wypłacie, więc tych obligacji nie wpisujesz do PIT-38. Na IKE podatku nie ma; limitu wpłat nie pilnujemy.",
+              "OKI: obligacje do 25 000 zł średniej wartości są bez podatku. Tę wersję policzy `porownaj_obligacje_skarbowe`."]
+    return _odp(wynik, [obligacje.OFERTA["zrodlo"] + f" (oferta {obligacje.OFERTA['miesiac']})", oki.ZRODLA_OKI["BELKA"], oki.ZRODLA_OKI["ART26"]], uwagi, STAN_23)
+
+
 # ================================================================ definicje dla tools/list
 _LICZBA = {"type": "number"}
 NARZEDZIA = [
@@ -2255,6 +2468,102 @@ NARZEDZIA = [
             "prowadzenie_rok_zl": {**_LICZBA, "description": "Własny cennik: opłata za prowadzenie, zł rocznie"},
         }},
     },
+    {
+        "name": "ulga_na_powrot",
+        "title": "Ulga na powrót: ile PIT zostaje w kieszeni",
+        "description": "Dla osoby, która przeprowadziła się do Polski: PIT z ulgą i bez niej, zysk w roku i przez 4 lata, lata do wyboru i warunki "
+                       "z ustawy. Etat, skala, liniowy i ryczałt. Składka zdrowotna i ZUS zostają. Użyj przy pytaniach o powrót z zagranicy i PIT-0.",
+        "inputSchema": {"type": "object", "required": ["kwota_mies"], "properties": {
+            "kwota_mies": {**_LICZBA, "description": "Etat: pensja brutto; działalność: faktura netto, zł miesięcznie"},
+            "forma": {"type": "string", "enum": list(ulga_powrot.FORMY), "default": "uop"},
+            "rok_przeprowadzki": {"type": "integer", "default": 2027, "description": "Rok, w którym przenosisz miejsce zamieszkania do Polski"},
+            "rok_wyjazdu": {"type": "integer", "description": "Ostatni rok, w którym mieszkałeś w Polsce; pozwala sprawdzić warunek trzech lat"},
+            "koszty_firmowe_mies": {**_LICZBA, "default": 0, "description": "Działalność: koszty netto miesięcznie, zł"},
+            "zus": {"type": "string", "enum": ["start", "maly", "duzy"], "default": "duzy", "description": "Działalność: start = ulga na start, potem mały ZUS"},
+            "stawka_ryczaltu": {"type": "number", "enum": [8.5, 12, 14, 15, 17], "default": 12, "description": "Ryczałt: stawka, %"},
+        }},
+    },
+    {
+        "name": "podatki_pensja_2027",
+        "title": "Gdzie idzie Twoja pensja w 2027 roku",
+        "description": "Rozkłada cały koszt pracy na składki pracodawcy, ZUS, zdrowotną, PIT i kwotę na rękę: w roku, średnio na miesiąc i z każdych 100 zł. "
+                       "Etat, zlecenie, skala, liniowy i ryczałt, z progiem 120 000 zł i limitem składek. Opcjonalnie VAT w zakupach.",
+        "inputSchema": {"type": "object", "required": ["kwota_mies"], "properties": {
+            "kwota_mies": {**_LICZBA, "description": "Etat i zlecenie: brutto; działalność: faktura netto, zł miesięcznie"},
+            "forma": {"type": "string", "enum": list(mapa_pensji.FORMY), "default": "uop"},
+            "skladka_chorobowa": {"type": "boolean", "default": True, "description": "Zlecenie: dobrowolna składka chorobowa"},
+            "wydatki_mies": {**_LICZBA, "description": "Do VAT-u w zakupach: ile wydajesz miesięcznie, zł"},
+            "srednia_stawka_vat": {**_LICZBA, "description": "Średnia stawka VAT w Twoich wydatkach, % (0-23)"},
+            "koszty_firmowe_mies": {**_LICZBA, "default": 0, "description": "Działalność: koszty netto miesięcznie, zł"},
+            "zus": {"type": "string", "enum": ["start", "maly", "duzy"], "default": "duzy", "description": "Działalność: start = ulga na start, potem mały ZUS"},
+            "stawka_ryczaltu": {"type": "number", "enum": [8.5, 12, 14, 15, 17], "default": 12, "description": "Ryczałt: stawka, %"},
+        }},
+    },
+    {
+        "name": "krach_historyczny_pln",
+        "title": "Start tuż przed krachem, w złotych",
+        "description": "Co by było, gdyby zacząć inwestować w akcje z USA w wybranym roku, np. 2000, 2008 albo 2022: wartość rok po roku w złotych, "
+                       "największy spadek w złotych i w dolarach, wpływ kursu dolara, wynik po inflacji i koszt sprzedaży w panice.",
+        "inputSchema": {"type": "object", "properties": {
+            "rok_startu": {"type": "integer", "minimum": krach.OD, "maximum": krach.DO, "default": 2000, "description": "Wpłata na początku tego roku"},
+            "lata": {"type": "integer", "description": "Ile lat trzymasz; domyślnie 15 albo do końca danych"},
+            "kwota": {**_LICZBA, "default": 10000, "description": "Wpłata na start, zł"},
+            "wplata_roczna": {**_LICZBA, "default": 0, "description": "Kolejna wpłata na początku każdego roku, także pierwszego, zł"},
+            "powrot_po_latach": {"type": "integer", "default": 2, "description": "Sprzedaż w panice: po ilu latach wracasz"},
+        }},
+    },
+    {
+        "name": "kolejnosc_zwrotow_emerytura",
+        "title": "Emerytura z portfela, gdy krach przychodzi na początku",
+        "description": "Te same stopy zwrotu w dwóch kolejnościach: czy pieniędzy wystarczy, gdy słabe lata są na początku emerytury albo na końcu. Porównuje "
+                       "same akcje, bufor w obligacjach, stały podział i wypłaty w paśmie 15%, także na wszystkich startach z historii USA od 1928 r.",
+        "inputSchema": {"type": "object", "required": ["kapital"], "properties": {
+            "kapital": {**_LICZBA, "description": "Oszczędności na start emerytury, zł"},
+            "wyplata_mies": {**_LICZBA, "description": "Wypłata miesięczna w cenach z dziś, zł (albo `stopa_wyplaty`)"},
+            "stopa_wyplaty": {**_LICZBA, "default": 4, "description": "% kapitału w pierwszym roku, potem ta sama kwota po inflacji"},
+            "lata": {"type": "integer", "default": 30},
+            "rok_startu": {"type": "integer", "description": "Początek emerytury w historii USA, od 1928; domyślnie 1966"},
+            "zwroty_realne": {"type": "array", "items": {"type": "number"}, "description": "Własne stopy zwrotu ponad inflację, rok po roku, % (zamiast historii)"},
+            "lat_bufora": {"type": "integer", "default": 3, "description": "Ile lat wypłat trzymasz w obligacjach"},
+            "zwrot_obligacji_realny": {**_LICZBA, "default": 2, "description": "% ponad inflację, założenie"},
+        }},
+    },
+    {
+        "name": "coast_fire_pl",
+        "title": "Coast FIRE i Barista FIRE z ZUS",
+        "description": "Ile musisz mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela, i za ile lat to osiągniesz. Uwzględnia emeryturę z ZUS, lata przed "
+                       "ZUS i podatek na IKE, IKZE, OKI albo zwykłym koncie. Opcjonalnie: od kiedy wystarczy mniejszy dochód z pracy.",
+        "inputSchema": {"type": "object", "required": ["wiek", "wydatki_mies"], "properties": {
+            "wiek": {"type": "integer"},
+            "wydatki_mies": {**_LICZBA, "description": "Ile chcesz wydawać na emeryturze, zł na rękę w cenach z dziś"},
+            "kapital_teraz": {**_LICZBA, "default": 0},
+            "wplata_mies": {**_LICZBA, "default": 0},
+            "wiek_docelowy": {"type": "integer", "default": 60, "description": "Od kiedy żyjesz z portfela"},
+            "wiek_emerytury_zus": {"type": "integer", "default": 65},
+            "emerytura_zus_mies": {**_LICZBA, "default": 0, "description": "Na rękę, w cenach z dziś; policzysz ją w policz_luke_zus"},
+            "zwrot_realny": {**_LICZBA, "default": 4, "description": "% ponad inflację, założenie"},
+            "stopa_wyplaty": {**_LICZBA, "default": 4, "description": "% kapitału rocznie od emerytury z ZUS"},
+            "konto": {"type": "string", "enum": list(coast.KONTA), "default": "ike"},
+            "inflacja": {**_LICZBA, "default": 2.5, "description": "% rocznie; potrzebna do Belki na zwykłym koncie"},
+            "dochod_barista_mies": {**_LICZBA, "description": "Barista: dochód na rękę z lżejszej pracy, zł"},
+        }},
+    },
+    {
+        "name": "obligacje_drabina",
+        "title": "Drabina obligacji skarbowych",
+        "description": "Dwa rachunki. Stały dopływ: ile obligacji kupować co miesiąc, żeby po latach co miesiąc dostawać wybraną kwotę. Rozłożona kwota: podział na serie "
+                       "z różnymi terminami, kwoty z wykupów i koszt nagłego wydatku, obok wariantu z całością w najdłuższej serii.",
+        "inputSchema": {"type": "object", "properties": {
+            "doplyw_mies": {**_LICZBA, "description": "Ile chcesz dostawać co miesiąc na rękę, w cenach z dziś, zł"},
+            "kod": {"type": "string", "enum": list(drabina.BEZ_800), "default": "EDO", "description": "Stały dopływ: seria kupowana co miesiąc"},
+            "kwota": {**_LICZBA, "description": "Kwota do rozłożenia, zł (zamiast `doplyw_mies`)"},
+            "kody": {"type": "array", "items": {"type": "string", "enum": list(drabina.BEZ_800)}, "description": "Rozłożona kwota: serie; domyślnie OTS, TOS, COI, EDO"},
+            "nagly_wydatek": {**_LICZBA, "description": "Ile nagle potrzebujesz, zł; domyślnie 20% kwoty"},
+            "wydatek_po_miesiacach": {"type": "integer", "default": 12},
+            "inflacja": {**_LICZBA, "default": 2.5, "description": "% rocznie, założenie"},
+            "konto": {"type": "string", "enum": ["zwykle", "ike"], "default": "zwykle"},
+        }},
+    },
 ]
 
 FUNKCJE = {
@@ -2291,4 +2600,10 @@ FUNKCJE = {
     "policz_luke_zus": policz_luke_zus,
     "policz_koszt_auta_tco": policz_koszt_auta_tco,
     "koszt_brokera_ike_ikze_oki": koszt_brokera_ike_ikze_oki,
+    "ulga_na_powrot": ulga_na_powrot,
+    "podatki_pensja_2027": podatki_pensja_2027,
+    "krach_historyczny_pln": krach_historyczny_pln,
+    "kolejnosc_zwrotow_emerytura": kolejnosc_zwrotow_emerytura,
+    "coast_fire_pl": coast_fire_pl,
+    "obligacje_drabina": obligacje_drabina,
 }

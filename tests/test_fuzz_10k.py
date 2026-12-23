@@ -196,7 +196,7 @@ PRZYPADKI = przypadki()
 
 def test_jest_10000_przypadkow_dla_wszystkich_narzedzi():
     assert len(PRZYPADKI) == LACZNIE
-    assert {n for n, _ in PRZYPADKI} == set(FUNKCJE) and len(FUNKCJE) == 33
+    assert {n for n, _ in PRZYPADKI} == set(FUNKCJE) and len(FUNKCJE) == 39
 
 
 @pytest.mark.parametrize("nazwa", sorted(FUNKCJE))

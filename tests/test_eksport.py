@@ -129,4 +129,4 @@ def test_http_wywolanie_i_bledy(serwer_http):
     kod, d = _post(serwer_http + "/narzedzia/nie_ma", {})
     assert kod == 404
     with urllib.request.urlopen(serwer_http + "/openapi.json", timeout=10) as r:
-        assert len(json.loads(r.read())["paths"]) == 33
+        assert len(json.loads(r.read())["paths"]) == 39

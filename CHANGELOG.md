@@ -5,6 +5,17 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+## [5.0.0] – 2026-12-23
+
+### Dodane
+- Sześć narzędzi, razem 39: `ulga_na_powrot`, `podatki_pensja_2027`, `krach_historyczny_pln`, `kolejnosc_zwrotow_emerytura`, `coast_fire_pl`,
+  `obligacje_drabina`; aliasy CLI `powrot`, `pensja`, `krach`, `sekwencja`, `coast`, `drabina`.
+- Dane: kurs USD/PLN z ostatniego notowania NBP w roku (1999-2025) i inflacja GUS grudzień do grudnia (2000-2025).
+
+### Zmienione
+- Podstawy prawne w polu `zrodla` prowadzą do tekstów ustaw w serwisie Sejmu. Znikają odwołania do portali.
+- `dywidenda_zagraniczna_wht_pl`: opis limitu odliczenia opiera się na tekście ustawy i umowy z USA. Liczby bez zmian.
+
 ## [4.0.1] – 2026-12-23
 
 ### Zmienione

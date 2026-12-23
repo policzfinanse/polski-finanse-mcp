@@ -12,11 +12,11 @@ Claude Skill that compute Poland's new OKI personal investment account (Journal 
 retirement accounts, the 8 retail treasury bonds and whether to break an old series, the PPK employee capital plan,
 retirement capital with historical safe withdrawal rates, mortgage overpayment vs ETF and refinancing, no-sell
 rebalancing, fund costs from a KID document, PIT-38 capital gains by FIFO, foreign dividend tax, 800+ child savings,
-cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, the state pension gap, 50 ETFs, mutual funds vs index, home prices, RSU/ESPP, company cars and buy-to-let vs ETF (33 tools).
+cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, the state pension gap, 50 ETFs, mutual funds vs index, home prices, RSU/ESPP, company cars and buy-to-let vs ETF (39 tools).
 
 **Why:** a general chat model guesses. It mixes up the 25k / 100k PLN OKI exemption baskets, forgets that the tax rate
 from 2028 is rounded *down*, or divides the average by the days you held the account. This server does not guess:
-it runs code covered by 840 tests, including *golden* cases computed by hand straight from the statute text, the Ministry of
+it runs code covered by 907 tests, including *golden* cases computed by hand straight from the statute text, the Ministry of
 Finance bond tables and our research cards (`tests/test_zlote_*.py`), so the tests do not just check the code
 against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unhandled errors, no NaN, no negative tax.
 
@@ -26,7 +26,7 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
   (educational disclaimer) and `zalozenia_i_uwagi` (model assumptions).
 - Educational tool. Not investment, tax or legal advice (KNF / ESMA rules).
 
-## 33 tools
+## 39 tools
 
 | tool | what it computes | browser calculator |
 |---|---|---|
@@ -63,6 +63,12 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
 | `policz_luke_zus` | state pension forecast for birth years 1965–2005: replacement rate and the monthly gap, also with longer life expectancy | `/kalkulator-emerytura-zus-luka` |
 | `policz_koszt_auta_tco` | total cost of owning a private car: depreciation, fuel, insurance, service and cost of money, per month and per km | `/nowe-czy-uzywane-auto` |
 | `koszt_brokera_ike_ikze_oki` | what a Polish broker charges per purchase and per year on IKE, IKZE and OKI: commission with its minimum, currency conversion, account fee | `/porownywarka-brokerow` |
+| `ulga_na_powrot` | relief for people moving (back) to Poland: income tax saved per year and over 4 years, with the PLN 85,528 cap and the statutory conditions | `/kalkulator-uop-vs-jdg-2027` |
+| `podatki_pensja_2027` | where the full cost of your work goes: employer and employee contributions, health, income tax, net pay; employment, contract of mandate, sole trader; optional VAT | `/kalkulator-uop-vs-jdg-2027` |
+| `krach_historyczny_pln` | starting to invest in US stocks right before a crash (since 2000), in PLN: currency effect, inflation and the cost of panic selling, yearly data | `/czekanie-na-krach-vs-regularne-wplaty-pln` |
+| `kolejnosc_zwrotow_emerytura` | sequence-of-returns risk: the same returns in two orders, with a bond buffer, fixed mix or a ±15% payout band, plus every US start year since 1928 | `/poduszka-gotowkowa-a-emerytura-sekwencja-stop` |
+| `coast_fire_pl` | Coast and Barista FIRE with the Polish state pension and tax on IKE, IKZE, OKI and taxable accounts | `/emerytura-4-procent` |
+| `obligacje_drabina` | treasury bond ladder: how many bonds to buy each month for a chosen monthly payout, or one amount split across maturities | `/obligacje-skarbowe` |
 
 Rates in the input are percentages (`8` = 8%). Rates in the output are fractions (`0.0085` = 0.85%).
 

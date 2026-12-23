@@ -36,6 +36,9 @@ GRUPY = {
         "policz_rebalancing_bez_belki": "Jak podzielić nową wpłatę, żeby wyrównać portfel bez sprzedawania.",
         "policz_emeryture_swr_pln": "Ile trzeba mieć, żeby wypłacać co miesiąc wybraną kwotę.",
         "koszt_czekania_start_pl": "Ile kosztuje każdy rok odkładania startu na później.",
+        "krach_historyczny_pln": "Start tuż przed krachem 2000, 2008 albo 2022, policzony w złotych.",
+        "kolejnosc_zwrotow_emerytura": "Czy pieniędzy na emeryturze wystarczy, gdy krach przyjdzie na początku.",
+        "coast_fire_pl": "Ile mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela.",
     },
     "Fundusze i opłaty": {
         "wyciagnij_koszty_z_kid": "Czyta KID funduszu i pokazuje, ile zjedzą jego opłaty.",
@@ -46,6 +49,7 @@ GRUPY = {
         "porownaj_obligacje_skarbowe": "8 obligacji z oferty Ministerstwa Finansów dla Twojej kwoty i liczby lat.",
         "policz_zamiane_obligacji": "Czy zamienić starą serię na nową i kiedy to się zwróci.",
         "zerwij_czy_trzymaj_obligacje": "Ile dostaniesz dziś za jedną obligację i czy lepiej ją trzymać.",
+        "obligacje_drabina": "Jak kupować obligacje, żeby po latach co miesiąc dostawać pieniądze.",
     },
     "Kredyt i mieszkanie": {
         "refinansowanie_kredytu_pl": "Czy opłaca się przenieść kredyt do innego banku. Możesz podać marżę i WIBOR albo POLSTR.",
@@ -65,6 +69,8 @@ GRUPY = {
         "pit38_fifo_pl": "PIT-38 z listy transakcji, także w obcych walutach.",
         "dywidenda_zagraniczna_wht_pl": "Ile dopłacić w Polsce od dywidendy z zagranicy.",
         "policz_rsu_espp": "Podatek od akcji, które dostajesz od pracodawcy.",
+        "podatki_pensja_2027": "Gdzie idzie Twoja pensja: składki, PIT i to, co zostaje na rękę.",
+        "ulga_na_powrot": "Ile PIT zostaje w kieszeni po powrocie z zagranicy.",
         "policz_leasing_co2_2027": "Auto w firmie: leasing, kredyt czy gotówka przy nowych limitach.",
     },
     "Rodzina i auto": {

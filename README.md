@@ -20,7 +20,7 @@ emerytalną, porównanie ETF i mieszkanie na wynajem. **Deterministycznie:** ten
 odpowiedź ma artykuł ustawy albo źródło, datę danych i klauzulę edukacyjną.
 
 Zwykły czat zgaduje: myli koszyki 25/100 tys. zł, zapomina, że stawka od 2028 jest zaokrąglana w dół, liczy średnią
-z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (840 testy, w tym złote przypadki
+z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (907 testy, w tym złote przypadki
 policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
 
 - Python 3.10+, **zero zależności** (biblioteka standardowa). PDF z KID: opcjonalnie `pypdf`.
@@ -30,7 +30,7 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 > **Nota edukacyjna (KNF / ESMA).** To narzędzie liczy mechanizmy i przepisy na założeniach, które podajesz. Nie jest
 > rekomendacją inwestycyjną, doradztwem podatkowym ani ofertą. Przepisy i oferty sprawdzaj u źródła.
 
-## 33 narzędzia
+## 39 narzędzi
 
 | narzędzie | co liczy |
 |---|---|
@@ -67,6 +67,12 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 | `policz_luke_zus` | prognoza emerytury z ZUS dla roczników 1965–2005: stopa zastąpienia, luka co miesiąc, także przy dłuższym życiu |
 | `policz_koszt_auta_tco` | ile kosztuje prywatne auto razem, na miesiąc i na kilometr: utrata wartości, paliwo, polisy, serwis, koszt pieniędzy; liczby auta podajesz Ty, ceny paliw są z Komisji Europejskiej |
 | `koszt_brokera_ike_ikze_oki` | ile zapłacisz brokerowi za zakup na IKE, IKZE albo OKI: prowizja z minimum, przewalutowanie, opłata za prowadzenie, za zakup i za rok |
+| `ulga_na_powrot` | po powrocie do Polski: ile PIT zostaje w kieszeni w roku i przez 4 lata (85 528 zł przychodu bez podatku), lata ulgi do wyboru i warunki z ustawy |
+| `podatki_pensja_2027` | gdzie idzie cały koszt pracy: składki pracodawcy, ZUS, zdrowotna, PIT i na rękę; etat, zlecenie, skala, liniowy, ryczałt, opcjonalnie VAT w zakupach |
+| `krach_historyczny_pln` | start w wybranym roku od 2000, np. tuż przed krachem: akcje z USA w złotych, wpływ kursu dolara, inflacja i koszt sprzedaży w panice (dane roczne) |
+| `kolejnosc_zwrotow_emerytura` | te same stopy zwrotu w dwóch kolejnościach: czy pieniędzy na emeryturze wystarczy, z buforem w obligacjach i bez, na 98 latach historii USA |
+| `coast_fire_pl` | ile mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela; z ZUS, podatkiem na IKE, IKZE, OKI i lżejszą pracą po drodze |
+| `obligacje_drabina` | ile obligacji kupować co miesiąc, żeby po latach co miesiąc dostawać wybraną kwotę, albo jak rozłożyć jedną kwotę na różne terminy |
 
 Stopy w wejściu podajesz w procentach (`8` = 8%). W wyniku stopy są ułamkami (`0.0085` = 0,85%).
 
@@ -91,7 +97,7 @@ Ustawienia → Developer → Edit Config, plik `claude_desktop_config.json`:
 }
 ```
 
-Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawią się 33 narzędzia `finanse-pl`.
+Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawią się 39 narzędzi `finanse-pl`.
 
 ### Claude Code
 
@@ -142,7 +148,7 @@ W konfiguracji klienta zostaje wtedy samo `"command": "polski-finanse-mcp"`. Bez
 
 ### CLI w terminalu
 
-Te same 33 narzędzia, parametry ze schematów MCP:
+Te same 39 narzędzi, parametry ze schematów MCP:
 
 ```bash
 finanse-pl lista                                    # narzędzia i ich aliasy
@@ -164,12 +170,12 @@ obligacjach i zasadzie KNF/ESMA. Gdy MCP nie jest podpięty, Skill podaje dokła
 
 ## Dokumentacja
 
-Strona z katalogiem 33 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
+Strona z katalogiem 39 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
 Settings → Pages → Deploy from a branch → `main` / `docs`.
 
 ## Claude, ChatGPT, Gemini i inni agenci
 
-Te same 33 narzędzia poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
+Te same 39 narzędzi poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
 
 | plik w `schemas/` | do czego |
 |---|---|
@@ -228,7 +234,7 @@ Prawdziwa odpowiedź (`result.structuredContent`, fragment; kwoty zaokrąglone d
   "stan_danych": "18.12.2026",
   "klauzula": "Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). …",
   "policz_w_przegladarce": "Policz w przeglądarce: https://policzfinanse.pl/rentgen-2027",
-  "serwer": "finanse-pl-mcp 4.0.1"
+  "serwer": "finanse-pl-mcp 5.0.0"
 }
 ```
 
@@ -246,10 +252,10 @@ python -m pip install -e ".[dev,sdk-test]"
 python -m pytest
 ```
 
-840 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
+907 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
-prawdziwy proces po stdio, **każde z 33 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
+prawdziwy proces po stdio, **każde z 39 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
 **Złote testy** (`tests/test_zlote_ustawa_mf.py`, 26 przypadków) nie porównują kodu z kodem: każda liczba jest
 policzona ręcznie z artykułu ustawy OKI (art. 23, 25, 26, 43), ustawy o IKE/IKZE (art. 13, 13a, 34, 34a) albo ze
 strony oferty MF (opłaty EDO 3 zł, COI 2 zł, TOS 1 zł, ROR 0,50 zł i ich pułapy), z rachunkiem w komentarzu.
@@ -315,10 +321,10 @@ Biblioteka służy do nauki i do obliczeń. Dostajesz ją w stanie, w jakim jest
 
 ## English summary
 
-**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 33 tools for Polish personal finance in
+**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 39 tools for Polish personal finance in
 2027: the new OKI investment account, IKE/IKZE retirement accounts, treasury bonds, employment vs sole trader, state pension
 gap, 50 ETFs, mortgage overpayment, buy-to-let vs ETF, PIT-38 and more. Every answer cites its statute or source, the data date and
-an educational disclaimer. No network calls, no API keys, 840 tests.
+an educational disclaimer. No network calls, no API keys, 907 tests.
 
 Claude Desktop, Cursor and Google Antigravity use the same `mcpServers` entry:
 

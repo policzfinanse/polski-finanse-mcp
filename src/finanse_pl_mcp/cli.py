@@ -1,6 +1,6 @@
-"""CLI `finanse-pl`: te same 33 narzędzia co serwer MCP, wywoływane z terminala.
+"""CLI `finanse-pl`: te same 39 narzędzi co serwer MCP, wywoływane z terminala.
 
-    finanse-pl lista                       # 33 narzędzia z opisem i aliasem
+    finanse-pl lista                       # 39 narzędzi z opisem i aliasem
     finanse-pl oki --srednia-oki100 100000 # alias albo pełna nazwa narzędzia
     finanse-pl obligacje --kwota 10000 --horyzont-lata 4 --json
     finanse-pl pomoc obligacje             # parametry narzędzia ze schematu
@@ -53,6 +53,12 @@ ALIASY = {
     "rocznik": "policz_luke_zus",
     "tco": "policz_koszt_auta_tco",
     "broker": "koszt_brokera_ike_ikze_oki",
+    "powrot": "ulga_na_powrot",
+    "pensja": "podatki_pensja_2027",
+    "krach": "krach_historyczny_pln",
+    "sekwencja": "kolejnosc_zwrotow_emerytura",
+    "coast": "coast_fire_pl",
+    "drabina": "obligacje_drabina",
 }
 _PO_NAZWIE = {n["name"]: n for n in NARZEDZIA}
 _ALIAS_NARZEDZIA = {v: k for k, v in ALIASY.items()}

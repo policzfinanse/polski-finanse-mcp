@@ -37,22 +37,23 @@ ZRODLA_OKI = {
               "stopie rekompensata tylko w 36 miesiącach od zawarcia umowy, nie więcej niż odsetki za rok od spłaconej "
               "kwoty i nie więcej niż 3% tej kwoty; przy stałej stopie w okresie stałej stopy do kosztów banku (ust. 7); "
               "tekst jednolity Dz.U. 2025 poz. 720, https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf, odczyt 23.12.2026",
-    "UKSC-42": "Ustawa o kosztach sądowych w sprawach cywilnych: wpis hipoteki 200 zł, wykreślenie 100 zł; ustawa o PCC: "
-               "19 zł od hipoteki na zabezpieczenie wierzytelności o nieustalonej wysokości; stawki powszechnie znane, "
-               "tekstów ustaw w tym repozytorium nie otwierałem; stan 18.12.2026",
-    "PIT-38": "Ustawa o PIT: art. 30b ust. 1 (19% od dochodu ze zbycia papierów wartościowych), art. 24 ust. 10 (FIFO "
-              "dla papierów wartościowych na rachunku, osobno dla każdego rachunku), art. 30a ust. 3 (FIFO dla jednostek "
-              "funduszy), art. 11a ust. 1–2 i art. 22 ust. 1 (przychody i koszty w walucie po średnim kursie NBP z "
-              "ostatniego dnia roboczego przed dniem przychodu / kosztu), art. 9 ust. 3 (strata: 5 lat, max 50% rocznie "
-              "albo raz do 5 mln zł); FIFO potwierdzone w sii.org.pl i ksiegowosc.infor.pl (odczyt 21.12.2026), "
-              "pozostałe reguły powszechnie znane, tekstu ustawy w tym repozytorium nie otwierałem",
-    "PIT-WHT": "Ustawa o PIT, art. 30a ust. 1 pkt 4 (19% od dywidend) i ust. 9 (odliczenie podatku zapłaconego za granicą, "
-               "najwyżej do 19%; organy podatkowe ograniczają je do stawki z umowy o unikaniu podwójnego opodatkowania, "
-               "NSA w części wyroków uznaje odliczenie do 19% bez tego limitu: spór otwarty); art. 30a ust. 11 (wykazanie "
-               "w PIT-38); odczyt artykułów prasowych i broszur podatki.gov.pl przez wyszukiwarkę 21.12.2026",
-    "ZUS-SKLADKI": "Składki 2026: emerytalna 19,52% (9,76% + 9,76%), rentowa 1,50% i chorobowa 2,45% po stronie pracownika, "
-                   "zdrowotna 9% od podstawy po składkach społecznych; KUP 250 zł/mies., kwota zmniejszająca 300 zł/mies., "
-                   "skala 12% / 32% z progiem 120 000 zł; stawki powszechnie znane, tekstów ustaw nie otwierałem; stan 18.12.2026",
+    "UKSC-42": "Ustawa o kosztach sądowych w sprawach cywilnych (Dz.U. 2025 poz. 1228): art. 42 ust. 1 (wpis hipoteki 200 zł), art. 46 (wykreślenie: "
+               "połowa, 100 zł), https://api.sejm.gov.pl/eli/acts/DU/2025/1228/text.pdf; ustawa o PCC (Dz.U. 2026 poz. 191), art. 7 ust. 1 "
+               "pkt 7 lit. b (19 zł od hipoteki na wierzytelność o nieustalonej wysokości), "
+               "https://api.sejm.gov.pl/eli/acts/DU/2026/191/text.pdf; odczyt 23.12.2026",
+    "PIT-38": "Ustawa o PIT (Dz.U. 2026 poz. 592): art. 30b ust. 1 (19% od dochodu ze zbycia papierów wartościowych), art. 24 ust. 10 (FIFO, "
+              "osobno dla każdego rachunku), art. 11a ust. 1-2 (przychody i koszty w walucie po średnim kursie NBP z ostatniego dnia "
+              "roboczego przed dniem przychodu albo kosztu), art. 9 ust. 3 (strata: 5 lat, najwyżej 50% rocznie albo raz do 5 mln zł), "
+              "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026",
+    "PIT-WHT": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 30a ust. 1 pkt 4 (19% od dywidend), ust. 9 (odliczenie podatku zapłaconego za granicą, "
+               "najwyżej do 19%) i ust. 11 (wykazanie w zeznaniu), https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; umowa Polska-USA "
+               "z 8.10.1974 (Dz.U. 1976 nr 31 poz. 178), art. 11 ust. 2 (15% dywidendy brutto), "
+               "https://api.sejm.gov.pl/eli/acts/DU/1976/178/text.pdf; odczyt 23.12.2026",
+    "ZUS-SKLADKI": "Składki pracownika: emerytalna 19,52% (połowa po stronie pracownika), rentowa 1,50% i chorobowa 2,45%: ustawa o systemie "
+                   "ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 16 i 22, https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf; "
+                   "zdrowotna 9%: Dz.U. 2025 poz. 1461, art. 79 ust. 1, https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf; koszty 250 zł "
+                   "miesięcznie, skala 12% i 32% od 120 000 zł, kwota zmniejszająca 3 600 zł rocznie: ustawa o PIT (Dz.U. 2026 poz. 592), art. 22 "
+                   "ust. 2 i art. 27 ust. 1, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026",
     "GUS-TRWANIE": "GUS, tablica średniego dalszego trwania życia (komunikat z 25.03.2026, obowiązuje 1.04.2026–31.03.2027): "
                    "60 lat = 268,9 mies., 65 lat = 222,7 mies. (M.P. 2026 poz. 319, "
                    "https://api.sejm.gov.pl/eli/acts/MP/2026/319/text.pdf)",
@@ -64,15 +65,21 @@ ZRODLA_OKI = {
                    "(III kw. 2026 / III kw. 2025), M.P. 2026 poz. 117 i 1032, M.P. 2025 poz. 1118; GUS poda wartość pod "
                    "koniec stycznia 2027",
     "ZUS-MIN": "Najniższa emerytura 1 978,49 zł brutto od 1.03.2026: M.P. 2026 poz. 220; odczyt 22.12.2026",
-    "NAJEM": "Najem prywatny: ryczałt 8,5% do 100 000 zł przychodu rocznie i 12,5% od nadwyżki (ustawa o ryczałcie, art. 12 "
-             "ust. 1 pkt 4); PCC 2% od ceny na rynku wtórnym; PIT 19% przy "
-             "sprzedaży przed upływem 5 lat od końca roku zakupu (ustawa o PIT, art. 10 ust. 1 pkt 8 i art. 30e); reguły "
-             "powszechnie znane, tekstów tych ustaw nie otwierałem. Maksymalna taksa notarialna: § 3 rozporządzenia MS, Dz.U. 2024 poz. 1566 "
-             "(odczyt 22.12.2026) + 23% VAT",
+    "NAJEM": "Najem prywatny: ryczałt 8,5% do 100 000 zł przychodu rocznie i 12,5% od nadwyżki (ustawa o ryczałcie, Dz.U. 2025 poz. 843, art. 12 "
+             "ust. 1 pkt 4); PCC 2% od ceny (Dz.U. 2026 poz. 191, art. 7 ust. 1 pkt 1 lit. a); PIT 19% przy sprzedaży przed upływem 5 lat od "
+             "końca roku zakupu (Dz.U. 2026 poz. 592, art. 10 ust. 1 pkt 8 i art. 30e); teksty: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf, "
+             "https://api.sejm.gov.pl/eli/acts/DU/2026/191/text.pdf, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf, odczyt 23.12.2026. "
+             "Maksymalna taksa notarialna: § 3 rozporządzenia MS, Dz.U. 2024 poz. 1566 (odczyt 22.12.2026) + 23% VAT",
     "PIT-AUTO": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 23 ust. 1 pkt 4, 46a, 47 i 47a oraz ust. 5a, 5c i 5e: limity 100 000 / "
                 "150 000 / 225 000 zł zależne od emisji CO2, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 22.12.2026",
     "PIT-AKCJE": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 11 ust. 2 i 2b, art. 11a ust. 1, art. 22 ust. 1d, art. 24 ust. 11-12a, "
                  "art. 27 i 30b, https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 22.12.2026",
+    "PIT-POWROT": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 21 ust. 1 pkt 152 oraz ust. 39, 43 i 44, art. 22 ust. 3a i 3b, art. 26 ust. 1 pkt 2, "
+                  "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026",
+    "ZDROWOTNA-POWROT": "Ustawa o świadczeniach opieki zdrowotnej (Dz.U. 2025 poz. 1461), art. 81 ust. 2zd pkt 2 i art. 83 ust. 2a i 2b, "
+                        "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf; odczyt 23.12.2026",
+    "PIT-ZLECENIE": "Ustawa o PIT (Dz.U. 2026 poz. 592), art. 22 ust. 9 pkt 4 (koszty 20%), art. 27 (skala), "
+                    "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; odczyt 23.12.2026",
     "ZLECENIE": "Profile 20/50/100/250/500 tys. zł i stopa 8% w przykładach: założenia porównania, nie dane rynkowe",
 }
 

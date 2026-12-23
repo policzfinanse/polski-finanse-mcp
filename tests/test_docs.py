@@ -1,4 +1,4 @@
-"""Dokumentacja docs/ (GitHub Pages): aktualna względem kodu, 33 karty, poprawny HTML, linki działają."""
+"""Dokumentacja docs/ (GitHub Pages): aktualna względem kodu, 39 kart, poprawny HTML, linki działają."""
 import pathlib
 import subprocess
 import sys
@@ -66,7 +66,7 @@ def test_linki_kotwice_pliki_i_portal():
         assert (DOCS / s).exists(), s
     portal = {h for h in p.hrefy if h.startswith(PORTAL + "/")}
     assert portal == {f"{PORTAL}/{s}" for s in SCIEZKI_PORTALU.values()}
-    assert sum(h.startswith(PORTAL + "/") for h in p.hrefy) == 33
+    assert sum(h.startswith(PORTAL + "/") for h in p.hrefy) == 39
 
 
 def test_strona_bez_zasobow_z_sieci():

@@ -108,8 +108,8 @@ Częściowa sprzedaż: 10 szt. po 100 zł i 10 po 150 zł, sprzedaż 15 po 200 z
 **Dywidenda ETF irlandzkiego.** 250 € × 4,25 = 1 062,50 zł, bez podatku u źródła: dopłata 201,88 zł → **202 zł**.
 
 Źródła v1.3: ustawa o PIT (art. 9 ust. 3, 11a, 22 ust. 1, 24 ust. 10, 30a ust. 1 pkt 4, ust. 3, 9, 11, 30b);
-FIFO: sii.org.pl i ksiegowosc.infor.pl; limit 19% i spór o limit z umowy: parkiet.com, pro.rp.pl, prawo.pl (NSA),
-broszury PIT-38 na podatki.gov.pl; odczyt przez wyszukiwarkę 21.12.2026, tekstu ustawy nie otwierałem.
+tekst: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf; umowa Polska-USA z 8.10.1974, art. 11 ust. 2 (15%):
+https://api.sejm.gov.pl/eli/acts/DU/1976/178/text.pdf; odczyt 23.12.2026.
 
 **WHT od dywidend: dwa warianty, oba jawne (stan 21.12.2026).** Interpretacja nie jest jednoznaczna, więc narzędzie
 `dywidenda_zagraniczna_wht_pl` nie wybiera za użytkownika:
@@ -117,8 +117,8 @@ broszury PIT-38 na podatki.gov.pl; odczyt przez wyszukiwarkę 21.12.2026, tekstu
   organy podatkowe (Dyrektor KIS w interpretacjach indywidualnych). Numeru konkretnej interpretacji nie zweryfikowałem,
   więc go tu nie podaję; interpretacje MF/KIS: wyszukiwarka eureka.mf.gov.pl.
 - `limit_odliczenia="19"`: odliczenie do 19% bez limitu umowy. Wyrok NSA z 28.02.2023, sygn. II FSK 1171/22
-  (wcześniej WSA w Gliwicach, I SA/Gl 24/22); opis wyroku sprawdzony 21.12.2026:
-  https://ksiegowosc.infor.pl/podatki/pit/pit/rozliczenia/6267207,przelomowy-wyrok-nsa-w-sprawie-podatku-u-zrodla.html
+  (wcześniej WSA w Gliwicach, I SA/Gl 24/22): szukaj po sygnaturze w https://orzeczenia.nsa.gov.pl. Samego tekstu
+  wyroku nie sprawdziliśmy (serwis nie odpowiadał 23.12.2026), więc mów o nim ostrożnie.
 - Przykład USA bez W-8BEN (30% u źródła): wariant „upo” = dopłata 4% w Polsce i 15 pkt proc. do odzyskania w USA;
   wariant „19” = dopłata 0% i 11 pkt proc. do odzyskania w USA (wynik narzędzia, brutto 100). Wybór wariantu to decyzja podatnika i jego doradcy.
 

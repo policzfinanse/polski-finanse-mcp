@@ -20,8 +20,8 @@ ZWROT_REALNY_80_20 = 0.053801778344719775
 ZRODLO_80_20 = ("Realna średnia geometryczna portfela 80/20 (80% S&P 500 w PLN = Damodaran × kurs NBP, 20% EDO "
                 "przybliżone jako CPI(r−1) + 2 pp), 2002–2025, coroczny rebalancing, bez podatków: 5,38% rocznie "
                 "(portfele_pln.py, dane pobrane 17.12.2026); przeszłość, nie prognoza")
-ZRODLO_800 = ("Świadczenie wychowawcze 800 zł miesięcznie do 18. r.ż. (ustawa o pomocy państwa w wychowywaniu dzieci; "
-              "kwota powszechnie znana, tekstu ustawy nie otwierałem); ROD/ROS tylko dla beneficjentów 800+")
+ZRODLO_800 = ("Świadczenie wychowawcze 800 zł miesięcznie do 18. r.ż. (ustawa o pomocy państwa w wychowywaniu dzieci, "
+              "Dz.U. 2026 poz. 508, art. 5 ust. 1, https://api.sejm.gov.pl/eli/acts/DU/2026/508/text.pdf; odczyt 23.12.2026); ROD/ROS tylko dla beneficjentów 800+")
 CENA_PB95 = 5.82
 ZRODLO_PALIWO = ("Komisja Europejska, Weekly Oil Bulletin: średnia cena Pb95 w Polsce 14.12.2026: 5,82 zł/l (odczyt 22.12.2026), "
                  "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en; liczby aut "

@@ -22,12 +22,12 @@ def test_lista_32_narzedzi(capsys):
     assert kod == 0
     for n in NARZEDZIA:
         assert n["name"] in out
-    assert "33 narzędzia" in out
+    assert "39 narzędzi" in out
 
 
 def test_kazde_narzedzie_ma_alias():
     assert set(cli.ALIASY.values()) == set(FUNKCJE)
-    assert len(cli.ALIASY) == 33
+    assert len(cli.ALIASY) == 39
 
 
 def test_oki_json_zgodny_z_funkcja(capsys):
@@ -92,4 +92,4 @@ def test_mcp_startuje_serwer_stdio():
     p = subprocess.run([sys.executable, "-m", "finanse_pl_mcp.cli", "mcp"], input=zapytanie, capture_output=True,
                        text=True, encoding="utf-8", timeout=30, env=env)
     assert p.returncode == 0
-    assert len(json.loads(p.stdout)["result"]["tools"]) == 33
+    assert len(json.loads(p.stdout)["result"]["tools"]) == 39

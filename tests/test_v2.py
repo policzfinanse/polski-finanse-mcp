@@ -19,7 +19,7 @@ from finanse_pl_mcp import emerytura as E, narzedzia as N, obligacje as O, ppk, 
 from finanse_pl_mcp.narzedzia import FUNKCJE, NARZEDZIA
 
 SRC = str(Path(__file__).resolve().parents[1] / "src")
-LICZBA_NARZEDZI = 33   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6; v3.0: +7
+LICZBA_NARZEDZI = 39   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6; v3.0: +7; v4.0: +1; v5.0: +6
 WZ_E = json.loads((Path(__file__).parent / "wzorce" / "wzorzec_emerytura_ts.json").read_text(encoding="utf-8"))
 
 
@@ -303,8 +303,15 @@ PRZYKLADY = {
     "koszt_brokera_ike_ikze_oki": ({"kwota": 500, "rynek": "etf_zagranica"}, lambda w: w["brokerzy"][0]["koszt_zakupu"] == 0.5 and w["brokerzy"][3]["koszt_zakupu"] == 2.5),
     "policz_koszt_auta_tco": ({"cena": 100000, "wartosc_na_koniec": 60000, "lata": 2, "km_rocznie": 10000, "zuzycie_na_100_km": 6, "cena_energii": 7,
                                "oc_ac_rocznie": 2000, "serwis_rocznie": 1000, "stopa_alternatywna": 0}, lambda w: round(w["razem"]) == 54_400),
+    "ulga_na_powrot": ({"kwota_mies": 20_000, "forma": "ryczalt"}, lambda w: round(w["zysk_rocznie"], 2) == 10_263.36),
+    "podatki_pensja_2027": ({"kwota_mies": 10_000}, lambda w: round(w["rok"]["na_reke"], 2) == 85_762.92),
+    "krach_historyczny_pln": ({"rok_startu": 2008, "lata": 1}, lambda w: round(w["na_koniec"]["wartosc"], 2) == 7717.71),
+    "kolejnosc_zwrotow_emerytura": ({"kapital": 100_000, "stopa_wyplaty": 10, "zwroty_realne": [-50, 100], "lat_bufora": 1},
+                                    lambda w: round(w["strategie"]["same_akcje"]["w_tej_kolejnosci"]["koniec"]) == 70_000),
+    "coast_fire_pl": ({"wiek": 40, "wydatki_mies": 1000, "zwrot_realny": 0}, lambda w: round(w["coast_dzis"]) == 360_000),
+    "obligacje_drabina": ({"kwota": 40_000}, lambda w: [t["sztuk"] for t in w["transze"]] == [100] * 4),
 }
-STAN = {n: N.STAN_21 if i >= 19 else N.STAN_DANYCH for i, n in enumerate(FUNKCJE)}
+STAN = {n: N.STAN_23 if i >= 33 else N.STAN_21 if i >= 19 else N.STAN_DANYCH for i, n in enumerate(FUNKCJE)}
 
 
 def test_dziesiec_narzedzi_schematy_spojne():
