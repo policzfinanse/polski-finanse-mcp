@@ -93,3 +93,11 @@ def test_acc_dist_tabela_raportu(dyw, lata, przewaga):
 def test_acc_dist_bez_dywidendy_rowne():
     a = E.acc_vs_dist(1000, 10, 0.08, 0.0)
     assert a["przewaga_acc"] == pytest.approx(0) and a["belka_od_dywidend_po_drodze"] == 0
+
+
+def test_447_limit_30_krotnosci():
+    """Powyżej 300 990 zł rocznie nie ma składki emerytalnej i rentowej: tyle samo na rękę co w podatki_pensja_2027."""
+    from finanse_pl_mcp.uop_jdg import rok_etatu
+    for mies in (24_000, 25_082.5, 27_808.29, 60_000):
+        assert E.netto_roczne(12 * mies) == pytest.approx(rok_etatu(mies)["netto"], abs=0.01)
+    assert E.utrata_emerytury(30_000, 20, 0.0, 222.7, 0.8) == pytest.approx(0.1952 * 12_990 * 20 / 222.7)

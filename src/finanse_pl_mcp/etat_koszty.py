@@ -4,7 +4,8 @@ Port 1:1 z modułów projektu policzfinanse.pl:
 - b06_cztery_piate.py (badanie 6, 18.12.2026): netto rocznie ze składkami 13,71%, zdrowotną 9%, KUP 3 000 zł, PIT
   12% / 32% (próg 120 000 zł), kwota zmniejszająca 3 600 zł; emerytura ZUS = 19,52% utraconego brutto, waloryzowane
   realnie, przez dalsze trwanie życia GUS; różnica netto inwestowana co miesiąc (wpłata z góry); „finansowy piątek”
-  = kapitał, który przy wypłacie 4% rocznie oddaje różnicę netto. Bez limitu 30-krotności (ZAŁOŻENIE modelu),
+  = kapitał, który przy wypłacie 4% rocznie oddaje różnicę netto. Składka emerytalna i rentowa do limitu
+  30-krotności z 2027 r. (od v6.0.1, zlecenie 447),
 - podatki_i_koszty_etf.py: stopy efektywne roczne, wpłaty na początku miesiąca, wzrost (1+r)^(1/12),
   TER co miesiąc × (1 − TER)^(1/12); Dist raz w roku wypłaca D = V·d/(1+d), po Belce reinwestuje (koszt nabycia rośnie),
   Acc płaci Belkę dopiero przy sprzedaży.
@@ -12,12 +13,13 @@ Port 1:1 z modułów projektu policzfinanse.pl:
 from __future__ import annotations
 
 from .oki import (BELKA, KUP_ETAT_ROK, KWOTA_ZMNIEJSZAJACA, PIT_PROG_1, PIT_PROG_2, PIT_PROG_KWOTA,
-                  SKLADKA_EMERYTALNA, SKLADKA_ZDROWOTNA, SKLADKI_PRACOWNIKA, TRWANIE_ZYCIA_65)
+                  LIMIT_30_KROTNOSCI_2027, SKLADKA_EMERYTALNA, SKLADKA_ZDROWOTNA, SKLADKI_PRACOWNIKA, TRWANIE_ZYCIA_65)
 from .zycie import fv_wplat
 
 
 def netto_roczne(brutto_rok: float) -> float:
-    spol = SKLADKI_PRACOWNIKA * brutto_rok
+    ponad = max(brutto_rok - LIMIT_30_KROTNOSCI_2027, 0.0)      # od tej części zostaje sama chorobowa 2,45%
+    spol = SKLADKI_PRACOWNIKA * brutto_rok - (0.0976 + 0.015) * ponad
     zdr = SKLADKA_ZDROWOTNA * (brutto_rok - spol)
     doch = max(brutto_rok - spol - KUP_ETAT_ROK, 0.0)
     pit = max(PIT_PROG_1 * min(doch, PIT_PROG_KWOTA) + PIT_PROG_2 * max(doch - PIT_PROG_KWOTA, 0.0)
@@ -26,7 +28,8 @@ def netto_roczne(brutto_rok: float) -> float:
 
 
 def utrata_emerytury(brutto_mies: float, lata: int, waloryzacja: float, trwanie: float, etat: float) -> float:
-    skl_rok = SKLADKA_EMERYTALNA * brutto_mies * 12 * (1 - etat)
+    pelny, czesc = (min(12 * brutto_mies * e, LIMIT_30_KROTNOSCI_2027) for e in (1, etat))
+    skl_rok = SKLADKA_EMERYTALNA * (pelny - czesc)
     return sum(skl_rok * (1 + waloryzacja) ** (lata - k - 0.5) for k in range(lata)) / trwanie
 
 

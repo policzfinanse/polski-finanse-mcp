@@ -887,7 +887,7 @@ def cztery_piate_etatu_pl(args: dict) -> dict:
     wynik = {"pensja_brutto": brutto, "wymiar": etat, "lata": lata, "zwrot_realny": r, "stopa_wyplaty": swr,
              "wiek_emerytalny": wiek, "dalsze_trwanie_zycia_mies": trw, **w}
     uwagi = ["Netto rocznie: składki pracownika 13,71%, zdrowotna 9%, KUP 3 000 zł, PIT 12% / 32% (próg 120 000 zł), "
-             "kwota zmniejszająca 3 600 zł; bez limitu 30-krotności składek, bez PPK i ulg (ZAŁOŻENIE).",
+             "kwota zmniejszająca 3 600 zł; emerytalna i rentowa do 300 990 zł rocznie (limit 2027), bez PPK i ulg (ZAŁOŻENIE).",
              "Koszt jednego wolnego dnia = różnica netto rocznie ÷ 52 (przy wymiarze 80%: wolny piątek).",
              "Emerytura: 19,52% utraconego brutto co rok, waloryzowane realnie 0% albo 2%, podzielone przez dalsze trwanie "
              "życia GUS (tablica 1.04.2026–31.03.2027). Wynik po uwzględnieniu inflacji, bez emerytury minimalnej.",
