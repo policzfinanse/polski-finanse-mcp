@@ -5,6 +5,10 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+### Dodane
+- `packages/`: `block_bootstrap_pln` / `blockBootstrapPLN` i `korelacje_pln` / `korelacjePLN`. Możliwe przyszłości portfela z akcji, obligacji, złota i gotówki, złożone z bloków
+  prawdziwej historii w złotych od marca 1995 r. Dane miesięczne: `HISTORIA_PLN`. 281 przypadków kontrolnych.
+
 ## [5.0.1] – 2026-12-23
 
 ### Naprawione

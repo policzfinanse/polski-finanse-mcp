@@ -12,6 +12,8 @@ import re
 from datetime import date
 from pathlib import Path
 
+from .bootstrap import HISTORIA_PLN, block_bootstrap_pln, korelacje_pln
+
 PARAMS = json.loads((Path(__file__).with_name("params_2027.json")).read_text(encoding="utf-8"))
 
 
@@ -429,5 +431,6 @@ def coast_fire(d: dict, p: dict = PARAMS) -> dict:
 
 
 FUNKCJE = {f.__name__: f for f in (oki_podatek, oki_po_latach, konta_po_latach, obligacja, ppk, umowa_o_prace, umowa_zlecenie, dzialalnosc,
-                                   ulga_na_powrot, pit38, dywidenda, xirr, nadplata_kredytu, krach_w_zlotych, coast_fire)}
-__all__ = [*FUNKCJE, "FUNKCJE", "PARAMS", "rata"]
+                                   ulga_na_powrot, pit38, dywidenda, xirr, nadplata_kredytu, krach_w_zlotych, coast_fire,
+                                   block_bootstrap_pln, korelacje_pln)}
+__all__ = [*FUNKCJE, "FUNKCJE", "HISTORIA_PLN", "PARAMS", "rata"]

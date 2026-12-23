@@ -22,6 +22,8 @@ Każda funkcja dostaje dane i parametry, a zwraca wynik: `funkcja(dane, params)`
 | `nadplata_kredytu` / `nadplataKredytu` | ile odsetek i miesięcy oszczędza nadpłata |
 | `krach_w_zlotych` / `krachWZlotych` | akcje z USA w złotych od wybranego roku (2000-2025, dane roczne) |
 | `coast_fire` / `coastFire` | ile mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela |
+| `block_bootstrap_pln` / `blockBootstrapPLN` | wiele możliwych przyszłości portfela z akcji, obligacji, złota i gotówki: pasma P10-P90 po inflacji, szansa straty, spadki od szczytu |
+| `korelacje_pln` / `korelacjePLN` | jak te cztery klasy chodziły razem od 1995 r. |
 
 ## Użycie
 
@@ -41,6 +43,28 @@ Pakietów nie ma w PyPI ani w npm. Python: `pip install ./packages/polski-finans
 Kod jest w plikach `.ts`: działa z Vite, esbuild i Node 22.18 albo nowszym (Node nie uruchamia plików `.ts` z folderu `node_modules`, tam potrzebny jest bundler).
 
 Inny rok albo inna oferta obligacji: przekaż własne `params` o tym samym kształcie co `PARAMS`.
+
+## Losowanie całych kawałków historii
+
+`block_bootstrap_pln` składa możliwe przyszłości z bloków po 12 albo 24 kolejne miesiące prawdziwej historii (od marca 1995 r.). Miesiąc akcji idzie zawsze z inflacją,
+złotem i kursem z tego samego miesiąca, więc długie bessy i skoki inflacji zostają w całości. Kwoty są po inflacji. To samo ziarno daje ten sam wynik w obu językach.
+
+```ts
+import { blockBootstrapPLN } from "polski-finanse-core";
+const w = blockBootstrapPLN({ udzialy: { akcje: 60, obligacje: 30, zloto: 10 }, lata: 20, start: 100_000, wplata_mies: 1000 });
+w.p10; w.p50; w.p90; // koniec każdego roku
+```
+
+5000 scenariuszy na 30 lat liczy się ok. 40 ms (Node 24, zwykły komputer). Funkcja jest czysta, więc na stronie uruchom ją w Web Workerze.
+
+Dane (`HISTORIA_PLN`) nie są objęte licencją MIT, źródła stoją w polu `zrodla`:
+- akcje: S&P 500 z dywidendami według Roberta J. Shillera ([shillerdata.com](https://shillerdata.com/)) razy kurs NBP. To akcje z USA, a nie z całego świata. Przy wykresie podaj autora i link,
+- obligacje: wszystkie serie EDO od 2005 r. (Ministerstwo Finansów), wcześniej model: inflacja plus 2 punkty procentowe, bo tych obligacji jeszcze nie było w ofercie,
+- złoto: Bank Światowy (CC BY 4.0) razy kurs NBP do 2012 r., potem cena NBP,
+- gotówka: stopa NBP, a do lutego 1998 r. stopa jednodniowa z rynku pieniężnego (Eurostat). Zwykłe konto płaciło mniej,
+- inflacja: GUS.
+
+Wyniki są przed podatkiem. Historia ma 31 lat, więc losowanie nie pokaże niczego gorszego niż to, co się w tym czasie wydarzyło.
 
 ## Złote wektory
 
@@ -64,7 +88,7 @@ To obliczenia edukacyjne, nie porada inwestycyjna ani podatkowa. Licencja MIT.
 
 Shared formulas for Polish personal finance in 2027: the same math in Python and TypeScript, zero dependencies, pure functions `fn(input, params) -> result`.
 Covered: OKI wealth tax, IKE and IKZE retirement accounts, treasury bonds, PPK, employment, contract of mandate and sole trader taxes, relief for people moving back to Poland,
-PIT-38 capital gains (FIFO), foreign dividends, XIRR, mortgage overpayment, US stocks in PLN and Coast FIRE.
+PIT-38 capital gains (FIFO), foreign dividends, XIRR, mortgage overpayment, US stocks in PLN, Coast FIRE and a block bootstrap of a PLN portfolio (US stocks, inflation-linked bonds, gold, cash; monthly data since 1995).
 
 Amounts are in PLN and rates are fractions (`0.05` means 5%). Results are not rounded, except fields ending in `_zl`, which are full zlotys as on a tax return.
 Field names are Polish and identical in both languages, because both read the same `golden_vectors_v2027.json`. Run `python scripts/sprawdz_zgodnosc_core.py` (Node 22.18+)

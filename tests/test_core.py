@@ -3,6 +3,7 @@ import ast
 import copy
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 from pathlib import Path
@@ -81,11 +82,50 @@ def test_parametry_mozna_podmienic():
     assert Z.FUNKCJE["konta_po_latach"]({"kwota": 1000, "zwrot": 0.1, "lata": 1}, p)["zwykle"] == pytest.approx(1100)
 
 
+def test_bootstrap_powtarzalny_i_zachowuje_korelacje():
+    """Klasy z jednego miesiąca zawsze idą razem, więc korelacje w wylosowanych ciągach są takie jak w historii."""
+    b = sys.modules["polski_finanse_core.bootstrap"]
+    h, f = b.HISTORIA_PLN, Z.FUNKCJE["block_bootstrap_pln"]
+    d = {"udzialy": {"akcje": 6, "obligacje": 3, "zloto": 1}, "lata": 10, "start": 1000, "sciezek": 300}
+    assert f(d) == f(dict(d)) and f(d)["p50"] != f({**d, "seed": 5})["p50"]
+    real = {k: [(1 + a) / (1 + c) - 1 for a, c in zip(v, h["inflacja"])] for k, v in h["zwroty"].items()}
+    wzor = Z.FUNKCJE["korelacje_pln"]({"okno": 1})
+    for blok in (12, 24):
+        los, nr = b._generator(2027), []
+        while len(nr) < 60_000:
+            s = int(next(los) * len(h["inflacja"]))
+            nr += [(s + i) % len(h["inflacja"]) for i in range(blok)]
+        for para, x in wzor.items():
+            p, q = para.split("_")
+            assert statistics.correlation([real[p][i] for i in nr], [real[q][i] for i in nr]) == pytest.approx(x, abs=0.03), para
+
+
+def test_bootstrap_wlasnosci():
+    f = Z.FUNKCJE["block_bootstrap_pln"]
+    d = {"udzialy": {"akcje": 1}, "lata": 10, "start": 1000, "sciezek": 300}
+    w, dwa = f(d), f({**d, "start": 2000})
+    assert all(a <= b <= c <= e <= g for a, b, c, e, g in zip(w["p10"], w["p25"], w["p50"], w["p75"], w["p90"]))
+    assert dwa["p10"] == pytest.approx([2 * x for x in w["p10"]]) and dwa["strata_realna"] == w["strata_realna"]
+    assert w["spadek_w_historii"] < -0.5 and w["szczyt_w_historii"] < w["dno_w_historii"]
+    plaska = {"od": "2000-01", "zwroty": {k: [0.02] * 24 for k in ("akcje", "obligacje", "zloto", "gotowka")}, "inflacja": [0.02] * 24}
+    z = f({**d, "wplata_mies": 100}, plaska)
+    assert z["p10"] == z["p90"] == pytest.approx([1000 + 1200 * r for r in range(1, 11)]) and z["strata_realna"] == 0 and z["spadek_typowy"] == 0
+    k = f({**d, "wplata_mies": -20}, plaska)
+    assert k["zabraklo"] == 1 and k["p50"][3] == pytest.approx(40) and k["p50"][4] == 0 and k["strata_realna"] is None
+
+
+def test_historia_ma_pelne_serie_i_podpisy():
+    h = sys.modules["polski_finanse_core.bootstrap"].HISTORIA_PLN
+    n = len(h["inflacja"])
+    assert h["od"] == "1995-03" and n >= 379 and {len(v) for v in h["zwroty"].values()} == {n}
+    assert "Shiller" in h["podpis_autora"]["tekst"] and {"NBP", "GUS", "Eurostat", "Bank Światowy", "Ministerstwo Finansów", "Robert J. Shiller"} <= {z["instytucja"] for z in h["zrodla"]}
+
+
 def test_kod_bez_zaleznosci_i_przegladarki():
-    imp = {n.name if isinstance(w, ast.Import) else w.module for w in ast.walk(ast.parse((PY / "wzory.py").read_text(encoding="utf-8")))
+    imp = {n.name if isinstance(w, ast.Import) else w.module for w in ast.walk(ast.parse((PY / "wzory.py").read_text(encoding="utf-8") + (PY / "bootstrap.py").read_text(encoding="utf-8").replace("from __future__ import annotations", "")))
            if isinstance(w, (ast.Import, ast.ImportFrom)) for n in w.names}
-    assert imp <= {"__future__", "json", "math", "re", "datetime", "pathlib"}
-    kod = (TS / "src/index.ts").read_text(encoding="utf-8")
-    assert set(re.findall(r'from "([^"]+)"', kod)) == {"./params2027.ts"}
+    assert imp <= {"__future__", "bootstrap", "json", "math", "re", "datetime", "pathlib"}
+    kod = "".join((TS / "src" / p).read_text(encoding="utf-8") for p in ("index.ts", "blockBootstrapPLN.ts"))
+    assert set(re.findall(r'from "([^"]+)"', kod)) == {"./params2027.ts", "./blockBootstrapPLN.ts", "./historiaPln.ts"}
     assert not re.search(r"\b(window|document|fetch|localStorage|process|Date\.now|Math\.random|React)\b", kod)
     assert '"dependencies"' not in (TS / "package.json").read_text(encoding="utf-8")

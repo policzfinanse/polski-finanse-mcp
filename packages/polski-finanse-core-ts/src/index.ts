@@ -7,9 +7,11 @@
  */
 import { PARAMS } from "./params2027.ts";
 import type { Params } from "./params2027.ts";
+import { blockBootstrapPLN, korelacjePLN } from "./blockBootstrapPLN.ts";
 
 export { PARAMS };
 export type { Params };
+export * from "./blockBootstrapPLN.ts";
 
 const zl = (x: number): number => Math.floor(x + 0.5 + 1e-9);
 /** Do dwóch miejsc po przecinku, połówki w górę, jak odsetki w tabelach Ministerstwa Finansów. */
@@ -460,5 +462,5 @@ export function coastFire(d: CoastFire, p: Params = PARAMS) {
 export const FUNKCJE = {
   oki_podatek: okiPodatek, oki_po_latach: okiPoLatach, konta_po_latach: kontaPoLatach, obligacja, ppk, umowa_o_prace: umowaOPrace,
   umowa_zlecenie: umowaZlecenie, dzialalnosc, ulga_na_powrot: ulgaNaPowrot, pit38, dywidenda, xirr, nadplata_kredytu: nadplataKredytu,
-  krach_w_zlotych: krachWZlotych, coast_fire: coastFire,
+  krach_w_zlotych: krachWZlotych, coast_fire: coastFire, block_bootstrap_pln: blockBootstrapPLN, korelacje_pln: korelacjePLN,
 } as const;

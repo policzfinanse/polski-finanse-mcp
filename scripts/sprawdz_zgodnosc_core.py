@@ -16,7 +16,8 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "packages/polski-finanse-core-py/src"))
 from polski_finanse_core import FUNKCJE  # noqa: E402
 
-STOPY = {"stawka", "stopa", "rocznie", "najwiekszy_spadek"}
+STOPY = {"akcje_obligacje", "akcje_zloto", "akcje_gotowka", "obligacje_zloto", "obligacje_gotowka", "zloto_gotowka", "strata_realna", "zabraklo",
+         "spadek_typowy", "spadek_trudny", "spadek_w_historii", "stawka", "stopa", "rocznie", "najwiekszy_spadek"}
 CALE = {"doplata_zl", "podatek_zl", "podstawa_zl", "miesiecy", "miesiecy_krocej", "coast_za_miesiecy"}
 
 
@@ -49,7 +50,10 @@ def roznice(a, b, pola=None) -> tuple:
         if any(isinstance(v, (bool, str)) or v is None for v in (x, y)) or k in CALE:
             zle += [] if x == y else [f"{k}: {x} i {y}"]
             continue
-        r = abs(x - y)
+        if isinstance(x, list) and isinstance(y, list) and len(x) == len(y):
+            r = max((abs(a - b) for a, b in zip(x, y)), default=0.0)
+        else:
+            r = abs(x - y)
         if k in STOPY:
             stopy = max(stopy, r)
         else:

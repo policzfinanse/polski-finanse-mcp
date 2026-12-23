@@ -10,13 +10,16 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import sys
 from datetime import date, timedelta
+from functools import lru_cache
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 from finanse_pl_mcp import coast, emerytura, krach, kredyt, mapa_pensji, obligacje, oki, pit38, ppk, ulga_powrot, uop_jdg  # noqa: E402
+import wzorzec_bootstrap  # noqa: E402
 from finanse_pl_mcp.narzedzia import UPO_DYWIDENDY, zl_pelne  # noqa: E402
 
 PACZKI = REPO / "packages"
@@ -131,7 +134,7 @@ def w_coast(wiek, wydatki_mies, wiek_docelowy=60, wiek_emerytury_zus=65, emerytu
     return w if dochod_barista_mies is None else {**w, "barista_dzis": x["barista"]["potrzeba_dzis"]}
 
 
-SERWER = {"oki_podatek": w_oki_podatek, "oki_po_latach": w_oki_po_latach, "konta_po_latach": w_konta_po_latach, "obligacja": w_obligacja, "ppk": w_ppk,
+SERWER = {"block_bootstrap_pln": wzorzec_bootstrap.bootstrap, "korelacje_pln": wzorzec_bootstrap.korelacje, "oki_podatek": w_oki_podatek, "oki_po_latach": w_oki_po_latach, "konta_po_latach": w_konta_po_latach, "obligacja": w_obligacja, "ppk": w_ppk,
           "umowa_o_prace": lambda brutto_mies: _etat(uop_jdg.rok_etatu(brutto_mies)),
           "umowa_zlecenie": lambda brutto_mies, chorobowa=True: _etat(mapa_pensji.rok_zlecenia(brutto_mies, chorobowa)),
           "dzialalnosc": w_dzialalnosc, "ulga_na_powrot": w_ulga, "pit38": w_pit38, "dywidenda": w_dywidenda, "nadplata_kredytu": w_nadplata,
@@ -205,6 +208,7 @@ BLEDY = [
     ("pit38", {"rok": 2026, "transakcje": [t("kupno", "2026-02-30", 1, 200)]}), ("xirr", przeplywy(("2025-01-01", -1000), ("2026-01-01", -5))),
     ("xirr", przeplywy(("2025-01-01", -1000), ("2025-01-01", 1100))), ("krach_w_zlotych", {"rok_startu": 2020, "lata": 10, "kwota": 1}),
     ("coast_fire", {"wiek": 60, "wydatki_mies": 1000}),
+    ("block_bootstrap_pln", {"udzialy": {"akcje": 0}, "lata": 10, "start": 1000}), ("block_bootstrap_pln", {"udzialy": {"akcje": 1}, "lata": 10}), ("korelacje_pln", {"okno": 0}),
 ]
 
 
@@ -267,6 +271,15 @@ def siatka() -> list:
             {"wiek": 25, "wydatki_mies": 5000, "wiek_docelowy": 50, "zwrot_realny": 0.055, "stopa_wyplaty": 0.035, "wplata_mies": 1500},
             {"wiek": 50, "wydatki_mies": 4000, "wiek_docelowy": 67, "emerytura_zus_mies": 4500, "kapital_teraz": 1000},
             {"wiek": 45, "wydatki_mies": 7000, "wplata_mies": 100, "inflacja": 0.05, "dochod_barista_mies": 9000})]
+    mix = lambda a, o, z, g: {"akcje": a, "obligacje": o, "zloto": z, "gotowka": g}      # noqa: E731
+    w += [("block_bootstrap_pln", {"sciezek": 500, **d}) for d in (
+        {"udzialy": mix(60, 30, 10, 0), "lata": 20, "start": 100_000, "wplata_mies": 1000, "blok": 12, "sciezek": 5000},
+        {"udzialy": mix(60, 30, 10, 0), "lata": 20, "start": 100_000, "wplata_mies": 1000, "blok": 24, "koszt": 0.005},
+        {"udzialy": {"akcje": 1}, "lata": 30, "start": 0, "wplata_mies": 500, "blok": 24, "seed": 1}, {"udzialy": {"obligacje": 1}, "lata": 10, "start": 50_000, "seed": 7},
+        {"udzialy": {"zloto": 1}, "lata": 15, "start": 10_000, "blok": 24, "seed": 4294967295}, {"udzialy": {"gotowka": 1}, "lata": 5, "start": 30_000, "seed": 0},
+        {"udzialy": mix(0.4, 0.4, 0.1, 0.1), "lata": 30, "start": 1_000_000, "wplata_mies": -4000, "blok": 12}, {"udzialy": mix(1, 1, 0, 0), "lata": 30, "start": 1_000_000, "wplata_mies": -3000, "blok": 24, "koszt": 0.01},
+        {"udzialy": {"akcje": 80, "gotowka": 20}, "lata": 7, "start": 200_000, "wplata_mies": -9000, "blok": 1}, {"udzialy": mix(25, 25, 25, 25), "lata": 1, "start": 1, "blok": 7, "sciezek": 101})]
+    w += [("korelacje_pln", {"okno": o}) for o in (1, 12, 36)]
     return w
 
 
@@ -283,11 +296,16 @@ def xirr_z_konstrukcji() -> list:
     return w
 
 
+def _krotko(v):
+    return [round(x, 4) for x in v] if isinstance(v, list) else round(v, 8) if isinstance(v, float) else v
+
+
+@lru_cache(maxsize=1)
 def wektory() -> dict:
     lista = [{"funkcja": f, "dane": d, "wynik": w, "wzorzec": "reczny", "rachunek": r} for f, d, w, r in RECZNE]
     lista += [{"funkcja": f, "dane": d, "wynik": w, "wzorzec": "konstrukcja"} for f, d, w in xirr_z_konstrukcji()]
     lista += [{"funkcja": f, "dane": d, "blad": True, "wzorzec": "reczny"} for f, d in BLEDY]
-    lista += [{"funkcja": f, "dane": d, "wynik": {k: round(v, 8) if isinstance(v, float) else v for k, v in SERWER[f](**d).items()}, "wzorzec": "serwer"} for f, d in siatka()]
+    lista += [{"funkcja": f, "dane": d, "wynik": {k: _krotko(v) for k, v in SERWER[f](**d).items()}, "wzorzec": "serwer"} for f, d in siatka()]
     return {"wersja": "2027.1", "opis": "Złote wektory wspólnych wzorów. Kwoty w zł, stopy jako ułamek. `blad`: funkcja ma odrzucić dane. "
             "`reczny`: wynik policzony na kartce (tylko podane pola), `konstrukcja`: dane zbudowane ze znanej "
             "z góry odpowiedzi, `serwer`: wynik serwera polski-finanse-mcp, czyli osobnego kodu.",
@@ -305,6 +323,13 @@ def pliki() -> dict:
     glowa = json.dumps({k: v for k, v in w.items() if k != "wektory"}, ensure_ascii=False, indent=1)[:-2]
     gv = glowa + ',\n "wektory": [\n' + ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in w["wektory"]) + "\n ]\n}\n"
     d = {PACZKI / "polski-finanse-core-py/src/polski_finanse_core/params_2027.json": p, PACZKI / "polski-finanse-core-ts/src/params2027.ts": ts, WEKTORY: gv}
+    h = json.dumps({k: v for k, v in wzorzec_bootstrap.H.items()}, ensure_ascii=False, indent=1)
+    h = re.sub(r"\[\s+([-\d.e,\s]+?)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m[1]) + "]", h)      # liczby w jednej linii
+    d[PACZKI / "polski-finanse-core-py/src/polski_finanse_core/historia_pln.json"] = h + "\n"
+    d[PACZKI / "polski-finanse-core-ts/src/historiaPln.ts"] = (
+        "// Plik zbudowany przez scripts/zbuduj_core.py, nie edytuj ręcznie. Źródła i podpisy autorów są w danych.\n"
+        "export interface HistoriaPln {\n  od: string;\n  zwroty: Record<\"akcje\" | \"obligacje\" | \"zloto\" | \"gotowka\", readonly number[]>;\n  inflacja: readonly number[];\n}\n\n"
+        "export const HISTORIA_PLN = " + h + " satisfies HistoriaPln & Record<string, unknown>;\n")
     readme = PACZKI / "README.md"
     if readme.exists():   # npm i pip pokazują README z folderu pakietu, więc każdy pakiet dostaje kopię
         d |= {PACZKI / x / "README.md": readme.read_text(encoding="utf-8") for x in ("polski-finanse-core-py", "polski-finanse-core-ts")}
