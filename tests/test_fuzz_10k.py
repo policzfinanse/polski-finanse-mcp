@@ -134,6 +134,12 @@ def _wartosc(rnd, nazwa, prop, zly=True):
         return _tablica(rnd, nazwa, prop) if rnd.random() < 0.9 else rnd.choice(["x", 5, None])
     if typ == "boolean":
         return rnd.random() < 0.5
+    if nazwa == "koszyki":
+        return rnd.choice(["x", {}, {"ike": -1}, {"zle": 5}]) if zly and rnd.random() < 0.2 else {k: rnd.choice([0, 1, 1e9, rnd.uniform(0, 2e6)]) for k in ("zwykle", "zwykle_wplacone", "oki", "ikze", "ike") if rnd.random() < 0.8}
+    if nazwa == "parametry":
+        pola = {"saldo_kredytu": 4e5, "oprocentowanie": 6.5, "lata_do_konca": 9, "nadwyzka_miesieczna": 900, "cena_mieszkania": 5e5, "pensja_brutto": 9000, "cena_netto": 15e4, "lata": 10,
+                "kwota": 20_000, "stopa_dywidendy": 4, "miesiecy": 36, "stopa_zwrotu": 6}
+        return {k: v * rnd.choice([1, 1, 1, 2, 0.5] + ([0, -1, 1e9] if zly else [])) for k, v in pola.items() if rnd.random() < 0.9}
     if typ == "object":
         return rnd.choice([{}, {"oszcz": {"wyceny": [1, 2, 3]}}, {"inw": {"wyceny": [0] * 365}}, "x"])
     if nazwa == "aktywo":
@@ -196,7 +202,7 @@ PRZYPADKI = przypadki()
 
 def test_jest_10000_przypadkow_dla_wszystkich_narzedzi():
     assert len(PRZYPADKI) == LACZNIE
-    assert {n for n, _ in PRZYPADKI} == set(FUNKCJE) and len(FUNKCJE) == 39
+    assert {n for n, _ in PRZYPADKI} == set(FUNKCJE) and len(FUNKCJE) == 43
 
 
 @pytest.mark.parametrize("nazwa", sorted(FUNKCJE))

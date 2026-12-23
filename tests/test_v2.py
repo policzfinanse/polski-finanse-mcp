@@ -19,7 +19,7 @@ from finanse_pl_mcp import emerytura as E, narzedzia as N, obligacje as O, ppk, 
 from finanse_pl_mcp.narzedzia import FUNKCJE, NARZEDZIA
 
 SRC = str(Path(__file__).resolve().parents[1] / "src")
-LICZBA_NARZEDZI = 39   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6; v3.0: +7; v4.0: +1; v5.0: +6
+LICZBA_NARZEDZI = 43   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6; v3.0: +7; v4.0: +1; v5.0: +6; v5.2: +4
 WZ_E = json.loads((Path(__file__).parent / "wzorce" / "wzorzec_emerytura_ts.json").read_text(encoding="utf-8"))
 
 
@@ -310,6 +310,12 @@ PRZYKLADY = {
                                     lambda w: round(w["strategie"]["same_akcje"]["w_tej_kolejnosci"]["koniec"]) == 70_000),
     "coast_fire_pl": ({"wiek": 40, "wydatki_mies": 1000, "zwrot_realny": 0}, lambda w: round(w["coast_dzis"]) == 360_000),
     "obligacje_drabina": ({"kwota": 40_000}, lambda w: [t["sztuk"] for t in w["transze"]] == [100] * 4),
+    "kolejnosc_wyplat_emerytura_60_90": ({"koszyki": {"ike": 1_200_000}, "wyplata_miesieczna": 2000, "stopa_zwrotu": 0, "inflacja": 0},
+                                         lambda w: w["strategie"]["proporcjonalnie"]["podatki_do_90_lat"] == 0 and round(w["strategie"]["proporcjonalnie"]["zostaje_w_wieku_90_lat"]) == 480_000),
+    "prog_odwrocenia_porownania": ({"typ": "lokata_vs_obligacje", "parametry": {"kod": "TOS", "miesiecy": 12, "konto": "ike"}},
+                                   lambda w: w["powyzej_wygrywa"] == "lokata" and round(w["prog"], 4) == 0.034),
+    "majatek_netto_percentyl_nbp": ({"aktywa": 0, "dlugi": 1000}, lambda w: w["gospodarstw_z_mniejszym_majatkiem"]["opis"] == "mniej niż 10%"),
+    "polska_vs_ue_eurostat": ({"wskaznik": "koszt_mieszkania", "kraje": ["DE"]}, lambda w: w["kraje"]["PL"]["ostatnia_wartosc"] == 15.8 and w["kraje"]["DE"]["ostatnia_wartosc"] == 24.1),
 }
 STAN = {n: N.STAN_23 if i >= 33 else N.STAN_21 if i >= 19 else N.STAN_DANYCH for i, n in enumerate(FUNKCJE)}
 

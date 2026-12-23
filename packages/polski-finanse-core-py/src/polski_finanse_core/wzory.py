@@ -430,7 +430,174 @@ def coast_fire(d: dict, p: dict = PARAMS) -> dict:
     return w
 
 
+# ---------------------------------------------------------------- z którego konta wypłacać na emeryturze
+def kolejnosc_wyplat(d: dict, p: dict = PARAMS) -> dict:
+    """Trzy kolejności: a) po równo, b) zwykłe, OKI, IKZE, IKE, c) OKI ponad zwolnienie, zwykłe, IKZE, reszta OKI, IKE.
+
+    Rok: wypłata na początku, wzrost, podatek OKI. Pola `_dzis` są w cenach z dziś. `starcza_na_lat`: do pierwszego roku bez pełnej wypłaty (null: nie zabrakło do 110 lat).
+    """
+    wiek, do, r, i = d.get("wiek", 60), d.get("do_wieku", 90), d.get("zwrot", 0.05), d.get("inflacja", 0.025)
+    wolne, ref = d.get("zwolnienie_oki", p["oki"]["limit_laczny"]), d.get("stopa_ref", p["oki"]["stopa_ref"])
+    _wymagaj(60 <= wiek < do <= 110 and r > -1 and i > -1 and d["wyplata_mies"] >= 0, "wiek od 60 lat, zwrot i inflacja powyżej -100%")
+    sr = 1.0 if abs(r) < 1e-12 else r / math.log1p(r)
+    belka, ryczalt = p["pit"]["belka"], p["ikze"]["podatek_wyplaty"]
+    wynik, najlepsza, rekord = {}, "a", None
+    for s in "abc":
+        z, koszt = d.get("zwykle", 0.0), d.get("zwykle_wplacone", d.get("zwykle", 0.0))
+        o, x, e = d.get("oki", 0.0), d.get("ikze", 0.0), d.get("ike", 0.0)
+        _wymagaj(min(z, koszt, o, x, e) >= 0, "kwoty nie mogą być ujemne")
+        podatki = dzis = zostaje = 0.0
+        starcza = None
+        for t in range(110 - wiek):
+            ceny = (1 + i) ** t
+            potrzeba = 12 * max(d["wyplata_mies"] - (d.get("zus_mies", 0.0) if wiek + t >= d.get("wiek_zus", 65) else 0.0), 0.0) * ceny
+            fz = 1 - belka * max(1 - koszt / z, 0.0) if z > 0 else 1.0     # ile zostaje na rękę z 1 zł ze zwykłego konta
+            fx = 1 - ryczalt if wiek + t >= 65 else 0.0                  # przed 65. urodzinami IKZE jest zamknięte
+            if s == "a":
+                razem = z * fz + o + x * fx + e
+                q = min(potrzeba / razem, 1.0) if razem > 0 else 0.0
+                wz, wo, wx, we = q * z, q * o, q * x if fx else 0.0, q * e
+            else:
+                brak = potrzeba
+                wo = min(max(o - wolne / sr, 0.0), brak) if s == "c" else 0.0
+                brak -= wo
+                wz = min(z, brak / fz)
+                brak -= wz * fz
+                if s == "b":
+                    wo = min(o, brak)
+                    brak -= wo
+                wx = min(x, brak / fx) if fx else 0.0
+                brak -= wx * fx
+                if s == "c":
+                    reszta = min(o - wo, brak)
+                    wo, brak = wo + reszta, brak - reszta
+                we = min(e, brak)
+            wzieto = wz * fz + wo + wx * fx + we
+            if starcza is None and potrzeba - wzieto > 0.005:
+                starcza = t + wzieto / potrzeba
+            koszt *= 1 - wz / z if z > 0 else 1.0
+            z, x, e, o = (z - wz) * (1 + r), (x - wx) * (1 + r), (e - we) * (1 + r), o - wo
+            danina = min(_stawka_oki(2027 + t, ref, p) * max(o * sr - wolne, 0.0), o * (1 + r))
+            o = o * (1 + r) - danina
+            if wiek + t < do:
+                rok = wz * (1 - fz) + (wx * (1 - fx) if fx else 0.0) + danina
+                podatki, dzis = podatki + rok, dzis + rok / ceny
+            if wiek + t == do - 1:
+                zostaje = z - belka * max(z - koszt, 0.0) + o + x * (1 - ryczalt) + e
+        wynik |= {f"{s}_podatki": podatki, f"{s}_podatki_dzis": dzis, f"{s}_starcza_na_lat": starcza, f"{s}_zostaje": zostaje,
+                  f"{s}_zostaje_dzis": zostaje / (1 + i) ** (do - wiek)}
+        klucz = (999.0 if starcza is None else starcza, zostaje)
+        if rekord is None or klucz[0] > rekord[0] + 1e-6 or (abs(klucz[0] - rekord[0]) <= 1e-6 and klucz[1] > rekord[1] + 0.005):
+            najlepsza, rekord = s, klucz
+    return {**wynik, "najlepsza": najlepsza}
+
+
+# ---------------------------------------------------------------- kiedy wynik się odwraca
+def prog_odwrocenia(d: dict, p: dict = PARAMS) -> dict:
+    """Wartość jednego założenia, przy której dwa wybory dają tyle samo: pierwsza zmiana zwycięzcy w podanym zakresie (null: brak).
+
+    `nadplata_vs_etf`: zwrot ETF-u na zwykłym koncie; `lokata_vs_obligacje`: oprocentowanie lokaty odnawianej co rok; `oki_vs_zwykle`: jednorazowa wpłata.
+    """
+    typ = d["typ"]
+    if typ == "nadplata_vs_etf":
+        k, n, e, i = d["kapital"], d["miesiecy"], d["nadplata_mies"], d["oprocentowanie"] / 12
+        _wymagaj(k > 0 and n >= 1 and e > 0 and i >= 0, "błędne dane kredytu")
+        stala = rata(k, d["oprocentowanie"], n)
+        wplaty, saldo = [], k
+        for _ in range(n):
+            zaplacone = min(stala + e, saldo * (1 + i))
+            saldo = saldo * (1 + i) - zaplacone
+            wplaty.append(stala + e - zaplacone)
+
+        def roznica(x):
+            def majatek(w):
+                v = 0.0
+                for kwota in w:
+                    v = v * (1 + x / 12) + kwota
+                return v - p["pit"]["belka"] * max(v - sum(w), 0.0)
+            return majatek([e] * n) - majatek(wplaty)
+        siatka = [0.02 * j for j in range(21)]
+        nazwy = ("etf", "nadplata")
+    elif typ == "lokata_vs_obligacje":
+        obl = obligacja(d["obligacja"], p)["na_reke"]
+        kwota, n = d["obligacja"]["kwota"], d["obligacja"]["miesiecy"]
+        b = 0.0 if d["obligacja"].get("konto", "zwykle") == "ike" else p["pit"]["belka"]
+
+        def roznica(x):
+            return kwota * (1 + x * (1 - b)) ** (n // 12) * (1 + x * (1 - b) * (n % 12) / 12) - obl
+        siatka = [0.01 * j for j in range(61)]
+        nazwy = ("lokata", "obligacje")
+    else:
+        _wymagaj(typ == "oki_vs_zwykle", "nieznany typ porównania")
+
+        def roznica(x):
+            return (oki_po_latach({"kapital": x, "zwrot": d["zwrot"], "lata": d["lata"], "grupa": d.get("grupa", "inwestycje")}, p)["na_koniec"]
+                    - _zwykle(x, d["zwrot"], d["lata"], p))
+        siatka = [1000.0 * 10 ** (j / 12) for j in range(61)]
+        nazwy = ("oki", "zwykle")
+    x0, znak0 = siatka[0], 0
+    for x in siatka:
+        r = roznica(x)
+        znak = 0 if abs(r) < 1e-6 else 1 if r > 0 else -1
+        if znak and znak0 and znak != znak0:
+            lo, hi = x0, x
+            for _ in range(60):
+                s = (lo + hi) / 2
+                if (roznica(s) > 0) == (znak0 > 0):
+                    lo = s
+                else:
+                    hi = s
+            return {"prog": hi, "ponizej": nazwy[0 if znak0 > 0 else 1], "powyzej": nazwy[0 if znak > 0 else 1]}
+        if znak:
+            x0, znak0 = x, znak
+    kto = nazwy[0 if znak0 > 0 else 1] if znak0 else None
+    return {"prog": None, "ponizej": kto, "powyzej": kto}
+
+
+# ---------------------------------------------------------------- rata po zmianie stóp
+def stres_raty(d: dict, p: dict = PARAMS) -> dict:
+    """Rata równa po zmianie oprocentowania. `stala_mies`: ile miesięcy stopa jest jeszcze stała (0 = zmienna już dziś); wtedy działa też nadpłata."""
+    k, r, n, m = d["kapital"], d["oprocentowanie"], d["miesiecy"], d.get("stala_mies", 0)
+    _wymagaj(k > 0 and r >= 0 and n >= 1 and 0 <= m < n and d["dochod_mies"] > 0, "błędne dane kredytu")
+    dzis, saldo = rata(k, r, n), k
+    for t in range(m):
+        ods = saldo * r / 12
+        nadplata = d.get("nadplata_mies", 0.0) if t < d.get("nadplata_miesiecy", 36) else 0.0
+        saldo = max(saldo + ods - dzis - nadplata, 0.0)
+    nowa = rata(saldo, max(r + d["zmiana"], 0.0), n - m)
+    return {"rata_dzis": dzis, "saldo_przy_zmianie": saldo, "rata_po_zmianie": nowa, "wzrost_raty": nowa - dzis, "dsti_dzis": dzis / d["dochod_mies"],
+            "dsti_po_zmianie": nowa / d["dochod_mies"], "poduszka_6_rat": 6 * nowa}
+
+
+# ---------------------------------------------------------------- majątek na tle badania z 2016 r., ceny w minutach pracy
+def majatek_percentyl(d: dict, p: dict = PARAMS) -> dict:
+    """Jaka część gospodarstw domowych w badaniu z jesieni 2016 r. miała mniej. Między decylami linia prosta, poza nimi tylko granica: 10% albo 90%."""
+    m = p["majatek_2016"]
+    _wymagaj(d["aktywa"] >= 0 and d.get("dlugi", 0.0) >= 0, "aktywa i długi podaj jako kwoty od 0")
+    netto = d["aktywa"] - d.get("dlugi", 0.0)
+
+    def czesc(x):
+        q = m["decyle_zl"]
+        if x <= q[0]:
+            return 0.1, x < q[0]
+        for j in range(1, 9):
+            if x <= q[j]:
+                return (j + (x - q[j - 1]) / (q[j] - q[j - 1])) / 10, False
+        return 0.9, True
+    po = netto / m["ceny_od_badania"]
+    (bez, _), (z, granica) = czesc(netto), czesc(po)
+    return {"majatek_netto": netto, "w_zlotych_z_2016": po, "percentyl": z, "tylko_granica": granica, "percentyl_bez_poprawki_na_ceny": bez}
+
+
+def minuty_pracy(d: dict, p: dict = PARAMS) -> dict:
+    """Ile minut pracy kosztuje rzecz za `cena` zł przy miesięcznej płacy `placa_mies` i liczbie godzin pracy w miesiącu."""
+    _wymagaj(d["placa_mies"] > 0 and d.get("godziny_mies", 168) > 0, "płaca i liczba godzin muszą być większe od 0")
+    godzina = d["placa_mies"] / d.get("godziny_mies", 168)
+    return {"placa_za_godzine": godzina, "minuty": 60 * d["cena"] / godzina}
+
+
 FUNKCJE = {f.__name__: f for f in (oki_podatek, oki_po_latach, konta_po_latach, obligacja, ppk, umowa_o_prace, umowa_zlecenie, dzialalnosc,
                                    ulga_na_powrot, pit38, dywidenda, xirr, nadplata_kredytu, krach_w_zlotych, coast_fire,
-                                   block_bootstrap_pln, korelacje_pln)}
+                                   block_bootstrap_pln, korelacje_pln, kolejnosc_wyplat, prog_odwrocenia, stres_raty,
+                                   majatek_percentyl, minuty_pracy)}
 __all__ = [*FUNKCJE, "FUNKCJE", "HISTORIA_PLN", "PARAMS", "rata"]

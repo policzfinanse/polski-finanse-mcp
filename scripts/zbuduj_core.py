@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-from finanse_pl_mcp import coast, emerytura, krach, kredyt, mapa_pensji, obligacje, oki, pit38, ppk, ulga_powrot, uop_jdg  # noqa: E402
+from finanse_pl_mcp import coast, emerytura, krach, kredyt, mapa_pensji, obligacje, oki, pit38, ppk, progi, tlo, ulga_powrot, uop_jdg, wyplaty  # noqa: E402
 import wzorzec_bootstrap  # noqa: E402
 from finanse_pl_mcp.narzedzia import UPO_DYWIDENDY, zl_pelne  # noqa: E402
 
@@ -49,6 +49,7 @@ def parametry() -> dict:
         "obligacje": {o["kod"]: {"miesiecy": o["miesiecy"], "okres_mies": o["okresMies"], "kapitalizacja": o["kapitalizacja"], "typ": o["typ"],
                                  "pierwsza": o["pierwsza"], "marza": o["marza"] or 0, "odsetki_wykup": o.get("odsetkiWykup", 0), "oplata": o["oplata"], "oplata_tryb": o["oplataTryb"]}
                       for o in obligacje.OBLIGACJE},
+        "majatek_2016": {"decyle_zl": [round(x, 2) for x in tlo.DECYLE], "ceny_od_badania": round(tlo.ceny_od_badania(), 6), "ceny_do": tlo.CENY_STAN},
         "krach": {"akcje_usd": {str(r): round(krach.USA[r], 6) for r in lata}, "usdpln": {str(r): krach.KURS[r] for r in range(krach.OD - 1, krach.DO + 1)},
                   "inflacja": {str(r): round(krach.CPI[r] / 100, 6) for r in lata}},
     }
@@ -134,11 +135,72 @@ def w_coast(wiek, wydatki_mies, wiek_docelowy=60, wiek_emerytury_zus=65, emerytu
     return w if dochod_barista_mies is None else {**w, "barista_dzis": x["barista"]["potrzeba_dzis"]}
 
 
+def w_wyplaty(wyplata_mies, zwykle=0.0, zwykle_wplacone=None, oki=0.0, ikze=0.0, ike=0.0, zus_mies=0.0, wiek_zus=65, wiek=60, do_wieku=90, zwrot=0.05, inflacja=0.025,
+              zwolnienie_oki=100_000.0, stopa_ref=0.0375):
+    x = wyplaty.porownaj(wiek=wiek, zwykle=zwykle, koszt=zwykle if zwykle_wplacone is None else zwykle_wplacone, w_oki=oki, ikze=ikze, ike=ike, wyplata_mies=wyplata_mies,
+                         zus_mies=zus_mies, wiek_zus=wiek_zus, zwrot=zwrot, inflacja=inflacja, zwolnienie_oki=zwolnienie_oki, stopa_ref=stopa_ref, do_wieku=do_wieku)
+    litery = dict(zip(wyplaty.STRATEGIE, "abc"))
+    w = {f"{litery[n]}_{k}": v[k] for n, v in x["strategie"].items() for k in ("podatki", "podatki_dzis", "starcza_na_lat", "zostaje", "zostaje_dzis")}
+    return {**w, "najlepsza": litery[x["najlepsza"]]}
+
+
+def w_prog(typ, **d):
+    if typ == "nadplata_vs_etf":
+        def f(x):
+            w = kredyt.nadplata_czy_etf(d["kapital"], d["oprocentowanie"], d["miesiecy"], d["nadplata_mies"], x)
+            return w["etf"] - w["nadplata"]
+        siatka, a, b = progi.rowno(0, 0.4, 20), "etf", "nadplata"
+    elif typ == "lokata_vs_obligacje":
+        o = d["obligacja"]
+        reszta = (o["miesiecy"], o.get("inflacja", 0.025), o.get("konto", "zwykle"))
+        cel = obligacje.symuluj_obligacje(obligacje.obligacja(o["kod"]), o["kwota"], *reszta)["koniec"]
+
+        def f(x):
+            return obligacje.symuluj_lokate(x, o["kwota"], *reszta)["koniec"] - cel
+        siatka, a, b = progi.rowno(0, 0.6, 60), "lokata", "obligacje"
+    else:
+        grupa = {"inwestycje": "inw", "oszczednosci": "oszcz", "bez_zwolnienia": "niekwal"}[d.get("grupa", "inwestycje")]
+
+        def f(x):
+            return oki.oki_konto(x, d["zwrot"], d["lata"], grupa)["wartosc_koncowa"] - oki.zwykle_konto_akum(x, d["zwrot"], d["lata"])
+        siatka, a, b = progi.ilorazowo(1000, 1e8, 60), "oki", "zwykle"
+    w = progi.szukaj(f, siatka, 1e-13)
+    if w:
+        return {"prog": w[0]["prog"], "ponizej": a if w[0]["przed"] > 0 else b, "powyzej": a if w[0]["po"] > 0 else b}
+    ost = [x for x in map(f, siatka) if abs(x) >= 1e-6]
+    kto = None if not ost else a if ost[-1] > 0 else b
+    return {"prog": None, "ponizej": kto, "powyzej": kto}
+
+
+def w_stres(kapital, oprocentowanie, miesiecy, zmiana, dochod_mies, stala_mies=0, nadplata_mies=0.0, nadplata_miesiecy=36):
+    """Saldo ze wzoru zamkniętego: wartość przyszła kredytu minus wartość przyszła rat i nadpłat."""
+    i, dzis = oprocentowanie / 12, kredyt.rata_annuitetowa(kapital, oprocentowanie, miesiecy)
+
+    def fv(n):
+        return n if i == 0 else ((1 + i) ** n - 1) / i
+    np = min(stala_mies, nadplata_miesiecy)
+    saldo = kapital * (1 + i) ** stala_mies - dzis * fv(stala_mies) - nadplata_mies * fv(np) * (1 + i) ** (stala_mies - np)
+    nowa = kredyt.rata_annuitetowa(saldo, max(oprocentowanie + zmiana, 0.0), miesiecy - stala_mies)
+    return {"rata_dzis": dzis, "saldo_przy_zmianie": saldo, "rata_po_zmianie": nowa, "wzrost_raty": nowa - dzis, "dsti_dzis": dzis / dochod_mies,
+            "dsti_po_zmianie": nowa / dochod_mies, "poduszka_6_rat": 6 * nowa}
+
+
+def w_majatek(aktywa, dlugi=0.0):
+    n = aktywa - dlugi
+    wtedy = n / round(tlo.ceny_od_badania(), 6)
+    p, granica = tlo.percentyl(wtedy)
+    return {"majatek_netto": n, "w_zlotych_z_2016": wtedy, "percentyl": p, "tylko_granica": granica, "percentyl_bez_poprawki_na_ceny": tlo.percentyl(n)[0]}
+
+
+def w_minuty(cena, placa_mies, godziny_mies=168):
+    return {"placa_za_godzine": placa_mies / godziny_mies, "minuty": cena * godziny_mies * 60 / placa_mies}
+
+
 SERWER = {"block_bootstrap_pln": wzorzec_bootstrap.bootstrap, "korelacje_pln": wzorzec_bootstrap.korelacje, "oki_podatek": w_oki_podatek, "oki_po_latach": w_oki_po_latach, "konta_po_latach": w_konta_po_latach, "obligacja": w_obligacja, "ppk": w_ppk,
           "umowa_o_prace": lambda brutto_mies: _etat(uop_jdg.rok_etatu(brutto_mies)),
           "umowa_zlecenie": lambda brutto_mies, chorobowa=True: _etat(mapa_pensji.rok_zlecenia(brutto_mies, chorobowa)),
           "dzialalnosc": w_dzialalnosc, "ulga_na_powrot": w_ulga, "pit38": w_pit38, "dywidenda": w_dywidenda, "nadplata_kredytu": w_nadplata,
-          "krach_w_zlotych": w_krach, "coast_fire": w_coast}
+          "krach_w_zlotych": w_krach, "coast_fire": w_coast, "kolejnosc_wyplat": w_wyplaty, "prog_odwrocenia": w_prog, "stres_raty": w_stres, "majatek_percentyl": w_majatek, "minuty_pracy": w_minuty}
 
 
 # ================================================================ przypadki
@@ -194,6 +256,15 @@ RECZNE = [
     ("xirr", przeplywy(("2025-01-01", 1000), ("2026-01-01", -1080)), {"stopa": 0.08}, "pożyczka: dostajesz 1 000, oddajesz 1 080"),
     ("xirr", przeplywy(("2026-01-01", 1100), ("2025-01-01", -1000)), {"stopa": 0.1}, "kolejność wierszy bez znaczenia"),
     ("nadplata_kredytu", {"kapital": 120_000, "oprocentowanie": 0, "miesiecy": 120, "nadplata_mies": 1000}, {"rata": 1000, "miesiecy": 60, "miesiecy_krocej": 60, "odsetki": 0}, "2 000 zł miesięcznie"),
+    ("kolejnosc_wyplat", {"zwykle": 24_000, "zwykle_wplacone": 12_000, "wyplata_mies": 1000, "zwrot": 0, "inflacja": 0, "wiek": 65, "do_wieku": 67}, {"b_podatki": 2280, "b_starcza_na_lat": 1.81, "b_zostaje": 0},
+     "cały zysk 12 000 × 19% = 2 280; na rękę 21 720 z 24 000, czyli 1,81 roku"),
+    ("kolejnosc_wyplat", {"ikze": 40_000, "wyplata_mies": 1500, "zwrot": 0, "inflacja": 0, "wiek": 65, "do_wieku": 66}, {"a_podatki": 2000, "a_zostaje": 18_000}, "18 000 / 0,9 = 20 000; zostaje 20 000 × 0,9"),
+    ("kolejnosc_wyplat", {"oki": 300_000, "zwykle": 50_000, "wyplata_mies": 5000, "zwrot": 0, "inflacja": 0, "do_wieku": 61}, {"b_podatki": 1615, "c_podatki": 1190, "a_zostaje": 288_737.142857},
+     "b: OKI 290 000, 0,85% × 190 000; c: całe 60 000 z OKI, 0,85% × 140 000; a: OKI 248 571,43, podatek 1 262,86"),
+    ("majatek_percentyl", {"aktywa": 0}, {"percentyl": 0.1, "tylko_granica": True}, "poniżej pierwszego progu badania"),
+    ("minuty_pracy", {"cena": 6, "placa_mies": 8400}, {"minuty": 7.2}, "8 400 / 168 = 50 zł za godzinę; 6 / 50 × 60"),
+    ("stres_raty", {"kapital": 120_000, "oprocentowanie": 0, "miesiecy": 120, "zmiana": 0, "dochod_mies": 4000, "stala_mies": 60, "nadplata_mies": 500}, {"rata_dzis": 1000, "saldo_przy_zmianie": 42_000, "rata_po_zmianie": 700},
+     "120 000 - 60 × 1 000 - 36 × 500 = 42 000; / 60"),
     ("krach_w_zlotych", {"rok_startu": 2008, "lata": 1, "kwota": 10_000}, {"wartosc_bez_zmian_kursu": 6345, "wartosc": 7717.708830}, "0,6345 × 2,9618 / 2,4350"),
     ("coast_fire", {"wiek": 40, "wydatki_mies": 1000, "zwrot_realny": 0}, {"coast_dzis": 360_000}, "60 × 1 000 + 12 000 / 4%"),
     ("coast_fire", {"wiek": 40, "wydatki_mies": 900, "zwrot_realny": 0, "konto": "ikze"}, {"coast_dzis": 360_000}, "10% podatku od wypłaty"),
@@ -208,7 +279,9 @@ BLEDY = [
     ("pit38", {"rok": 2026, "transakcje": [t("kupno", "2026-02-30", 1, 200)]}), ("xirr", przeplywy(("2025-01-01", -1000), ("2026-01-01", -5))),
     ("xirr", przeplywy(("2025-01-01", -1000), ("2025-01-01", 1100))), ("krach_w_zlotych", {"rok_startu": 2020, "lata": 10, "kwota": 1}),
     ("coast_fire", {"wiek": 60, "wydatki_mies": 1000}),
-    ("block_bootstrap_pln", {"udzialy": {"akcje": 0}, "lata": 10, "start": 1000}), ("block_bootstrap_pln", {"udzialy": {"akcje": 1}, "lata": 10}), ("korelacje_pln", {"okno": 0}),
+    ("block_bootstrap_pln", {"udzialy": {"akcje": 0}, "lata": 10, "start": 1000}), ("block_bootstrap_pln", {"udzialy": {"akcje": 1}, "lata": 10}), ("korelacje_pln", {"okno": 0}), ("kolejnosc_wyplat", {"wyplata_mies": 1000, "wiek": 59, "ike": 1000}), ("kolejnosc_wyplat", {"wyplata_mies": 1000, "ike": -1}),
+    ("prog_odwrocenia", {"typ": "inny"}), ("stres_raty", {"kapital": 1000, "oprocentowanie": 0.05, "miesiecy": 12, "zmiana": 0.01, "dochod_mies": 5000, "stala_mies": 12}),
+    ("majatek_percentyl", {"aktywa": -5}), ("minuty_pracy", {"cena": 5, "placa_mies": 0}),
 ]
 
 
@@ -279,6 +352,33 @@ def siatka() -> list:
         {"udzialy": {"zloto": 1}, "lata": 15, "start": 10_000, "blok": 24, "seed": 4294967295}, {"udzialy": {"gotowka": 1}, "lata": 5, "start": 30_000, "seed": 0},
         {"udzialy": mix(0.4, 0.4, 0.1, 0.1), "lata": 30, "start": 1_000_000, "wplata_mies": -4000, "blok": 12}, {"udzialy": mix(1, 1, 0, 0), "lata": 30, "start": 1_000_000, "wplata_mies": -3000, "blok": 24, "koszt": 0.01},
         {"udzialy": {"akcje": 80, "gotowka": 20}, "lata": 7, "start": 200_000, "wplata_mies": -9000, "blok": 1}, {"udzialy": mix(25, 25, 25, 25), "lata": 1, "start": 1, "blok": 7, "sciezek": 101})]
+    w += [("kolejnosc_wyplat", {"wyplata_mies": m, "zus_mies": e, **d}) for m, e, d in (
+        (6500, 3000, {"zwykle": 200_000, "zwykle_wplacone": 120_000, "oki": 300_000, "ikze": 100_000, "ike": 300_000}),
+        (6500, 3000, {"zwykle": 1_500_000, "zwykle_wplacone": 500_000, "oki": 100_000, "ike": 200_000}), (4000, 0, {"ikze": 900_000, "wiek_zus": 90}),
+        (5000, 2500, {"oki": 1_200_000, "zwolnienie_oki": 0}), (5000, 2500, {"oki": 1_200_000, "zwolnienie_oki": 25_000, "ike": 1}), (3000, 5000, {"zwykle": 100_000, "oki": 400_000}),
+        (8000, 3500, {"zwykle": 600_000, "zwykle_wplacone": 700_000, "ikze": 250_000, "ike": 800_000, "wiek": 65, "zwrot": 0}),
+        (8000, 3500, {"zwykle": 600_000, "zwykle_wplacone": 0, "oki": 500_000, "ikze": 250_000, "ike": 800_000, "wiek": 67, "zwrot": -0.02}),
+        (10_000, 4000, {"zwykle": 900_000, "zwykle_wplacone": 400_000, "oki": 700_000, "ikze": 300_000, "ike": 900_000, "zwrot": 0.07, "inflacja": 0.03, "stopa_ref": 0.055}),
+        (7000, 3000, {"zwykle": 300_000, "oki": 350_000, "ikze": 150_000, "ike": 350_000, "wiek": 62, "do_wieku": 95, "wiek_zus": 67}), (2000, 0, {"ike": 10_000}))]
+    for _ in range(14):
+        z = los.randrange(0, 900_000, 1000)
+        w.append(("kolejnosc_wyplat", {"zwykle": z, "zwykle_wplacone": round(z * los.uniform(0.2, 1.1), 2), "oki": los.randrange(0, 900_000, 1000), "ikze": los.randrange(0, 400_000, 1000),
+                                       "ike": los.randrange(0, 900_000, 1000), "wyplata_mies": los.randrange(3000, 12_000, 100), "zus_mies": los.randrange(0, 5000, 100),
+                                       "wiek": los.randrange(60, 71), "zwrot": los.choice((0.02, 0.04, 0.055, 0.08)), "inflacja": los.choice((0, 0.02, 0.035))}))
+    w += [("prog_odwrocenia", {"typ": "nadplata_vs_etf", "kapital": k, "oprocentowanie": o, "miesiecy": n, "nadplata_mies": e}) for k, o, n, e in (
+        (400_000, 0.065, 300, 1000), (400_000, 0.05, 240, 500), (150_000, 0.08, 96, 2000), (650_000, 0.072, 360, 300), (300_000, 0, 120, 1000), (80_000, 0.12, 60, 700))]
+    w += [("prog_odwrocenia", {"typ": "lokata_vs_obligacje", "obligacja": o}) for o in (
+        {"kod": "COI", "kwota": 10_000, "miesiecy": 48}, {"kod": "EDO", "kwota": 50_000, "miesiecy": 120, "inflacja": 0.04}, {"kod": "TOS", "kwota": 10_000, "miesiecy": 36, "konto": "ike"},
+        {"kod": "ROR", "kwota": 25_000, "miesiecy": 12}, {"kod": "OTS", "kwota": 5000, "miesiecy": 3}, {"kod": "EDO", "kwota": 10_000, "miesiecy": 30}, {"kod": "TOS", "kwota": 100, "miesiecy": 1})]
+    w += [("prog_odwrocenia", {"typ": "oki_vs_zwykle", "zwrot": z, "lata": n, "grupa": g}) for z, n, g in (
+        (0.07, 10, "inwestycje"), (0.03, 20, "inwestycje"), (0.02, 10, "oszczednosci"), (0.05, 40, "inwestycje"), (0.04, 30, "bez_zwolnienia"), (0.07, 5, "bez_zwolnienia"), (0, 10, "inwestycje"))]
+    w += [("stres_raty", {"kapital": k, "oprocentowanie": o, "miesiecy": n, "zmiana": z, "dochod_mies": m, **d}) for k, o, n, m, d in (
+        (400_000, 0.065, 300, 12_000, {}), (500_000, 0.062, 360, 14_000, {"stala_mies": 60}), (500_000, 0.062, 360, 14_000, {"stala_mies": 60, "nadplata_mies": 1000}))
+        for z in (0.02, 0.04, -0.015)]
+    w += [("stres_raty", {"kapital": 250_000, "oprocentowanie": 0.01, "miesiecy": 120, "zmiana": -0.015, "dochod_mies": 9000}),
+          ("stres_raty", {"kapital": 300_000, "oprocentowanie": 0, "miesiecy": 200, "zmiana": 0.05, "dochod_mies": 8000, "stala_mies": 24, "nadplata_mies": 500, "nadplata_miesiecy": 12})]
+    w += [("majatek_percentyl", {"aktywa": a, "dlugi": b}) for a, b in ((0, 0), (0, 50_000), (12_000, 0), (300_000, 0), (900_000, 350_000), (431_000, 0), (1_200_000, 0), (3_000_000, 100_000))]
+    w += [("minuty_pracy", {"cena": c, "placa_mies": m, **d}) for c, m, d in ((6.05, 9500, {}), (4.1, 2380, {"godziny_mies": 160}), (110, 4806, {}))]
     w += [("korelacje_pln", {"okno": o}) for o in (1, 12, 36)]
     return w
 

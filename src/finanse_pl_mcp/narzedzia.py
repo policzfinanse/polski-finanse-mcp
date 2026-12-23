@@ -8,8 +8,8 @@ from __future__ import annotations
 import math
 
 from . import (akcje_pracownicze, aktywa, auto_tco, broker, coast, drabina, dywidendy, emerytura, etat_koszty, etfy, kid, kolejnosc_zwrotow, krach,
-               kredyt, leasing, luka_zus, mapa_pensji, mieszkania, najem, obligacje, oki, pit38, plan_kont, ppk, rebalancing, refinansowanie, tfi,
-               ulga_powrot, uop_jdg, zamiana, zycie, zus_rocznik)
+               kredyt, leasing, luka_zus, mapa_pensji, mieszkania, najem, obligacje, oki, pit38, plan_kont, ppk, progi, rebalancing,
+               refinansowanie, tfi, tlo, ulga_powrot, uop_jdg, wyplaty, zamiana, zycie, zus_rocznik)
 from . import __version__
 
 STAN_DANYCH = "18.12.2026"
@@ -64,6 +64,10 @@ SCIEZKI_PORTALU = {
     "kolejnosc_zwrotow_emerytura": "poduszka-gotowkowa-a-emerytura-sekwencja-stop",
     "coast_fire_pl": "emerytura-4-procent",
     "obligacje_drabina": "obligacje-skarbowe",
+    "kolejnosc_wyplat_emerytura_60_90": "poduszka-gotowkowa-a-emerytura-sekwencja-stop",
+    "prog_odwrocenia_porownania": "nadplata-kredytu",
+    "majatek_netto_percentyl_nbp": "ceny-mieszkan-17-miast",
+    "polska_vs_ue_eurostat": "ceny-mieszkan-17-miast",
 }
 
 
@@ -1865,6 +1869,245 @@ def obligacje_drabina(args: dict) -> dict:
 
 # ================================================================ definicje dla tools/list
 _LICZBA = {"type": "number"}
+# ================================================================ 42. majatek_netto_percentyl_nbp
+@_z_portalem
+def majatek_netto_percentyl_nbp(args: dict) -> dict:
+    aktywa, dlugi = _liczba(args, "aktywa", minimum=0, maksimum=1e12), _liczba(args, "dlugi", 0, minimum=0, maksimum=1e12)
+    netto, ceny = aktywa - dlugi, tlo.ceny_od_badania()
+    wtedy = netto / ceny
+    (z, granica), (bez, bez_granica) = tlo.percentyl(wtedy), tlo.percentyl(netto)
+
+    def slowa(p, g):
+        return "mniej niż 10%" if g and p < 0.5 else "ponad 90%" if g else f"ok. {round(100 * p)}%"
+    wynik = {"majatek_netto": netto, "badanie": MAJATEK_OPIS, "ceny_od_badania": ceny, "ceny_do_miesiaca": tlo.CENY_STAN, "majatek_w_zlotych_z_2016": wtedy,
+             "gospodarstw_z_mniejszym_majatkiem": {"po_uwzglednieniu_inflacji": z, "tylko_granica": granica, "opis": slowa(z, granica)},
+             "bez_poprawki_na_inflacje": {"czesc": bez, "tylko_granica": bez_granica, "opis": slowa(bez, bez_granica)},
+             "mediana_polska_2016": tlo.DECYLE[4], "mediana_polska_w_dzisiejszych_cenach": tlo.DECYLE[4] * ceny, "decyle_polska_2016": tlo.DECYLE,
+             "z_czego_sklada_sie_majatek_proc": tlo.MAJATEK["struktura_aktywow_proc"], "odsetek_gospodarstw_ktore_maja": tlo.MAJATEK["odsetek_gospodarstw_ktore_maja"]}
+    uwagi = ["Badanie jest z jesieni 2016 r. Nowszych takich danych dla Polski nie ma: w następnych rundach badania Polski zabrakło.",
+             f"Twoją kwotę dzielimy przez {ceny:.2f}".replace(".", ",") + ", bo o tyle wzrosły ceny w sklepach (GUS). Mieszkania podrożały mocniej, więc właściciel mieszkania może wypaść tu za wysoko.",
+             "Majątek liczy się na całe gospodarstwo domowe, a nie na osobę: mieszkanie, auto, firma i oszczędności minus wszystkie długi.",
+             "Badanie podaje progi co 10%. Między nimi liczymy po linii prostej, a poniżej 10% i powyżej 90% podajemy tylko granicę.",
+             "Kwoty z badania są w euro. Na złote przeliczyliśmy je średnim kursem NBP z września, października i listopada 2016 r. (4,3394 zł)."]
+    return _odp(wynik, ["Household Finance and Consumption Survey 2017, tablice EBC; badanie w Polsce: NBP i GUS, wrzesień-listopad 2016 (https://www.ecb.europa.eu/stats/ecb_surveys/hfcs/html/index.en.html), odczyt 23.12.2026",
+                        "NBP, kursy średnie euro, tabela A (https://api.nbp.pl/)", "GUS, wskaźniki cen towarów i usług konsumpcyjnych (https://stat.gov.pl/)"], uwagi, STAN_23)
+
+
+MAJATEK_OPIS = "Badanie zasobności gospodarstw domowych, NBP i GUS, jesień 2016 r."
+
+
+# ================================================================ 43. polska_vs_ue_eurostat
+@_z_portalem
+def polska_vs_ue_eurostat(args: dict) -> dict:
+    wskaznik = _wybor(args, "wskaznik", tuple(tlo.UE["wskazniki"]))
+    kraje = args.get("kraje")
+    if kraje in (None, "", []):
+        kraje = ["DE", "CZ", "UE"]
+    if not isinstance(kraje, list) or not all(isinstance(k, str) and k.upper() in tlo.KRAJE for k in kraje):
+        raise ValueError(f"`kraje`: lista z {', '.join(tlo.KRAJE)}")
+    kraje = list(dict.fromkeys(k.upper() for k in kraje))
+    wynik = {"wskaznik": wskaznik, **tlo.porownaj_ue(wskaznik, kraje)}
+    uwagi = {"stopa_oszczednosci": ["Oszczędności brutto domów razem z organizacjami non-profit, jako część dochodu do dyspozycji. To także spłata kapitału kredytu i zakup mieszkania."],
+             "pkb_na_osobe_pps": ["PKB na osobę mierzy produkcję kraju. Poziom życia domów lepiej pokazuje `spozycie_na_osobe_pps`."],
+             "koszt_mieszkania": ["Czynsz albo odsetki od kredytu, media i utrzymanie. W Polsce wynik obniża duża liczba mieszkań bez kredytu."],
+             "przeciazeni_kosztem_mieszkania": ["Osoby, u których mieszkanie zabiera ponad 40% dochodu, po odjęciu dodatków mieszkaniowych."]}.get(wskaznik, [])
+    uwagi = [*uwagi, "Dane roczne. Eurostat poprawia je wstecz. Litery w `zmiany_metody_i_dane_wstepne`: b = zmiana metody, p = dane wstępne, e = szacunek.",
+             "`zmiana` i różnice są w tej samej jednostce co wskaźnik: przy procentach to punkty procentowe."]
+    return _odp(wynik, [f"Eurostat, CC BY 4.0 ({tlo.UE['pochodzenie'][tlo.UE['wskazniki'][wskaznik]['z']]['zrodlo_pierwotne_url']}), odczyt 23.12.2026"], uwagi, STAN_23)
+
+
+# ================================================================ 40. kolejnosc_wyplat_emerytura_60_90
+_ZWOLNIENIE_OKI = {"akcje_i_etf_z_gpw": oki.LIMIT_LACZNY, "obligacje_i_lokaty": oki.LIMIT_OSZCZ, "bez_zwolnienia": 0.0}
+
+
+@_z_portalem
+def kolejnosc_wyplat_emerytura_60_90(args: dict) -> dict:
+    kosz = args.get("koszyki")
+    if not isinstance(kosz, dict) or not kosz:
+        raise ValueError("`koszyki`: obiekt z kwotami na kontach, np. {\"zwykle\": 200000, \"oki\": 150000, \"ikze\": 80000, \"ike\": 300000}")
+    obce = sorted(set(kosz) - {"zwykle", "zwykle_wplacone", "oki", "ikze", "ike"})
+    if obce:
+        raise ValueError(f"`koszyki`: nieznane konto {', '.join(map(str, obce))} (zwykle | zwykle_wplacone | oki | ikze | ike)")
+    k = {x: _liczba(kosz, x, 0, minimum=0, maksimum=1e9) for x in ("zwykle", "oki", "ikze", "ike")}
+    if sum(k.values()) <= 0:
+        raise ValueError("`koszyki`: podaj kwotę większą od 0 na co najmniej jednym koncie")
+    wplacone = _liczba(kosz, "zwykle_wplacone", k["zwykle"], minimum=0, maksimum=1e9)
+    wiek = _calkowita(args, "wiek", 60, 60, 85)
+    w_zus = _calkowita(args, "wiek_emerytury_zus", max(wiek, 65), 60, 90)
+    infl = _stopa(_liczba(args, "inflacja", 2.5, minimum=0, maksimum=20))
+    zwrot = _stopa(_liczba(args, "stopa_zwrotu", 5, minimum=-10, maksimum=20))
+    aktywa_oki = _wybor(args, "aktywa_oki", tuple(_ZWOLNIENIE_OKI), "akcje_i_etf_z_gpw")
+    wyplata = _liczba(args, "wyplata_miesieczna", minimum=1, maksimum=1e7)
+    zus = _liczba(args, "emerytura_zus_mies", 0, minimum=0, maksimum=1e6)
+    p = wyplaty.porownaj(wiek=wiek, zwykle=k["zwykle"], koszt=wplacone, w_oki=k["oki"], ikze=k["ikze"], ike=k["ike"], wyplata_mies=wyplata, zus_mies=zus,
+                         wiek_zus=w_zus, zwrot=zwrot, inflacja=infl, zwolnienie_oki=_ZWOLNIENIE_OKI[aktywa_oki])
+    st = {n: {"opis": wyplaty.STRATEGIE[n], "podatki_do_90_lat": x["podatki"], "podatki_do_90_lat_w_cenach_z_dzis": x["podatki_dzis"],
+              "brakuje_pieniedzy_od_wieku": x["brakuje_od_wieku"], "starcza_na_lat": x["starcza_na_lat"], "zostaje_w_wieku_90_lat": x["zostaje"], "zostaje_w_cenach_z_dzis": x["zostaje_dzis"],
+              "przebieg": [r for r in x["przebieg"] if (r["wiek"] - wiek) % 5 == 0 or r["wiek"] == 89]} for n, x in p["strategie"].items()}
+    kwoty = [x["zostaje_dzis"] for x in p["strategie"].values()]
+    wynik = {"koszyki": {**k, "zwykle_wplacone": wplacone}, "wiek": wiek, "wyplata_miesieczna": wyplata, "emerytura_zus_mies": zus, "wiek_emerytury_zus": w_zus,
+             "stopa_zwrotu": zwrot, "inflacja": infl, "aktywa_oki": aktywa_oki, "strategie": st, "najlepsza": p["najlepsza"],
+             "roznica_miedzy_najlepsza_i_najgorsza_w_cenach_z_dzis": max(kwoty) - min(kwoty)}
+    uwagi = ["To symulacja trzech ustalonych kolejności, a nie porada podatkowa. Zwrot jest stały co roku i taki sam na każdym koncie. To założenie, nie prognoza.",
+             "Wypłata jest na początku roku, na rękę, w cenach z dziś i rośnie z inflacją. Portfel pokrywa to, czego nie da ZUS.",
+             "Zwykłe konto: 19% tylko od zysku w wypłacanej kwocie. IKZE: 10% od całej wypłaty, dostępne od 65 lat. IKE: bez podatku od 60 lat. "
+             "Zakładamy, że warunek wpłat z ustawy masz spełniony.",
+             f"OKI: podatek od średniej wartości ponad {zl_pelne(_ZWOLNIENIE_OKI[aktywa_oki])} zł rocznie, w 2027 r. 0,85%, potem 0,71% (przy stopie NBP 3,75%).".replace("100000", "100 000").replace("25000", "25 000"),
+             "Najniższy podatek po drodze nie zawsze jest najlepszy: część podatku można tylko odłożyć. `zostaje_w_wieku_90_lat` jest już po podatku od wypłaty całości.",
+             "`brakuje_pieniedzy_od_wieku`: pierwszy rok, w którym nie ma całej wypłaty. Sprawdzamy do 109 lat; puste pole oznacza, że do tego wieku nie zabrakło. "
+             "`najlepsza`: ta, przy której pieniędzy starcza najdłużej, a przy remisie zostaje najwięcej."]
+    if k["ikze"] and wiek < 65:
+        uwagi.append("Do 65 lat IKZE jest zamknięte. Jeśli wcześniej brakuje pieniędzy, a na IKZE jeszcze są, to właśnie z tego powodu.")
+    return _odp(wynik, [oki.ZRODLA_OKI["BELKA"], oki.ZRODLA_OKI["ART25"], oki.ZRODLA_OKI["MP-IKE"], oki.ZRODLA_OKI["PIT"]], uwagi, STAN_23)
+
+
+# ================================================================ 41. prog_odwrocenia_porownania
+def _prog_nadplata(a: dict) -> tuple:
+    kap, n = _liczba(a, "saldo_kredytu", minimum=1, maksimum=1e9), int(round(_liczba(a, "lata_do_konca", minimum=1, maksimum=40) * 12))
+    r, e = _stopa(_liczba(a, "oprocentowanie", minimum=0, maksimum=30)), _liczba(a, "nadwyzka_miesieczna", minimum=1, maksimum=1e7)
+    pod = _wybor(a, "podatek_etf", ("koniec", "co_miesiac", "ike"), "koniec")
+
+    def f(s):
+        w = kredyt.nadplata_czy_etf(kap, r, n, e, s, pod)
+        return w["etf"], w["nadplata"]
+    return f, progi.rowno(0, 0.4, 20), "roczny zwrot ETF-u przed podatkiem", "ulamek", "ETF", "nadpłata kredytu"
+
+
+def _prog_wynajem(a: dict) -> tuple:
+    lata = _calkowita(a, "lata", 10, 1, 40)
+    cena = _liczba(a, "cena_mieszkania", minimum=10_000, maksimum=1e8)
+    baza = {k: v for k, v in a.items() if k not in ("lata", "czynsz_mies")}
+
+    def f(cz):
+        h = wynajem_vs_etf({**baza, "lata": [lata], "czynsz_mies": cz})["wynik"]["horyzonty"][f"{lata} lat"]
+        return h["najem_nadwyzki_w_ETF"], h["ETF"]
+    # na końcach siatki czynsz znaleziony przez samo narzędzie, więc wystarczą trzy punkty
+    c = wynajem_vs_etf({**baza, "lata": [lata], "czynsz_mies": 0})["wynik"]["czynsz_rownowagi_z_ETF"]["czynsz_mies"]
+    siatka = [0.0, cena * 0.05] if c is None else [0.0, max(c - 0.02, 0.0), c + 0.02, cena * 0.05]
+    return f, siatka, "miesięczny czynsz dla właściciela", "zł", "mieszkanie na wynajem", "ETF"
+
+
+def _prog_jdg(a: dict) -> tuple:
+    brutto = _liczba(a, "pensja_brutto", minimum=1000, maksimum=100_000)
+    koszty, zus = _liczba(a, "koszty_firmowe_mies", 0, minimum=0, maksimum=1e6), _wybor(a, "zus", ("start", "maly", "duzy"), "duzy")
+    forma = _wybor(a, "forma", uop_jdg.FORMY, "liniowy")
+    st = _stopa(_liczba(a, "stawka_ryczaltu", 12, minimum=2, maksimum=17))
+    przerwy = a.get("urlop_i_choroba_bez_faktury", True)
+    if not isinstance(przerwy, bool):
+        raise ValueError("`urlop_i_choroba_bez_faktury` to true albo false")
+    etat, czesc = uop_jdg.etat_z_przerwami(brutto, przerwy)["netto"], uop_jdg.czesc_przepracowana(przerwy)
+
+    def f(x):
+        return uop_jdg.rok_jdg(forma, 12 * x * czesc, 12 * koszty, zus, st)["netto"], etat
+    return f, progi.rowno(brutto * 0.3, brutto * 4, 120), "miesięczna faktura bez VAT", "zł", f"działalność ({forma})", "umowa o pracę"
+
+
+def _prog_auto(a: dict) -> tuple:
+    def f(s):
+        w = policz_leasing_co2_2027({**a, "stopa_alternatywna": 100 * s})["wynik"]
+        return -w["leasing"]["koszt_na_reke_wartosc_biezaca"], -w["gotowka"]["koszt_na_reke_wartosc_biezaca"]
+    return f, progi.rowno(0, 0.3, 30), "ile rocznie na rękę zarabia wolna gotówka", "ulamek", "leasing", "gotówka"
+
+
+def _prog_oki(a: dict) -> tuple:
+    zmienna = _wybor(a, "zmienna", ("kwota", "lata", "stopa_zwrotu"), "kwota")
+    grupa = {"akcje_i_etf_z_gpw": "inw", "obligacje_i_lokaty": "oszcz", "bez_zwolnienia": "niekwal"}[_wybor(a, "aktywa", tuple(_ZWOLNIENIE_OKI), "akcje_i_etf_z_gpw")]
+    d = {"kwota": _liczba(a, "kwota", None if zmienna != "kwota" else 0, minimum=1, maksimum=1e9) if zmienna != "kwota" else 0.0,
+         "lata": _calkowita(a, "lata", 10, 1, 60), "stopa_zwrotu": _stopa(_liczba(a, "stopa_zwrotu", 7, minimum=-50, maksimum=50))}
+
+    def f(x):
+        e = {**d, zmienna: x}
+        n = int(e["lata"])
+        return oki.oki_konto(e["kwota"], e["stopa_zwrotu"], n, grupa)["wartosc_koncowa"], oki.zwykle_konto_akum(e["kwota"], e["stopa_zwrotu"], n)
+    siatka = {"kwota": progi.ilorazowo(1000, 1e8, 60), "lata": list(range(1, 61)), "stopa_zwrotu": progi.rowno(0, 0.3, 60)}[zmienna]
+    opis = {"kwota": ("jednorazowa wpłata", "zł"), "lata": ("liczba lat", "lata"), "stopa_zwrotu": ("roczny zwrot", "ulamek")}[zmienna]
+    return f, siatka, *opis, "OKI", "IKE wypłacone przed 60. urodzinami albo zwykłe konto"
+
+
+def _prog_lokata(a: dict) -> tuple:
+    kod = _wybor(a, "kod", tuple(o["kod"] for o in obligacje.OBLIGACJE), "EDO")
+    kwota, n = _liczba(a, "kwota", 10_000, minimum=100, maksimum=1e9), _calkowita(a, "miesiecy", 12, 1, 360)
+    infl, konto = _stopa(_liczba(a, "inflacja", 2.5, minimum=-10, maksimum=50)), _wybor(a, "konto", ("zwykle", "ike"), "zwykle")
+    obl = obligacje.symuluj_obligacje(obligacje.obligacja(kod), kwota, n, infl, konto)["koniec"]
+
+    def f(s):
+        return obligacje.symuluj_lokate(s, kwota, n, infl, konto)["koniec"], obl
+    return f, progi.rowno(0, 0.6, 60), "oprocentowanie lokaty odnawianej co rok, przed podatkiem", "ulamek", "lokata", f"obligacje {kod}"
+
+
+def _prog_dywidendy(a: dict) -> tuple:
+    konto = _wybor(a, "konto", dywidendy.KONTA, "zwykle")
+
+    def f(ter):
+        w = policz_dywidendy_vs_etf({**{k: v for k, v in a.items() if k != "konto"}, "oplata_etf_pct": 100 * ter})["wynik"]["konta"][konto]
+        return w["etf_akumulujacy"]["na_reke"], w["spolki_dywidendowe"]["na_reke"]
+    return f, progi.rowno(0, 0.05, 25), "roczna opłata ETF-u", "ulamek", "ETF akumulujący", "spółki dywidendowe"
+
+
+_PROGI = {"nadplata_vs_etf": _prog_nadplata, "wynajem_vs_etf": _prog_wynajem, "uop_vs_jdg": _prog_jdg, "leasing_vs_gotowka": _prog_auto, "oki_vs_ike": _prog_oki,
+          "lokata_vs_obligacje": _prog_lokata, "dywidendy_vs_etf": _prog_dywidendy}
+_PROGI_UWAGI = {
+    "nadplata_vs_etf": "Próg dotyczy stałego zwrotu co roku. Nadpłata daje pewny wynik, a ETF nie.",
+    "wynajem_vs_etf": "Porównanie z kupnem mieszkania na wynajem, a nie dla siebie. Pozostałe założenia opisuje `wynajem_vs_etf`.",
+    "uop_vs_jdg": "Faktura, od której jedna wybrana forma działalności daje na rękę tyle co etat. Roczne progi zdrowotnej na ryczałcie mogą odwrócić wynik więcej niż raz.",
+    "leasing_vs_gotowka": "Raty przeliczone na dziś tym, ile zarabia gotówka. Pozostałe założenia opisuje `policz_leasing_co2_2027`.",
+    "oki_vs_ike": "Po 60. urodzinach IKE jest bez podatku, więc w limicie wpłat nigdy nie przegrywa z OKI. Próg dotyczy pieniędzy, które wypłacisz wcześniej: "
+                  "wtedy od zysku na IKE płacisz 19%, tak jak na zwykłym koncie.",
+    "lokata_vs_obligacje": "Inflacja jest Twoim założeniem i decyduje o wyniku obligacji COI, EDO, ROS i ROD.",
+    "dywidendy_vs_etf": "Domyślnie spółki i ETF zarabiają tyle samo przed opłatami, więc próg pokazuje, ile może kosztować ETF, zanim zje przewagę na podatku."}
+
+
+def _czytelnie(x: float, jednostka: str) -> str:
+    if jednostka == "ulamek":
+        return f"{100 * x:.2f}%".replace(".", ",")
+    return f"{int(x)} lat" if jednostka == "lata" else f"{x:,.2f} zł".replace(",", " ").replace(".", ",")
+
+
+@_z_portalem
+def prog_odwrocenia_porownania(args: dict) -> dict:
+    typ = _wybor(args, "typ", tuple(_PROGI))
+    par = args.get("parametry")
+    if par is None:
+        par = {}
+    if not isinstance(par, dict):
+        raise ValueError("`parametry`: obiekt z danymi porównania")
+    f, siatka, zmienna, jednostka, a, b = _PROGI[typ](par)
+
+    def roznica(x):
+        u, v = f(x)
+        return u - v
+    lista = []
+    if jednostka == "lata":        # tylko pełne lata: próg to pierwszy rok z innym zwycięzcą
+        znaki = [(x, roznica(x)) for x in siatka]
+        poprz = 0
+        for x, r in znaki:
+            z = 0 if abs(r) < 0.005 else (1 if r > 0 else -1)
+            if z and poprz and z != poprz:
+                lista.append({"prog": x, "przed": poprz, "po": z})
+            poprz = z or poprz
+    else:
+        lista = progi.szukaj(roznica, siatka)
+    od, do = siatka[0], siatka[-1]
+    wynik = {"typ": typ, "zmienna": zmienna, "jednostka": jednostka, "sprawdzony_zakres": {"od": od, "do": do}}
+    if lista:
+        g = lista[0]
+        u, v = f(g["prog"])
+        przed, po = (a, b) if g["przed"] > 0 else (b, a)
+        wynik |= {"prog": g["prog"], "ponizej_wygrywa": przed, "powyzej_wygrywa": po, "roznica_przy_progu_zl": u - v, "kolejne_progi": [x["prog"] for x in lista[1:]],
+                  "zdanie": (f"Od {_czytelnie(g['prog'], jednostka)} wygrywa: {po}." if jednostka == "lata"
+                             else f"Wynik odwraca się przy {_czytelnie(g['prog'], jednostka)} ({zmienna}). Poniżej wygrywa: {przed}, powyżej: {po}.")}
+    else:
+        r = max((roznica(x) for x in siatka), key=abs)
+        kto = None if abs(r) < 0.005 else a if r > 0 else b
+        wynik |= {"prog": None, "ponizej_wygrywa": kto, "powyzej_wygrywa": kto, "roznica_przy_progu_zl": None, "kolejne_progi": [],
+                  "zdanie": "W całym sprawdzonym zakresie wynik jest taki sam." if kto is None
+                            else f"W całym sprawdzonym zakresie ({_czytelnie(od, jednostka)} - {_czytelnie(do, jednostka)}) nie przegrywa: {kto}."}
+    uwagi = [_PROGI_UWAGI[typ], "Zmieniamy tylko jedno założenie, reszta zostaje taka, jak w `parametry` albo domyślna. To rachunek, nie prognoza."]
+    if lista and jednostka == "zł" and abs(wynik["roznica_przy_progu_zl"]) > 1:
+        uwagi.append("Przy tej kwocie wynik skacze, bo zmienia się próg składki albo podatku. Dlatego różnica przy progu nie jest zerem.")
+    return _odp(wynik, [oki.ZRODLA_OKI["BELKA"], oki.ZRODLA_OKI["PIT"], oki.ZRODLA_OKI["ART25"]], uwagi, STAN_23)
+
+
 NARZEDZIA = [
     {
         "name": "policz_oki_2027",
@@ -2574,6 +2817,60 @@ NARZEDZIA = [
             "konto": {"type": "string", "enum": ["zwykle", "ike"], "default": "zwykle"},
         }},
     },
+    {
+        "name": "kolejnosc_wyplat_emerytura_60_90",
+        "title": "Z którego konta wypłacać na emeryturze",
+        "description": "Rok po roku od 60 do 90 lat porównuje trzy kolejności wypłat ze zwykłego konta, OKI, IKZE i IKE: ile podatku zapłacisz, do jakiego wieku starczy "
+                       "pieniędzy i ile zostanie. Liczy Belkę tylko od zysku, 10% na IKZE od 65 lat, roczny podatek OKI i emeryturę z ZUS.",
+        "inputSchema": {"type": "object", "required": ["koszyki", "wyplata_miesieczna"], "properties": {
+            "koszyki": {"type": "object", "description": "Kwoty na kontach, zł", "properties": {
+                "zwykle": {**_LICZBA, "description": "Zwykłe konto maklerskie"},
+                "zwykle_wplacone": {**_LICZBA, "description": "Ile z tego to Twoje wpłaty; domyślnie wszystko, czyli bez zysku"},
+                "oki": {**_LICZBA}, "ikze": {**_LICZBA}, "ike": {**_LICZBA}}},
+            "wyplata_miesieczna": {**_LICZBA, "description": "Ile chcesz mieć na życie razem z ZUS, na rękę, w cenach z dziś, zł"},
+            "wiek": {"type": "integer", "default": 60, "description": "Od 60 do 85"},
+            "emerytura_zus_mies": {**_LICZBA, "default": 0, "description": "Emerytura z ZUS na rękę, w cenach z dziś, zł"},
+            "wiek_emerytury_zus": {"type": "integer", "description": "Od kiedy ZUS; domyślnie 65"},
+            "stopa_zwrotu": {**_LICZBA, "default": 5, "description": "% rocznie, założenie, przed inflacją"},
+            "inflacja": {**_LICZBA, "default": 2.5, "description": "% rocznie, założenie"},
+            "aktywa_oki": {"type": "string", "enum": list(_ZWOLNIENIE_OKI), "default": "akcje_i_etf_z_gpw",
+                           "description": "Co leży na OKI: bez podatku do 100 000 zł, do 25 000 zł albo bez zwolnienia"},
+        }},
+    },
+    {
+        "name": "prog_odwrocenia_porownania",
+        "title": "Kiedy wynik się odwraca",
+        "description": "Szuka wartości jednego założenia, przy której dwa wybory dają tyle samo: zwrotu ETF-u przy nadpłacie kredytu, czynszu przy wynajmie, faktury przy przejściu "
+                       "z etatu na działalność, zarobku gotówki przy leasingu, kwoty albo lat na OKI, oprocentowania lokaty zamiast obligacji i opłaty ETF-u zamiast dywidend.",
+        "inputSchema": {"type": "object", "required": ["typ"], "properties": {
+            "typ": {"type": "string", "enum": list(_PROGI)},
+            "parametry": {"type": "object", "description": (
+                "Dane porównania, stopy w procentach. nadplata_vs_etf: saldo_kredytu, oprocentowanie, lata_do_konca, nadwyzka_miesieczna, podatek_etf. "
+                "wynajem_vs_etf: cena_mieszkania, lata (liczba) i pola z `wynajem_vs_etf`. uop_vs_jdg: pensja_brutto, forma (skala, liniowy, ryczalt), stawka_ryczaltu, zus, "
+                "koszty_firmowe_mies. leasing_vs_gotowka: pola z `policz_leasing_co2_2027`. oki_vs_ike: zmienna (kwota, lata, stopa_zwrotu), kwota, lata, stopa_zwrotu, aktywa. "
+                "lokata_vs_obligacje: kod, kwota, miesiecy, inflacja, konto. dywidendy_vs_etf: konto i pola z `policz_dywidendy_vs_etf`.")},
+        }},
+    },
+    {
+        "name": "majatek_netto_percentyl_nbp",
+        "title": "Twój majątek na tle polskich domów",
+        "description": "Majątek minus długi obok badania NBP i GUS z 2016 r. (najnowsze takie dane dla Polski): jaka część gospodarstw domowych miała mniej, z poprawką na inflację. "
+                       "Pokazuje też medianę, progi co 10% i z czego składa się majątek w Polsce i w strefie euro.",
+        "inputSchema": {"type": "object", "required": ["aktywa"], "properties": {
+            "aktywa": {**_LICZBA, "description": "Wszystko, co ma gospodarstwo domowe: mieszkanie, auto, firma, oszczędności, zł"},
+            "dlugi": {**_LICZBA, "default": 0, "description": "Kredyty i pożyczki do spłaty, zł"},
+        }},
+    },
+    {
+        "name": "polska_vs_ue_eurostat",
+        "title": "Polska na tle krajów Unii",
+        "description": "Dane Eurostatu od 2005 r.: stopa oszczędności, PKB i spożycie na osobę według siły nabywczej, poziom cen, koszt mieszkania. Polska obok Niemiec, Czech, "
+                       "Francji, Hiszpanii, Szwecji i średniej Unii: ostatni rok, zmiana i lata, w których Polska była wyżej.",
+        "inputSchema": {"type": "object", "required": ["wskaznik"], "properties": {
+            "wskaznik": {"type": "string", "enum": list(tlo.UE["wskazniki"])},
+            "kraje": {"type": "array", "items": {"type": "string", "enum": list(tlo.KRAJE)}, "default": ["DE", "CZ", "UE"]},
+        }},
+    },
 ]
 
 FUNKCJE = {
@@ -2616,4 +2913,8 @@ FUNKCJE = {
     "kolejnosc_zwrotow_emerytura": kolejnosc_zwrotow_emerytura,
     "coast_fire_pl": coast_fire_pl,
     "obligacje_drabina": obligacje_drabina,
+    "kolejnosc_wyplat_emerytura_60_90": kolejnosc_wyplat_emerytura_60_90,
+    "prog_odwrocenia_porownania": prog_odwrocenia_porownania,
+    "majatek_netto_percentyl_nbp": majatek_netto_percentyl_nbp,
+    "polska_vs_ue_eurostat": polska_vs_ue_eurostat,
 }

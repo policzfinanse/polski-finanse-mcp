@@ -20,7 +20,7 @@ MAIL_OK = {"kontakt@policzfinanse.pl"}
 UWAGA = "Obliczenie edukacyjne, nie porada inwestycyjna ani podatkowa"
 SEKRET = re.compile(r"gh[pousr]_[A-Za-z0-9]{20}|github_pat_\w{20}|sk-[A-Za-z0-9_-]{20}|pypi-[A-Za-z0-9_-]{20}|AKIA[0-9A-Z]{16}|AIza[\w-]{30}"
                     r"|xox[bap]-\w|BEGIN [A-Z ]*PRIVATE KEY|(?:api[_-]?key|secret|passw(?:or)?d|token)\s*[=:]\s*['\"][^'\"\s]{12,}", re.I)
-SCIEZKA = re.compile(r"[A-Z]:[\\/]+Users[\\/]+(?!TWOJ|<|\.\.\.)\w+|/[ch]/Users/\w+|/(?:home|Users)/(?!runner)\w+/", re.I)
+SCIEZKA = re.compile(r"[A-Z]:[\\/]+Users[\\/]+(?!TWOJ|<|\.\.\.)\w+|/[ch]/Users/\w+|(?<!www\.ecb\.europa\.eu)/(?:home|Users)/(?!runner)\w+/", re.I)
 MAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}", re.I)
 # sklejone z kawałków, żeby ten plik sam nie był trafieniem
 PROJEKT = re.compile("|".join(("ai-" + "finanse-lab", "system-" + "finansowy", "baza-" + "danych-pl")), re.I)

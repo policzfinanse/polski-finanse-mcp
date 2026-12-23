@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>polski-finanse-mcp: 39 narzędzia polskich finansów osobistych 2027</title>
+<title>polski-finanse-mcp: 43 narzędzia polskich finansów osobistych 2027</title>
 <meta name="description" content="Deterministyczny serwer MCP i CLI: OKI, IKE, IKZE, obligacje skarbowe, PPK, PIT-38 i inne. Źródła w każdej odpowiedzi.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,10 +11,10 @@
 <div class="strona">
 <header class="naglowek">
   <h1>polski-finanse-mcp <span class="zakr">2027</span></h1>
-  <p class="lead">39 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
-  Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 5.0.1, stan danych 18.12.2026.</p>
+  <p class="lead">43 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
+  Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 5.2.0, stan danych 18.12.2026.</p>
   <ul class="tagi"><li>zero zależności</li><li>zero sieci</li><li>zero danych osobowych</li><li>MIT</li></ul>
-  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">39 narzędzia</a><a href="#testy">Metodologia testów</a>
+  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">43 narzędzia</a><a href="#testy">Metodologia testów</a>
   <a href="https://github.com/policzfinanse/polski-finanse-mcp">GitHub</a><a href="https://policzfinanse.pl">Kalkulatory w przeglądarce</a></nav>
 </header>
 
@@ -47,7 +47,7 @@ finanse-pl http --port 8765</code></pre>
 </section>
 
 <section id="katalog">
-  <h2>39 narzędzia</h2>
+  <h2>43 narzędzia</h2>
   <div class="szukaj"><label for="szukaj" class="male">Szukaj po nazwie, temacie albo słowie (np. „obligacje”, „PPK”, „dywidenda”):</label>
     <input id="szukaj" type="search" placeholder="Szukaj narzędzia…" autocomplete="off">
     <p class="licznik" id="licznik" aria-live="polite"></p></div>
@@ -2982,6 +2982,460 @@ finanse-pl http --port 8765</code></pre>
 }</code></pre>
   </details>
   <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>https://www.obligacjeskarbowe.pl/ (strona główna i 8 stron /oferta/…), odczyt 18.12.2026 (oferta 2026-12)</li><li>Ustawa o PIT, art. 30a ust. 1: 19% od dochodów kapitałowych (podatek Belki)</li><li>Dz.U. 2026 poz. 1098, art. 26 ust. 1–2: zwolnienie do 25 000 zł (pkt 1: PLN na rachunku bankowym, obligacje skarbowe oszczędnościowe, bony skarbowe w PLN, fundusze PRIIP ryzyka 1) i do 100 000 zł (pkt 2: fundusze z min. 70% aktywów kwalifikowanych, obligacje i listy zastawne w PLN, akcje spółek z kapitałem w PLN, PLN na innych rachunkach); łącznie max 100 000 zł; najpierw pkt 1; odczyt 17.12.2026</li></ul></details>
+</article>
+<article class="karta" id="kolejnosc_wyplat_emerytura_60_90" data-szukaj="kolejnosc_wyplat_emerytura_60_90 z którego konta wypłacać na emeryturze rok po roku od 60 do 90 lat porównuje trzy kolejności wypłat ze zwykłego konta, oki, ikze i ike: ile podatku zapłacisz, do jakiego wieku starczy pieniędzy i ile zostanie. liczy belkę tylko od zysku, 10% na ikze od 65 lat, roczny podatek oki i emeryturę z zus. wyplaty">
+  <header>
+    <span class="nr">40</span>
+    <div>
+      <h3>Z którego konta wypłacać na emeryturze</h3>
+      <p class="nazwa"><code>kolejnosc_wyplat_emerytura_60_90</code> · CLI: <code>finanse-pl wyplaty</code></p>
+    </div>
+  </header>
+  <p>Rok po roku od 60 do 90 lat porównuje trzy kolejności wypłat ze zwykłego konta, OKI, IKZE i IKE: ile podatku zapłacisz, do jakiego wieku starczy pieniędzy i ile zostanie. Liczy Belkę tylko od zysku, 10% na IKZE od 65 lat, roczny podatek OKI i emeryturę z ZUS.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/poduszka-gotowkowa-a-emerytura-sekwencja-stop" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>koszyki</code> <b class="wym">wymagany</b></td><td>object</td><td></td><td>Kwoty na kontach, zł</td></tr><tr><td><code>wyplata_miesieczna</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Ile chcesz mieć na życie razem z ZUS, na rękę, w cenach z dziś, zł</td></tr><tr><td><code>wiek</code></td><td>integer</td><td>60</td><td>Od 60 do 85</td></tr><tr><td><code>emerytura_zus_mies</code></td><td>number</td><td>0</td><td>Emerytura z ZUS na rękę, w cenach z dziś, zł</td></tr><tr><td><code>wiek_emerytury_zus</code></td><td>integer</td><td></td><td>Od kiedy ZUS; domyślnie 65</td></tr><tr><td><code>stopa_zwrotu</code></td><td>number</td><td>5</td><td>% rocznie, założenie, przed inflacją</td></tr><tr><td><code>inflacja</code></td><td>number</td><td>2.5</td><td>% rocznie, założenie</td></tr><tr><td><code>aktywa_oki</code></td><td>string: akcje_i_etf_z_gpw | obligacje_i_lokaty | bez_zwolnienia</td><td>&quot;akcje_i_etf_z_gpw&quot;</td><td>Co leży na OKI: bez podatku do 100 000 zł, do 25 000 zł albo bez zwolnienia</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl wyplaty --koszyki &#x27;{&quot;ike&quot;: 1200000}&#x27; --wyplata-miesieczna 2000 --stopa-zwrotu 0 --inflacja 0</code></pre>
+    <pre><code>{&quot;koszyki&quot;: {&quot;ike&quot;: 1200000}, &quot;wyplata_miesieczna&quot;: 2000, &quot;stopa_zwrotu&quot;: 0, &quot;inflacja&quot;: 0}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;koszyki&quot;: {
+    &quot;zwykle&quot;: 0.0,
+    &quot;oki&quot;: 0.0,
+    &quot;ikze&quot;: 0.0,
+    &quot;ike&quot;: 1200000.0,
+    &quot;zwykle_wplacone&quot;: 0.0
+  },
+  &quot;wiek&quot;: 60,
+  &quot;wyplata_miesieczna&quot;: 2000.0,
+  &quot;emerytura_zus_mies&quot;: 0.0,
+  &quot;wiek_emerytury_zus&quot;: 65,
+  &quot;stopa_zwrotu&quot;: 0.0,
+  &quot;inflacja&quot;: 0.0,
+  &quot;aktywa_oki&quot;: &quot;akcje_i_etf_z_gpw&quot;,
+  &quot;strategie&quot;: {
+    &quot;proporcjonalnie&quot;: {
+      &quot;opis&quot;: &quot;po równo ze wszystkich kont&quot;,
+      &quot;podatki_do_90_lat&quot;: 0.0,
+      &quot;podatki_do_90_lat_w_cenach_z_dzis&quot;: 0.0,
+      &quot;brakuje_pieniedzy_od_wieku&quot;: null,
+      &quot;starcza_na_lat&quot;: null,
+      &quot;zostaje_w_wieku_90_lat&quot;: 480000.0,
+      &quot;zostaje_w_cenach_z_dzis&quot;: 480000.0,
+      &quot;przebieg&quot;: [
+        {
+          &quot;wiek&quot;: 60,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 1176000.0
+        },
+        {
+          &quot;wiek&quot;: 65,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 1056000.0
+        },
+        {
+          &quot;wiek&quot;: 70,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 936000.0
+        },
+        {
+          &quot;wiek&quot;: 75,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 816000.0
+        },
+        {
+          &quot;wiek&quot;: 80,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 696000.0
+        },
+        {
+          &quot;wiek&quot;: 85,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 576000.0
+        },
+        {
+          &quot;wiek&quot;: 89,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 480000.0
+        }
+      ]
+    },
+    &quot;zwykle_oki_ikze_ike&quot;: {
+      &quot;opis&quot;: &quot;najpierw zwykłe konto, potem OKI, IKZE i na końcu IKE&quot;,
+      &quot;podatki_do_90_lat&quot;: 0.0,
+      &quot;podatki_do_90_lat_w_cenach_z_dzis&quot;: 0.0,
+      &quot;brakuje_pieniedzy_od_wieku&quot;: null,
+      &quot;starcza_na_lat&quot;: null,
+      &quot;zostaje_w_wieku_90_lat&quot;: 480000.0,
+      &quot;zostaje_w_cenach_z_dzis&quot;: 480000.0,
+      &quot;przebieg&quot;: [
+        {
+          &quot;wiek&quot;: 60,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 1176000.0
+        },
+        {
+          &quot;wiek&quot;: 65,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 1056000.0
+        },
+        {
+          &quot;wiek&quot;: 70,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 936000.0
+        },
+        {
+          &quot;wiek&quot;: 75,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 816000.0
+        },
+        {
+          &quot;wiek&quot;: 80,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 696000.0
+        },
+        {
+          &quot;wiek&quot;: 85,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 576000.0
+        },
+        {
+          &quot;wiek&quot;: 89,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 480000.0
+        }
+      ]
+    },
+    &quot;nadwyzka_oki_zwykle_ikze_ike&quot;: {
+      &quot;opis&quot;: &quot;najpierw OKI ponad zwolnienie, potem zwykłe konto, IKZE, reszta OKI i na końcu IKE&quot;,
+      &quot;podatki_do_90_lat&quot;: 0.0,
+      &quot;podatki_do_90_lat_w_cenach_z_dzis&quot;: 0.0,
+      &quot;brakuje_pieniedzy_od_wieku&quot;: null,
+      &quot;starcza_na_lat&quot;: null,
+      &quot;zostaje_w_wieku_90_lat&quot;: 480000.0,
+      &quot;zostaje_w_cenach_z_dzis&quot;: 480000.0,
+      &quot;przebieg&quot;: [
+        {
+          &quot;wiek&quot;: 60,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 1176000.0
+        },
+        {
+          &quot;wiek&quot;: 65,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 1056000.0
+        },
+        {
+          &quot;wiek&quot;: 70,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 936000.0
+        },
+        {
+          &quot;wiek&quot;: 75,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 816000.0
+        },
+        {
+          &quot;wiek&quot;: 80,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 696000.0
+        },
+        {
+          &quot;wiek&quot;: 85,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 576000.0
+        },
+        {
+          &quot;wiek&quot;: 89,
+          &quot;wyplata_na_reke_rok&quot;: 24000.0,
+          &quot;podatek_rok&quot;: 0.0,
+          &quot;portfel_na_koniec_roku&quot;: 480000.0
+        }
+      ]
+    }
+  },
+  &quot;najlepsza&quot;: &quot;proporcjonalnie&quot;,
+  &quot;roznica_miedzy_najlepsza_i_najgorsza_w_cenach_z_dzis&quot;: 0.0
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT, art. 30a ust. 1: 19% od dochodów kapitałowych (podatek Belki)</li><li>Dz.U. 2026 poz. 1098, art. 25 ust. 1: stawka = 19% stopy referencyjnej NBP z 31 października roku poprzedniego, nie mniej niż 0,1%, „zaokrągla się do dwóch miejsc po przecinku w dół”; odczyt 18.12.2026</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); 30 099 zł, https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf; odczyt 22.12.2026</li><li>Skala PIT 12% / 32% (podatki.gov.pl, „Stawki i limity”) i 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 pkt 14); odczyt 7.12.2026</li></ul></details>
+</article>
+<article class="karta" id="prog_odwrocenia_porownania" data-szukaj="prog_odwrocenia_porownania kiedy wynik się odwraca szuka wartości jednego założenia, przy której dwa wybory dają tyle samo: zwrotu etf-u przy nadpłacie kredytu, czynszu przy wynajmie, faktury przy przejściu z etatu na działalność, zarobku gotówki przy leasingu, kwoty albo lat na oki, oprocentowania lokaty zamiast obligacji i opłaty etf-u zamiast dywidend. prog">
+  <header>
+    <span class="nr">41</span>
+    <div>
+      <h3>Kiedy wynik się odwraca</h3>
+      <p class="nazwa"><code>prog_odwrocenia_porownania</code> · CLI: <code>finanse-pl prog</code></p>
+    </div>
+  </header>
+  <p>Szuka wartości jednego założenia, przy której dwa wybory dają tyle samo: zwrotu ETF-u przy nadpłacie kredytu, czynszu przy wynajmie, faktury przy przejściu z etatu na działalność, zarobku gotówki przy leasingu, kwoty albo lat na OKI, oprocentowania lokaty zamiast obligacji i opłaty ETF-u zamiast dywidend.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/nadplata-kredytu" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>typ</code> <b class="wym">wymagany</b></td><td>string: nadplata_vs_etf | wynajem_vs_etf | uop_vs_jdg | leasing_vs_gotowka | oki_vs_ike | lokata_vs_obligacje | dywidendy_vs_etf</td><td></td><td></td></tr><tr><td><code>parametry</code></td><td>object</td><td></td><td>Dane porównania, stopy w procentach. nadplata_vs_etf: saldo_kredytu, oprocentowanie, lata_do_konca, nadwyzka_miesieczna, podatek_etf. wynajem_vs_etf: cena_mieszkania, lata (liczba) i pola z `wynajem_vs_etf`. uop_vs_jdg: pensja_brutto, forma (skala, liniowy, ryczalt), stawka_ryczaltu, zus, koszty_firmowe_mies. leasing_vs_gotowka: pola z `policz_leasing_co2_2027`. oki_vs_ike: zmienna (kwota, lata, stopa_zwrotu), kwota, lata, stopa_zwrotu, aktywa. lokata_vs_obligacje: kod, kwota, miesiecy, inflacja, konto. dywidendy_vs_etf: konto i pola z `policz_dywidendy_vs_etf`.</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl prog --typ lokata_vs_obligacje --parametry &#x27;{&quot;kod&quot;: &quot;TOS&quot;, &quot;miesiecy&quot;: 12, &quot;konto&quot;: &quot;ike&quot;}&#x27;</code></pre>
+    <pre><code>{&quot;typ&quot;: &quot;lokata_vs_obligacje&quot;, &quot;parametry&quot;: {&quot;kod&quot;: &quot;TOS&quot;, &quot;miesiecy&quot;: 12, &quot;konto&quot;: &quot;ike&quot;}}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;typ&quot;: &quot;lokata_vs_obligacje&quot;,
+  &quot;zmienna&quot;: &quot;oprocentowanie lokaty odnawianej co rok, przed podatkiem&quot;,
+  &quot;jednostka&quot;: &quot;ulamek&quot;,
+  &quot;sprawdzony_zakres&quot;: {
+    &quot;od&quot;: 0.0,
+    &quot;do&quot;: 0.6
+  },
+  &quot;prog&quot;: 0.034,
+  &quot;ponizej_wygrywa&quot;: &quot;obligacje TOS&quot;,
+  &quot;powyzej_wygrywa&quot;: &quot;lokata&quot;,
+  &quot;roznica_przy_progu_zl&quot;: 4e-06,
+  &quot;kolejne_progi&quot;: [],
+  &quot;zdanie&quot;: &quot;Wynik odwraca się przy 3,40% (oprocentowanie lokaty odnawianej co rok, przed podatkiem). Poniżej wygrywa: obligacje TOS, powyżej: lokata.&quot;
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Ustawa o PIT, art. 30a ust. 1: 19% od dochodów kapitałowych (podatek Belki)</li><li>Skala PIT 12% / 32% (podatki.gov.pl, „Stawki i limity”) i 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 pkt 14); odczyt 7.12.2026</li><li>Dz.U. 2026 poz. 1098, art. 25 ust. 1: stawka = 19% stopy referencyjnej NBP z 31 października roku poprzedniego, nie mniej niż 0,1%, „zaokrągla się do dwóch miejsc po przecinku w dół”; odczyt 18.12.2026</li></ul></details>
+</article>
+<article class="karta" id="majatek_netto_percentyl_nbp" data-szukaj="majatek_netto_percentyl_nbp twój majątek na tle polskich domów majątek minus długi obok badania nbp i gus z 2016 r. (najnowsze takie dane dla polski): jaka część gospodarstw domowych miała mniej, z poprawką na inflację. pokazuje też medianę, progi co 10% i z czego składa się majątek w polsce i w strefie euro. majatek">
+  <header>
+    <span class="nr">42</span>
+    <div>
+      <h3>Twój majątek na tle polskich domów</h3>
+      <p class="nazwa"><code>majatek_netto_percentyl_nbp</code> · CLI: <code>finanse-pl majatek</code></p>
+    </div>
+  </header>
+  <p>Majątek minus długi obok badania NBP i GUS z 2016 r. (najnowsze takie dane dla Polski): jaka część gospodarstw domowych miała mniej, z poprawką na inflację. Pokazuje też medianę, progi co 10% i z czego składa się majątek w Polsce i w strefie euro.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/ceny-mieszkan-17-miast" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>aktywa</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Wszystko, co ma gospodarstwo domowe: mieszkanie, auto, firma, oszczędności, zł</td></tr><tr><td><code>dlugi</code></td><td>number</td><td>0</td><td>Kredyty i pożyczki do spłaty, zł</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl majatek --aktywa 0 --dlugi 1000</code></pre>
+    <pre><code>{&quot;aktywa&quot;: 0, &quot;dlugi&quot;: 1000}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;majatek_netto&quot;: -1000.0,
+  &quot;badanie&quot;: &quot;Badanie zasobności gospodarstw domowych, NBP i GUS, jesień 2016 r.&quot;,
+  &quot;ceny_od_badania&quot;: 1.645153,
+  &quot;ceny_do_miesiaca&quot;: &quot;2026-09&quot;,
+  &quot;majatek_w_zlotych_z_2016&quot;: -607.846293,
+  &quot;gospodarstw_z_mniejszym_majatkiem&quot;: {
+    &quot;po_uwzglednieniu_inflacji&quot;: 0.1,
+    &quot;tylko_granica&quot;: true,
+    &quot;opis&quot;: &quot;mniej niż 10%&quot;
+  },
+  &quot;bez_poprawki_na_inflacje&quot;: {
+    &quot;czesc&quot;: 0.1,
+    &quot;tylko_granica&quot;: true,
+    &quot;opis&quot;: &quot;mniej niż 10%&quot;
+  },
+  &quot;mediana_polska_2016&quot;: 262500.0,
+  &quot;mediana_polska_w_dzisiejszych_cenach&quot;: 431852.596312,
+  &quot;decyle_polska_2016&quot;: [
+    7800.0,
+    75100.0,
+    141500.0,
+    199600.0,
+    262500.0,
+    344500.0,
+    444400.0,
+    579300.0,
+    842700.0
+  ],
+  &quot;z_czego_sklada_sie_majatek_proc&quot;: [
+    {
+      &quot;pozycja&quot;: &quot;rzeczowe&quot;,
+      &quot;polska&quot;: 91.8,
+      &quot;strefa_euro&quot;: 80.9,
+      &quot;z&quot;: 0
+    },
+    {
+      &quot;pozycja&quot;: &quot;finansowe&quot;,
+      &quot;polska&quot;: 8.2,
+      &quot;strefa_euro&quot;: 19.1,
+      &quot;z&quot;: 0
+    }
+  ],
+  &quot;odsetek_gospodarstw_ktore_maja&quot;: [
+    {
+      &quot;pozycja&quot;: &quot;własne mieszkanie&quot;,
+      &quot;polska&quot;: 79.3,
+      &quot;strefa_euro&quot;: 60.1,
+      &quot;z&quot;: 0
+    },
+    {
+      &quot;pozycja&quot;: &quot;inną nieruchomość&quot;,
+      &quot;polska&quot;: 24.0,
+      &quot;strefa_euro&quot;: 25.0,
+      &quot;z&quot;: 0
+    },
+    {
+      &quot;pozycja&quot;: &quot;firmę&quot;,
+      &quot;polska&quot;: 20.4,
+      &quot;strefa_euro&quot;: 10.8,
+      &quot;z&quot;: 0
+    },
+    {
+      &quot;pozycja&quot;: &quot;depozyty&quot;,
+      &quot;polska&quot;: 84.9,
+      &quot;strefa_euro&quot;: 97.7,
+      &quot;z&quot;: 0
+    },
+    {
+      &quot;pozycja&quot;: &quot;fundusze inwestycyjne&quot;,
+      &quot;polska&quot;: 3.8,
+      &quot;strefa_euro&quot;: 10.4,
+      &quot;z&quot;: 0
+    },
+    {
+      &quot;pozycja&quot;: &quot;obligacje&quot;,
+      &quot;polska&quot;: 0.8,
+      &quot;strefa_euro&quot;: 3.2,
+      &quot;z&quot;: 0
+    },
+    {
+      &quot;pozycja&quot;: &quot;akcje notowane&quot;,
+      &quot;polska&quot;: 2.3,
+      &quot;strefa_euro&quot;: 8.8,
+      &quot;z&quot;: 0
+    },
+    {
+      &quot;pozycja&quot;: &quot;dobrowolną emeryturę albo polisę na życie&quot;,
+      &quot;polska&quot;: 38.6,
+      &quot;strefa_euro&quot;: 28.7,
+      &quot;z&quot;: 0
+    },
+    {
+      &quot;pozycja&quot;: &quot;dług&quot;,
+      &quot;polska&quot;: 40.5,
+      &quot;strefa_euro&quot;: 42.5,
+      &quot;z&quot;: 0
+    },
+    {
+      &quot;pozycja&quot;: &quot;hipotekę na własne mieszkanie&quot;,
+      &quot;polska&quot;: 13.2,
+      &quot;strefa_euro&quot;: 20.8,
+      &quot;z&quot;: 0
+    }
+  ]
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Household Finance and Consumption Survey 2017, tablice EBC; badanie w Polsce: NBP i GUS, wrzesień-listopad 2016 (https://www.ecb.europa.eu/stats/ecb_surveys/hfcs/html/index.en.html), odczyt 23.12.2026</li><li>NBP, kursy średnie euro, tabela A (https://api.nbp.pl/)</li><li>GUS, wskaźniki cen towarów i usług konsumpcyjnych (https://stat.gov.pl/)</li></ul></details>
+</article>
+<article class="karta" id="polska_vs_ue_eurostat" data-szukaj="polska_vs_ue_eurostat polska na tle krajów unii dane eurostatu od 2005 r.: stopa oszczędności, pkb i spożycie na osobę według siły nabywczej, poziom cen, koszt mieszkania. polska obok niemiec, czech, francji, hiszpanii, szwecji i średniej unii: ostatni rok, zmiana i lata, w których polska była wyżej. ue">
+  <header>
+    <span class="nr">43</span>
+    <div>
+      <h3>Polska na tle krajów Unii</h3>
+      <p class="nazwa"><code>polska_vs_ue_eurostat</code> · CLI: <code>finanse-pl ue</code></p>
+    </div>
+  </header>
+  <p>Dane Eurostatu od 2005 r.: stopa oszczędności, PKB i spożycie na osobę według siły nabywczej, poziom cen, koszt mieszkania. Polska obok Niemiec, Czech, Francji, Hiszpanii, Szwecji i średniej Unii: ostatni rok, zmiana i lata, w których Polska była wyżej.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/ceny-mieszkan-17-miast" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>wskaznik</code> <b class="wym">wymagany</b></td><td>string: stopa_oszczednosci | pkb_na_osobe_pps | spozycie_na_osobe_pps | poziom_cen | koszt_mieszkania | przeciazeni_kosztem_mieszkania</td><td></td><td></td></tr><tr><td><code>kraje</code></td><td>lista (string)</td><td>[&quot;DE&quot;, &quot;CZ&quot;, &quot;UE&quot;]</td><td></td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl ue --wskaznik koszt_mieszkania --kraje &#x27;[&quot;DE&quot;]&#x27;</code></pre>
+    <pre><code>{&quot;wskaznik&quot;: &quot;koszt_mieszkania&quot;, &quot;kraje&quot;: [&quot;DE&quot;]}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;wskaznik&quot;: &quot;koszt_mieszkania&quot;,
+  &quot;opis&quot;: &quot;Udział kosztów mieszkania w dochodzie do dyspozycji&quot;,
+  &quot;jednostka&quot;: &quot;proc. dochodu&quot;,
+  &quot;kraje&quot;: {
+    &quot;PL&quot;: {
+      &quot;nazwa&quot;: &quot;Polska&quot;,
+      &quot;ostatni_rok&quot;: 2025,
+      &quot;ostatnia_wartosc&quot;: 15.8,
+      &quot;pierwszy_rok&quot;: 2005,
+      &quot;pierwsza_wartosc&quot;: 26.6,
+      &quot;zmiana&quot;: -10.8,
+      &quot;seria&quot;: {
+        &quot;2005&quot;: 26.6,
+        &quot;2006&quot;: 24.2,
+        &quot;2007&quot;: 23.1,
+        &quot;2008&quot;: 22.1,
+        &quot;2009&quot;: 21.1,
+        &quot;2010&quot;: 21.7,
+        &quot;2011&quot;: 22.3,
+        &quot;2012&quot;: 22.6,
+        &quot;2013&quot;: 22.7,
+        &quot;2014&quot;: 22.5,
+        &quot;2015&quot;: 21.7,
+        &quot;2016&quot;: 20.3,
+        &quot;2017&quot;: 19.0,
+        &quot;2018&quot;: 18.6,
+        &quot;2019&quot;: 18.1,
+        &quot;2020&quot;: 17.1,
+        &quot;2021&quot;: 17.9,
+        &quot;2022&quot;: 17.4,
+        &quot;2023&quot;: 17.8,
+        &quot;2024&quot;: 16.7,
+        &quot;2025&quot;: 15.8
+      }
+    },
+    &quot;DE&quot;: {
+      &quot;nazwa&quot;: &quot;Niemcy&quot;,
+      &quot;ostatni_rok&quot;: 2025,
+      &quot;ostatnia_wartosc&quot;: 24.1,
+      &quot;pierwszy_rok&quot;: 2005,
+      &quot;pierwsza_wartosc&quot;: 24.1,
+      &quot;zmiana&quot;: 0.0,
+      &quot;seria&quot;: {
+        &quot;2005&quot;: 24.1,
+        &quot;2006&quot;: 33.4,
+        &quot;2007&quot;: 32.6,
+        &quot;2008&quot;: 31.8,
+        &quot;2009&quot;: 30.9,
+        &quot;2010&quot;: 27.5,
+        &quot;2011&quot;: 28.3,
+        &quot;2012&quot;: 27.9,
+        &quot;2013&quot;: 28.2,
+        &quot;2014&quot;: 27.3,
+        &quot;2015&quot;: 27.3,
+        &quot;2016&quot;: 27.4,
+        &quot;2017&quot;: 26.3,
+        &quot;2018&quot;: 26.1,
+        &quot;2019&quot;: 25.9,
+        &quot;2020&quot;: 21.5,
+        &quot;2021&quot;: 23.4,
+        &quot;2022&quot;: 24.5,
+        &quot;2023&quot;: 25.2,
+        &quot;2024&quot;: 24.5,
+        &quot;2025&quot;: 24.1
+      },
+      &quot;polska_minus_kraj&quot;: -8.3,
+      &quot;polska_minus_kraj_na_poczatku&quot;: 2.5,
+      &quot;lata_z_polska_wyzej&quot;: [
+        2005
+      ]
+    }
+  },
+  &quot;zmiany_metody_i_dane_wstepne&quot;: {
+    &quot;DE 2020&quot;: &quot;b&quot;,
+    &quot;PL 2020&quot;: &quot;b&quot;
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Eurostat, CC BY 4.0 (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mded01?hhcomp=TOTAL&amp;rskpovth=TOTAL&amp;unit=PC&amp;geo=PL&amp;geo=DE&amp;geo=CZ&amp;geo=FR&amp;geo=ES&amp;geo=SE&amp;geo=EU27_2020), odczyt 23.12.2026</li></ul></details>
 </article>
   </div>
 </section>

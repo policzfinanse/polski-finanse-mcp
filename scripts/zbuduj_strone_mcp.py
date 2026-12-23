@@ -39,6 +39,8 @@ GRUPY = {
         "krach_historyczny_pln": "Start tuż przed krachem 2000, 2008 albo 2022, policzony w złotych.",
         "kolejnosc_zwrotow_emerytura": "Czy pieniędzy na emeryturze wystarczy, gdy krach przyjdzie na początku.",
         "coast_fire_pl": "Ile mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela.",
+        "kolejnosc_wyplat_emerytura_60_90": "Z którego konta najpierw wypłacać na emeryturze: zwykłe, OKI, IKZE czy IKE.",
+        "prog_odwrocenia_porownania": "Przy jakiej liczbie wynik się odwraca, np. ile musi zarobić ETF, żeby wygrał z nadpłatą kredytu.",
     },
     "Fundusze i opłaty": {
         "wyciagnij_koszty_z_kid": "Czyta KID funduszu i pokazuje, ile zjedzą jego opłaty.",
@@ -77,6 +79,10 @@ GRUPY = {
         "osiemset_plus_18_lat_pl": "Ile uzbiera dziecko do 18. urodzin, jeśli odkładasz 800+.",
         "auto_nowe_vs_uzywane_pl": "Nowe czy używane auto po 10 latach.",
         "policz_koszt_auta_tco": "Ile naprawdę kosztuje auto na miesiąc i na kilometr.",
+    },
+    "Polska w liczbach": {
+        "majatek_netto_percentyl_nbp": "Twój majątek obok polskich domów z badania NBP i GUS z 2016 r.",
+        "polska_vs_ue_eurostat": "Oszczędności, ceny i koszt mieszkania w Polsce i w innych krajach Unii.",
     },
 }
 

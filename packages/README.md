@@ -24,6 +24,11 @@ Każda funkcja dostaje dane i parametry, a zwraca wynik: `funkcja(dane, params)`
 | `coast_fire` / `coastFire` | ile mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela |
 | `block_bootstrap_pln` / `blockBootstrapPLN` | wiele możliwych przyszłości portfela z akcji, obligacji, złota i gotówki: pasma P10-P90 po inflacji, szansa straty, spadki od szczytu |
 | `korelacje_pln` / `korelacjePLN` | jak te cztery klasy chodziły razem od 1995 r. |
+| `kolejnosc_wyplat` / `kolejnoscWyplat` | trzy kolejności wypłat ze zwykłego konta, OKI, IKZE i IKE na emeryturze: podatki, na ile lat starczy, ile zostanie |
+| `prog_odwrocenia` / `progOdwrocenia` | wartość jednego założenia, przy której dwa wybory dają tyle samo; `znajdzProg` w TypeScripcie przyjmuje własną funkcję |
+| `stres_raty` / `stresRaty` | rata i jej udział w dochodzie po zmianie stóp, także po końcu stałego oprocentowania |
+| `majatek_percentyl` / `majatekPercentyl` | majątek na tle gospodarstw domowych z badania NBP i GUS z 2016 r. (dane: EBC, przeliczenie na złote nasze) |
+| `minuty_pracy` / `minutyPracy` | cena w minutach pracy |
 
 ## Użycie
 

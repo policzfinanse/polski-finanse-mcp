@@ -458,9 +458,180 @@ export function coastFire(d: CoastFire, p: Params = PARAMS) {
   return w;
 }
 
+// ---------------------------------------------------------------- z którego konta wypłacać na emeryturze
+export interface KolejnoscWyplat {
+  zwykle?: number; zwykle_wplacone?: number; oki?: number; ikze?: number; ike?: number; wyplata_mies: number; zus_mies?: number; wiek_zus?: number;
+  wiek?: number; do_wieku?: number; zwrot?: number; inflacja?: number; zwolnienie_oki?: number; stopa_ref?: number;
+}
+type Strategia = "a" | "b" | "c";
+export type WynikWyplat = { [K in `${Strategia}_${"podatki" | "podatki_dzis" | "zostaje" | "zostaje_dzis"}`]: number }
+  & { [K in `${Strategia}_starcza_na_lat`]: number | null } & { najlepsza: Strategia };
+
+/**
+ * Trzy kolejności: a) po równo, b) zwykłe, OKI, IKZE, IKE, c) OKI ponad zwolnienie, zwykłe, IKZE, reszta OKI, IKE.
+ * Rok: wypłata na początku, wzrost, podatek OKI. Pola `_dzis` są w cenach z dziś. `starcza_na_lat`: do pierwszego roku bez pełnej wypłaty (null: nie zabrakło do 110 lat).
+ */
+export function kolejnoscWyplat(d: KolejnoscWyplat, p: Params = PARAMS): WynikWyplat {
+  const wiek = d.wiek ?? 60, koniec = d.do_wieku ?? 90, r = d.zwrot ?? 0.05, infl = d.inflacja ?? 0.025;
+  const wolne = d.zwolnienie_oki ?? p.oki.limit_laczny, ref = d.stopa_ref ?? p.oki.stopa_ref;
+  wymagaj(wiek >= 60 && wiek < koniec && koniec <= 110 && r > -1 && infl > -1 && d.wyplata_mies >= 0, "wiek od 60 lat, zwrot i inflacja powyżej -100%");
+  const start = [d.zwykle ?? 0, d.zwykle_wplacone ?? d.zwykle ?? 0, d.oki ?? 0, d.ikze ?? 0, d.ike ?? 0] as const;
+  wymagaj(Math.min(...start) >= 0, "kwoty nie mogą być ujemne");
+  const sr = Math.abs(r) < 1e-12 ? 1 : r / Math.log1p(r), belka = p.pit.belka, ryczalt = p.ikze.podatek_wyplaty;
+  const w: Record<string, number | string | null> = {};
+  let najlepsza: Strategia = "a", rekord: [number, number] | null = null;
+  for (const s of ["a", "b", "c"] as const) {
+    let [z, koszt, o, x, e] = start, podatki = 0, dzis = 0, zostaje = 0, starcza: number | null = null;
+    for (let t = 0; t < 110 - wiek; t++) {
+      const ceny = (1 + infl) ** t, lat = wiek + t;
+      const potrzeba = 12 * Math.max(d.wyplata_mies - (lat >= (d.wiek_zus ?? 65) ? d.zus_mies ?? 0 : 0), 0) * ceny;
+      const fz = z > 0 ? 1 - belka * Math.max(1 - koszt / z, 0) : 1; // ile zostaje na rękę z 1 zł ze zwykłego konta
+      const fx = lat >= 65 ? 1 - ryczalt : 0; // przed 65. urodzinami IKZE jest zamknięte
+      let wz: number, wo: number, wx: number, we: number;
+      if (s === "a") {
+        const razem = z * fz + o + x * fx + e, q = razem > 0 ? Math.min(potrzeba / razem, 1) : 0;
+        [wz, wo, wx, we] = [q * z, q * o, fx ? q * x : 0, q * e];
+      } else {
+        let brak = potrzeba;
+        wo = s === "c" ? Math.min(Math.max(o - wolne / sr, 0), brak) : 0;
+        brak -= wo;
+        wz = Math.min(z, brak / fz);
+        brak -= wz * fz;
+        if (s === "b") brak -= wo = Math.min(o, brak);
+        wx = fx ? Math.min(x, brak / fx) : 0;
+        brak -= wx * fx;
+        if (s === "c") {
+          const reszta = Math.min(o - wo, brak);
+          wo += reszta;
+          brak -= reszta;
+        }
+        we = Math.min(e, brak);
+      }
+      const wzieto = wz * fz + wo + wx * fx + we;
+      if (starcza === null && potrzeba - wzieto > 0.005) starcza = t + wzieto / potrzeba;
+      if (z > 0) koszt *= 1 - wz / z;
+      [z, x, e, o] = [(z - wz) * (1 + r), (x - wx) * (1 + r), (e - we) * (1 + r), o - wo];
+      const danina = Math.min(stawkaOki(2027 + t, ref, p) * Math.max(o * sr - wolne, 0), o * (1 + r));
+      o = o * (1 + r) - danina;
+      if (lat < koniec) {
+        const rok = wz * (1 - fz) + (fx ? wx * (1 - fx) : 0) + danina;
+        podatki += rok;
+        dzis += rok / ceny;
+      }
+      if (lat === koniec - 1) zostaje = z - belka * Math.max(z - koszt, 0) + o + x * (1 - ryczalt) + e;
+    }
+    Object.assign(w, { [`${s}_podatki`]: podatki, [`${s}_podatki_dzis`]: dzis, [`${s}_starcza_na_lat`]: starcza, [`${s}_zostaje`]: zostaje,
+      [`${s}_zostaje_dzis`]: zostaje / (1 + infl) ** (koniec - wiek) });
+    const lata = starcza ?? 999;
+    if (!rekord || lata > rekord[0] + 1e-6 || (Math.abs(lata - rekord[0]) <= 1e-6 && zostaje > rekord[1] + 0.005)) [najlepsza, rekord] = [s, [lata, zostaje]];
+  }
+  return { ...w, najlepsza } as WynikWyplat;
+}
+
+// ---------------------------------------------------------------- kiedy wynik się odwraca
+export type ProgOdwrocenia =
+  | { typ: "nadplata_vs_etf"; kapital: number; oprocentowanie: number; miesiecy: number; nadplata_mies: number }
+  | { typ: "lokata_vs_obligacje"; obligacja: Obligacja }
+  | { typ: "oki_vs_zwykle"; zwrot: number; lata: number; grupa?: OkiPoLatach["grupa"] };
+
+/** Pierwsze `x`, przy którym `roznica` zmienia znak na rosnącej siatce, z dokładnością do ostatnich cyfr. `null`: brak zmiany. */
+export function znajdzProg(roznica: (x: number) => number, siatka: readonly number[], nazwy: readonly [string, string]) {
+  const kto = (z: number): string | null => (z ? nazwy[z > 0 ? 0 : 1] : null);
+  let x0 = siatka[0] ?? 0, znak0 = 0;
+  for (const x of siatka) {
+    const r = roznica(x), znak = Math.abs(r) < 1e-6 ? 0 : Math.sign(r);
+    if (znak && znak0 && znak !== znak0) {
+      let lo = x0, hi = x;
+      for (let i = 0; i < 60; i++) {
+        const s = (lo + hi) / 2;
+        if (roznica(s) > 0 === znak0 > 0) lo = s;
+        else hi = s;
+      }
+      return { prog: hi, ponizej: kto(znak0), powyzej: kto(znak) };
+    }
+    if (znak) [x0, znak0] = [x, znak];
+  }
+  return { prog: null, ponizej: kto(znak0), powyzej: kto(znak0) };
+}
+
+const siatka = (ile: number, f: (j: number) => number): number[] => Array.from({ length: ile }, (_, j) => f(j));
+
+/**
+ * Wartość jednego założenia, przy której dwa wybory dają tyle samo: pierwsza zmiana zwycięzcy w sprawdzanym zakresie.
+ * `nadplata_vs_etf`: zwrot ETF-u na zwykłym koncie; `lokata_vs_obligacje`: oprocentowanie lokaty odnawianej co rok; `oki_vs_zwykle`: jednorazowa wpłata.
+ */
+export function progOdwrocenia(d: ProgOdwrocenia, p: Params = PARAMS) {
+  if (d.typ === "nadplata_vs_etf") {
+    const { kapital: k, miesiecy: n, nadplata_mies: e } = d, i = d.oprocentowanie / 12;
+    wymagaj(k > 0 && n >= 1 && e > 0 && i >= 0, "błędne dane kredytu");
+    const budzet = rata(k, d.oprocentowanie, n) + e, wplaty: number[] = [];
+    let saldo = k;
+    for (let t = 0; t < n; t++) {
+      const zaplacone = Math.min(budzet, saldo * (1 + i));
+      saldo = saldo * (1 + i) - zaplacone;
+      wplaty.push(budzet - zaplacone);
+    }
+    const suma = wplaty.reduce((a, b) => a + b, 0);
+    const poBelce = (v: number, wplacone: number): number => v - p.pit.belka * Math.max(v - wplacone, 0);
+    return znajdzProg((x) => {
+      let a = 0, b = 0;
+      for (const w of wplaty) [a, b] = [a * (1 + x / 12) + e, b * (1 + x / 12) + w];
+      return poBelce(a, e * n) - poBelce(b, suma);
+    }, siatka(21, (j) => 0.02 * j), ["etf", "nadplata"]);
+  }
+  if (d.typ === "lokata_vs_obligacje") {
+    const { kwota, miesiecy: n, konto } = d.obligacja, obl = obligacja(d.obligacja, p).na_reke, b = konto === "ike" ? 0 : p.pit.belka;
+    return znajdzProg((x) => kwota * (1 + x * (1 - b)) ** Math.floor(n / 12) * (1 + (x * (1 - b) * (n % 12)) / 12) - obl, siatka(61, (j) => 0.01 * j), ["lokata", "obligacje"]);
+  }
+  wymagaj(d.typ === "oki_vs_zwykle", "nieznany typ porównania");
+  const { zwrot, lata, grupa } = d;
+  return znajdzProg((x) => okiPoLatach({ kapital: x, zwrot, lata, ...(grupa ? { grupa } : {}) }, p).na_koniec - zwykle(x, zwrot, lata, p),
+    siatka(61, (j) => 1000 * 10 ** (j / 12)), ["oki", "zwykle"]);
+}
+
+// ---------------------------------------------------------------- rata po zmianie stóp
+export interface StresRaty {
+  kapital: number; oprocentowanie: number; miesiecy: number; zmiana: number; dochod_mies: number; stala_mies?: number; nadplata_mies?: number; nadplata_miesiecy?: number;
+}
+
+/** Rata równa po zmianie oprocentowania. `stala_mies`: ile miesięcy stopa jest jeszcze stała (0 = zmienna już dziś); wtedy działa też nadpłata. */
+export function stresRaty(d: StresRaty, _p: Params = PARAMS) {
+  const { kapital: k, oprocentowanie: r, miesiecy: n } = d, m = d.stala_mies ?? 0;
+  wymagaj(k > 0 && r >= 0 && n >= 1 && m >= 0 && m < n && d.dochod_mies > 0, "błędne dane kredytu");
+  const dzis = rata(k, r, n);
+  let saldo = k;
+  for (let t = 0; t < m; t++) saldo = Math.max(saldo + (saldo * r) / 12 - dzis - (t < (d.nadplata_miesiecy ?? 36) ? d.nadplata_mies ?? 0 : 0), 0);
+  const nowa = rata(saldo, Math.max(r + d.zmiana, 0), n - m);
+  return { rata_dzis: dzis, saldo_przy_zmianie: saldo, rata_po_zmianie: nowa, wzrost_raty: nowa - dzis, dsti_dzis: dzis / d.dochod_mies,
+    dsti_po_zmianie: nowa / d.dochod_mies, poduszka_6_rat: 6 * nowa };
+}
+
+// ---------------------------------------------------------------- majątek na tle badania z 2016 r., ceny w minutach pracy
+/** Jaka część gospodarstw domowych w badaniu z jesieni 2016 r. miała mniej. Między decylami linia prosta, poza nimi tylko granica: 10% albo 90%. */
+export function majatekPercentyl(d: { aktywa: number; dlugi?: number }, p: Params = PARAMS) {
+  wymagaj(d.aktywa >= 0 && (d.dlugi ?? 0) >= 0, "aktywa i długi podaj jako kwoty od 0");
+  const netto = d.aktywa - (d.dlugi ?? 0), q = p.majatek_2016.decyle_zl, po = netto / p.majatek_2016.ceny_od_badania;
+  const czesc = (x: number): [number, boolean] => {
+    if (x <= q[0]!) return [0.1, x < q[0]!];
+    for (let j = 1; j < 9; j++) if (x <= q[j]!) return [(j + (x - q[j - 1]!) / (q[j]! - q[j - 1]!)) / 10, false];
+    return [0.9, true];
+  };
+  const [percentyl, tylko_granica] = czesc(po);
+  return { majatek_netto: netto, w_zlotych_z_2016: po, percentyl, tylko_granica, percentyl_bez_poprawki_na_ceny: czesc(netto)[0] };
+}
+
+/** Ile minut pracy kosztuje rzecz za `cena` zł przy miesięcznej płacy `placa_mies` i liczbie godzin pracy w miesiącu. */
+export function minutyPracy(d: { cena: number; placa_mies: number; godziny_mies?: number }, _p: Params = PARAMS) {
+  const godziny = d.godziny_mies ?? 168;
+  wymagaj(d.placa_mies > 0 && godziny > 0, "płaca i liczba godzin muszą być większe od 0");
+  const godzina = d.placa_mies / godziny;
+  return { placa_za_godzine: godzina, minuty: (60 * d.cena) / godzina };
+}
+
 /** Nazwy z `golden_vectors_v2027.json` → funkcje tego pakietu. */
 export const FUNKCJE = {
   oki_podatek: okiPodatek, oki_po_latach: okiPoLatach, konta_po_latach: kontaPoLatach, obligacja, ppk, umowa_o_prace: umowaOPrace,
   umowa_zlecenie: umowaZlecenie, dzialalnosc, ulga_na_powrot: ulgaNaPowrot, pit38, dywidenda, xirr, nadplata_kredytu: nadplataKredytu,
-  krach_w_zlotych: krachWZlotych, coast_fire: coastFire, block_bootstrap_pln: blockBootstrapPLN, korelacje_pln: korelacjePLN,
+  krach_w_zlotych: krachWZlotych, coast_fire: coastFire, block_bootstrap_pln: blockBootstrapPLN, korelacje_pln: korelacjePLN, kolejnosc_wyplat: kolejnoscWyplat,
+  prog_odwrocenia: progOdwrocenia, stres_raty: stresRaty, majatek_percentyl: majatekPercentyl, minuty_pracy: minutyPracy,
 } as const;

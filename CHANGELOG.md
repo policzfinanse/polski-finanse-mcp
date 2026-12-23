@@ -5,9 +5,14 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+## [5.2.0] – 2026-12-23
+
 ### Dodane
+- Cztery narzędzia, razem 43: `kolejnosc_wyplat_emerytura_60_90`, `prog_odwrocenia_porownania`, `majatek_netto_percentyl_nbp`, `polska_vs_ue_eurostat`; aliasy CLI `wyplaty`, `prog`,
+  `majatek`, `ue`. Majątek pochodzi z badania z 2016 r., bo nowszego dla Polski nie ma. Odpowiedź zawsze podaje ten rok.
+- `packages/` 0.3.0: `kolejnosc_wyplat`, `prog_odwrocenia`, `stres_raty`, `majatek_percentyl` i `minuty_pracy` w Pythonie i TypeScripcie. 360 przypadków kontrolnych.
 - `packages/`: `block_bootstrap_pln` / `blockBootstrapPLN` i `korelacje_pln` / `korelacjePLN`. Możliwe przyszłości portfela z akcji, obligacji, złota i gotówki, złożone z bloków
-  prawdziwej historii w złotych od marca 1995 r. Dane miesięczne: `HISTORIA_PLN`. 281 przypadków kontrolnych.
+  prawdziwej historii w złotych od marca 1995 r. Dane miesięczne: `HISTORIA_PLN`.
 
 ## [5.0.1] – 2026-12-23
 

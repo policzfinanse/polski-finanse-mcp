@@ -20,7 +20,7 @@ emerytalną, porównanie ETF i mieszkanie na wynajem. **Deterministycznie:** ten
 odpowiedź ma artykuł ustawy albo źródło, datę danych i klauzulę edukacyjną.
 
 Zwykły czat zgaduje: myli koszyki 25/100 tys. zł, zapomina, że stawka od 2028 jest zaokrąglana w dół, liczy średnią
-z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (1211 testy, w tym złote przypadki
+z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (1329 testy, w tym złote przypadki
 policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
 
 - Python 3.10+, **zero zależności** (biblioteka standardowa). PDF z KID: opcjonalnie `pypdf`.
@@ -30,7 +30,7 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 > **Nota edukacyjna (KNF / ESMA).** To narzędzie liczy mechanizmy i przepisy na założeniach, które podajesz. Nie jest
 > rekomendacją inwestycyjną, doradztwem podatkowym ani ofertą. Przepisy i oferty sprawdzaj u źródła.
 
-## 39 narzędzi
+## 43 narzędzia
 
 | narzędzie | co liczy |
 |---|---|
@@ -73,6 +73,10 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 | `kolejnosc_zwrotow_emerytura` | te same stopy zwrotu w dwóch kolejnościach: czy pieniędzy na emeryturze wystarczy, z buforem w obligacjach i bez, na 98 latach historii USA |
 | `coast_fire_pl` | ile mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela; z ZUS, podatkiem na IKE, IKZE, OKI i lżejszą pracą po drodze |
 | `obligacje_drabina` | ile obligacji kupować co miesiąc, żeby po latach co miesiąc dostawać wybraną kwotę, albo jak rozłożyć jedną kwotę na różne terminy |
+| `kolejnosc_wyplat_emerytura_60_90` | z którego konta najpierw wypłacać między 60. a 90. urodzinami: zwykłe, OKI, IKZE czy IKE; trzy kolejności, podatek, na jak długo starczy i ile zostanie |
+| `prog_odwrocenia_porownania` | liczba, przy której wynik się odwraca: zwrot ETF-u przy nadpłacie kredytu, czynsz, faktura na działalności, oprocentowanie lokaty i trzy inne porównania |
+| `majatek_netto_percentyl_nbp` | Twój majątek minus długi obok badania NBP i GUS z 2016 r. (nowszego dla Polski nie ma), z poprawką na inflację |
+| `polska_vs_ue_eurostat` | Polska obok Niemiec, Czech, Francji, Hiszpanii, Szwecji i średniej Unii: oszczędności, siła nabywcza, ceny, koszt mieszkania od 2005 r. |
 
 Stopy w wejściu podajesz w procentach (`8` = 8%). W wyniku stopy są ułamkami (`0.0085` = 0,85%).
 
@@ -97,7 +101,7 @@ Ustawienia → Developer → Edit Config, plik `claude_desktop_config.json`:
 }
 ```
 
-Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawią się 39 narzędzi `finanse-pl`.
+Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawią się 43 narzędzia `finanse-pl`.
 
 ### Claude Code
 
@@ -148,7 +152,7 @@ W konfiguracji klienta zostaje wtedy samo `"command": "polski-finanse-mcp"`. Bez
 
 ### CLI w terminalu
 
-Te same 39 narzędzi, parametry ze schematów MCP:
+Te same 43 narzędzia, parametry ze schematów MCP:
 
 ```bash
 finanse-pl lista                                    # narzędzia i ich aliasy
@@ -170,12 +174,12 @@ obligacjach i zasadzie KNF/ESMA. Gdy MCP nie jest podpięty, Skill podaje dokła
 
 ## Dokumentacja
 
-Strona z katalogiem 39 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
+Strona z katalogiem 43 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
 Settings → Pages → Deploy from a branch → `main` / `docs`.
 
 ## Claude, ChatGPT, Gemini i inni agenci
 
-Te same 39 narzędzi poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
+Te same 43 narzędzia poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
 
 | plik w `schemas/` | do czego |
 |---|---|
@@ -197,7 +201,7 @@ Custom GPT potrzebuje publicznego adresu HTTPS: postaw `finanse-pl http` za wła
 
 ## Wspólne wzory dla programistów
 
-W folderze [`packages/`](packages/README.md) są te same wzory jako czyste funkcje w Pythonie i TypeScripcie oraz 281 złotych wektorów w JSON,
+W folderze [`packages/`](packages/README.md) są te same wzory jako czyste funkcje w Pythonie i TypeScripcie oraz 360 złotych wektorów w JSON,
 którymi sprawdzisz własny kod. Zgodność obu języków co do grosza pilnuje `python scripts/sprawdz_zgodnosc_core.py`.
 
 ## Przykładowe prompty
@@ -239,7 +243,7 @@ Prawdziwa odpowiedź (`result.structuredContent`, fragment; kwoty zaokrąglone d
   "stan_danych": "18.12.2026",
   "klauzula": "Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). …",
   "policz_w_przegladarce": "Policz w przeglądarce: https://policzfinanse.pl/rentgen-2027",
-  "serwer": "finanse-pl-mcp 5.0.1"
+  "serwer": "finanse-pl-mcp 5.2.0"
 }
 ```
 
@@ -257,10 +261,10 @@ python -m pip install -e ".[dev,sdk-test]"
 python -m pytest
 ```
 
-1211 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
+1329 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
-prawdziwy proces po stdio, **każde z 39 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
+prawdziwy proces po stdio, **każde z 43 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
 **Złote testy** (`tests/test_zlote_ustawa_mf.py`, 26 przypadków) nie porównują kodu z kodem: każda liczba jest
 policzona ręcznie z artykułu ustawy OKI (art. 23, 25, 26, 43), ustawy o IKE/IKZE (art. 13, 13a, 34, 34a) albo ze
 strony oferty MF (opłaty EDO 3 zł, COI 2 zł, TOS 1 zł, ROR 0,50 zł i ich pułapy), z rachunkiem w komentarzu.
@@ -309,6 +313,8 @@ Pakiet nie łączy się z siecią. Dane publiczne są w nim zapisane na dzień o
 | `mieszkania_nbp_2026_q3.json` | ceny 1 m² w 17 miastach, III kw. 2006 do III kw. 2026 | NBP (BaRN), GUS |
 | `etfy_2026_12.json` | cechy 50 ETF-ów (ISIN, indeks, domicyl, polityka dywidend, replikacja) | KID wydawców |
 | `bootstrap_pln_1995_2026.json` | miesięczne zwroty akcji z USA, obligacji EDO, złota i gotówki w złotych oraz inflacja | Robert J. Shiller ([shillerdata.com](https://shillerdata.com/)), NBP, GUS, Ministerstwo Finansów, Eurostat, Bank Światowy |
+| `majatek_netto_2016.json` | majątek netto gospodarstw domowych w Polsce i strefie euro, jesień 2016 r.; złotówki to nasze przeliczenie | EBC (HFCS 2017), badanie w Polsce: NBP i GUS; kurs NBP |
+| `eurostat_polska_ue_2005_2025.json` | sześć wskaźników dla Polski, pięciu krajów i Unii, 2005-2025 | Eurostat (CC BY 4.0) |
 | `etfy_kid_2026_12.json` | opłaty 78 ETF-ów i ETC oraz stopy dywidend, z linkiem i datą dokumentu | 73 dokumenty KID, 5 kart funduszy u wydawców (Xtrackers, Fidelity, iShares IUSA) |
 | `brokerzy_2027.json` | prowizje i przewalutowanie w 10 domach maklerskich | tabele opłat i strony brokerów |
 | `wskazniki_kredytowe_2026_11.json` | WIBOR 3M, WIBOR 6M i POLSTR, średnie z listopada 2026 | Eurostat, GPW Benchmark |
@@ -329,10 +335,10 @@ Biblioteka służy do nauki i do obliczeń. Dostajesz ją w stanie, w jakim jest
 
 ## English summary
 
-**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 39 tools for Polish personal finance in
+**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 43 tools for Polish personal finance in
 2027: the new OKI investment account, IKE/IKZE retirement accounts, treasury bonds, employment vs sole trader, state pension
 gap, 50 ETFs, mortgage overpayment, buy-to-let vs ETF, PIT-38 and more. Every answer cites its statute or source, the data date and
-an educational disclaimer. No network calls, no API keys, 1211 tests.
+an educational disclaimer. No network calls, no API keys, 1329 tests.
 
 Claude Desktop, Cursor and Google Antigravity use the same `mcpServers` entry:
 

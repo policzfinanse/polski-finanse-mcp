@@ -2468,5 +2468,183 @@
         }
       }
     }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "kolejnosc_wyplat_emerytura_60_90",
+      "description": "Rok po roku od 60 do 90 lat porównuje trzy kolejności wypłat ze zwykłego konta, OKI, IKZE i IKE: ile podatku zapłacisz, do jakiego wieku starczy pieniędzy i ile zostanie. Liczy Belkę tylko od zysku, 10% na IKZE od 65 lat, roczny podatek OKI i emeryturę z ZUS.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "koszyki",
+          "wyplata_miesieczna"
+        ],
+        "properties": {
+          "koszyki": {
+            "type": "object",
+            "description": "Kwoty na kontach, zł",
+            "properties": {
+              "zwykle": {
+                "type": "number",
+                "description": "Zwykłe konto maklerskie"
+              },
+              "zwykle_wplacone": {
+                "type": "number",
+                "description": "Ile z tego to Twoje wpłaty; domyślnie wszystko, czyli bez zysku"
+              },
+              "oki": {
+                "type": "number"
+              },
+              "ikze": {
+                "type": "number"
+              },
+              "ike": {
+                "type": "number"
+              }
+            }
+          },
+          "wyplata_miesieczna": {
+            "type": "number",
+            "description": "Ile chcesz mieć na życie razem z ZUS, na rękę, w cenach z dziś, zł"
+          },
+          "wiek": {
+            "type": "integer",
+            "default": 60,
+            "description": "Od 60 do 85"
+          },
+          "emerytura_zus_mies": {
+            "type": "number",
+            "default": 0,
+            "description": "Emerytura z ZUS na rękę, w cenach z dziś, zł"
+          },
+          "wiek_emerytury_zus": {
+            "type": "integer",
+            "description": "Od kiedy ZUS; domyślnie 65"
+          },
+          "stopa_zwrotu": {
+            "type": "number",
+            "default": 5,
+            "description": "% rocznie, założenie, przed inflacją"
+          },
+          "inflacja": {
+            "type": "number",
+            "default": 2.5,
+            "description": "% rocznie, założenie"
+          },
+          "aktywa_oki": {
+            "type": "string",
+            "enum": [
+              "akcje_i_etf_z_gpw",
+              "obligacje_i_lokaty",
+              "bez_zwolnienia"
+            ],
+            "default": "akcje_i_etf_z_gpw",
+            "description": "Co leży na OKI: bez podatku do 100 000 zł, do 25 000 zł albo bez zwolnienia"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "prog_odwrocenia_porownania",
+      "description": "Szuka wartości jednego założenia, przy której dwa wybory dają tyle samo: zwrotu ETF-u przy nadpłacie kredytu, czynszu przy wynajmie, faktury przy przejściu z etatu na działalność, zarobku gotówki przy leasingu, kwoty albo lat na OKI, oprocentowania lokaty zamiast obligacji i opłaty ETF-u zamiast dywidend.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "typ"
+        ],
+        "properties": {
+          "typ": {
+            "type": "string",
+            "enum": [
+              "nadplata_vs_etf",
+              "wynajem_vs_etf",
+              "uop_vs_jdg",
+              "leasing_vs_gotowka",
+              "oki_vs_ike",
+              "lokata_vs_obligacje",
+              "dywidendy_vs_etf"
+            ]
+          },
+          "parametry": {
+            "type": "object",
+            "description": "Dane porównania, stopy w procentach. nadplata_vs_etf: saldo_kredytu, oprocentowanie, lata_do_konca, nadwyzka_miesieczna, podatek_etf. wynajem_vs_etf: cena_mieszkania, lata (liczba) i pola z `wynajem_vs_etf`. uop_vs_jdg: pensja_brutto, forma (skala, liniowy, ryczalt), stawka_ryczaltu, zus, koszty_firmowe_mies. leasing_vs_gotowka: pola z `policz_leasing_co2_2027`. oki_vs_ike: zmienna (kwota, lata, stopa_zwrotu), kwota, lata, stopa_zwrotu, aktywa. lokata_vs_obligacje: kod, kwota, miesiecy, inflacja, konto. dywidendy_vs_etf: konto i pola z `policz_dywidendy_vs_etf`."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "majatek_netto_percentyl_nbp",
+      "description": "Majątek minus długi obok badania NBP i GUS z 2016 r. (najnowsze takie dane dla Polski): jaka część gospodarstw domowych miała mniej, z poprawką na inflację. Pokazuje też medianę, progi co 10% i z czego składa się majątek w Polsce i w strefie euro.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "aktywa"
+        ],
+        "properties": {
+          "aktywa": {
+            "type": "number",
+            "description": "Wszystko, co ma gospodarstwo domowe: mieszkanie, auto, firma, oszczędności, zł"
+          },
+          "dlugi": {
+            "type": "number",
+            "default": 0,
+            "description": "Kredyty i pożyczki do spłaty, zł"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "polska_vs_ue_eurostat",
+      "description": "Dane Eurostatu od 2005 r.: stopa oszczędności, PKB i spożycie na osobę według siły nabywczej, poziom cen, koszt mieszkania. Polska obok Niemiec, Czech, Francji, Hiszpanii, Szwecji i średniej Unii: ostatni rok, zmiana i lata, w których Polska była wyżej.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "wskaznik"
+        ],
+        "properties": {
+          "wskaznik": {
+            "type": "string",
+            "enum": [
+              "stopa_oszczednosci",
+              "pkb_na_osobe_pps",
+              "spozycie_na_osobe_pps",
+              "poziom_cen",
+              "koszt_mieszkania",
+              "przeciazeni_kosztem_mieszkania"
+            ]
+          },
+          "kraje": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "PL",
+                "DE",
+                "CZ",
+                "FR",
+                "ES",
+                "SE",
+                "UE"
+              ]
+            },
+            "default": [
+              "DE",
+              "CZ",
+              "UE"
+            ]
+          }
+        }
+      }
+    }
   }
 ]

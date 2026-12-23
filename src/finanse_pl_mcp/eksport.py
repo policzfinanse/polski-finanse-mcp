@@ -1,4 +1,4 @@
-"""Schematy 39 narzędzi dla innych ekosystemów niż MCP: OpenAI (ChatGPT function calling), Google Gemini
+"""Schematy 43 narzędzi dla innych ekosystemów niż MCP: OpenAI (ChatGPT function calling), Google Gemini
 (function declarations) i OpenAPI 3.1 (Custom GPT Actions, serwer HTTP `finanse-pl http`).
 
 Jedno źródło prawdy: `narzedzia.NARZEDZIA` (te same schematy co `tools/list` w MCP). Wyjście jest deterministyczne
