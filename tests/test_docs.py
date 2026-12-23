@@ -66,7 +66,7 @@ def test_linki_kotwice_pliki_i_portal():
         assert (DOCS / s).exists(), s
     portal = {h for h in p.hrefy if h.startswith(PORTAL + "/")}
     assert portal == {f"{PORTAL}/{s}" for s in SCIEZKI_PORTALU.values()}
-    assert sum(h.startswith(PORTAL + "/") for h in p.hrefy) == 43
+    assert sum(h.startswith(PORTAL + "/") for h in p.hrefy) == 46
 
 
 def test_strona_bez_zasobow_z_sieci():

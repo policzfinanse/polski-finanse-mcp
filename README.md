@@ -30,7 +30,7 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 > **Nota edukacyjna (KNF / ESMA).** To narzędzie liczy mechanizmy i przepisy na założeniach, które podajesz. Nie jest
 > rekomendacją inwestycyjną, doradztwem podatkowym ani ofertą. Przepisy i oferty sprawdzaj u źródła.
 
-## 43 narzędzia
+## 46 narzędzi
 
 | narzędzie | co liczy |
 |---|---|
@@ -77,8 +77,11 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 | `prog_odwrocenia_porownania` | liczba, przy której wynik się odwraca: zwrot ETF-u przy nadpłacie kredytu, czynsz, faktura na działalności, oprocentowanie lokaty i trzy inne porównania |
 | `majatek_netto_percentyl_nbp` | Twój majątek minus długi obok badania NBP i GUS z 2016 r. (nowszego dla Polski nie ma), z poprawką na inflację |
 | `polska_vs_ue_eurostat` | Polska obok Niemiec, Czech, Francji, Hiszpanii, Szwecji i średniej Unii: oszczędności, siła nabywcza, ceny, koszt mieszkania od 2005 r. |
+| `percentyl_zarobkow_gus` | jaka część zatrudnionych zarabia mniej od Ciebie (GUS, czerwiec 2026) i ile Ci brakuje do mediany w kraju, powiecie i grupie wieku |
+| `powiat_finanse_gus` | 380 powiatów: mediana pensji, bezrobocie, cena metra, mieszkańcy w wieku emerytalnym i prognoza ludności do 2060 r., z miejscem w kraju i województwie |
+| `marza_bankow_nbp` | średnie oprocentowanie nowych lokat i kredytów od 2015 r. (NBP) i różnica między nimi, obok stopy NBP i obligacji EDO |
 
-Stopy w wejściu podajesz w procentach (`8` = 8%). W wyniku stopy są ułamkami (`0.0085` = 0,85%).
+Stopy w wejściu podajesz w procentach (`8` = 8%). W wyniku stopy są ułamkami (`0.0085` = 0,85%), a pola z końcówką `_proc` podają procenty.
 
 ## Instalacja w 2 minuty
 
@@ -101,7 +104,7 @@ Ustawienia → Developer → Edit Config, plik `claude_desktop_config.json`:
 }
 ```
 
-Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawią się 43 narzędzia `finanse-pl`.
+Zapisz i zrestartuj Claude Desktop. W oknie czatu pojawią się 46 narzędzi `finanse-pl`.
 
 ### Claude Code
 
@@ -152,7 +155,7 @@ W konfiguracji klienta zostaje wtedy samo `"command": "polski-finanse-mcp"`. Bez
 
 ### CLI w terminalu
 
-Te same 43 narzędzia, parametry ze schematów MCP:
+Te same 46 narzędzi, parametry ze schematów MCP:
 
 ```bash
 finanse-pl lista                                    # narzędzia i ich aliasy
@@ -174,12 +177,12 @@ obligacjach i zasadzie KNF/ESMA. Gdy MCP nie jest podpięty, Skill podaje dokła
 
 ## Dokumentacja
 
-Strona z katalogiem 43 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
+Strona z katalogiem 46 narzędzi: `docs/index.html` (generuje `python scripts/zbuduj_docs.py`). Na GitHubie:
 Settings → Pages → Deploy from a branch → `main` / `docs`.
 
 ## Claude, ChatGPT, Gemini i inni agenci
 
-Te same 43 narzędzia poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
+Te same 46 narzędzi poza MCP. Schematy generuje `python scripts/eksportuj_schematy.py` (test pilnuje, że są aktualne):
 
 | plik w `schemas/` | do czego |
 |---|---|
@@ -264,7 +267,7 @@ python -m pytest
 1329 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
-prawdziwy proces po stdio, **każde z 43 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
+prawdziwy proces po stdio, **każde z 46 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
 **Złote testy** (`tests/test_zlote_ustawa_mf.py`, 26 przypadków) nie porównują kodu z kodem: każda liczba jest
 policzona ręcznie z artykułu ustawy OKI (art. 23, 25, 26, 43), ustawy o IKE/IKZE (art. 13, 13a, 34, 34a) albo ze
 strony oferty MF (opłaty EDO 3 zł, COI 2 zł, TOS 1 zł, ROR 0,50 zł i ich pułapy), z rachunkiem w komentarzu.
@@ -335,7 +338,7 @@ Biblioteka służy do nauki i do obliczeń. Dostajesz ją w stanie, w jakim jest
 
 ## English summary
 
-**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 43 tools for Polish personal finance in
+**polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 46 tools for Polish personal finance in
 2027: the new OKI investment account, IKE/IKZE retirement accounts, treasury bonds, employment vs sole trader, state pension
 gap, 50 ETFs, mortgage overpayment, buy-to-let vs ETF, PIT-38 and more. Every answer cites its statute or source, the data date and
 an educational disclaimer. No network calls, no API keys, 1329 tests.

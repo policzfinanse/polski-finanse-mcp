@@ -19,7 +19,7 @@ from finanse_pl_mcp import emerytura as E, narzedzia as N, obligacje as O, ppk, 
 from finanse_pl_mcp.narzedzia import FUNKCJE, NARZEDZIA
 
 SRC = str(Path(__file__).resolve().parents[1] / "src")
-LICZBA_NARZEDZI = 43   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6; v3.0: +7; v4.0: +1; v5.0: +6; v5.2: +4
+LICZBA_NARZEDZI = 46   # v1.1: +2 (refinansowanie, PPK zwrot); v1.2: +3 (800+, czekanie, auto); v1.3: +2 (PIT-38, WHT); v1.4: +2 (4/5 etatu, TER i Acc/Dist); v2.1: +6; v3.0: +7; v4.0: +1; v5.0: +6; v5.2: +4; potem +3 (GUS i NBP)
 WZ_E = json.loads((Path(__file__).parent / "wzorce" / "wzorzec_emerytura_ts.json").read_text(encoding="utf-8"))
 
 
@@ -316,6 +316,9 @@ PRZYKLADY = {
                                    lambda w: w["powyzej_wygrywa"] == "lokata" and round(w["prog"], 4) == 0.034),
     "majatek_netto_percentyl_nbp": ({"aktywa": 0, "dlugi": 1000}, lambda w: w["gospodarstw_z_mniejszym_majatkiem"]["opis"] == "mniej niż 10%"),
     "polska_vs_ue_eurostat": ({"wskaznik": "koszt_mieszkania", "kraje": ["DE"]}, lambda w: w["kraje"]["PL"]["ostatnia_wartosc"] == 15.8 and w["kraje"]["DE"]["ostatnia_wartosc"] == 24.1),
+    "percentyl_zarobkow_gus": ({"kwota": 7574.76}, lambda w: round(w["miejsce_w_polsce"]["zarabia_mniej"], 9) == 0.5),
+    "powiat_finanse_gus": ({"powiat": "Kraków"}, lambda w: w["mediana_pensji_brutto_zl"]["wartosc"] == 9090 and w["mediana_pensji_brutto_zl"]["miejsce_w_kraju"] == 2),
+    "marza_bankow_nbp": ({}, lambda w: w["ostatni"]["roznica_pp"] == 3.07 and round(w["rok_odsetek_od_kwoty"]["lokata_po_belce"], 2) == 241.38),
 }
 STAN = {n: N.STAN_23 if i >= 33 else N.STAN_21 if i >= 19 else N.STAN_DANYCH for i, n in enumerate(FUNKCJE)}
 

@@ -5,7 +5,12 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+### Dodane
+- Trzy narzędzia na danych GUS i NBP, razem 46: `percentyl_zarobkow_gus`, `powiat_finanse_gus`, `marza_bankow_nbp`; aliasy CLI `zarobki`, `powiat`, `banki`.
+  W powiecie GUS podaje tylko medianę i średnią, więc miejsce pensji liczymy dla całego kraju.
+
 ### Zmienione
+- `majatek_netto_percentyl_nbp` i `polska_vs_ue_eurostat` prowadzą do własnych stron na policzfinanse.pl.
 - Inflacja w USA w `usa_1928_2025.json` pochodzi teraz prosto z urzędu BLS (seria CUUR0000SA0), a nie z FRED. Wszystkie wartości są takie same, więc wyniki się nie zmieniają.
 - Dane do losowania historii (`HISTORIA_PLN`) podają właściwy plik GUS przy inflacji: wskaźniki miesiąc do miesiąca. Wcześniej był tam adres wag koszyka. Liczby bez zmian.
 

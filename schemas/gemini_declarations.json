@@ -2333,6 +2333,90 @@
           "wskaznik"
         ]
       }
+    },
+    {
+      "name": "percentyl_zarobkow_gus",
+      "description": "Jaka część zatrudnionych w Polsce zarabia mniej od podanej pensji (GUS, czerwiec 2026). Pokazuje też, ile brakuje do mediany albo o ile jest wyższa: w kraju, w wybranym powiecie i w grupie wieku.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "kwota": {
+            "type": "NUMBER",
+            "description": "Pensja miesięczna, zł"
+          },
+          "typ": {
+            "type": "STRING",
+            "enum": [
+              "brutto",
+              "netto"
+            ],
+            "description": "Kwota przed składkami i podatkiem albo na rękę (domyślnie \"brutto\")"
+          },
+          "powiat": {
+            "type": "STRING",
+            "description": "Powiat albo miasto na prawach powiatu, np. Radom, powiat radomski, bielski (śląskie), albo kod TERYT"
+          },
+          "wiek": {
+            "type": "STRING",
+            "enum": [
+              "do_24",
+              "25-34",
+              "35-44",
+              "45-54",
+              "55-64",
+              "65_i_wiecej"
+            ]
+          }
+        },
+        "required": [
+          "kwota"
+        ]
+      }
+    },
+    {
+      "name": "powiat_finanse_gus",
+      "description": "Jeden z 380 powiatów według GUS: mediana pensji, bezrobocie, cena metra mieszkania, część mieszkańców w wieku emerytalnym i prognoza ludności do 2060 r. Każda liczba z miejscem w kraju i w województwie.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "powiat": {
+            "type": "STRING",
+            "description": "Nazwa albo kod TERYT, np. Radom, powiat radomski, bielski (śląskie), 1463"
+          }
+        },
+        "required": [
+          "powiat"
+        ]
+      }
+    },
+    {
+      "name": "marza_bankow_nbp",
+      "description": "Średnie oprocentowanie nowych lokat i nowych kredytów w Polsce od 2015 r. (NBP) i różnica między nimi, miesiąc po miesiącu, obok stopy NBP i obligacji EDO. Podaje też największą i najmniejszą różnicę w wybranym okresie oraz odsetki od kwoty.",
+      "parameters": {
+        "type": "OBJECT",
+        "properties": {
+          "kredyt": {
+            "type": "STRING",
+            "enum": [
+              "mieszkaniowe",
+              "konsumpcyjne"
+            ],
+            "description": "(domyślnie \"mieszkaniowe\")"
+          },
+          "od": {
+            "type": "STRING",
+            "description": "Pierwszy miesiąc, np. 2022-01; bez niego wynik jest za jeden miesiąc"
+          },
+          "do": {
+            "type": "STRING",
+            "description": "Ostatni miesiąc, domyślnie najnowszy w danych"
+          },
+          "kwota": {
+            "type": "NUMBER",
+            "description": "Od tej kwoty liczymy rok odsetek, zł (domyślnie 10000)"
+          }
+        }
+      }
     }
   ]
 }

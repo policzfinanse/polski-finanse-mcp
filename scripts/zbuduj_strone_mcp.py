@@ -83,6 +83,9 @@ GRUPY = {
     "Polska w liczbach": {
         "majatek_netto_percentyl_nbp": "Twój majątek obok polskich domów z badania NBP i GUS z 2016 r.",
         "polska_vs_ue_eurostat": "Oszczędności, ceny i koszt mieszkania w Polsce i w innych krajach Unii.",
+        "percentyl_zarobkow_gus": "Jaka część zatrudnionych w Polsce zarabia mniej od Ciebie.",
+        "powiat_finanse_gus": "Pensje, bezrobocie i ceny mieszkań w Twoim powiecie.",
+        "marza_bankow_nbp": "Ile banki płacą na lokatach, a ile biorą za kredyty.",
     },
 }
 

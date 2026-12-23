@@ -43,7 +43,7 @@ jobs:
           python -m pip install dist/*.whl
           finanse-pl lista | tail -1
           printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | polski-finanse-mcp \
-            | python -c "import json,sys; n=len(json.load(sys.stdin)['result']['tools']); sys.exit(0 if n == 43 else 1)"
+            | python -c "import json,sys; n=len(json.load(sys.stdin)['result']['tools']); sys.exit(0 if n == 46 else 1)"
       - uses: actions/upload-artifact@v4
         with:
           name: paczka

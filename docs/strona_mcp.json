@@ -1,13 +1,13 @@
 {
  "adres": "https://policzfinanse.pl/mcp",
  "wersja": "5.2.1",
- "liczba_narzedzi": 43,
+ "liczba_narzedzi": 46,
  "seo": {
   "title": "Polskie finanse w Twoim AI: darmowy serwer MCP",
-  "description": "43 narzędzia do polskich finansów dla Claude, Cursor i VS Code: OKI, IKE, IKZE, PPK, obligacje, kredyt, PIT-38. Otwarty kod MIT, działa na Twoim komputerze."
+  "description": "46 narzędzi do polskich finansów dla Claude, Cursor i VS Code: OKI, IKE, IKZE, PPK, obligacje, kredyt, PIT-38. Otwarty kod MIT, działa na Twoim komputerze."
  },
  "naglowek": "Policz polskie finanse prosto w swoim AI",
- "wstep": "To darmowy dodatek do Claude, Cursor i VS Code. Pytasz zwykłym zdaniem, a odpowiedź liczy kod, nie model. Serwer ma 43 narzędzia, zna polskie przepisy na 2027 rok i przy każdym wyniku podaje źródło.",
+ "wstep": "To darmowy dodatek do Claude, Cursor i VS Code. Pytasz zwykłym zdaniem, a odpowiedź liczy kod, nie model. Serwer ma 46 narzędzi, zna polskie przepisy na 2027 rok i przy każdym wyniku podaje źródło.",
  "zalety": [
   "Przy każdym wyniku dostajesz źródło danych i datę, z której pochodzą.",
   "Serwer liczy na Twoim komputerze i niczego nie wysyła. Samo pytanie widzi jednak Twój asystent AI, tak jak każdą rozmowę.",
@@ -348,13 +348,31 @@
      "nazwa": "majatek_netto_percentyl_nbp",
      "tytul": "Twój majątek na tle polskich domów",
      "opis": "Twój majątek obok polskich domów z badania NBP i GUS z 2016 r.",
-     "kalkulator": "/ceny-mieszkan-17-miast"
+     "kalkulator": "/majatek-netto-polska"
     },
     {
      "nazwa": "polska_vs_ue_eurostat",
      "tytul": "Polska na tle krajów Unii",
      "opis": "Oszczędności, ceny i koszt mieszkania w Polsce i w innych krajach Unii.",
-     "kalkulator": "/ceny-mieszkan-17-miast"
+     "kalkulator": "/polska-vs-ue-finanse"
+    },
+    {
+     "nazwa": "percentyl_zarobkow_gus",
+     "tytul": "Twoja pensja na tle Polski",
+     "opis": "Jaka część zatrudnionych w Polsce zarabia mniej od Ciebie.",
+     "kalkulator": "/zarobki-percentyl-gus"
+    },
+    {
+     "nazwa": "powiat_finanse_gus",
+     "tytul": "Finanse w Twoim powiecie",
+     "opis": "Pensje, bezrobocie i ceny mieszkań w Twoim powiecie.",
+     "kalkulator": "/mapa-polski-powiaty"
+    },
+    {
+     "nazwa": "marza_bankow_nbp",
+     "tytul": "Ile banki płacą, a ile biorą",
+     "opis": "Ile banki płacą na lokatach, a ile biorą za kredyty.",
+     "kalkulator": "/marza-bankow-nbp"
     }
    ]
   }

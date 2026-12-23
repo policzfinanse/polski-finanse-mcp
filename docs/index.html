@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>polski-finanse-mcp: 43 narzędzia polskich finansów osobistych 2027</title>
+<title>polski-finanse-mcp: 46 narzędzia polskich finansów osobistych 2027</title>
 <meta name="description" content="Deterministyczny serwer MCP i CLI: OKI, IKE, IKZE, obligacje skarbowe, PPK, PIT-38 i inne. Źródła w każdej odpowiedzi.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,10 +11,10 @@
 <div class="strona">
 <header class="naglowek">
   <h1>polski-finanse-mcp <span class="zakr">2027</span></h1>
-  <p class="lead">43 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
+  <p class="lead">46 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
   Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 5.2.1, stan danych 18.12.2026.</p>
   <ul class="tagi"><li>zero zależności</li><li>zero sieci</li><li>zero danych osobowych</li><li>MIT</li></ul>
-  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">43 narzędzia</a><a href="#testy">Metodologia testów</a>
+  <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">46 narzędzia</a><a href="#testy">Metodologia testów</a>
   <a href="https://github.com/policzfinanse/polski-finanse-mcp">GitHub</a><a href="https://policzfinanse.pl">Kalkulatory w przeglądarce</a></nav>
 </header>
 
@@ -47,7 +47,7 @@ finanse-pl http --port 8765</code></pre>
 </section>
 
 <section id="katalog">
-  <h2>43 narzędzia</h2>
+  <h2>46 narzędzia</h2>
   <div class="szukaj"><label for="szukaj" class="male">Szukaj po nazwie, temacie albo słowie (np. „obligacje”, „PPK”, „dywidenda”):</label>
     <input id="szukaj" type="search" placeholder="Szukaj narzędzia…" autocomplete="off">
     <p class="licznik" id="licznik" aria-live="polite"></p></div>
@@ -3225,7 +3225,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Majątek minus długi obok badania NBP i GUS z 2016 r. (najnowsze takie dane dla Polski): jaka część gospodarstw domowych miała mniej, z poprawką na inflację. Pokazuje też medianę, progi co 10% i z czego składa się majątek w Polsce i w strefie euro.</p>
-  <a class="przycisk" href="https://policzfinanse.pl/ceny-mieszkan-17-miast" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/majatek-netto-polska" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>aktywa</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Wszystko, co ma gospodarstwo domowe: mieszkanie, auto, firma, oszczędności, zł</td></tr><tr><td><code>dlugi</code></td><td>number</td><td>0</td><td>Kredyty i pożyczki do spłaty, zł</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -3350,7 +3350,7 @@ finanse-pl http --port 8765</code></pre>
     </div>
   </header>
   <p>Dane Eurostatu od 2005 r.: stopa oszczędności, PKB i spożycie na osobę według siły nabywczej, poziom cen, koszt mieszkania. Polska obok Niemiec, Czech, Francji, Hiszpanii, Szwecji i średniej Unii: ostatni rok, zmiana i lata, w których Polska była wyżej.</p>
-  <a class="przycisk" href="https://policzfinanse.pl/ceny-mieszkan-17-miast" rel="noopener">Policz w przeglądarce →</a>
+  <a class="przycisk" href="https://policzfinanse.pl/polska-vs-ue-finanse" rel="noopener">Policz w przeglądarce →</a>
   <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>wskaznik</code> <b class="wym">wymagany</b></td><td>string: stopa_oszczednosci | pkb_na_osobe_pps | spozycie_na_osobe_pps | poziom_cen | koszt_mieszkania | przeciazeni_kosztem_mieszkania</td><td></td><td></td></tr><tr><td><code>kraje</code></td><td>lista (string)</td><td>[&quot;DE&quot;, &quot;CZ&quot;, &quot;UE&quot;]</td><td></td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
@@ -3437,6 +3437,194 @@ finanse-pl http --port 8765</code></pre>
 }</code></pre>
   </details>
   <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Eurostat, CC BY 4.0 (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mded01?hhcomp=TOTAL&amp;rskpovth=TOTAL&amp;unit=PC&amp;geo=PL&amp;geo=DE&amp;geo=CZ&amp;geo=FR&amp;geo=ES&amp;geo=SE&amp;geo=EU27_2020), odczyt 23.12.2026</li></ul></details>
+</article>
+<article class="karta" id="percentyl_zarobkow_gus" data-szukaj="percentyl_zarobkow_gus twoja pensja na tle polski jaka część zatrudnionych w polsce zarabia mniej od podanej pensji (gus, czerwiec 2026). pokazuje też, ile brakuje do mediany albo o ile jest wyższa: w kraju, w wybranym powiecie i w grupie wieku. zarobki">
+  <header>
+    <span class="nr">44</span>
+    <div>
+      <h3>Twoja pensja na tle Polski</h3>
+      <p class="nazwa"><code>percentyl_zarobkow_gus</code> · CLI: <code>finanse-pl zarobki</code></p>
+    </div>
+  </header>
+  <p>Jaka część zatrudnionych w Polsce zarabia mniej od podanej pensji (GUS, czerwiec 2026). Pokazuje też, ile brakuje do mediany albo o ile jest wyższa: w kraju, w wybranym powiecie i w grupie wieku.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/zarobki-percentyl-gus" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kwota</code> <b class="wym">wymagany</b></td><td>number</td><td></td><td>Pensja miesięczna, zł</td></tr><tr><td><code>typ</code></td><td>string: brutto | netto</td><td>&quot;brutto&quot;</td><td>Kwota przed składkami i podatkiem albo na rękę</td></tr><tr><td><code>powiat</code></td><td>string</td><td></td><td>Powiat albo miasto na prawach powiatu, np. Radom, powiat radomski, bielski (śląskie), albo kod TERYT</td></tr><tr><td><code>wiek</code></td><td>string: do_24 | 25-34 | 35-44 | 45-54 | 55-64 | 65_i_wiecej</td><td></td><td></td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl zarobki --kwota 7574.76</code></pre>
+    <pre><code>{&quot;kwota&quot;: 7574.76}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;brutto_mies&quot;: 7574.76,
+  &quot;okres_danych&quot;: &quot;2026-06&quot;,
+  &quot;miejsce_w_polsce&quot;: {
+    &quot;zarabia_mniej&quot;: 0.5,
+    &quot;tylko_granica&quot;: false,
+    &quot;opis&quot;: &quot;ok. 50% zatrudnionych zarabia mniej&quot;
+  },
+  &quot;wobec_mediany_w_polsce&quot;: {
+    &quot;mediana_brutto&quot;: 7574.76,
+    &quot;roznica_zl&quot;: 0.0,
+    &quot;roznica&quot;: 0.0
+  },
+  &quot;srednia_w_polsce&quot;: 9247.52,
+  &quot;progi_co_10_proc&quot;: [
+    4806.0,
+    5337.2,
+    6052.3,
+    6799.3,
+    7574.76,
+    8464.93,
+    9542.16,
+    11171.0,
+    14442.86
+  ]
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>GUS, Rozkład wynagrodzeń w gospodarce narodowej, czerwiec 2026 r. (https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/rozklad-wynagrodzen-w-gospodarce-narodowej-w-czerwcu-2026-r-,32,30.html), odczyt 23.12.2026</li></ul></details>
+</article>
+<article class="karta" id="powiat_finanse_gus" data-szukaj="powiat_finanse_gus finanse w twoim powiecie jeden z 380 powiatów według gus: mediana pensji, bezrobocie, cena metra mieszkania, część mieszkańców w wieku emerytalnym i prognoza ludności do 2060 r. każda liczba z miejscem w kraju i w województwie. powiat">
+  <header>
+    <span class="nr">45</span>
+    <div>
+      <h3>Finanse w Twoim powiecie</h3>
+      <p class="nazwa"><code>powiat_finanse_gus</code> · CLI: <code>finanse-pl powiat</code></p>
+    </div>
+  </header>
+  <p>Jeden z 380 powiatów według GUS: mediana pensji, bezrobocie, cena metra mieszkania, część mieszkańców w wieku emerytalnym i prognoza ludności do 2060 r. Każda liczba z miejscem w kraju i w województwie.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/mapa-polski-powiaty" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>powiat</code> <b class="wym">wymagany</b></td><td>string</td><td></td><td>Nazwa albo kod TERYT, np. Radom, powiat radomski, bielski (śląskie), 1463</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl powiat --powiat Kraków</code></pre>
+    <pre><code>{&quot;powiat&quot;: &quot;Kraków&quot;}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;powiat&quot;: &quot;Kraków&quot;,
+  &quot;wojewodztwo&quot;: &quot;małopolskie&quot;,
+  &quot;teryt&quot;: &quot;1261&quot;,
+  &quot;mediana_pensji_brutto_zl&quot;: {
+    &quot;okres&quot;: &quot;2026-06&quot;,
+    &quot;wartosc&quot;: 9090.0,
+    &quot;miejsce_w_kraju&quot;: 2,
+    &quot;powiatow_w_kraju&quot;: 380,
+    &quot;miejsce_w_wojewodztwie&quot;: 1,
+    &quot;powiatow_w_wojewodztwie&quot;: 22,
+    &quot;srodkowy_powiat&quot;: 7042.87
+  },
+  &quot;bezrobocie_proc&quot;: {
+    &quot;okres&quot;: &quot;2026-11&quot;,
+    &quot;wartosc&quot;: 2.8,
+    &quot;miejsce_w_kraju&quot;: 367,
+    &quot;powiatow_w_kraju&quot;: 380,
+    &quot;miejsce_w_wojewodztwie&quot;: 22,
+    &quot;powiatow_w_wojewodztwie&quot;: 22,
+    &quot;srodkowy_powiat&quot;: 7.3
+  },
+  &quot;wiek_emerytalny_proc&quot;: {
+    &quot;okres&quot;: &quot;2025&quot;,
+    &quot;wartosc&quot;: 22.4,
+    &quot;miejsce_w_kraju&quot;: 298,
+    &quot;powiatow_w_kraju&quot;: 380,
+    &quot;miejsce_w_wojewodztwie&quot;: 10,
+    &quot;powiatow_w_wojewodztwie&quot;: 22,
+    &quot;srodkowy_powiat&quot;: 24.55
+  },
+  &quot;mediana_ceny_m2_zl&quot;: {
+    &quot;okres&quot;: &quot;2025&quot;,
+    &quot;wartosc&quot;: 14561.0,
+    &quot;miejsce_w_kraju&quot;: 4,
+    &quot;powiatow_w_kraju&quot;: 380,
+    &quot;miejsce_w_wojewodztwie&quot;: 2,
+    &quot;powiatow_w_wojewodztwie&quot;: 22,
+    &quot;srodkowy_powiat&quot;: 6157.0
+  },
+  &quot;srednia_pensja_brutto_zl&quot;: 11549.94,
+  &quot;mediana_pensji_w_polsce_zl&quot;: 7574.76,
+  &quot;metrow_za_roczna_pensje_brutto&quot;: 7.491244,
+  &quot;ludnosc&quot;: {
+    &quot;rok&quot;: &quot;2025&quot;,
+    &quot;osob&quot;: 816614,
+    &quot;prognoza_2040&quot;: 835448,
+    &quot;prognoza_2060&quot;: 827592,
+    &quot;zmiana_do_2060&quot;: 0.013443
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>GUS, Rozkład wynagrodzeń w gospodarce narodowej, czerwiec 2026 r. (https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/rozklad-wynagrodzen-w-gospodarce-narodowej-w-czerwcu-2026-r-,32,30.html), odczyt 23.12.2026</li><li>GUS, Bank Danych Lokalnych, CC BY 4.0 (https://bdl.stat.gov.pl/bdl/start), odczyt 23.12.2026</li><li>GUS, Prognoza ludności na lata 2023-2060 (https://stat.gov.pl/obszary-tematyczne/ludnosc/prognoza-ludnosci/prognoza-ludnosci-na-lata-2023-2060,11,1.html), odczyt 23.12.2026</li></ul></details>
+</article>
+<article class="karta" id="marza_bankow_nbp" data-szukaj="marza_bankow_nbp ile banki płacą, a ile biorą średnie oprocentowanie nowych lokat i nowych kredytów w polsce od 2015 r. (nbp) i różnica między nimi, miesiąc po miesiącu, obok stopy nbp i obligacji edo. podaje też największą i najmniejszą różnicę w wybranym okresie oraz odsetki od kwoty. banki">
+  <header>
+    <span class="nr">46</span>
+    <div>
+      <h3>Ile banki płacą, a ile biorą</h3>
+      <p class="nazwa"><code>marza_bankow_nbp</code> · CLI: <code>finanse-pl banki</code></p>
+    </div>
+  </header>
+  <p>Średnie oprocentowanie nowych lokat i nowych kredytów w Polsce od 2015 r. (NBP) i różnica między nimi, miesiąc po miesiącu, obok stopy NBP i obligacji EDO. Podaje też największą i najmniejszą różnicę w wybranym okresie oraz odsetki od kwoty.</p>
+  <a class="przycisk" href="https://policzfinanse.pl/marza-bankow-nbp" rel="noopener">Policz w przeglądarce →</a>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kredyt</code></td><td>string: mieszkaniowe | konsumpcyjne</td><td>&quot;mieszkaniowe&quot;</td><td></td></tr><tr><td><code>od</code></td><td>string</td><td></td><td>Pierwszy miesiąc, np. 2022-01; bez niego wynik jest za jeden miesiąc</td></tr><tr><td><code>do</code></td><td>string</td><td></td><td>Ostatni miesiąc, domyślnie najnowszy w danych</td></tr><tr><td><code>kwota</code></td><td>number</td><td>10000</td><td>Od tej kwoty liczymy rok odsetek, zł</td></tr></tbody></table></div></details>
+  <details><summary>Przykład: wywołanie i wynik</summary>
+    <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
+    <pre><code>finanse-pl banki</code></pre>
+    <pre><code>{}</code></pre>
+    <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
+    <pre class="wynik"><code>{
+  &quot;kredyt&quot;: &quot;mieszkaniowe&quot;,
+  &quot;miesiecy&quot;: 1,
+  &quot;ostatni&quot;: {
+    &quot;miesiac&quot;: &quot;2026-10&quot;,
+    &quot;lokaty_proc&quot;: 2.98,
+    &quot;kredyty_proc&quot;: 6.05,
+    &quot;roznica_pp&quot;: 3.07,
+    &quot;stopa_nbp_proc&quot;: 3.75,
+    &quot;edo_pierwszy_rok_proc&quot;: 5.35
+  },
+  &quot;pierwszy&quot;: {
+    &quot;miesiac&quot;: &quot;2026-10&quot;,
+    &quot;lokaty_proc&quot;: 2.98,
+    &quot;kredyty_proc&quot;: 6.05,
+    &quot;roznica_pp&quot;: 3.07,
+    &quot;stopa_nbp_proc&quot;: 3.75,
+    &quot;edo_pierwszy_rok_proc&quot;: 5.35
+  },
+  &quot;srednia_roznica_pp&quot;: 3.07,
+  &quot;najwieksza_roznica&quot;: {
+    &quot;miesiac&quot;: &quot;2026-10&quot;,
+    &quot;lokaty_proc&quot;: 2.98,
+    &quot;kredyty_proc&quot;: 6.05,
+    &quot;roznica_pp&quot;: 3.07,
+    &quot;stopa_nbp_proc&quot;: 3.75,
+    &quot;edo_pierwszy_rok_proc&quot;: 5.35
+  },
+  &quot;najmniejsza_roznica&quot;: {
+    &quot;miesiac&quot;: &quot;2026-10&quot;,
+    &quot;lokaty_proc&quot;: 2.98,
+    &quot;kredyty_proc&quot;: 6.05,
+    &quot;roznica_pp&quot;: 3.07,
+    &quot;stopa_nbp_proc&quot;: 3.75,
+    &quot;edo_pierwszy_rok_proc&quot;: 5.35
+  },
+  &quot;seria&quot;: [
+    {
+      &quot;miesiac&quot;: &quot;2026-10&quot;,
+      &quot;lokaty_proc&quot;: 2.98,
+      &quot;kredyty_proc&quot;: 6.05,
+      &quot;roznica_pp&quot;: 3.07,
+      &quot;stopa_nbp_proc&quot;: 3.75,
+      &quot;edo_pierwszy_rok_proc&quot;: 5.35
+    }
+  ],
+  &quot;rok_odsetek_od_kwoty&quot;: {
+    &quot;kwota&quot;: 10000.0,
+    &quot;miesiac&quot;: &quot;2026-10&quot;,
+    &quot;lokata_brutto&quot;: 298.0,
+    &quot;lokata_po_belce&quot;: 241.38,
+    &quot;kredyt&quot;: 605.0
+  }
+}</code></pre>
+  </details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>NBP, statystyka stóp procentowych, tabele 2 i 4 (https://static.nbp.pl/dane/statystyka/inne/stopy_proc_pl_srdW.xlsx), odczyt 23.12.2026</li><li>NBP, archiwum stóp (https://static.nbp.pl/dane/stopy/stopy_procentowe_archiwum.xml), odczyt 23.12.2026</li><li>Ministerstwo Finansów, obligacje detaliczne (https://www.gov.pl/attachment/7b775a9f-cd3b-465c-8b40-20aaec161b88), odczyt 23.12.2026</li><li>Ustawa o PIT, art. 30a ust. 1: 19% od dochodów kapitałowych (podatek Belki)</li></ul></details>
 </article>
   </div>
 </section>

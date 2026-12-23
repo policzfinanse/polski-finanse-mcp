@@ -2646,5 +2646,100 @@
         }
       }
     }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "percentyl_zarobkow_gus",
+      "description": "Jaka część zatrudnionych w Polsce zarabia mniej od podanej pensji (GUS, czerwiec 2026). Pokazuje też, ile brakuje do mediany albo o ile jest wyższa: w kraju, w wybranym powiecie i w grupie wieku.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "kwota"
+        ],
+        "properties": {
+          "kwota": {
+            "type": "number",
+            "description": "Pensja miesięczna, zł"
+          },
+          "typ": {
+            "type": "string",
+            "enum": [
+              "brutto",
+              "netto"
+            ],
+            "default": "brutto",
+            "description": "Kwota przed składkami i podatkiem albo na rękę"
+          },
+          "powiat": {
+            "type": "string",
+            "description": "Powiat albo miasto na prawach powiatu, np. Radom, powiat radomski, bielski (śląskie), albo kod TERYT"
+          },
+          "wiek": {
+            "type": "string",
+            "enum": [
+              "do_24",
+              "25-34",
+              "35-44",
+              "45-54",
+              "55-64",
+              "65_i_wiecej"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "powiat_finanse_gus",
+      "description": "Jeden z 380 powiatów według GUS: mediana pensji, bezrobocie, cena metra mieszkania, część mieszkańców w wieku emerytalnym i prognoza ludności do 2060 r. Każda liczba z miejscem w kraju i w województwie.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "powiat"
+        ],
+        "properties": {
+          "powiat": {
+            "type": "string",
+            "description": "Nazwa albo kod TERYT, np. Radom, powiat radomski, bielski (śląskie), 1463"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "marza_bankow_nbp",
+      "description": "Średnie oprocentowanie nowych lokat i nowych kredytów w Polsce od 2015 r. (NBP) i różnica między nimi, miesiąc po miesiącu, obok stopy NBP i obligacji EDO. Podaje też największą i najmniejszą różnicę w wybranym okresie oraz odsetki od kwoty.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "kredyt": {
+            "type": "string",
+            "enum": [
+              "mieszkaniowe",
+              "konsumpcyjne"
+            ],
+            "default": "mieszkaniowe"
+          },
+          "od": {
+            "type": "string",
+            "description": "Pierwszy miesiąc, np. 2022-01; bez niego wynik jest za jeden miesiąc"
+          },
+          "do": {
+            "type": "string",
+            "description": "Ostatni miesiąc, domyślnie najnowszy w danych"
+          },
+          "kwota": {
+            "type": "number",
+            "default": 10000,
+            "description": "Od tej kwoty liczymy rok odsetek, zł"
+          }
+        }
+      }
+    }
   }
 ]

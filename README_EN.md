@@ -12,7 +12,7 @@ Claude Skill that compute Poland's new OKI personal investment account (Journal 
 retirement accounts, the 8 retail treasury bonds and whether to break an old series, the PPK employee capital plan,
 retirement capital with historical safe withdrawal rates, mortgage overpayment vs ETF and refinancing, no-sell
 rebalancing, fund costs from a KID document, PIT-38 capital gains by FIFO, foreign dividend tax, 800+ child savings,
-cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, the state pension gap, 50 ETFs, mutual funds vs index, home prices, RSU/ESPP, company cars and buy-to-let vs ETF (43 tools).
+cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, the state pension gap, 50 ETFs, mutual funds vs index, home prices, RSU/ESPP, company cars and buy-to-let vs ETF (46 tools).
 
 **Why:** a general chat model guesses. It mixes up the 25k / 100k PLN OKI exemption baskets, forgets that the tax rate
 from 2028 is rounded *down*, or divides the average by the days you held the account. This server does not guess:
@@ -26,7 +26,7 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
   (educational disclaimer) and `zalozenia_i_uwagi` (model assumptions).
 - Educational tool. Not investment, tax or legal advice (KNF / ESMA rules).
 
-## 43 tools
+## 46 tools
 
 | tool | what it computes | browser calculator |
 |---|---|---|
@@ -71,10 +71,13 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
 | `obligacje_drabina` | treasury bond ladder: how many bonds to buy each month for a chosen monthly payout, or one amount split across maturities | `/obligacje-skarbowe` |
 | `kolejnosc_wyplat_emerytura_60_90` | retirement withdrawal order from age 60 to 90 across taxable, OKI, IKZE and IKE accounts: total tax, how long the money lasts, what is left | `/poduszka-gotowkowa-a-emerytura-sekwencja-stop` |
 | `prog_odwrocenia_porownania` | break-even finder for seven comparisons: ETF return vs mortgage overpayment, rent, contractor invoice, leasing, OKI, deposit rate vs bonds, ETF fee vs dividends | `/nadplata-kredytu` |
-| `majatek_netto_percentyl_nbp` | household net worth against the 2016 NBP and Statistics Poland survey (the latest for Poland), adjusted for inflation | `/ceny-mieszkan-17-miast` |
-| `polska_vs_ue_eurostat` | Poland vs Germany, Czechia, France, Spain, Sweden and the EU average: saving rate, purchasing power, prices, housing cost since 2005 | `/ceny-mieszkan-17-miast` |
+| `majatek_netto_percentyl_nbp` | household net worth against the 2016 NBP and Statistics Poland survey (the latest for Poland), adjusted for inflation | `/majatek-netto-polska` |
+| `polska_vs_ue_eurostat` | Poland vs Germany, Czechia, France, Spain, Sweden and the EU average: saving rate, purchasing power, prices, housing cost since 2005 | `/polska-vs-ue-finanse` |
+| `percentyl_zarobkow_gus` | share of employees in Poland earning less than you (Statistics Poland, June 2026), and your pay against the median in the country, county and age group | `/zarobki-percentyl-gus` |
+| `powiat_finanse_gus` | 380 counties: median pay, unemployment, price per m², residents of retirement age and the population forecast to 2060, with national and regional rank | `/mapa-polski-powiaty` |
+| `marza_bankow_nbp` | average rates on new deposits and loans since 2015 (NBP) and the gap between them, next to the NBP rate and EDO bonds | `/marza-bankow-nbp` |
 
-Rates in the input are percentages (`8` = 8%). Rates in the output are fractions (`0.0085` = 0.85%).
+Rates in the input are percentages (`8` = 8%). Rates in the output are fractions (`0.0085` = 0.85%); fields ending in `_proc` are percentages.
 
 ## Install in 2 minutes
 

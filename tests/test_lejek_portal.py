@@ -24,7 +24,8 @@ def test_kazde_narzedzie_ma_sciezke():
              "zrywanie-obligacji-edo-tos-kiedy-sie-oplaca",
              "mieszkanie-na-wynajem-vs-edo-i-etf-polska", "audytor-tfi", "ceny-mieszkan-17-miast",
              "dywidendy-czy-etf-akumulujacy", "kalkulator-rsu-espp",
-             "backtester-pln", "bezpieczna-stopa-wyplat-polska", "poduszka-gotowkowa-a-emerytura-sekwencja-stop"}  # sprawdzone HTTP 200 23.12.2026
+             "backtester-pln", "bezpieczna-stopa-wyplat-polska", "poduszka-gotowkowa-a-emerytura-sekwencja-stop",
+             "zarobki-percentyl-gus", "mapa-polski-powiaty", "marza-bankow-nbp", "majatek-netto-polska", "polska-vs-ue-finanse"}  # sprawdzone HTTP 200 23.12.2026
     assert {s.split("?")[0] for s in N.SCIEZKI_PORTALU.values()} <= znane
     # zakładki kalkulatorów: tylko te, które strona naprawdę ma
     assert {s for s in N.SCIEZKI_PORTALU.values() if "?" in s} == {

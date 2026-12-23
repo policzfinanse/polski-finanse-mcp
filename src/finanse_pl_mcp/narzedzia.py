@@ -9,7 +9,7 @@ import math
 
 from . import (akcje_pracownicze, aktywa, auto_tco, broker, coast, drabina, dywidendy, emerytura, etat_koszty, etfy, kid, kolejnosc_zwrotow, krach,
                kredyt, leasing, luka_zus, mapa_pensji, mieszkania, najem, obligacje, oki, pit38, plan_kont, ppk, progi, rebalancing,
-               refinansowanie, tfi, tlo, ulga_powrot, uop_jdg, wyplaty, zamiana, zycie, zus_rocznik)
+               refinansowanie, rejestry, tfi, tlo, ulga_powrot, uop_jdg, wyplaty, zamiana, zycie, zus_rocznik)
 from . import __version__
 
 STAN_DANYCH = "18.12.2026"
@@ -66,8 +66,11 @@ SCIEZKI_PORTALU = {
     "obligacje_drabina": "obligacje-skarbowe",
     "kolejnosc_wyplat_emerytura_60_90": "poduszka-gotowkowa-a-emerytura-sekwencja-stop",
     "prog_odwrocenia_porownania": "nadplata-kredytu",
-    "majatek_netto_percentyl_nbp": "ceny-mieszkan-17-miast",
-    "polska_vs_ue_eurostat": "ceny-mieszkan-17-miast",
+    "majatek_netto_percentyl_nbp": "majatek-netto-polska",
+    "polska_vs_ue_eurostat": "polska-vs-ue-finanse",
+    "percentyl_zarobkow_gus": "zarobki-percentyl-gus",
+    "powiat_finanse_gus": "mapa-polski-powiaty",
+    "marza_bankow_nbp": "marza-bankow-nbp",
 }
 
 
@@ -1925,6 +1928,100 @@ def polska_vs_ue_eurostat(args: dict) -> dict:
     return _odp(wynik, [f"Eurostat, CC BY 4.0 ({tlo.UE['pochodzenie'][tlo.UE['wskazniki'][wskaznik]['z']]['zrodlo_pierwotne_url']}), odczyt 23.12.2026"], uwagi, STAN_23)
 
 
+# ================================================================ 44. percentyl_zarobkow_gus
+@_z_portalem
+def percentyl_zarobkow_gus(args: dict) -> dict:
+    kwota = _liczba(args, "kwota", minimum=1, maksimum=1e7)
+    typ = _wybor(args, "typ", ("brutto", "netto"), "brutto")
+    brutto = kwota if typ == "brutto" else luka_zus.brutto_z_netto(kwota)
+    czesc, gdzie = rejestry.miejsce(brutto)
+    opis = {"minimalna": f"Płaca minimalna albo mniej: tyle zarabia {_proc(100 * czesc)}% zatrudnionych", "gora": "wśród 10% najlepiej zarabiających",
+            "srodek": f"ok. {round(100 * czesc)}% zatrudnionych zarabia mniej"}[gdzie]
+    z = rejestry.ZAROBKI
+
+    def obok(mediana):
+        return {"mediana_brutto": mediana, "roznica_zl": brutto - mediana, "roznica": brutto / mediana - 1}
+    wynik = {"brutto_mies": brutto, "okres_danych": z["okres"], "miejsce_w_polsce": {"zarabia_mniej": czesc, "tylko_granica": gdzie != "srodek", "opis": opis},
+             "wobec_mediany_w_polsce": obok(rejestry.MEDIANA), "srednia_w_polsce": z["srednia"], "progi_co_10_proc": z["decyle"]}
+    uwagi = ["GUS liczy tylko umowy o pracę i służbę (wojsko, policja). Zleceń, umów o dzieło i własnych firm tu nie ma.",
+             "GUS podaje progi co 10%. Między nimi prowadzimy gładką krzywą, więc wynik w środku to przybliżenie."]
+    if _jest(args, "powiat"):
+        p = _powiat(args)
+        wynik["wobec_mediany_w_powiecie"] = {"powiat": rejestry.pelna_nazwa(p), **obok(p["mediana_zl"])}
+        uwagi.append("Dla powiatu GUS podaje medianę i średnią, bez progów. Nie da się policzyć, jaka część powiatu zarabia mniej.")
+    if _jest(args, "wiek"):
+        w = _wybor(args, "wiek", tuple(rejestry.WIEK))
+        wynik["wobec_mediany_w_wieku"] = {"wiek": rejestry.WIEK[w], **obok(z["wiek"][rejestry.WIEK[w]])}
+    if typ == "netto":
+        uwagi.append("Kwotę na rękę przeliczamy na brutto według stawek na 2027 rok: jeden etat, zwykłe koszty, bez PPK i ulg.")
+    return _odp(wynik, [_zrodlo_gus(z)], uwagi, STAN_23)
+
+
+def _proc(x: float) -> str:
+    return f"{x:.1f}".replace(".", ",").removesuffix(",0")
+
+
+def _zrodlo_gus(z: dict) -> str:
+    return f"GUS, Rozkład wynagrodzeń w gospodarce narodowej, czerwiec 2026 r. ({z['zrodlo_pierwotne_url']}), odczyt 23.12.2026"
+
+
+def _powiat(args: dict) -> dict:
+    v = args.get("powiat")
+    if not isinstance(v, str) or not v.strip():
+        raise ValueError("`powiat`: nazwa powiatu albo miasta na prawach powiatu, np. Radom, powiat radomski, bielski (śląskie), albo kod TERYT z 4 cyfr")
+    p = rejestry.szukaj(v)
+    if not p:
+        raise ValueError(f"`powiat`: nie ma powiatu {v[:60]!r}. Podaj nazwę jak w urzędzie, np. Radom albo powiat radomski, albo kod TERYT z 4 cyfr")
+    if len(p) > 1:
+        raise ValueError("`powiat`: pasuje kilka, wybierz jeden: " + ", ".join(rejestry.pelna_nazwa(x) for x in p[:8]) + (" i inne" if len(p) > 8 else ""))
+    return p[0]
+
+
+# ================================================================ 45. powiat_finanse_gus
+@_z_portalem
+def powiat_finanse_gus(args: dict) -> dict:
+    p, o = _powiat(args), rejestry.OKRESY
+    pola = {"mediana_pensji_brutto_zl": ("mediana_zl", o["zarobki"]), "bezrobocie_proc": ("bezrobocie_proc", o["bezrobocie_mies_proc"]),
+            "wiek_emerytalny_proc": ("poprodukcyjny_proc", o["poprodukcyjny_proc"]), "mediana_ceny_m2_zl": ("mediana_ceny_m2_zl", o["mediana_ceny_m2_zl"])}
+    wynik = {"powiat": p["nazwa"], "wojewodztwo": p["wojewodztwo"], "teryt": p["teryt"], **{k: {"okres": okres, **rejestry.pozycja(p, pole)} for k, (pole, okres) in pola.items()},
+             "srednia_pensja_brutto_zl": p["srednia_zl"], "mediana_pensji_w_polsce_zl": rejestry.MEDIANA, "metrow_za_roczna_pensje_brutto": 12 * p["mediana_zl"] / p["mediana_ceny_m2_zl"],
+             "ludnosc": {"rok": o["ludnosc"], "osob": p["ludnosc"], "prognoza_2040": p["ludnosc_2040_prognoza"], "prognoza_2060": p["ludnosc_2060_prognoza"],
+                         "zmiana_do_2060": p["ludnosc_2060_prognoza"] / p["ludnosc"] - 1}}
+    uwagi = ["Miejsce 1 ma powiat z najwyższą wartością, także przy bezrobociu. `srodkowy_powiat`: połowa powiatów ma więcej, połowa mniej.",
+             "Pensje według miejsca zamieszkania, tylko umowy o pracę i służba.", "Cena metra to mediana transakcji w całym powiecie, a nie tylko w jego największym mieście.",
+             "Wiek emerytalny: kobiety od 60 lat, mężczyźni od 65 lat, jako część mieszkańców.", "Ludność w 2040 i 2060 r. to prognoza GUS, główny scenariusz."]
+    g = rejestry.D["powiaty"]
+    return _odp(wynik, [_zrodlo_gus(rejestry.ZAROBKI), f"GUS, Bank Danych Lokalnych, CC BY 4.0 ({g['zrodlo_pierwotne_url']}), odczyt 23.12.2026",
+                        f"GUS, Prognoza ludności na lata 2023-2060 ({g['zrodlo_prognozy']}), odczyt 23.12.2026"], uwagi, STAN_23)
+
+
+# ================================================================ 46. marza_bankow_nbp
+@_z_portalem
+def marza_bankow_nbp(args: dict) -> dict:
+    kredyt = _wybor(args, "kredyt", ("mieszkaniowe", "konsumpcyjne"), "mieszkaniowe")
+    mies = rejestry.MIESIACE
+    do = args.get("do") or mies[-1]
+    od = args.get("od") or do
+    for k, v in (("od", od), ("do", do)):
+        if v not in mies:
+            raise ValueError(f"`{k}`: miesiąc od {mies[0]} do {mies[-1]}, np. 2026-10")
+    if od > do:
+        raise ValueError("`od` musi być przed `do`")
+    kwota = _liczba(args, "kwota", 10_000, minimum=0, maksimum=1e12)
+    r = rejestry.roznice(od, do, kredyt)
+    ost = r["ostatni"]
+    wynik = {"kredyt": kredyt, **r, "rok_odsetek_od_kwoty": {"kwota": kwota, "miesiac": ost["miesiac"], "lokata_brutto": kwota * ost["lokaty_proc"] / 100,
+                                                           "lokata_po_belce": kwota * ost["lokaty_proc"] / 100 * (1 - oki.BELKA), "kredyt": kwota * ost["kredyty_proc"] / 100}}
+    uwagi = ["Oprocentowanie w procentach: średnia ze wszystkich nowych umów w bankach, razem z promocjami. To nie jest oferta żadnego banku.",
+             "Różnica to nie zysk banku. Bank płaci z niej podatek, pracowników i kredyty, których nikt nie spłacił.",
+             "Kredyt mieszkaniowy trwa zwykle dziesiątki lat, a lokata kilka miesięcy.",
+             "`edo_pierwszy_rok_proc`: oprocentowanie nowych dziesięcioletnich obligacji EDO w pierwszym roku. Później zależy od inflacji.",
+             "Odsetki od kwoty: rok przy stałym oprocentowaniu, bez spłaty kredytu w trakcie."]
+    b = rejestry.D["banki"]
+    return _odp(wynik, [f"NBP, statystyka stóp procentowych, tabele 2 i 4 ({b['zrodlo_pierwotne_url']}), odczyt 23.12.2026", "NBP, archiwum stóp (https://static.nbp.pl/dane/stopy/stopy_procentowe_archiwum.xml), odczyt 23.12.2026",
+                        f"Ministerstwo Finansów, obligacje detaliczne ({b['zrodlo_obligacji']}), odczyt 23.12.2026", oki.ZRODLA_OKI["BELKA"]], uwagi, STAN_23)
+
+
 # ================================================================ 40. kolejnosc_wyplat_emerytura_60_90
 _ZWOLNIENIE_OKI = {"akcje_i_etf_z_gpw": oki.LIMIT_LACZNY, "obligacje_i_lokaty": oki.LIMIT_OSZCZ, "bez_zwolnienia": 0.0}
 
@@ -2881,6 +2978,39 @@ NARZEDZIA = [
             "kraje": {"type": "array", "items": {"type": "string", "enum": list(tlo.KRAJE)}, "default": ["DE", "CZ", "UE"]},
         }},
     },
+    {
+        "name": "percentyl_zarobkow_gus",
+        "title": "Twoja pensja na tle Polski",
+        "description": "Jaka część zatrudnionych w Polsce zarabia mniej od podanej pensji (GUS, czerwiec 2026). Pokazuje też, ile brakuje do mediany albo o ile jest wyższa: w kraju, "
+                       "w wybranym powiecie i w grupie wieku.",
+        "inputSchema": {"type": "object", "required": ["kwota"], "properties": {
+            "kwota": {**_LICZBA, "description": "Pensja miesięczna, zł"},
+            "typ": {"type": "string", "enum": ["brutto", "netto"], "default": "brutto", "description": "Kwota przed składkami i podatkiem albo na rękę"},
+            "powiat": {"type": "string", "description": "Powiat albo miasto na prawach powiatu, np. Radom, powiat radomski, bielski (śląskie), albo kod TERYT"},
+            "wiek": {"type": "string", "enum": list(rejestry.WIEK)},
+        }},
+    },
+    {
+        "name": "powiat_finanse_gus",
+        "title": "Finanse w Twoim powiecie",
+        "description": "Jeden z 380 powiatów według GUS: mediana pensji, bezrobocie, cena metra mieszkania, część mieszkańców w wieku emerytalnym i prognoza ludności do 2060 r. "
+                       "Każda liczba z miejscem w kraju i w województwie.",
+        "inputSchema": {"type": "object", "required": ["powiat"], "properties": {
+            "powiat": {"type": "string", "description": "Nazwa albo kod TERYT, np. Radom, powiat radomski, bielski (śląskie), 1463"},
+        }},
+    },
+    {
+        "name": "marza_bankow_nbp",
+        "title": "Ile banki płacą, a ile biorą",
+        "description": "Średnie oprocentowanie nowych lokat i nowych kredytów w Polsce od 2015 r. (NBP) i różnica między nimi, miesiąc po miesiącu, obok stopy NBP i obligacji EDO. "
+                       "Podaje też największą i najmniejszą różnicę w wybranym okresie oraz odsetki od kwoty.",
+        "inputSchema": {"type": "object", "properties": {
+            "kredyt": {"type": "string", "enum": ["mieszkaniowe", "konsumpcyjne"], "default": "mieszkaniowe"},
+            "od": {"type": "string", "description": "Pierwszy miesiąc, np. 2022-01; bez niego wynik jest za jeden miesiąc"},
+            "do": {"type": "string", "description": "Ostatni miesiąc, domyślnie najnowszy w danych"},
+            "kwota": {**_LICZBA, "default": 10000, "description": "Od tej kwoty liczymy rok odsetek, zł"},
+        }},
+    },
 ]
 
 FUNKCJE = {
@@ -2927,4 +3057,7 @@ FUNKCJE = {
     "prog_odwrocenia_porownania": prog_odwrocenia_porownania,
     "majatek_netto_percentyl_nbp": majatek_netto_percentyl_nbp,
     "polska_vs_ue_eurostat": polska_vs_ue_eurostat,
+    "percentyl_zarobkow_gus": percentyl_zarobkow_gus,
+    "powiat_finanse_gus": powiat_finanse_gus,
+    "marza_bankow_nbp": marza_bankow_nbp,
 }
