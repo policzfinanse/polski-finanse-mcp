@@ -127,19 +127,19 @@
      "nazwa": "krach_historyczny_pln",
      "tytul": "Start tuż przed krachem, w złotych",
      "opis": "Start tuż przed krachem 2000, 2008 albo 2022, policzony w złotych.",
-     "kalkulator": "/czekanie-na-krach-vs-regularne-wplaty-pln"
+     "kalkulator": "/backtester-pln?tryb=krachy"
     },
     {
      "nazwa": "kolejnosc_zwrotow_emerytura",
      "tytul": "Emerytura z portfela, gdy krach przychodzi na początku",
      "opis": "Czy pieniędzy na emeryturze wystarczy, gdy krach przyjdzie na początku.",
-     "kalkulator": "/poduszka-gotowkowa-a-emerytura-sekwencja-stop"
+     "kalkulator": "/bezpieczna-stopa-wyplat-polska?tryb=kolejnosc"
     },
     {
      "nazwa": "coast_fire_pl",
      "tytul": "Coast FIRE i Barista FIRE z ZUS",
      "opis": "Ile mieć dziś, żeby bez nowych wpłat dojść do emerytury z portfela.",
-     "kalkulator": "/emerytura-4-procent"
+     "kalkulator": "/emerytura-4-procent?tryb=coast"
     },
     {
      "nazwa": "kolejnosc_wyplat_emerytura_60_90",
@@ -302,7 +302,7 @@
      "nazwa": "podatki_pensja_2027",
      "tytul": "Gdzie idzie Twoja pensja w 2027 roku",
      "opis": "Gdzie idzie Twoja pensja: składki, PIT i to, co zostaje na rękę.",
-     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027?tryb=mapa"
     },
     {
      "nazwa": "ulga_na_powrot",

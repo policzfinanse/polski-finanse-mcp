@@ -64,10 +64,10 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
 | `policz_koszt_auta_tco` | total cost of owning a private car: depreciation, fuel, insurance, service and cost of money, per month and per km | `/nowe-czy-uzywane-auto` |
 | `koszt_brokera_ike_ikze_oki` | what a Polish broker charges per purchase and per year on IKE, IKZE and OKI: commission with its minimum, currency conversion, account fee | `/porownywarka-brokerow` |
 | `ulga_na_powrot` | relief for people moving (back) to Poland: income tax saved per year and over 4 years, with the PLN 85,528 cap and the statutory conditions | `/kalkulator-uop-vs-jdg-2027` |
-| `podatki_pensja_2027` | where the full cost of your work goes: employer and employee contributions, health, income tax, net pay; employment, contract of mandate, sole trader; optional VAT | `/kalkulator-uop-vs-jdg-2027` |
-| `krach_historyczny_pln` | starting to invest in US stocks right before a crash (since 2000), in PLN: currency effect, inflation and the cost of panic selling, yearly data | `/czekanie-na-krach-vs-regularne-wplaty-pln` |
-| `kolejnosc_zwrotow_emerytura` | sequence-of-returns risk: the same returns in two orders, with a bond buffer, fixed mix or a ±15% payout band, plus every US start year since 1928 | `/poduszka-gotowkowa-a-emerytura-sekwencja-stop` |
-| `coast_fire_pl` | Coast and Barista FIRE with the Polish state pension and tax on IKE, IKZE, OKI and taxable accounts | `/emerytura-4-procent` |
+| `podatki_pensja_2027` | where the full cost of your work goes: employer and employee contributions, health, income tax, net pay; employment, contract of mandate, sole trader; optional VAT | `/kalkulator-uop-vs-jdg-2027?tryb=mapa` |
+| `krach_historyczny_pln` | starting to invest in US stocks right before a crash (since 2000), in PLN: currency effect, inflation and the cost of panic selling, yearly data | `/backtester-pln?tryb=krachy` |
+| `kolejnosc_zwrotow_emerytura` | sequence-of-returns risk: the same returns in two orders, with a bond buffer, fixed mix or a ±15% payout band, plus every US start year since 1928 | `/bezpieczna-stopa-wyplat-polska?tryb=kolejnosc` |
+| `coast_fire_pl` | Coast and Barista FIRE with the Polish state pension and tax on IKE, IKZE, OKI and taxable accounts | `/emerytura-4-procent?tryb=coast` |
 | `obligacje_drabina` | treasury bond ladder: how many bonds to buy each month for a chosen monthly payout, or one amount split across maturities | `/obligacje-skarbowe` |
 | `kolejnosc_wyplat_emerytura_60_90` | retirement withdrawal order from age 60 to 90 across taxable, OKI, IKZE and IKE accounts: total tax, how long the money lasts, what is left | `/poduszka-gotowkowa-a-emerytura-sekwencja-stop` |
 | `prog_odwrocenia_porownania` | break-even finder for seven comparisons: ETF return vs mortgage overpayment, rent, contractor invoice, leasing, OKI, deposit rate vs bonds, ETF fee vs dividends | `/nadplata-kredytu` |
