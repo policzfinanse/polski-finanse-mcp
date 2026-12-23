@@ -85,3 +85,10 @@ def test_audyt_publikacji_czysty(capsys):
 def test_audyt_lapie_podrzucony_blad(tekst, co):
     from audyt_publikacji import skanuj
     assert any(co in z for z in skanuj("x.md", tekst.encode()))
+
+
+def test_ci_sprawdza_aktualna_liczbe_narzedzi():
+    # 5.2.0 wyszła z liczbą 39 w CI, choć narzędzi było 43
+    for plik in (REPO / ".github" / "workflows").glob("*.yml"):
+        liczby = re.findall(r"n == (\d+)|(\d+) narzędzi", plik.read_text(encoding="utf-8"))
+        assert {int(a or b) for a, b in liczby} <= {len(FUNKCJE)}, plik.name
