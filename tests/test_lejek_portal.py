@@ -39,3 +39,11 @@ def test_odpowiedz_konczy_sie_linkiem(nazwa):
     link = f"Policz w przeglądarce: {N.PORTAL}/{N.SCIEZKI_PORTALU[nazwa]}"
     assert d["policz_w_przegladarce"] == link
     assert d["zalozenia_i_uwagi"][-1] == link
+
+
+def test_security_md_podaje_biezaca_wersje():
+    from pathlib import Path
+
+    from finanse_pl_mcp import __version__
+    seria = ".".join(__version__.split(".")[:2])
+    assert f"| {seria}.x | tak |" in (Path(__file__).parents[1] / "SECURITY.md").read_text(encoding="utf-8")

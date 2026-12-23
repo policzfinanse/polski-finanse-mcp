@@ -14,8 +14,8 @@
 
 | wersja | poprawki bezpieczeństwa |
 |---|---|
-| 2.0.x | tak |
-| < 2.0 | nie |
+| 6.0.x | tak |
+| < 6.0 | nie, zaktualizuj |
 
 ## Zgłoszenie podatności
 
