@@ -5,6 +5,13 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+## [4.0.1] – 2026-12-23
+
+### Zmienione
+- `sprawdz_fundusz_tfi`: zwrot indeksu wpisuje użytkownik (`zwrot_indeksu_3_lata_proc`, `zwrot_indeksu_5_lat_proc`,
+  `zwrot_indeksu_10_lat_proc`). Z paczki znikają zwroty WIG, TBSP i dwóch ETF-ów (`indeksy_2026_11.json`), bo ich źródła nie dają
+  wprost zgody na dalszą publikację. Nowe pole `roznica_zl`, znikają `koniec_okresu` i `data_odczytu`.
+
 ## [4.0.0] – 2026-12-23
 
 ### Zmiany niezgodne z 3.x

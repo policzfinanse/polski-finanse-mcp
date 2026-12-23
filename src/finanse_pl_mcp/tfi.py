@@ -1,21 +1,25 @@
-"""Fundusz TFI kontra prosty indeks: użytkownik podaje opłatę i wynik ze swojej karty funduszu, indeks daje migawka.
+"""Fundusz TFI kontra prosty indeks albo ETF: wyniki funduszu i indeksu podaje użytkownik, paczka liczy.
 
-Danych o funduszach w paczce nie ma. Zwroty są łączne, w %,
-w złotych, po opłatach bieżących, przed podatkiem Belki. Indeksy WIG i TBSP nie mają kosztów, ETF-y są po swojej opłacie.
+Paczka nie zawiera wyników funduszy ani indeksów, bo żadne sprawdzone źródło nie daje wprost zgody na ich dalszą publikację.
+Zwroty są łączne za cały okres, w %. Z paczki pochodzi tylko opłata ETF-u na ten sam rynek (dokument KID).
 """
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
 from . import etfy
 
-DANE = json.loads((Path(__file__).resolve().parent / "dane" / "indeksy_2026_11.json").read_text(encoding="utf-8"))
 HORYZONTY = ("3", "5", "10")
 NAZWY = {"akcje_polskie": "Akcje polskie", "akcje_globalne": "Akcje globalne i USA", "obligacje_polskie": "Obligacje skarbowe", "mieszane": "Zrównoważone"}
 KATEGORIE = tuple(NAZWY)
 ETF = {"wig": ("ETFBW20TR",), "msci_world_etf": ("IWDA",), "sp500_etf": ("CSPX",), "tbsp": ("ETFBTBSP",), "mix_50_50": ("ETFBW20TR", "ETFBTBSP")}
 INDEKS = {"akcje_polskie": "wig", "akcje_globalne": "msci_world_etf", "obligacje_polskie": "tbsp", "mieszane": "mix_50_50"}
+# indeks -> (nazwa, skąd użytkownik bierze zwrot)
+OPISY = {
+    "wig": ("WIG", "indeks dochodowy GPW, z dywidendami, bez kosztów; wartości na gpwbenchmark.pl"),
+    "msci_world_etf": ("ETF na MSCI World", "zwrot z karty funduszu u wydawcy, przeliczony na złote, jeśli Twój fundusz liczy wynik w złotych"),
+    "sp500_etf": ("ETF na S&P 500", "zwrot z karty funduszu u wydawcy, przeliczony na złote, jeśli Twój fundusz liczy wynik w złotych"),
+    "tbsp": ("TBSP", "indeks polskich obligacji skarbowych z odsetkami, bez kosztów; wartości na gpwbenchmark.pl"),
+    "mix_50_50": ("50% WIG + 50% TBSP", "średnia zwrotów WIG i TBSP za ten sam okres, bez kosztów"),
+}
 
 
 def okres(h: str) -> str:
@@ -36,16 +40,20 @@ def oplata_etf(indeks: str) -> float:
     return round(sum(ter) / len(ter), 4)
 
 
-def porownaj(kategoria: str, zwroty: dict, oplata: float | None, kwota: float, indeks: str) -> dict:
-    b, etf = DANE["benchmarki"][indeks], oplata_etf(indeks)
+def porownaj(kategoria: str, zwroty: dict, zwroty_indeksu: dict, oplata: float | None, kwota: float, indeks: str) -> dict:
+    (nazwa, opis), etf = OPISY[indeks], oplata_etf(indeks)
     lata = {}
     for h in HORYZONTY:
-        z, i, n = zwroty.get(h), b["zwroty_proc"][h], int(h)
-        w = {"indeks_proc": i, "indeks_rocznie_proc": rocznie(i, n), "z_kwoty_indeks_zl": na_koniec(kwota, i)}
+        z, i, n, w = zwroty.get(h), zwroty_indeksu.get(h), int(h), {}
+        if i is not None:
+            w |= {"indeks_proc": i, "indeks_rocznie_proc": rocznie(i, n), "z_kwoty_indeks_zl": na_koniec(kwota, i)}
         if z is not None:
-            w |= {"fundusz_proc": z, "fundusz_rocznie_proc": rocznie(z, n), "z_kwoty_fundusz_zl": na_koniec(kwota, z), "roznica_pp": round(z - i, 2)}
-        lata[okres(h)] = w
-    d = {"kategoria": NAZWY[kategoria], "indeks": b["nazwa"], "opis_indeksu": b["opis"], "wyniki": lata,
+            w |= {"fundusz_proc": z, "fundusz_rocznie_proc": rocznie(z, n), "z_kwoty_fundusz_zl": na_koniec(kwota, z)}
+        if i is not None and z is not None:
+            w |= {"roznica_pp": round(z - i, 2), "roznica_zl": na_koniec(kwota, z) - na_koniec(kwota, i)}
+        if w:
+            lata[okres(h)] = w
+    d = {"kategoria": NAZWY[kategoria], "indeks": nazwa, "opis_indeksu": opis, "wyniki": lata,
          "oplata_etf_na_to_samo_proc": etf, "etf_na_to_samo": " i ".join(ETF[indeks])}
     if oplata is not None:
         d |= {"oplata_biezaca_ter_proc": oplata, "oplata_ponad_etf_pp": round(oplata - etf, 4),

@@ -18,21 +18,27 @@ def w(narzedzie, /, **a):
 
 
 # ------------------------------------------------ kontrakt z danymi źródłowymi (≤ 0,01)
-def test_tfi_w_danych_sa_tylko_indeksy():
-    assert set(tfi.DANE) == {"opis", "odczyt", "koniec_okresu", "benchmarki"} and "fundusze" not in tfi.DANE
-    assert set(tfi.DANE["benchmarki"]) == set(tfi.ETF)
+def test_paczka_bez_wynikow_indeksow_i_yahoo():
+    """Wyników indeksów i notowań bez zgody na publikację nie ma ani w danych, ani w kodzie."""
+    pakiet = Path(tfi.__file__).parent
+    assert not list((pakiet / "dane").glob("indeksy*"))
+    for p in [*pakiet.rglob("*.py"), *pakiet.rglob("*.json")]:
+        t = p.read_text(encoding="utf-8").lower()
+        assert "yahoo" not in t and "zwroty_proc" not in t, p.name
 
 
 @pytest.mark.parametrize("kat", tfi.KATEGORIE)
 def test_tfi_porownanie(kat):
     a = {"zwrot_3_lata_proc": 40, "zwrot_5_lat_proc": -10, "zwrot_10_lat_proc": 0}
-    x = w("sprawdz_fundusz_tfi", kategoria=kat, kwota=50_000, oplata_proc=2, **a)
-    ind = tfi.DANE["benchmarki"][tfi.INDEKS[kat]]["zwroty_proc"]
+    ind = {"3": 60, "5": 0, "10": 150}
+    b = {"zwrot_indeksu_3_lata_proc": 60, "zwrot_indeksu_5_lat_proc": 0, "zwrot_indeksu_10_lat_proc": 150}
+    x = w("sprawdz_fundusz_tfi", kategoria=kat, kwota=50_000, oplata_proc=2, **a, **b)
     for h, z in zip(tfi.HORYZONTY, a.values()):
         r = x["wyniki"][tfi.okres(h)]
-        assert abs(r["roznica_pp"] - (z - ind[h])) <= 0.0051 and abs(r["z_kwoty_fundusz_zl"] - 500 * (100 + z)) < 0.01
+        assert r["roznica_pp"] == z - ind[h] and r["roznica_zl"] == pytest.approx(500 * (z - ind[h]))
+        assert abs(r["z_kwoty_fundusz_zl"] - 500 * (100 + z)) < 0.01
         assert abs((1 + r["indeks_rocznie_proc"] / 100) ** int(h) - (1 + ind[h] / 100)) < 1e-9
-    assert x["oplata_zl_w_pierwszym_roku"] == 1000
+    assert x["oplata_zl_w_pierwszym_roku"] == 1000 and "podpowiedz" not in x
 
 
 def test_tfi_oplata_etf_z_kid():
@@ -45,9 +51,12 @@ def test_tfi_oplata_etf_z_kid():
 
 def test_tfi_bez_wyniku_i_zle_dane():
     x = w("sprawdz_fundusz_tfi", kategoria="akcje_polskie")
-    assert x["podpowiedz"] and "roznica_pp" not in x["wyniki"]["3 lata"]
-    assert w("sprawdz_fundusz_tfi", kategoria="akcje_globalne", indeks="sp500")["wyniki"]["10 lat"]["indeks_proc"] == 273.14
+    assert x["podpowiedz"] and x["wyniki"] == {}
+    x = w("sprawdz_fundusz_tfi", kategoria="akcje_polskie", zwrot_3_lata_proc=40, zwrot_indeksu_5_lat_proc=50)   # różne okresy
+    assert x["podpowiedz"] and all("roznica_pp" not in r for r in x["wyniki"].values())
+    assert w("sprawdz_fundusz_tfi", kategoria="akcje_globalne", indeks="sp500")["oplata_etf_na_to_samo_proc"] == 0.07
     for zle in ({}, {"kategoria": "krypto"}, {"kategoria": "mieszane", "indeks": "sp500"}, {"kategoria": "mieszane", "zwrot_3_lata_proc": -100},
+                {"kategoria": "mieszane", "zwrot_indeksu_3_lata_proc": -100},
                 {"kategoria": "mieszane", "oplata_proc": -1}, {"kategoria": "mieszane", "kwota": 0}):
         with pytest.raises(ValueError):
             w("sprawdz_fundusz_tfi", **zle)

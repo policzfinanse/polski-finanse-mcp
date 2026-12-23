@@ -1335,23 +1335,25 @@ def sprawdz_fundusz_tfi(args: dict) -> dict:
     if kat != "akcje_globalne" and _jest(args, "indeks"):
         raise ValueError("`indeks` wybierasz tylko dla kategorii akcje_globalne")
     kwota = _liczba(args, "kwota", 10_000, minimum=1, maksimum=1e9)
-    zwroty = {h: _liczba(args, f"zwrot_{h}_{'lata' if h == '3' else 'lat'}_proc", minimum=-99.99, maksimum=10_000)
-              for h in tfi.HORYZONTY if _jest(args, f"zwrot_{h}_{'lata' if h == '3' else 'lat'}_proc")}
+    pola = {h: f"{h}_{'lata' if h == '3' else 'lat'}_proc" for h in tfi.HORYZONTY}
+    zwroty, zwroty_indeksu = ({h: _liczba(args, pre + p, minimum=-99.99, maksimum=10_000) for h, p in pola.items() if _jest(args, pre + p)}
+                              for pre in ("zwrot_", "zwrot_indeksu_"))
     oplata = _liczba(args, "oplata_proc", minimum=0, maksimum=20) if _jest(args, "oplata_proc") else None
-    wynik = tfi.porownaj(kat, zwroty, oplata, kwota, f"{indeks}_etf" if kat == "akcje_globalne" else tfi.INDEKS[kat])
-    wynik.update({"kwota": kwota, "koniec_okresu": tfi.DANE["koniec_okresu"], "data_odczytu": tfi.DANE["odczyt"]})
-    if not zwroty:
-        wynik["podpowiedz"] = "Wpisz wynik swojego funduszu po 3, 5 albo 10 latach (`zwrot_3_lata_proc` itd.) i opłatę bieżącą z karty funduszu albo z dokumentu KID."
-    uwagi = ["Opłatę i wynik funduszu podajesz Ty. Wynik wpisz jako zwrot łączny za cały okres, nie średnią roczną. Indeksy kończą się na "
-             "listopadzie 2026, więc przy innej dacie w karcie porównanie jest przybliżone.",
-             "Zwroty w złotych, po opłatach bieżących funduszu, przed podatkiem Belki i bez opłaty za zakup jednostek.",
+    wynik = tfi.porownaj(kat, zwroty, zwroty_indeksu, oplata, kwota, f"{indeks}_etf" if kat == "akcje_globalne" else tfi.INDEKS[kat])
+    wynik["kwota"] = kwota
+    if not set(zwroty) & set(zwroty_indeksu):
+        wynik["podpowiedz"] = ("Wpisz za ten sam okres wynik funduszu (`zwrot_3_lata_proc` itd., z karty funduszu) i wynik indeksu "
+                               f"(`zwrot_indeksu_3_lata_proc` itd.). {wynik['indeks']}: {wynik['opis_indeksu']}.")
+    uwagi = ["Wyniki funduszu i indeksu podajesz Ty. Wpisz zwrot łączny za cały okres, nie średnią roczną, z tą samą datą końcową "
+             "i w tej samej walucie.",
+             "Porównanie jest przed podatkiem Belki i bez opłaty za zakup jednostek.",
              "`roznica_pp` = zwrot Twojego funduszu minus zwrot indeksu, w punktach procentowych. WIG i TBSP to "
-             "indeksy z dochodami, bez kosztów; ETF-y na akcje globalne są już po opłacie.",
+             "indeksy z dochodami, bez kosztów; wynik ETF-u z karty wydawcy jest już po opłacie.",
              "Przy akcjach globalnych część różnicy może wynikać z kursu dolara, bo wiele funduszy zabezpiecza walutę, a ETF nie.",
-             "Wyników innych funduszy nie podajemy: nie mamy dla nich źródła pierwotnego.",
+             "Paczka nie zawiera wyników funduszy ani indeksów, bo nie mamy zgody na ich dalszą publikację.",
              "Wyniki z przeszłości nie gwarantują przyszłych."]
-    return _odp(wynik, ["Opłata i wynik funduszu: podane przez użytkownika", "Indeksy WIG i TBSP: GPW; ETF-y na MSCI World i S&P 500: notowania z Yahoo Finance "
-                        "i kurs NBP; odczyt 22.12.2026, wyniki do końca listopada 2026", "Opłaty ETF-ów: dokumenty KID wydawców"], uwagi, STAN_21)
+    return _odp(wynik, ["Wyniki funduszu i indeksu oraz opłata funduszu: podane przez użytkownika", "Opłaty ETF-ów: dokumenty KID wydawców"],
+                uwagi, STAN_21)
 
 
 # ================================================================ 27. ceny_mieszkan_miasto
@@ -2099,13 +2101,16 @@ NARZEDZIA = [
         "name": "sprawdz_fundusz_tfi",
         "title": "Fundusz TFI kontra prosty indeks",
         "description": "Porównuje wynik i opłatę Twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą ETF-u na to samo. "
-                       "Zwrot i opłatę przepisujesz z karty funduszu. Bez nich zobaczysz same wyniki indeksu. "
-                       "Wyniki indeksów do listopada 2026.",
+                       "Zwrot i opłatę przepisujesz z karty funduszu, a zwrot indeksu ze strony indeksu albo wydawcy ETF-u. "
+                       "Paczka nie zawiera wyników indeksów. Jeśli ich brakuje, zapytaj użytkownika, nie wpisuj ich z pamięci.",
         "inputSchema": {"type": "object", "required": ["kategoria"], "properties": {
             "kategoria": {"type": "string", "enum": list(tfi.KATEGORIE), "description": "Rodzaj funduszu; mieszane = fundusze zrównoważone"},
             "zwrot_3_lata_proc": {**_LICZBA, "description": "Łączny zwrot funduszu za 3 lata w %, z karty funduszu (nie średnia roczna)"},
             "zwrot_5_lat_proc": {**_LICZBA, "description": "Łączny zwrot funduszu za 5 lat w %"},
             "zwrot_10_lat_proc": {**_LICZBA, "description": "Łączny zwrot funduszu za 10 lat w %"},
+            "zwrot_indeksu_3_lata_proc": {**_LICZBA, "description": "Łączny zwrot indeksu albo ETF-u za te same 3 lata w %"},
+            "zwrot_indeksu_5_lat_proc": {**_LICZBA, "description": "Łączny zwrot indeksu albo ETF-u za te same 5 lat w %"},
+            "zwrot_indeksu_10_lat_proc": {**_LICZBA, "description": "Łączny zwrot indeksu albo ETF-u za te same 10 lat w %"},
             "oplata_proc": {**_LICZBA, "description": "Opłata bieżąca funduszu (TER) w % rocznie, z karty albo dokumentu KID"},
             "indeks": {"type": "string", "enum": ["msci_world", "sp500"], "default": "msci_world", "description": "Tylko dla akcje_globalne"},
             "kwota": {**_LICZBA, "default": 10000, "description": "Kwota wpłacona na początku okresu, zł"},

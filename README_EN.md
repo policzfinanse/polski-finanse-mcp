@@ -55,7 +55,7 @@ against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unh
 | `optymalizuj_kolejnosc_kont` | where each monthly contribution goes: cushion, PPK, IKZE, IKE, OKI, taxable, with tax savings in PLN | `/rentgen-2027` |
 | `zerwij_czy_trzymaj_obligacje` | redeem a treasury bond early or hold: accrued interest, capped fee, tax, 8 replacement series and the break-even deposit rate | `/zrywanie-obligacji-edo-tos-kiedy-sie-oplaca` |
 | `wynajem_vs_etf` | buy-to-let with a mortgage vs the same money in an ETF or EDO bonds after 10, 20 and 30 years, plus the break-even rent | `/mieszkanie-na-wynajem-vs-edo-i-etf-polska` |
-| `sprawdz_fundusz_tfi` | your Polish mutual fund (you enter its return and fee) vs a simple index after 3, 5 and 10 years and the fee of a comparable ETF | `/audytor-tfi` |
+| `sprawdz_fundusz_tfi` | your Polish mutual fund vs a simple index after 3, 5 and 10 years (you enter both returns and the fee) and the fee of a comparable ETF | `/audytor-tfi` |
 | `ceny_mieszkan_miasto` | transaction prices per m² in 17 Polish cities (National Bank of Poland, since 2006), in average salaries and after inflation | `/ceny-mieszkan-17-miast` |
 | `policz_dywidendy_vs_etf` | dividend stocks vs an accumulating ETF in a taxable, IKE, IKZE and OKI account: withholding tax, 19% tax, net result | `/dywidendy-czy-etf-akumulujacy` |
 | `policz_rsu_espp` | RSU and ESPP: income tax at vesting, 19% tax at sale, the date of the exchange rate to use | `/kalkulator-rsu-espp` |

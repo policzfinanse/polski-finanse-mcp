@@ -75,6 +75,11 @@ GRUPY = {
 }
 
 
+def odmiana(n: int) -> str:
+    """33 narzędzia, 37 narzędzi, 12 narzędzi."""
+    return "narzędzia" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "narzędzi"
+
+
 def _ladnie(d: dict) -> str:
     return json.dumps(d, ensure_ascii=False, indent=2).replace('[\n        "--from",\n        ', '["--from", ').replace(
         ',\n        "polski-finanse-mcp"\n      ]', ', "polski-finanse-mcp"]')
@@ -104,10 +109,10 @@ def strona() -> dict:
     return {
         "adres": f"{PORTAL}/mcp", "wersja": __version__, "liczba_narzedzi": n,
         "seo": {"title": "Polskie finanse w Twoim AI: darmowy serwer MCP",
-                "description": f"{n} narzędzi do polskich finansów dla Claude, Cursor i VS Code: OKI, IKE, IKZE, PPK, obligacje, kredyt, "
+                "description": f"{n} {odmiana(n)} do polskich finansów dla Claude, Cursor i VS Code: OKI, IKE, IKZE, PPK, obligacje, kredyt, "
                                "PIT-38. Otwarty kod MIT, działa na Twoim komputerze."},
         "naglowek": "Policz polskie finanse prosto w swoim AI",
-        "wstep": f"To darmowy dodatek do Claude, Cursor i VS Code. Pytasz zwykłym zdaniem, a odpowiedź liczy kod, nie model. {n} narzędzi zna "
+        "wstep": f"To darmowy dodatek do Claude, Cursor i VS Code. Pytasz zwykłym zdaniem, a odpowiedź liczy kod, nie model. Serwer ma {n} {odmiana(n)}, zna "
                  "polskie przepisy na 2027 rok i przy każdym wyniku podaje źródło.",
         "zalety": ["Przy każdym wyniku dostajesz źródło danych i datę, z której pochodzą.",
                    "Serwer liczy na Twoim komputerze i niczego nie wysyła. Samo pytanie widzi jednak Twój asystent AI, tak jak każdą rozmowę.",

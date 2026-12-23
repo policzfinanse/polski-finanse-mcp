@@ -1522,7 +1522,7 @@
     "type": "function",
     "function": {
       "name": "sprawdz_fundusz_tfi",
-      "description": "Porównuje wynik i opłatę Twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą ETF-u na to samo. Zwrot i opłatę przepisujesz z karty funduszu. Bez nich zobaczysz same wyniki indeksu. Wyniki indeksów do listopada 2026.",
+      "description": "Porównuje wynik i opłatę Twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą ETF-u na to samo. Zwrot i opłatę przepisujesz z karty funduszu, a zwrot indeksu ze strony indeksu albo wydawcy ETF-u. Paczka nie zawiera wyników indeksów. Jeśli ich brakuje, zapytaj użytkownika, nie wpisuj ich z pamięci.",
       "parameters": {
         "type": "object",
         "required": [
@@ -1550,6 +1550,18 @@
           "zwrot_10_lat_proc": {
             "type": "number",
             "description": "Łączny zwrot funduszu za 10 lat w %"
+          },
+          "zwrot_indeksu_3_lata_proc": {
+            "type": "number",
+            "description": "Łączny zwrot indeksu albo ETF-u za te same 3 lata w %"
+          },
+          "zwrot_indeksu_5_lat_proc": {
+            "type": "number",
+            "description": "Łączny zwrot indeksu albo ETF-u za te same 5 lat w %"
+          },
+          "zwrot_indeksu_10_lat_proc": {
+            "type": "number",
+            "description": "Łączny zwrot indeksu albo ETF-u za te same 10 lat w %"
           },
           "oplata_proc": {
             "type": "number",

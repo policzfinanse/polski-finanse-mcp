@@ -59,7 +59,7 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 | `optymalizuj_kolejnosc_kont` | comiesięczne wpłaty: poduszka → PPK → IKZE → IKE → OKI → zwykłe konto, ułożone według tego, ile zostaje na rękę ze złotówki, z oszczędnością podatkową w zł |
 | `zerwij_czy_trzymaj_obligacje` | na 1 obligację: odsetki, opłata z ochroną kapitału, Belka 19% albo 0% na IKE, kwota na rękę; ranking 8 nowych serii, lokata i próg oprocentowania, od którego zerwanie się opłaca |
 | `wynajem_vs_etf` | mieszkanie na wynajem (PCC, notariusz, remont, kredyt, ryczałt 8,5/12,5%, pustostany, remont co 5 lat) kontra ETF i EDO po 10, 20 i 30 latach oraz czynsz równowagi |
-| `sprawdz_fundusz_tfi` | wynik i opłata Twojego funduszu (przepisujesz je z karty) obok prostego indeksu po 3, 5 i 10 latach i opłaty ETF-u na to samo |
+| `sprawdz_fundusz_tfi` | wynik i opłata Twojego funduszu obok prostego indeksu po 3, 5 i 10 latach (oba wyniki wpisujesz) i opłaty ETF-u na to samo |
 | `ceny_mieszkan_miasto` | ceny transakcyjne 1 m² w 17 miastach (NBP, od 2006 r.), ile średnich pensji kosztuje mieszkanie, zmiana w rok, 5 i 10 lat, także po inflacji |
 | `policz_dywidendy_vs_etf` | te same wpłaty w spółki dywidendowe i w ETF akumulujący na zwykłym koncie, IKE, IKZE i OKI: podatek u źródła, Belka, podatek OKI, kwota na rękę |
 | `policz_rsu_espp` | akcje pracownicze RSU i ESPP: PIT przy otrzymaniu, Belka przy sprzedaży od razu i później, dzień, z którego bierzesz kurs NBP |
@@ -228,7 +228,7 @@ Prawdziwa odpowiedź (`result.structuredContent`, fragment; kwoty zaokrąglone d
   "stan_danych": "18.12.2026",
   "klauzula": "Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). …",
   "policz_w_przegladarce": "Policz w przeglądarce: https://policzfinanse.pl/rentgen-2027",
-  "serwer": "finanse-pl-mcp 4.0.0"
+  "serwer": "finanse-pl-mcp 4.0.1"
 }
 ```
 
@@ -295,7 +295,6 @@ Pakiet nie łączy się z siecią. Dane publiczne są w nim zapisane na dzień o
 
 | plik | co zawiera | źródło |
 |---|---|---|
-| `indeksy_2026_11.json` | zwroty indeksów i dwóch ETF-ów za 3, 5 i 10 lat do listopada 2026 | GPW (WIG, TBSP), Yahoo Finance (IWDA, CSPX), NBP (kurs) |
 | `mieszkania_nbp_2026_q3.json` | ceny 1 m² w 17 miastach, III kw. 2006 do III kw. 2026 | NBP (BaRN), GUS |
 | `etfy_2026_12.json` | cechy 50 ETF-ów (ISIN, indeks, domicyl, polityka dywidend, replikacja) | KID wydawców |
 | `etfy_kid_2026_12.json` | opłaty 78 ETF-ów i ETC oraz stopy dywidend, z linkiem i datą dokumentu | 73 dokumenty KID, 5 kart funduszy u wydawców (Xtrackers, Fidelity, iShares IUSA) |

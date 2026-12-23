@@ -2,7 +2,7 @@
 openapi: "3.1.0"
 info:
   title: "polski-finanse-mcp: polskie finanse osobiste 2027"
-  version: "4.0.0"
+  version: "4.0.1"
   description: "32 deterministycznych wyliczeń (OKI, IKE, IKZE, obligacje MF, PPK, PIT-38 i inne), te same co w serwerze MCP. Każda odpowiedź podaje źródła, stan danych i klauzulę. Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). Wynik zależy od założeń podanych w wejściu. Przepisy i oferty sprawdzaj u źródła."
   license:
     name: "MIT"
@@ -1573,7 +1573,7 @@ paths:
     post:
       operationId: "sprawdz_fundusz_tfi"
       summary: "Fundusz TFI kontra prosty indeks"
-      description: "Porównuje wynik i opłatę Twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą ETF-u na to samo. Zwrot i opłatę przepisujesz z karty funduszu. Bez nich zobaczysz same wyniki indeksu. Wyniki indeksów do listopada 2026."
+      description: "Porównuje wynik i opłatę Twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą ETF-u na to samo. Zwrot i opłatę przepisujesz z karty funduszu, a zwrot indeksu ze strony indeksu albo wydawcy ETF-u. Paczka nie zawiera wyników indeksów. Jeśli ich brakuje, zapytaj użytkownika, nie wpisuj ich z pamięci."
       requestBody:
         required: true
         content:
@@ -1600,6 +1600,15 @@ paths:
                 zwrot_10_lat_proc:
                   type: "number"
                   description: "Łączny zwrot funduszu za 10 lat w %"
+                zwrot_indeksu_3_lata_proc:
+                  type: "number"
+                  description: "Łączny zwrot indeksu albo ETF-u za te same 3 lata w %"
+                zwrot_indeksu_5_lat_proc:
+                  type: "number"
+                  description: "Łączny zwrot indeksu albo ETF-u za te same 5 lat w %"
+                zwrot_indeksu_10_lat_proc:
+                  type: "number"
+                  description: "Łączny zwrot indeksu albo ETF-u za te same 10 lat w %"
                 oplata_proc:
                   type: "number"
                   description: "Opłata bieżąca funduszu (TER) w % rocznie, z karty albo dokumentu KID"

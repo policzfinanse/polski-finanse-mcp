@@ -12,7 +12,7 @@
 <header class="naglowek">
   <h1>polski-finanse-mcp <span class="zakr">2027</span></h1>
   <p class="lead">33 deterministycznych wyliczeń polskich finansów osobistych dla Claude, ChatGPT, Gemini i terminala.
-  Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 4.0.0, stan danych 18.12.2026.</p>
+  Każda odpowiedź podaje artykuł ustawy, stan danych i klauzulę. Wersja 4.0.1, stan danych 18.12.2026.</p>
   <ul class="tagi"><li>zero zależności</li><li>zero sieci</li><li>zero danych osobowych</li><li>MIT</li></ul>
   <nav class="menu"><a href="#start">Start w 60 sekund</a><a href="#katalog">33 narzędzia</a><a href="#testy">Metodologia testów</a>
   <a href="https://github.com/policzfinanse/polski-finanse-mcp">GitHub</a><a href="https://policzfinanse.pl">Kalkulatory w przeglądarce</a></nav>
@@ -1982,7 +1982,7 @@ finanse-pl http --port 8765</code></pre>
   </details>
   <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Najem prywatny: ryczałt 8,5% do 100 000 zł przychodu rocznie i 12,5% od nadwyżki (ustawa o ryczałcie, art. 12 ust. 1 pkt 4); PCC 2% od ceny na rynku wtórnym; PIT 19% przy sprzedaży przed upływem 5 lat od końca roku zakupu (ustawa o PIT, art. 10 ust. 1 pkt 8 i art. 30e); reguły powszechnie znane, tekstów tych ustaw nie otwierałem. Maksymalna taksa notarialna: § 3 rozporządzenia MS, Dz.U. 2024 poz. 1566 (odczyt 22.12.2026) + 23% VAT</li><li>https://www.obligacjeskarbowe.pl/ (strona główna i 8 stron /oferta/…), odczyt 18.12.2026 (oferta 2026-12)</li><li>Obwieszczenie MRPiPS z 30.10.2026, M.P. 2026 poz. 1081 (limit IKE 2027); 30 099 zł, https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf; odczyt 22.12.2026</li></ul></details>
 </article>
-<article class="karta" id="sprawdz_fundusz_tfi" data-szukaj="sprawdz_fundusz_tfi fundusz tfi kontra prosty indeks porównuje wynik i opłatę twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą etf-u na to samo. zwrot i opłatę przepisujesz z karty funduszu. bez nich zobaczysz same wyniki indeksu. wyniki indeksów do listopada 2026. tfi">
+<article class="karta" id="sprawdz_fundusz_tfi" data-szukaj="sprawdz_fundusz_tfi fundusz tfi kontra prosty indeks porównuje wynik i opłatę twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą etf-u na to samo. zwrot i opłatę przepisujesz z karty funduszu, a zwrot indeksu ze strony indeksu albo wydawcy etf-u. paczka nie zawiera wyników indeksów. jeśli ich brakuje, zapytaj użytkownika, nie wpisuj ich z pamięci. tfi">
   <header>
     <span class="nr">26</span>
     <div>
@@ -1990,47 +1990,36 @@ finanse-pl http --port 8765</code></pre>
       <p class="nazwa"><code>sprawdz_fundusz_tfi</code> · CLI: <code>finanse-pl tfi</code></p>
     </div>
   </header>
-  <p>Porównuje wynik i opłatę Twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą ETF-u na to samo. Zwrot i opłatę przepisujesz z karty funduszu. Bez nich zobaczysz same wyniki indeksu. Wyniki indeksów do listopada 2026.</p>
+  <p>Porównuje wynik i opłatę Twojego funduszu z prostym indeksem po 3, 5 i 10 latach i z opłatą ETF-u na to samo. Zwrot i opłatę przepisujesz z karty funduszu, a zwrot indeksu ze strony indeksu albo wydawcy ETF-u. Paczka nie zawiera wyników indeksów. Jeśli ich brakuje, zapytaj użytkownika, nie wpisuj ich z pamięci.</p>
   <a class="przycisk" href="https://policzfinanse.pl/audytor-tfi" rel="noopener">Policz w przeglądarce →</a>
-  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kategoria</code> <b class="wym">wymagany</b></td><td>string: akcje_polskie | akcje_globalne | obligacje_polskie | mieszane</td><td></td><td>Rodzaj funduszu; mieszane = fundusze zrównoważone</td></tr><tr><td><code>zwrot_3_lata_proc</code></td><td>number</td><td></td><td>Łączny zwrot funduszu za 3 lata w %, z karty funduszu (nie średnia roczna)</td></tr><tr><td><code>zwrot_5_lat_proc</code></td><td>number</td><td></td><td>Łączny zwrot funduszu za 5 lat w %</td></tr><tr><td><code>zwrot_10_lat_proc</code></td><td>number</td><td></td><td>Łączny zwrot funduszu za 10 lat w %</td></tr><tr><td><code>oplata_proc</code></td><td>number</td><td></td><td>Opłata bieżąca funduszu (TER) w % rocznie, z karty albo dokumentu KID</td></tr><tr><td><code>indeks</code></td><td>string: msci_world | sp500</td><td>&quot;msci_world&quot;</td><td>Tylko dla akcje_globalne</td></tr><tr><td><code>kwota</code></td><td>number</td><td>10000</td><td>Kwota wpłacona na początku okresu, zł</td></tr></tbody></table></div></details>
+  <details><summary>Parametry</summary><div class="tabela"><table><thead><tr><th>parametr</th><th>typ</th><th>domyślnie</th><th>opis</th></tr></thead><tbody><tr><td><code>kategoria</code> <b class="wym">wymagany</b></td><td>string: akcje_polskie | akcje_globalne | obligacje_polskie | mieszane</td><td></td><td>Rodzaj funduszu; mieszane = fundusze zrównoważone</td></tr><tr><td><code>zwrot_3_lata_proc</code></td><td>number</td><td></td><td>Łączny zwrot funduszu za 3 lata w %, z karty funduszu (nie średnia roczna)</td></tr><tr><td><code>zwrot_5_lat_proc</code></td><td>number</td><td></td><td>Łączny zwrot funduszu za 5 lat w %</td></tr><tr><td><code>zwrot_10_lat_proc</code></td><td>number</td><td></td><td>Łączny zwrot funduszu za 10 lat w %</td></tr><tr><td><code>zwrot_indeksu_3_lata_proc</code></td><td>number</td><td></td><td>Łączny zwrot indeksu albo ETF-u za te same 3 lata w %</td></tr><tr><td><code>zwrot_indeksu_5_lat_proc</code></td><td>number</td><td></td><td>Łączny zwrot indeksu albo ETF-u za te same 5 lat w %</td></tr><tr><td><code>zwrot_indeksu_10_lat_proc</code></td><td>number</td><td></td><td>Łączny zwrot indeksu albo ETF-u za te same 10 lat w %</td></tr><tr><td><code>oplata_proc</code></td><td>number</td><td></td><td>Opłata bieżąca funduszu (TER) w % rocznie, z karty albo dokumentu KID</td></tr><tr><td><code>indeks</code></td><td>string: msci_world | sp500</td><td>&quot;msci_world&quot;</td><td>Tylko dla akcje_globalne</td></tr><tr><td><code>kwota</code></td><td>number</td><td>10000</td><td>Kwota wpłacona na początku okresu, zł</td></tr></tbody></table></div></details>
   <details><summary>Przykład: wywołanie i wynik</summary>
     <p class="male">Wejście (złoty test <code>tests/test_v2.py</code>):</p>
-    <pre><code>finanse-pl tfi --kategoria akcje_polskie --zwrot-3-lata-proc 80</code></pre>
-    <pre><code>{&quot;kategoria&quot;: &quot;akcje_polskie&quot;, &quot;zwrot_3_lata_proc&quot;: 80}</code></pre>
+    <pre><code>finanse-pl tfi --kategoria akcje_polskie --zwrot-3-lata-proc 80 --zwrot-indeksu-3-lata-proc 100</code></pre>
+    <pre><code>{&quot;kategoria&quot;: &quot;akcje_polskie&quot;, &quot;zwrot_3_lata_proc&quot;: 80, &quot;zwrot_indeksu_3_lata_proc&quot;: 100}</code></pre>
     <p class="male">Pole <code>wynik</code> odpowiedzi:</p>
     <pre class="wynik"><code>{
   &quot;kategoria&quot;: &quot;Akcje polskie&quot;,
   &quot;indeks&quot;: &quot;WIG&quot;,
-  &quot;opis_indeksu&quot;: &quot;indeks dochodowy GPW, z dywidendami, bez kosztów&quot;,
+  &quot;opis_indeksu&quot;: &quot;indeks dochodowy GPW, z dywidendami, bez kosztów; wartości na gpwbenchmark.pl&quot;,
   &quot;wyniki&quot;: {
     &quot;3 lata&quot;: {
-      &quot;indeks_proc&quot;: 109.27,
-      &quot;indeks_rocznie_proc&quot;: 27.90936,
-      &quot;z_kwoty_indeks_zl&quot;: 20927.0,
+      &quot;indeks_proc&quot;: 100.0,
+      &quot;indeks_rocznie_proc&quot;: 25.992105,
+      &quot;z_kwoty_indeks_zl&quot;: 20000.0,
       &quot;fundusz_proc&quot;: 80.0,
       &quot;fundusz_rocznie_proc&quot;: 21.64404,
       &quot;z_kwoty_fundusz_zl&quot;: 18000.0,
-      &quot;roznica_pp&quot;: -29.27
-    },
-    &quot;5 lat&quot;: {
-      &quot;indeks_proc&quot;: 129.17,
-      &quot;indeks_rocznie_proc&quot;: 18.040639,
-      &quot;z_kwoty_indeks_zl&quot;: 22917.0
-    },
-    &quot;10 lat&quot;: {
-      &quot;indeks_proc&quot;: 219.66,
-      &quot;indeks_rocznie_proc&quot;: 12.323035,
-      &quot;z_kwoty_indeks_zl&quot;: 31966.0
+      &quot;roznica_pp&quot;: -20.0,
+      &quot;roznica_zl&quot;: -2000.0
     }
   },
   &quot;oplata_etf_na_to_samo_proc&quot;: 0.46,
   &quot;etf_na_to_samo&quot;: &quot;ETFBW20TR&quot;,
-  &quot;kwota&quot;: 10000.0,
-  &quot;koniec_okresu&quot;: &quot;2026-11&quot;,
-  &quot;data_odczytu&quot;: &quot;2026-12-22&quot;
+  &quot;kwota&quot;: 10000.0
 }</code></pre>
   </details>
-  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Opłata i wynik funduszu: podane przez użytkownika</li><li>Indeksy WIG i TBSP: GPW; ETF-y na MSCI World i S&amp;P 500: notowania z Yahoo Finance i kurs NBP; odczyt 22.12.2026, wyniki do końca listopada 2026</li><li>Opłaty ETF-ów: dokumenty KID wydawców</li></ul></details>
+  <details><summary>Podstawa prawna i źródła</summary><ul class="zrodla"><li>Wyniki funduszu i indeksu oraz opłata funduszu: podane przez użytkownika</li><li>Opłaty ETF-ów: dokumenty KID wydawców</li></ul></details>
 </article>
 <article class="karta" id="ceny_mieszkan_miasto" data-szukaj="ceny_mieszkan_miasto ceny mieszkań w 17 miastach średnia cena transakcyjna 1 m² z danych nbp (rynek wtórny albo pierwotny), ile średnich pensji kosztuje mieszkanie i jak cena zmieniła się w rok, 5 i 10 lat, także po inflacji. bez miasta zwraca ranking 17 miast. mieszkania">
   <header>
