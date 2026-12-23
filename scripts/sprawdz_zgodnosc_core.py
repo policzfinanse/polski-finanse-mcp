@@ -17,7 +17,7 @@ sys.path.insert(0, str(REPO / "packages/polski-finanse-core-py/src"))
 from polski_finanse_core import FUNKCJE  # noqa: E402
 
 STOPY = {"stawka", "stopa", "rocznie", "najwiekszy_spadek"}
-CALE = {"podatek_zl", "podstawa_zl", "miesiecy", "miesiecy_krocej", "coast_za_miesiecy"}
+CALE = {"doplata_zl", "podatek_zl", "podstawa_zl", "miesiecy", "miesiecy_krocej", "coast_za_miesiecy"}
 
 
 def python(w: dict):

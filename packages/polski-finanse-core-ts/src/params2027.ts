@@ -44,6 +44,9 @@ const DANE = {
   "limit_oszczednosci": 25000.0,
   "limit_laczny": 100000.0
  },
+ "dywidendy_umowa": {
+  "USA": 0.15
+ },
  "ike": {
   "limit": 30099.0
  },
@@ -245,7 +248,8 @@ const DANE = {
  }
 };
 
-export type Params = Omit<typeof DANE, "obligacje" | "krach"> & {
+export type Params = Omit<typeof DANE, "obligacje" | "krach" | "dywidendy_umowa"> & {
+  dywidendy_umowa: Record<string, number>;
   obligacje: Record<string, ParametryObligacji>;
   krach: { akcje_usd: Record<string, number>; usdpln: Record<string, number>; inflacja: Record<string, number> };
 };

@@ -20,7 +20,7 @@ emerytalną, porównanie ETF i mieszkanie na wynajem. **Deterministycznie:** ten
 odpowiedź ma artykuł ustawy albo źródło, datę danych i klauzulę edukacyjną.
 
 Zwykły czat zgaduje: myli koszyki 25/100 tys. zł, zapomina, że stawka od 2028 jest zaokrąglana w dół, liczy średnią
-z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (1188 testy, w tym złote przypadki
+z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (1192 testy, w tym złote przypadki
 policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
 
 - Python 3.10+, **zero zależności** (biblioteka standardowa). PDF z KID: opcjonalnie `pypdf`.
@@ -197,7 +197,7 @@ Custom GPT potrzebuje publicznego adresu HTTPS: postaw `finanse-pl http` za wła
 
 ## Wspólne wzory dla programistów
 
-W folderze [`packages/`](packages/README.md) są te same wzory jako czyste funkcje w Pythonie i TypeScripcie oraz 261 złote wektory w JSON,
+W folderze [`packages/`](packages/README.md) są te same wzory jako czyste funkcje w Pythonie i TypeScripcie oraz 265 złotych wektorów w JSON,
 którymi sprawdzisz własny kod. Zgodność obu języków co do grosza pilnuje `python scripts/sprawdz_zgodnosc_core.py`.
 
 ## Przykładowe prompty
@@ -257,7 +257,7 @@ python -m pip install -e ".[dev,sdk-test]"
 python -m pytest
 ```
 
-1188 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
+1192 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
 prawdziwy proces po stdio, **każde z 39 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
@@ -331,7 +331,7 @@ Biblioteka służy do nauki i do obliczeń. Dostajesz ją w stanie, w jakim jest
 **polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 39 tools for Polish personal finance in
 2027: the new OKI investment account, IKE/IKZE retirement accounts, treasury bonds, employment vs sole trader, state pension
 gap, 50 ETFs, mortgage overpayment, buy-to-let vs ETF, PIT-38 and more. Every answer cites its statute or source, the data date and
-an educational disclaimer. No network calls, no API keys, 1188 tests.
+an educational disclaimer. No network calls, no API keys, 1192 tests.
 
 Claude Desktop, Cursor and Google Antigravity use the same `mcpServers` entry:
 

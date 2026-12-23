@@ -17,7 +17,7 @@ Każda funkcja dostaje dane i parametry, a zwraca wynik: `funkcja(dane, params)`
 | `dzialalnosc` | rok na działalności: skala, liniowy, ryczałt; najniższa zdrowotna w roku kalendarzowym 2027 to 5333,04 zł (styczeń od 4806 zł, od lutego od 4950 zł) |
 | `ulga_na_powrot` / `ulgaNaPowrot` | PIT z ulgą na powrót i bez niej |
 | `pit38` | sprzedaż akcji i ETF-ów metodą FIFO, z kursem i stratami z lat ubiegłych |
-| `dywidenda` | dopłata podatku od dywidendy z zagranicy |
+| `dywidenda` | dopłata podatku od dywidendy z zagranicy, z limitem odliczenia z umowy (USA 15%, dla innych krajów podajesz go sam) |
 | `xirr` | roczna stopa zwrotu z wpłat i wypłat o dowolnych datach |
 | `nadplata_kredytu` / `nadplataKredytu` | ile odsetek i miesięcy oszczędza nadpłata |
 | `krach_w_zlotych` / `krachWZlotych` | akcje z USA w złotych od wybranego roku (2000-2025, dane roczne) |

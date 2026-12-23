@@ -300,11 +300,17 @@ def pit38(d: dict, p: dict = PARAMS) -> dict:
 
 
 def dywidenda(d: dict, p: dict = PARAMS) -> dict:
-    """Dywidenda z zagranicy: 19% minus podatek pobrany u źródła, najwyżej do `limit_odliczenia` (np. stawka z umowy) i do 19%."""
+    """Dywidenda z zagranicy: 19% minus podatek pobrany u źródła, najwyżej do stawki z umowy podatkowej i do 19%.
+
+    Limit: `limit_odliczenia` (ułamek) albo `kraj` "USA" (15% z umowy). Bez limitu, gdy podatek pobrano, błąd: stawkę bierzesz z umowy z krajem źródła.
+    `doplata_zl` to pełne złote przy jednej dywidendzie w roku; przy kilku zsumuj `doplata` i zaokrąglij raz.
+    """
     b, belka = d["brutto"] * d.get("kurs", 1.0), p["pit"]["belka"]
     pobrany = b * d["pobrano"]
-    odliczenie = min(pobrany, b * min(d.get("limit_odliczenia", belka), belka))
-    return {"brutto_pln": b, "pobrany_za_granica": pobrany, "odliczenie": odliczenie, "doplata": belka * b - odliczenie,
+    limit = d.get("limit_odliczenia", p["dywidendy_umowa"].get(d.get("kraj")))
+    _wymagaj(limit is not None or pobrany == 0, "podaj limit_odliczenia: stawkę dywidend z umowy podatkowej z krajem źródła")
+    odliczenie = min(pobrany, b * min(limit or 0.0, belka))
+    return {"brutto_pln": b, "pobrany_za_granica": pobrany, "odliczenie": odliczenie, "doplata": belka * b - odliczenie, "doplata_zl": _zl(belka * b - odliczenie),
             "na_reke": b - pobrany - (belka * b - odliczenie)}
 
 

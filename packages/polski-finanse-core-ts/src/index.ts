@@ -323,12 +323,18 @@ export function pit38(d: { rok: number; transakcje: Transakcja[]; straty?: Strat
   return { przychod, koszty, dochod, odliczone_straty: odliczono, podstawa_zl: podstawa, podatek_zl: zl(podstawa * p.pit.belka), strata_roku: Math.max(-dochod, 0) };
 }
 
-/** Dywidenda z zagranicy: 19% minus podatek pobrany u źródła, najwyżej do `limit_odliczenia` (np. stawka z umowy) i do 19%. */
-export function dywidenda(d: { brutto: number; pobrano: number; kurs?: number; limit_odliczenia?: number }, p: Params = PARAMS) {
+/**
+ * Dywidenda z zagranicy: 19% minus podatek pobrany u źródła, najwyżej do stawki z umowy podatkowej i do 19%.
+ * Limit: `limit_odliczenia` (ułamek) albo `kraj` "USA" (15% z umowy). Bez limitu, gdy podatek pobrano, błąd: stawkę bierzesz z umowy z krajem źródła.
+ * `doplata_zl` to pełne złote przy jednej dywidendzie w roku; przy kilku zsumuj `doplata` i zaokrąglij raz.
+ */
+export function dywidenda(d: { brutto: number; pobrano: number; kurs?: number; limit_odliczenia?: number; kraj?: string }, p: Params = PARAMS) {
   const b = d.brutto * (d.kurs ?? 1), belka = p.pit.belka, pobrany = b * d.pobrano;
-  const odliczenie = Math.min(pobrany, b * Math.min(d.limit_odliczenia ?? belka, belka));
+  const limit = d.limit_odliczenia ?? (d.kraj === undefined ? undefined : p.dywidendy_umowa[d.kraj]);
+  wymagaj(limit !== undefined || pobrany === 0, "podaj limit_odliczenia: stawkę dywidend z umowy podatkowej z krajem źródła");
+  const odliczenie = Math.min(pobrany, b * Math.min(limit ?? 0, belka));
   const doplata = belka * b - odliczenie;
-  return { brutto_pln: b, pobrany_za_granica: pobrany, odliczenie, doplata, na_reke: b - pobrany - doplata };
+  return { brutto_pln: b, pobrany_za_granica: pobrany, odliczenie, doplata, doplata_zl: zl(doplata), na_reke: b - pobrany - doplata };
 }
 
 // ---------------------------------------------------------------- XIRR

@@ -5,6 +5,8 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+- `packages/`, `dywidenda`: bez podanego limitu odliczenia funkcja nie przyjmuje już 19%, tylko prosi o stawkę z umowy podatkowej (`kraj: "USA"` to 15%). Nowe pole `doplata_zl`.
+  Narzędzie `dywidenda_zagraniczna_wht_pl` działało tak od początku i się nie zmienia.
 - Opis uproszczenia przy wykupie obligacji w trakcie okresu (pełne miesiące zamiast dni) i przypadek kontrolny na zaokrąglanie dopiero przy wypłacie.
 
 

@@ -38,6 +38,9 @@
   "limit_oszczednosci": 25000.0,
   "limit_laczny": 100000.0
  },
+ "dywidendy_umowa": {
+  "USA": 0.15
+ },
  "ike": {
   "limit": 30099.0
  },

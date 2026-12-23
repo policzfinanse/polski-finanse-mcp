@@ -17,7 +17,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 from finanse_pl_mcp import coast, emerytura, krach, kredyt, mapa_pensji, obligacje, oki, pit38, ppk, ulga_powrot, uop_jdg  # noqa: E402
-from finanse_pl_mcp.narzedzia import zl_pelne  # noqa: E402
+from finanse_pl_mcp.narzedzia import UPO_DYWIDENDY, zl_pelne  # noqa: E402
 
 PACZKI = REPO / "packages"
 WEKTORY = PACZKI / "golden_vectors_v2027.json"
@@ -37,6 +37,7 @@ def parametry() -> dict:
                 "limit_roczny": oki.LIMIT_30_KROTNOSCI_2027, "prognoza_plac": oki.PROGNOZA_PLAC_2027, "srednia_iv_kw": oki.SREDNIA_IV_KW_2026},
         "oki": {"stawka_2027": oki.STAWKA_2027, "czesc_stopy": oki.WSP_STAWKI, "stawka_min": oki.STAWKA_MIN, "stopa_ref": oki.STOPA_REF_31_10_2026,
                 "limit_oszczednosci": oki.LIMIT_OSZCZ, "limit_laczny": oki.LIMIT_LACZNY},
+        "dywidendy_umowa": dict(UPO_DYWIDENDY),
         "ike": {"limit": oki.LIMIT_IKE_2027},
         "ikze": {"limit": oki.LIMIT_IKZE_2027, "limit_firma": oki.LIMIT_IKZE_JDG_2027, "podatek_wyplaty": oki.IKZE_PODATEK_WYPLATY},
         "ppk": {"powitalna": ppk.POWITALNA, "doplata_roczna": ppk.DOPLATA_ROCZNA, "oplata_max": ppk.OPLATA_MAX},
@@ -104,7 +105,7 @@ def w_pit38(rok, transakcje, straty=()):
 
 def w_dywidenda(brutto, pobrano, kurs=1.0, limit_odliczenia=0.19):
     x = pit38.dywidenda(brutto, kurs, pobrano, limit_odliczenia)
-    return {"brutto_pln": x["brutto_pln"], "pobrany_za_granica": x["pobrany_u_zrodla"], "odliczenie": x["odliczenie"], "doplata": x["doplata"],
+    return {"brutto_pln": x["brutto_pln"], "pobrany_za_granica": x["pobrany_u_zrodla"], "odliczenie": x["odliczenie"], "doplata": x["doplata"], "doplata_zl": zl_pelne(x["doplata"]),
             "na_reke": x["netto_po_wszystkim"]}
 
 
@@ -178,7 +179,9 @@ RECZNE = [
      {"odliczone_straty": 4000, "podstawa_zl": 6000, "podatek_zl": 1140}, "50% z 8 000"),
     ("dywidenda", {"brutto": 100, "kurs": 4, "pobrano": 0.15, "limit_odliczenia": 0.15}, {"doplata": 16, "na_reke": 324}, "76 - 60"),
     ("dywidenda", {"brutto": 100, "kurs": 4, "pobrano": 0.30, "limit_odliczenia": 0.15}, {"doplata": 16, "na_reke": 264}, "76 - 60, pobrane 120"),
-    ("dywidenda", {"brutto": 100, "kurs": 4, "pobrano": 0.30}, {"doplata": 0, "na_reke": 280}, "odliczenie do 19%"),
+    ("dywidenda", {"brutto": 100, "kurs": 4, "pobrano": 0.30, "kraj": "USA"}, {"doplata": 16, "doplata_zl": 16, "na_reke": 264}, "limit 15% z umowy z USA"),
+    ("dywidenda", {"brutto": 100, "kurs": 4, "pobrano": 0.30, "limit_odliczenia": 0.19}, {"doplata": 0, "na_reke": 280}, "odliczenie do 19%, gdy tak wybierze użytkownik"),
+    ("dywidenda", {"brutto": 50, "kurs": 1, "pobrano": 0}, {"doplata": 9.50, "doplata_zl": 10, "na_reke": 40.50}, "19% × 50; 50 groszy w górę"),
     ("xirr", przeplywy(("2025-01-01", -1000), ("2026-01-01", 1100)), {"stopa": 0.1}, "365 dni, 1 100 / 1 000"),
     ("xirr", przeplywy(("2024-01-01", -1000), ("2025-12-31", 1210)), {"stopa": 0.1}, "730 dni, 1,21 = 1,1²"),
     ("xirr", przeplywy(("2025-01-01", -1000), ("2026-01-01", 500)), {"stopa": -0.5}, "połowa po roku"),
@@ -196,6 +199,7 @@ RECZNE = [
 BLEDY = [
     ("oki_podatek", {"inwestycje": 1000, "rok": 2026}), ("oki_podatek", {"inwestycje": -1}), ("konta_po_latach", {"kwota": 1000, "zwrot": 0.05, "lata": 0}),
     ("obligacja", {"kod": "ABC", "kwota": 1000, "miesiecy": 12}), ("obligacja", {"kod": "EDO", "kwota": 50, "miesiecy": 12}),
+    ("dywidenda", {"brutto": 100, "kurs": 4, "pobrano": 0.30}), ("dywidenda", {"brutto": 100, "pobrano": 0.25, "kraj": "DE"}),
     ("ppk", {"pensja": 10_000, "lata": 10, "wplata_pracownika": 0.005}), ("dzialalnosc", {"forma": "karta", "przychod": 100_000}),
     ("pit38", {"rok": 2026, "transakcje": [t("sprzedaz", "2026-03-01", 1, 200)]}),
     ("pit38", {"rok": 2026, "transakcje": [t("kupno", "2026-02-30", 1, 200)]}), ("xirr", przeplywy(("2025-01-01", -1000), ("2026-01-01", -5))),
@@ -295,7 +299,7 @@ def pliki() -> dict:
     typ = ("export interface ParametryObligacji {\n  miesiecy: number; okres_mies: number; kapitalizacja: boolean; typ: string; pierwsza: number;\n"
            "  marza: number; odsetki_wykup: number; oplata: number; oplata_tryb: string;\n}\n\n")
     ts = ("// Plik zbudowany przez scripts/zbuduj_core.py, nie edytuj ręcznie.\n" + typ + "const DANE = " + p.rstrip() + ";\n\n"
-          'export type Params = Omit<typeof DANE, "obligacje" | "krach"> & {\n  obligacje: Record<string, ParametryObligacji>;\n'
+          'export type Params = Omit<typeof DANE, "obligacje" | "krach" | "dywidendy_umowa"> & {\n  dywidendy_umowa: Record<string, number>;\n  obligacje: Record<string, ParametryObligacji>;\n'
           "  krach: { akcje_usd: Record<string, number>; usdpln: Record<string, number>; inflacja: Record<string, number> };\n};\n\nexport const PARAMS: Params = DANE;\n")
     w = wektory()
     glowa = json.dumps({k: v for k, v in w.items() if k != "wektory"}, ensure_ascii=False, indent=1)[:-2]
