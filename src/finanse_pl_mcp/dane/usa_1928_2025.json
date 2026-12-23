@@ -2,7 +2,7 @@
  "opis": "USA 1928–2025: S&P 500 z dywidendami (nominalnie, USD) i inflacja CPI-U (średnioroczna), do symulacji bezpiecznej stopy wypłat",
  "zrodla": [
   "A. Damodaran (NYU Stern), Historical Returns on Stocks, Bonds and Bills 1928–2025, S&P 500 z dywidendami, pobrano 17.12.2026 (https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html)",
-  "FRED, seria CPIAUCNS (CPI-U), inflacja roku = średnia 12 miesięcy / średnia roku poprzedniego − 1; pobrano 18.12.2026 (https://fred.stlouisfed.org/series/CPIAUCNS)"
+  "U.S. Bureau of Labor Statistics, seria CUUR0000SA0 (CPI-U), inflacja roku = średnia z miesięcy / średnia roku poprzedniego − 1 (2025: 11 miesięcy, bo BLS nie podaje października); pobrano 23.12.2026 (https://data.bls.gov/timeseries/CUUR0000SA0)"
  ],
  "kolumny": [
   "rok",
@@ -10,7 +10,8 @@
   "inflacja_proc",
   "inflacja_rok_poprzedni_proc"
  ],
- "pobrano": "2026-12-18",
+ "uwaga_bls": "BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+ "pobrano": "2026-12-23",
  "wiersze": [
   [
    1928,

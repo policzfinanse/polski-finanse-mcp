@@ -319,7 +319,7 @@ Pakiet nie łączy się z siecią. Dane publiczne są w nim zapisane na dzień o
 | `brokerzy_2027.json` | prowizje i przewalutowanie w 10 domach maklerskich | tabele opłat i strony brokerów |
 | `wskazniki_kredytowe_2026_11.json` | WIBOR 3M, WIBOR 6M i POLSTR, średnie z listopada 2026 | Eurostat, GPW Benchmark |
 | `obligacje_mf_2026_12.json` | oferta grudzień 2026 | obligacjeskarbowe.pl |
-| `usa_1928_2025.json` | roczne zwroty S&P 500 z dywidendami i inflacja w USA, 1928-2025 | Aswath Damodaran (NYU Stern), [Historical Returns](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html); FRED, [CPIAUCNS](https://fred.stlouisfed.org/series/CPIAUCNS) |
+| `usa_1928_2025.json` | roczne zwroty S&P 500 z dywidendami i inflacja w USA, 1928-2025 | Aswath Damodaran (NYU Stern), [Historical Returns](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html); inflacja: U.S. Bureau of Labor Statistics, [CUUR0000SA0](https://data.bls.gov/timeseries/CUUR0000SA0), pobrano 23.12.2026. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov. |
 | `pln_1999_2025.json` | kurs USD/PLN na koniec roku i inflacja w Polsce | NBP, GUS |
 | `zus_prognoza_2026.json` | waloryzacja kont, płace i limit składek 1999–2071 (od 2026 r. prognoza), tablica GUS | ZUS, GUS, Ministerstwo Finansów, Eurostat |
 | `paliwa_ke_2026_12.json` | średnie ceny Pb95, ON i LPG w Polsce z 14.12.2026 i ceny bez obniżki podatków, wyliczone ze składników | Komisja Europejska (Weekly Oil Bulletin), Dz.U. 2026 poz. 412, M.P. 2026 poz. 1132 |

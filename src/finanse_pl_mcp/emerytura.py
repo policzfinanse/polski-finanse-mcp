@@ -4,7 +4,7 @@ Port 1:1 z kalkulatora #13 projektu policzfinanse.pl (src/math/emerytura.ts), kt
 portem `ben_nick_pelny_pln.py` (symuluj_wyplaty, stopa_wyczerpujaca, okna_30_lat, safemax).
 
 - Wypłata = stopa × kapitał startowy, stała realnie (rośnie z inflacją), pobierana na POCZĄTKU roku, potem zwrot realny.
-- Dane: USA 1928–2025 (S&P 500 z dywidendami, Damodaran) po inflacji CPI-U (FRED), 69 okien 30-letnich (starty 1928–1996).
+- Dane: USA 1928–2025 (S&P 500 z dywidendami, Damodaran) po inflacji CPI-U (BLS), 69 okien 30-letnich (starty 1928–1996).
 - „EDO” w USA = inflacja(t−1) + 2 pp: model polskiej obligacji indeksowanej, nie historia (TIPS są od 1997).
 - Rebalancing raz w roku, bez podatków, prowizji i opłat funduszu.
 """

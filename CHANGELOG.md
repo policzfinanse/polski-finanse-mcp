@@ -5,6 +5,9 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+### Zmienione
+- Inflacja w USA w `usa_1928_2025.json` pochodzi teraz prosto z urzędu BLS (seria CUUR0000SA0), a nie z FRED. Wszystkie wartości są takie same, więc wyniki się nie zmieniają.
+
 ## [5.2.1] – 2026-12-23
 
 ### Naprawione

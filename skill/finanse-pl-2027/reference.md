@@ -62,8 +62,8 @@ wypisanie i ETF 0,1% na zwykłym koncie 61 187,01 zł.
 
 Źródła v0.2: ustawa o PPK, Dz.U. 2026 poz. 192 (https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf, art. 26, 27,
 31, 32, 49, 99, 105, odczyt 18.12.2026); minimalne wynagrodzenie 2027: Dz.U. 2026 poz. 1213; obligacjeskarbowe.pl
-(strona EDO: przykład 101,75 zł i cena zamiany 99,90 zł, odczyt 18.12.2026); Damodaran histretSP (1928–2025) i FRED
-CPIAUCNS.
+(strona EDO: przykład 101,75 zł i cena zamiany 99,90 zł, odczyt 18.12.2026); Damodaran histretSP (1928–2025) i BLS
+CUUR0000SA0.
 
 ## Przykłady v1.1 (narzędzia 11–12)
 
