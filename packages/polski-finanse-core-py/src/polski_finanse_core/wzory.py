@@ -95,6 +95,9 @@ def obligacja(d: dict, p: dict = PARAMS) -> dict:
     """Obligacje detaliczne z oferty w `params`: sztuki po 100 zł, po wykupie zakup tej samej serii, na końcu wykup (także przed terminem).
 
     Według listów emisyjnych MF: kwota z jednej sztuki do grosza, potem razy liczba sztuk; ROR i DOR od 2. miesiąca: `stopa_ref` + marża.
+    Wartość z dopisywanymi odsetkami zaokrąglana dopiero przy wypłacie, nie co rok.
+    Dane nie mają daty zakupu, więc przy wykupie w trakcie okresu odsetki są z pełnych miesięcy,
+    a list emisyjny liczy dni (różnica: najwyżej kilka groszy na sztuce).
     """
     _wymagaj(d["kod"] in p["obligacje"], "nieznana obligacja")
     o, konto, infl = p["obligacje"][d["kod"]], d.get("konto", "zwykle"), d.get("inflacja", 0.025)

@@ -295,7 +295,8 @@ def porownaj_obligacje_skarbowe(args: dict) -> dict:
     uwagi = ["Kwota dzielona na pełne obligacje po 100 zł; reszta zostaje w gotówce bez odsetek.",
              "Po wykupie w terminie pieniądze idą w nową serię na tych samych warunkach (ZAŁOŻENIE).",
              f"ROR i DOR: stopa z oferty obowiązuje tylko w 1. miesiącu, od 2. miesiąca stopa referencyjna NBP (tu {100 * stopa_ref:.2f}%, ZAŁOŻENIE: bez zmian) + marża.",
-             "Odsetki z jednej obligacji zaokrąglone do grosza, jak w listach emisyjnych. Miesiące liczone równo, bank liczy dni.",
+             "Odsetki z jednej obligacji zaokrąglone do grosza, jak w listach emisyjnych. Przy wykupie w trakcie okresu odsetki liczymy z pełnych miesięcy, "
+             "a list emisyjny z dni: różnica to najwyżej kilka groszy na obligacji.",
              "Indeksowane (COI, EDO, ROS, ROD): od 2. roku max(inflacja, 0) + marża; inflacja = Twoja prognoza, stała.",
              "Opłata za wcześniejszy wykup: TOS/EDO/ROS/ROD najwyżej do wysokości odsetek; COI w 1. roku do wysokości "
              "odsetek, potem pełna; ROR/DOR w 2. i dalszych miesiącach pełna (także z kapitału); OTS bez opłaty i bez "
@@ -474,6 +475,7 @@ def policz_zamiane_obligacji(args: dict) -> dict:
     uwagi = ["Zerwanie = przedterminowy wykup starej serii z opłatą i Belką, potem zakup nowej po 100 zł. Zamiana po "
              f"cenie {zamiana.CENA_ZAMIANY:.2f} zł jest możliwa tylko przy wykupie w terminie (obligacjeskarbowe.pl, "
              "strona EDO, odczyt 18.12.2026: „zazwyczaj wynosi 99,90 zł”).",
+             "Przy wykupie w trakcie okresu odsetki liczymy z pełnych miesięcy, a list emisyjny z dni: różnica to najwyżej kilka groszy na obligacji.",
              "Obie ścieżki wycenione na gotówkę: ile dostajesz, gdy w danym miesiącu wszystko wykupisz (nowa seria "
              "przed terminem też płaci opłatę i Belkę). Kupony po drodze leżą w gotówce bez odsetek.",
              "break_even_miesiac: pierwszy miesiąc, od którego zamiana wygrywa aż do końca horyzontu; None = do końca "

@@ -161,6 +161,7 @@ RECZNE = [
     ("obligacja", {"kod": "ROR", "kwota": 10_000, "miesiecy": 3, "konto": "ike"}, {"na_reke": 10_045, "oplaty": 50}, "100 × (0,33 + 2 × 0,31) minus 50 zł opłaty"),
     ("obligacja", {"kod": "ROR", "kwota": 10_000, "miesiecy": 12, "konto": "ike", "stopa_ref": 0.0525}, {"na_reke": 10_517}, "100 × (0,33 + 11 × 0,44)"),
     ("obligacja", {"kod": "DOR", "kwota": 10_000, "miesiecy": 24, "konto": "ike"}, {"na_reke": 10_794}, "100 × (0,35 + 23 × 0,33); 3,75% + 0,15 pp"),
+    ("obligacja", {"kod": "EDO", "kwota": 100, "miesiecy": 120, "konto": "ike"}, {"na_reke": 156.56}, "100 × 1,0535 × 1,045⁹ zaokrąglone raz; co rok wyszłoby 156,55"),
     ("obligacja", {"kod": "COI", "kwota": 1000, "miesiecy": 24, "konto": "ike", "inflacja": 0.03}, {"na_reke": 1072.50, "oplaty": 20}, "47,50 + 45,00 minus 20 zł opłaty"),
     ("obligacja", {"kod": "EDO", "kwota": 100, "miesiecy": 12, "konto": "ike"}, {"na_reke": 102.35, "oplaty": 3}, "105,35 minus 3 zł opłaty"),
     ("umowa_o_prace", {"brutto_mies": 10_000}, {"spoleczne": 16_452, "zdrowotna": 9_319.32, "pit": 8_465.76, "na_reke": 85_762.92}, "13,71%; 9% × 103 548; 12% × 100 548 - 3 600"),

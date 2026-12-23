@@ -5,6 +5,9 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+- Opis uproszczenia przy wykupie obligacji w trakcie okresu (pełne miesiące zamiast dni) i przypadek kontrolny na zaokrąglanie dopiero przy wypłacie.
+
+
 ## [5.0.0] – 2026-12-23
 
 ### Dodane

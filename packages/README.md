@@ -55,6 +55,7 @@ python scripts/sprawdz_zgodnosc_core.py    # Python, TypeScript i wzorzec: róż
 ## Czego tu nie ma
 
 Średnie wynagrodzenie z IV kwartału 2026 (składka zdrowotna na ryczałcie) to szacunek. GUS poda wartość w styczniu 2027. Oferta obligacji jest z grudnia 2026.
+Przy wykupie obligacji w trakcie okresu odsetki liczymy z pełnych miesięcy, a listy emisyjne z dni. Różnica to najwyżej kilka groszy na obligacji.
 Zwroty S&P 500 z dywidendami w `krach_w_zlotych`: Aswath Damodaran (NYU Stern), [Historical Returns on Stocks, Bonds and Bills](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html). Kursy: NBP. Inflacja: GUS.
 Licencja MIT dotyczy kodu, nie danych źródeł.
 To obliczenia edukacyjne, nie porada inwestycyjna ani podatkowa. Licencja MIT.
