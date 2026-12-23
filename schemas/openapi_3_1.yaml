@@ -801,62 +801,61 @@ paths:
     post:
       operationId: "auto_nowe_vs_uzywane_pl"
       summary: "Nowe czy używane auto: 10 lat kosztów"
-      description: "Porównuje całkowity koszt posiadania (TCO) nowego i używanego auta przez 10 lat (utrata wartości, paliwo, OC/AC, serwis) i koszt alternatywny: ile więcej majątku ma ten, kto kupi tańsze i zainwestuje różnicę ceny i kosztów. Wszystkie parametry auta do podmiany."
+      description: "Porównuje całkowity koszt posiadania (TCO) nowego i używanego auta przez 10 lat (utrata wartości, paliwo, OC/AC, serwis) i koszt alternatywny: ile więcej majątku ma ten, kto kupi tańsze i zainwestuje różnicę ceny i kosztów. Liczby obu aut podaje użytkownik: zapytaj o nie, nie zgaduj."
       requestBody:
         required: true
         content:
           "application/json":
             schema:
               type: "object"
+              required:
+                - "cena_nowe"
+                - "spadek_roczny_nowe"
+                - "spalanie_nowe"
+                - "ubezpieczenie_nowe"
+                - "serwis_nowe"
+                - "cena_uzywane"
+                - "spadek_roczny_uzywane"
+                - "spalanie_uzywane"
+                - "ubezpieczenie_uzywane"
+                - "serwis_uzywane"
               properties:
                 cena_nowe:
                   type: "number"
-                  default: 120000
-                  description: "zł"
-                spadek_1_rok_nowe:
-                  type: "number"
-                  default: 20
-                  description: "Utrata wartości w 1. roku, %"
+                  description: "Cena nowego auta, zł"
                 spadek_roczny_nowe:
                   type: "number"
-                  default: 11
-                  description: "Utrata wartości w kolejnych latach, %/rok"
+                  description: "Ile % wartości traci co rok"
+                spadek_1_rok_nowe:
+                  type: "number"
+                  description: "Osobny spadek w 1. roku, %; bez pola jak `spadek_roczny_nowe`"
                 spalanie_nowe:
                   type: "number"
-                  default: 6.5
                   description: "l/100 km"
                 ubezpieczenie_nowe:
                   type: "number"
-                  default: 3200
-                  description: "OC + AC, zł/rok"
+                  description: "OC i AC, zł za rok"
                 serwis_nowe:
                   type: "number"
-                  default: 1500
-                  description: "Serwis i części, zł/rok"
+                  description: "Serwis i części, zł za rok"
                 cena_uzywane:
                   type: "number"
-                  default: 66000
-                  description: "zł"
-                spadek_1_rok_uzywane:
-                  type: "number"
-                  default: 9
-                  description: "Utrata wartości w 1. roku, %"
+                  description: "Cena używanego auta, zł"
                 spadek_roczny_uzywane:
                   type: "number"
-                  default: 9
-                  description: "Utrata wartości w kolejnych latach, %/rok"
+                  description: "Ile % wartości traci co rok"
+                spadek_1_rok_uzywane:
+                  type: "number"
+                  description: "Osobny spadek w 1. roku, %; bez pola jak `spadek_roczny_uzywane`"
                 spalanie_uzywane:
                   type: "number"
-                  default: 7.0
                   description: "l/100 km"
                 ubezpieczenie_uzywane:
                   type: "number"
-                  default: 2200
-                  description: "OC + AC, zł/rok"
+                  description: "OC i AC, zł za rok"
                 serwis_uzywane:
                   type: "number"
-                  default: 3000
-                  description: "Serwis i części, zł/rok"
+                  description: "Serwis i części, zł za rok"
                 lata:
                   type: "integer"
                   default: 10
@@ -1965,30 +1964,44 @@ paths:
     post:
       operationId: "policz_koszt_auta_tco"
       summary: "Ile naprawdę kosztuje auto"
-      description: "Sumuje koszt posiadania prywatnego auta w Polsce: utrata wartości, paliwo albo prąd, OC i AC, serwis, opony, badania i koszt pieniędzy (gotówka, kredyt, najem). Zwraca kwotę razem, na miesiąc i na kilometr."
+      description: "Sumuje koszt posiadania prywatnego auta: utrata wartości, paliwo albo prąd, polisy, serwis, opony, badania i koszt pieniędzy (gotówka, kredyt, najem). Zwraca kwotę razem, na miesiąc i na kilometr. Liczby auta podaje użytkownik: zapytaj o cenę, wartość na koniec, spalanie, polisę i serwis. Ceny paliw są z danych Komisji Europejskiej."
       requestBody:
         required: true
         content:
           "application/json":
             schema:
               type: "object"
+              required:
+                - "zuzycie_na_100_km"
               properties:
-                segment:
-                  type: "string"
-                  enum:
-                    - "miejskie_kompakt"
-                    - "suv_rodzinne"
-                    - "elektryczne"
-                    - "hybryda"
-                    - "premium"
-                  default: "miejskie_kompakt"
+                zuzycie_na_100_km:
+                  type: "number"
+                  description: "Spalanie w litrach albo zużycie w kWh"
                 cena:
                   type: "number"
-                  description: "Cena zakupu brutto, zł; bez pola średnia cena nowego auta w segmencie"
+                  description: "Cena zakupu brutto, zł (wymagana poza najmem)"
+                wartosc_na_koniec:
+                  type: "number"
+                  description: "Za ile sprzedasz auto po tylu latach, zł"
+                utrata_wartosci_pct_rocznie:
+                  type: "number"
+                  description: "Zamiast wartości na koniec: ile % wartości auto traci co rok"
+                oc_ac_rocznie:
+                  type: "number"
+                  description: "Twoja polisa za rok, zł (wymagana poza najmem)"
+                serwis_rocznie:
+                  type: "number"
+                  description: "Serwis i części za rok, zł (wymagane poza najmem)"
+                opony_rocznie:
+                  type: "number"
+                  default: 0
+                parking_mies:
+                  type: "number"
+                  default: 0
                 wiek_auta:
                   type: "integer"
                   default: 0
-                  description: "Lata w chwili zakupu, 0 = nowe; razem z `lata` najwyżej 10"
+                  description: "Lata w chwili zakupu, 0 = nowe; od wieku zależą badania techniczne"
                 lata:
                   type: "integer"
                   default: 5
@@ -2002,8 +2015,9 @@ paths:
                     - "pb95"
                     - "on"
                     - "lpg"
+                    - "prad"
                   default: "pb95"
-                  description: "Przy elektrycznym bez znaczenia"
+                  description: "Przy prądzie podaj `cena_energii`"
                 ceny_paliw:
                   type: "string"
                   enum:
@@ -2011,10 +2025,9 @@ paths:
                     - "grudzien_2026"
                   default: "bez_obnizki"
                   description: "Ceny bez obniżki VAT i akcyzy (wyliczone) albo z obniżką, z grudnia 2026"
-                ladowanie_publiczne_pct:
+                cena_energii:
                   type: "number"
-                  default: 20
-                  description: "Elektryk: % prądu z szybkich stacji, reszta w domu"
+                  description: "Własna cena za litr albo kWh, zł"
                 finansowanie:
                   type: "string"
                   enum:
@@ -2027,36 +2040,18 @@ paths:
                   description: "Ile zarobiłyby te pieniądze, % rocznie brutto; bez pola 5,35 (EDO)"
                 wklad_wlasny_pct:
                   type: "number"
-                  default: 10
+                  default: 0
                   description: "Kredyt: % ceny"
                 oprocentowanie_kredytu:
                   type: "number"
-                  description: "% rocznie; bez pola 9,59"
+                  description: "Kredyt: % rocznie z Twojej oferty"
                 prowizja_kredytu_pct:
                   type: "number"
-                  description: "% kwoty; bez pola 7,5"
-                z_ac:
-                  type: "boolean"
-                  default: true
-                  description: "Czy kupujesz AC"
-                parking_mies:
-                  type: "number"
                   default: 0
-                zuzycie_na_100_km:
+                  description: "Kredyt: % kwoty"
+                rata_najmu_mies:
                   type: "number"
-                  description: "Własne spalanie w litrach albo kWh"
-                cena_energii:
-                  type: "number"
-                  description: "Własna cena za litr albo kWh, zł"
-                oc_ac_rocznie:
-                  type: "number"
-                  description: "Twoja polisa za rok, zł"
-                serwis_rocznie:
-                  type: "number"
-                  description: "Własna kwota za rok, zł"
-                opony_rocznie:
-                  type: "number"
-                  description: "Własna kwota za rok, zł"
+                  description: "Najem: rata brutto, zł miesięcznie"
       responses:
         "200":
           description: "Wyliczenie"

@@ -649,57 +649,57 @@
     },
     {
       "name": "auto_nowe_vs_uzywane_pl",
-      "description": "Porównuje całkowity koszt posiadania (TCO) nowego i używanego auta przez 10 lat (utrata wartości, paliwo, OC/AC, serwis) i koszt alternatywny: ile więcej majątku ma ten, kto kupi tańsze i zainwestuje różnicę ceny i kosztów. Wszystkie parametry auta do podmiany.",
+      "description": "Porównuje całkowity koszt posiadania (TCO) nowego i używanego auta przez 10 lat (utrata wartości, paliwo, OC/AC, serwis) i koszt alternatywny: ile więcej majątku ma ten, kto kupi tańsze i zainwestuje różnicę ceny i kosztów. Liczby obu aut podaje użytkownik: zapytaj o nie, nie zgaduj.",
       "parameters": {
         "type": "OBJECT",
         "properties": {
           "cena_nowe": {
             "type": "NUMBER",
-            "description": "zł (domyślnie 120000)"
-          },
-          "spadek_1_rok_nowe": {
-            "type": "NUMBER",
-            "description": "Utrata wartości w 1. roku, % (domyślnie 20)"
+            "description": "Cena nowego auta, zł"
           },
           "spadek_roczny_nowe": {
             "type": "NUMBER",
-            "description": "Utrata wartości w kolejnych latach, %/rok (domyślnie 11)"
+            "description": "Ile % wartości traci co rok"
+          },
+          "spadek_1_rok_nowe": {
+            "type": "NUMBER",
+            "description": "Osobny spadek w 1. roku, %; bez pola jak `spadek_roczny_nowe`"
           },
           "spalanie_nowe": {
             "type": "NUMBER",
-            "description": "l/100 km (domyślnie 6.5)"
+            "description": "l/100 km"
           },
           "ubezpieczenie_nowe": {
             "type": "NUMBER",
-            "description": "OC + AC, zł/rok (domyślnie 3200)"
+            "description": "OC i AC, zł za rok"
           },
           "serwis_nowe": {
             "type": "NUMBER",
-            "description": "Serwis i części, zł/rok (domyślnie 1500)"
+            "description": "Serwis i części, zł za rok"
           },
           "cena_uzywane": {
             "type": "NUMBER",
-            "description": "zł (domyślnie 66000)"
-          },
-          "spadek_1_rok_uzywane": {
-            "type": "NUMBER",
-            "description": "Utrata wartości w 1. roku, % (domyślnie 9)"
+            "description": "Cena używanego auta, zł"
           },
           "spadek_roczny_uzywane": {
             "type": "NUMBER",
-            "description": "Utrata wartości w kolejnych latach, %/rok (domyślnie 9)"
+            "description": "Ile % wartości traci co rok"
+          },
+          "spadek_1_rok_uzywane": {
+            "type": "NUMBER",
+            "description": "Osobny spadek w 1. roku, %; bez pola jak `spadek_roczny_uzywane`"
           },
           "spalanie_uzywane": {
             "type": "NUMBER",
-            "description": "l/100 km (domyślnie 7.0)"
+            "description": "l/100 km"
           },
           "ubezpieczenie_uzywane": {
             "type": "NUMBER",
-            "description": "OC + AC, zł/rok (domyślnie 2200)"
+            "description": "OC i AC, zł za rok"
           },
           "serwis_uzywane": {
             "type": "NUMBER",
-            "description": "Serwis i części, zł/rok (domyślnie 3000)"
+            "description": "Serwis i części, zł za rok"
           },
           "lata": {
             "type": "INTEGER",
@@ -717,7 +717,19 @@
             "type": "NUMBER",
             "description": "Stopa realna inwestowania różnicy, % (domyślnie 5.38)"
           }
-        }
+        },
+        "required": [
+          "cena_nowe",
+          "spadek_roczny_nowe",
+          "spalanie_nowe",
+          "ubezpieczenie_nowe",
+          "serwis_nowe",
+          "cena_uzywane",
+          "spadek_roczny_uzywane",
+          "spalanie_uzywane",
+          "ubezpieczenie_uzywane",
+          "serwis_uzywane"
+        ]
       }
     },
     {
@@ -1670,28 +1682,45 @@
     },
     {
       "name": "policz_koszt_auta_tco",
-      "description": "Sumuje koszt posiadania prywatnego auta w Polsce: utrata wartości, paliwo albo prąd, OC i AC, serwis, opony, badania i koszt pieniędzy (gotówka, kredyt, najem). Zwraca kwotę razem, na miesiąc i na kilometr.",
+      "description": "Sumuje koszt posiadania prywatnego auta: utrata wartości, paliwo albo prąd, polisy, serwis, opony, badania i koszt pieniędzy (gotówka, kredyt, najem). Zwraca kwotę razem, na miesiąc i na kilometr. Liczby auta podaje użytkownik: zapytaj o cenę, wartość na koniec, spalanie, polisę i serwis. Ceny paliw są z danych Komisji Europejskiej.",
       "parameters": {
         "type": "OBJECT",
         "properties": {
-          "segment": {
-            "type": "STRING",
-            "enum": [
-              "miejskie_kompakt",
-              "suv_rodzinne",
-              "elektryczne",
-              "hybryda",
-              "premium"
-            ],
-            "description": "(domyślnie \"miejskie_kompakt\")"
+          "zuzycie_na_100_km": {
+            "type": "NUMBER",
+            "description": "Spalanie w litrach albo zużycie w kWh"
           },
           "cena": {
             "type": "NUMBER",
-            "description": "Cena zakupu brutto, zł; bez pola średnia cena nowego auta w segmencie"
+            "description": "Cena zakupu brutto, zł (wymagana poza najmem)"
+          },
+          "wartosc_na_koniec": {
+            "type": "NUMBER",
+            "description": "Za ile sprzedasz auto po tylu latach, zł"
+          },
+          "utrata_wartosci_pct_rocznie": {
+            "type": "NUMBER",
+            "description": "Zamiast wartości na koniec: ile % wartości auto traci co rok"
+          },
+          "oc_ac_rocznie": {
+            "type": "NUMBER",
+            "description": "Twoja polisa za rok, zł (wymagana poza najmem)"
+          },
+          "serwis_rocznie": {
+            "type": "NUMBER",
+            "description": "Serwis i części za rok, zł (wymagane poza najmem)"
+          },
+          "opony_rocznie": {
+            "type": "NUMBER",
+            "description": "(domyślnie 0)"
+          },
+          "parking_mies": {
+            "type": "NUMBER",
+            "description": "(domyślnie 0)"
           },
           "wiek_auta": {
             "type": "INTEGER",
-            "description": "Lata w chwili zakupu, 0 = nowe; razem z `lata` najwyżej 10 (domyślnie 0)"
+            "description": "Lata w chwili zakupu, 0 = nowe; od wieku zależą badania techniczne (domyślnie 0)"
           },
           "lata": {
             "type": "INTEGER",
@@ -1706,9 +1735,10 @@
             "enum": [
               "pb95",
               "on",
-              "lpg"
+              "lpg",
+              "prad"
             ],
-            "description": "Przy elektrycznym bez znaczenia (domyślnie \"pb95\")"
+            "description": "Przy prądzie podaj `cena_energii` (domyślnie \"pb95\")"
           },
           "ceny_paliw": {
             "type": "STRING",
@@ -1718,9 +1748,9 @@
             ],
             "description": "Ceny bez obniżki VAT i akcyzy (wyliczone) albo z obniżką, z grudnia 2026 (domyślnie \"bez_obnizki\")"
           },
-          "ladowanie_publiczne_pct": {
+          "cena_energii": {
             "type": "NUMBER",
-            "description": "Elektryk: % prądu z szybkich stacji, reszta w domu (domyślnie 20)"
+            "description": "Własna cena za litr albo kWh, zł"
           },
           "finansowanie": {
             "type": "STRING",
@@ -1737,45 +1767,24 @@
           },
           "wklad_wlasny_pct": {
             "type": "NUMBER",
-            "description": "Kredyt: % ceny (domyślnie 10)"
+            "description": "Kredyt: % ceny (domyślnie 0)"
           },
           "oprocentowanie_kredytu": {
             "type": "NUMBER",
-            "description": "% rocznie; bez pola 9,59"
+            "description": "Kredyt: % rocznie z Twojej oferty"
           },
           "prowizja_kredytu_pct": {
             "type": "NUMBER",
-            "description": "% kwoty; bez pola 7,5"
+            "description": "Kredyt: % kwoty (domyślnie 0)"
           },
-          "z_ac": {
-            "type": "BOOLEAN",
-            "description": "Czy kupujesz AC (domyślnie true)"
-          },
-          "parking_mies": {
+          "rata_najmu_mies": {
             "type": "NUMBER",
-            "description": "(domyślnie 0)"
-          },
-          "zuzycie_na_100_km": {
-            "type": "NUMBER",
-            "description": "Własne spalanie w litrach albo kWh"
-          },
-          "cena_energii": {
-            "type": "NUMBER",
-            "description": "Własna cena za litr albo kWh, zł"
-          },
-          "oc_ac_rocznie": {
-            "type": "NUMBER",
-            "description": "Twoja polisa za rok, zł"
-          },
-          "serwis_rocznie": {
-            "type": "NUMBER",
-            "description": "Własna kwota za rok, zł"
-          },
-          "opony_rocznie": {
-            "type": "NUMBER",
-            "description": "Własna kwota za rok, zł"
+            "description": "Najem: rata brutto, zł miesięcznie"
           }
-        }
+        },
+        "required": [
+          "zuzycie_na_100_km"
+        ]
       }
     },
     {

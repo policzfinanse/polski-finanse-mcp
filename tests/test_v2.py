@@ -269,7 +269,8 @@ PRZYKLADY = {
                                 lambda w: round(w["bez_ppk_w_kieszeni"]["lacznie"]) == 13_871),
     "osiemset_plus_18_lat_pl": ({}, lambda w: round(w["nominalnie"]["ROD"]) == 253_130),
     "koszt_czekania_start_pl": ({"wiek": 40, "zwloka_lat": 5}, lambda w: round(w["potrzebna_wplata"]) == 1550),
-    "auto_nowe_vs_uzywane_pl": ({}, lambda w: round(w["przewaga_tanszego_z_inwestowaniem"]["roznica"]) == 70_629),
+    "auto_nowe_vs_uzywane_pl": ({"cena_nowe": 120000, "spadek_1_rok_nowe": 20, "spadek_roczny_nowe": 11, "spalanie_nowe": 6.5, "ubezpieczenie_nowe": 3200, "serwis_nowe": 1500}
+                                | {"cena_uzywane": 66000, "spadek_roczny_uzywane": 9, "spalanie_uzywane": 7.0, "ubezpieczenie_uzywane": 2200, "serwis_uzywane": 3000}, lambda w: round(w["przewaga_tanszego_z_inwestowaniem"]["roznica"]) == 70_629),
     "pit38_fifo_pl": ({"transakcje": [{"typ": "kupno", "data": "2026-01-02", "instrument": "VWCE", "ilosc": 10,
                                        "cena": 100, "kurs": 4.3},
                                       {"typ": "sprzedaz", "data": "2026-06-01", "instrument": "VWCE", "ilosc": 10,
@@ -299,7 +300,8 @@ PRZYKLADY = {
     "policz_leasing_co2_2027": ({"cena_netto": 185_000}, lambda w: w["wartosc_do_limitu"] == 206_275 and w["limit"] == 100_000),
     "policz_luke_zus": ({"rok_urodzenia": 1985, "plec": "kobieta"}, lambda w: round(100 * w["podstawowy"]["stopa_zastapienia"], 1) == 30.4),
     "koszt_brokera_ike_ikze_oki": ({"kwota": 500, "rynek": "etf_zagranica"}, lambda w: w["brokerzy"][0]["koszt_zakupu"] == 0.5 and w["brokerzy"][3]["koszt_zakupu"] == 2.5),
-    "policz_koszt_auta_tco": ({}, lambda w: round(w["razem"]) == 177_362 and round(w["miesiecznie"]) == 2956),
+    "policz_koszt_auta_tco": ({"cena": 100000, "wartosc_na_koniec": 60000, "lata": 2, "km_rocznie": 10000, "zuzycie_na_100_km": 6, "cena_energii": 7,
+                               "oc_ac_rocznie": 2000, "serwis_rocznie": 1000, "stopa_alternatywna": 0}, lambda w: round(w["razem"]) == 54_400),
 }
 STAN = {n: N.STAN_21 if i >= 19 else N.STAN_DANYCH for i, n in enumerate(FUNKCJE)}
 

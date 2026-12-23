@@ -64,11 +64,12 @@
    },
    "przewalutowanie_pct": 0.1,
    "prowadzenie_rok_zl": 0,
-   "uwaga": "0% za ETF-y na IKE i IKZE do 29.02.2028, do 100 zleceń albo 1 000 000 zł obrotu miesięcznie. Przewalutowanie 0,1% dotyczy USD, EUR i GBP do 31.12.2027. Prowadzenie za 0 zł przy pełnym dostępie przez internet, bez niego 5 zł miesięcznie. Stawek OKI jeszcze nie ma.",
+   "uwaga": "0% za ETF-y na IKE i IKZE do 29.02.2028, w Polsce i za granicą. bossa może wprowadzić limit zleceń, zapowie go z miesięcznym wyprzedzeniem. Przewalutowanie 0,1% dotyczy USD, EUR i GBP do 31.12.2027. Prowadzenie za 0 zł przy pełnym dostępie przez internet, bez niego 5 zł miesięcznie. Stawek OKI jeszcze nie ma.",
    "zrodla": [
     "https://bossa.pl/sites/b30/files/2026-05/document/Tabela_oplat_i_prowizji_maklerskich_-_rynek_kasowy_0.pdf",
     "https://bossa.pl/oferta/oplaty-i-prowizje",
-    "https://online.bossa.pl/bossa/pdfdocument?name=APXPDF065"
+    "https://online.bossa.pl/bossa/pdfdocument?name=APXPDF065",
+    "https://bossa.pl/oferta/IKE-i-IKZE"
    ],
    "promocja_do": "2028-02-29",
    "po_promocji": {

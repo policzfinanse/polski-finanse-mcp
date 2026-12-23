@@ -5,11 +5,15 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
-## [4.0.0] – 2026-12-22
+## [4.0.0] – 2026-12-23
 
 ### Zmiany niezgodne z 3.x
 - `porownaj_etf_pl`: opłaty z dokumentów KID wydawców zamiast z portali, więc 6 z 9 BETA ETF ma inną opłatę niż w 3.0.0. Nowe pola
   `koszty_transakcyjne_kid`, `typ_zrodla` i `data_dokumentu`.
+- `policz_koszt_auta_tco`: bez wbudowanych średnich dla segmentów aut. Cenę, wartość na koniec, spalanie, polisę, serwis, warunki kredytu i ratę
+  najmu podaje użytkownik, a brak liczby daje błąd z listą pól. Z pakietu pochodzą ceny paliw (Komisja Europejska), opłaty za badania
+  techniczne (Dz.U. 2025 poz. 1223) i stopa EDO. Znikają pola `segment`, `z_ac`, `ladowanie_publiczne_pct` i `gdy_traci_wartosc`.
+- `auto_nowe_vs_uzywane_pl`: liczby obu aut są wymagane, bez wartości domyślnych.
 
 ### Dodane
 - `koszt_brokera_ike_ikze_oki` (razem 33 narzędzia): prowizja z jej minimum, przewalutowanie i opłata za prowadzenie u 10 brokerów, z ich
@@ -22,6 +26,7 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ### Poprawione
 - Limit IKE 2027 cytowany wprost z M.P. 2026 poz. 1081, a stopa referencyjna wprost z NBP.
+- Marża DOR cytowana wprost z danych Ministerstwa Finansów, a promocja bossa z zarządzenia domu maklerskiego z 10.12.2026.
 - Ceny paliw z Komisji Europejskiej (14.12.2026) zamiast z portali: Pb95 5,82 zł, ON 6,77 zł. Ceny po końcu obniżki podatków (6,99 zł i 8,07 zł)
   są wyliczone i tak opisane.
 

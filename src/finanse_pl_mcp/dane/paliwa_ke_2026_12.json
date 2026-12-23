@@ -1,0 +1,35 @@
+{
+ "opis": "Średnie ceny paliw w Polsce, zł za litr. `bez_obnizki` to wyliczenie, nie prognoza: cena bez podatków + pełna akcyza + opłata paliwowa na 2027 r. + opłata emisyjna + VAT 23%.",
+ "data_cen": "2026-12-14",
+ "odczyt": "2026-12-22",
+ "zrodlo": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+ "grudzien_2026": {
+  "pb95": 5.82,
+  "on": 6.77,
+  "lpg": 3.79
+ },
+ "bez_obnizki": {
+  "pb95": 6.99,
+  "on": 8.07,
+  "lpg": 3.79
+ },
+ "skladniki_zl_l": {
+  "pb95": {
+   "cena_bez_podatkow": 3.8602,
+   "akcyza": 1.529,
+   "oplata_paliwowa": 0.21639,
+   "oplata_emisyjna": 0.08
+  },
+  "on": {
+   "cena_bez_podatkow": 4.8548,
+   "akcyza": 1.16,
+   "oplata_paliwowa": 0.46668,
+   "oplata_emisyjna": 0.08
+  }
+ },
+ "vat": 0.23,
+ "akty": {
+  "akcyza": "https://api.sejm.gov.pl/eli/acts/DU/2026/412/text.pdf",
+  "oplata_paliwowa": "https://api.sejm.gov.pl/eli/acts/MP/2026/1132/text.pdf"
+ }
+}

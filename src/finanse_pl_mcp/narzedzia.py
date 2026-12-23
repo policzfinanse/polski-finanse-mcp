@@ -736,20 +736,23 @@ def koszt_czekania_start_pl(args: dict) -> dict:
 
 
 # ================================================================ 15. auto_nowe_vs_uzywane_pl
-_AUTO_DOM = {"nowe": {"cena": 120_000, "spadek_1": 20, "spadek": 11, "spalanie": 6.5, "ubezp": 3200, "serwis": 1500},
-             "uzywane": {"cena": 66_000, "spadek_1": 9, "spadek": 9, "spalanie": 7.0, "ubezp": 2200, "serwis": 3000}}
+_AUTO_POLA = ("cena", "spadek_roczny", "spalanie", "ubezpieczenie", "serwis")
 
 
 @_z_portalem
 def auto_nowe_vs_uzywane_pl(args: dict) -> dict:
+    brak = [f"`{p}_{k}`" for k in ("nowe", "uzywane") for p in _AUTO_POLA if not _jest(args, f"{p}_{k}")]
+    if brak:
+        raise ValueError("podaj liczby obu aut: " + ", ".join(brak) + ". Nie wstawiamy średnich, bo nie mamy dla nich urzędowego źródła")
     auta = {}
-    for k, dom in _AUTO_DOM.items():
-        auta[k] = {"cena": _liczba(args, f"cena_{k}", dom["cena"], minimum=1),
-                   "spadek_1": _stopa(_liczba(args, f"spadek_1_rok_{k}", dom["spadek_1"], minimum=0, maksimum=90)),
-                   "spadek": _stopa(_liczba(args, f"spadek_roczny_{k}", dom["spadek"], minimum=0, maksimum=90)),
-                   "spalanie": _liczba(args, f"spalanie_{k}", dom["spalanie"], minimum=0, maksimum=40),
-                   "ubezp": _liczba(args, f"ubezpieczenie_{k}", dom["ubezp"], minimum=0),
-                   "serwis": _liczba(args, f"serwis_{k}", dom["serwis"], minimum=0)}
+    for k in ("nowe", "uzywane"):
+        spadek = _liczba(args, f"spadek_roczny_{k}", minimum=0, maksimum=90)
+        auta[k] = {"cena": _liczba(args, f"cena_{k}", minimum=1),
+                   "spadek_1": _stopa(_liczba(args, f"spadek_1_rok_{k}", spadek, minimum=0, maksimum=90)),
+                   "spadek": _stopa(spadek),
+                   "spalanie": _liczba(args, f"spalanie_{k}", minimum=0, maksimum=40),
+                   "ubezp": _liczba(args, f"ubezpieczenie_{k}", minimum=0),
+                   "serwis": _liczba(args, f"serwis_{k}", minimum=0)}
     lat = int(_liczba(args, "lata", 10, minimum=1, maksimum=30))
     km = _liczba(args, "km_rocznie", 15_000, minimum=0, maksimum=200_000)
     pal = _liczba(args, "cena_paliwa", zycie.CENA_PB95, minimum=0, maksimum=50)
@@ -767,8 +770,7 @@ def auto_nowe_vs_uzywane_pl(args: dict) -> dict:
              "TCO = utrata wartości (spadek w 1. roku, potem roczny) + eksploatacja (paliwo, OC/AC, serwis).",
              "Kupujący tańsze inwestuje różnicę ceny dziś i różnicę kosztów co rok na początku roku; gdy tańsze kosztuje "
              "więcej w serwisie, różnica schodzi z portfela.",
-             "Domyślne parametry aut (120 000 zł nowe, 66 000 zł 5-letnie, spadki, spalanie, OC/AC, serwis) to "
-             "ZAŁOŻENIA do podmiany na konkretny model. Bez gwarancji, awarii, leasingu i kredytu."]
+             "Ceny aut, spadek wartości, spalanie, polisy i serwis to liczby podane przez Ciebie. Bez gwarancji, awarii, leasingu i kredytu."]
     return _odp(wynik, [zycie.ZRODLO_PALIWO, zycie.ZRODLO_80_20], uwagi)
 
 
@@ -1550,55 +1552,61 @@ def policz_luke_zus(args: dict) -> dict:
 # ================================================================ 32. policz_koszt_auta_tco
 @_z_portalem
 def policz_koszt_auta_tco(args: dict) -> dict:
-    seg = _wybor(args, "segment", auto_tco.SEGMENTY, "miejskie_kompakt")
-    wiek = _calkowita(args, "wiek_auta", 0, 0, auto_tco.MAKS_WIEK - 1)
-    lata = _calkowita(args, "lata", 5, 1, auto_tco.MAKS_WIEK)
-    if wiek + lata > auto_tco.MAKS_WIEK:
-        raise ValueError(f"`wiek_auta` + `lata` nie może przekroczyć {auto_tco.MAKS_WIEK}: starszych aut dane nie obejmują")
-    if wiek and not _jest(args, "cena"):
-        raise ValueError("przy używanym aucie podaj `cena`")
-    dane = auto_tco.D["segmenty"][seg]
-    cena = _liczba(args, "cena", dane["cena_nowego_srednia_zl"], minimum=1000, maksimum=1e7)
-    km = _liczba(args, "km_rocznie", 15_000, minimum=100, maksimum=200_000)
+    fin = _wybor(args, "finansowanie", auto_tco.FINANSOWANIE, "gotowka")
     paliwo = _wybor(args, "paliwo", auto_tco.PALIWA, "pb95")
     ceny = _wybor(args, "ceny_paliw", auto_tco.CENY, "bez_obnizki")
-    fin = _wybor(args, "finansowanie", auto_tco.FINANSOWANIE, "gotowka")
-    opc = lambda k, mx: _liczba(args, k, minimum=0, maksimum=mx) if _jest(args, k) else None
-    proc = lambda k, mx: _stopa(opc(k, mx)) if _jest(args, k) else None
-    wlasne = {"spalanie": opc("zuzycie_na_100_km", 100), "cena_energii": opc("cena_energii", 50), "oc_ac_rok": opc("oc_ac_rocznie", 200_000),
-              "serwis_rok": opc("serwis_rocznie", 200_000), "opony_rok": opc("opony_rocznie", 50_000)}
-    w = auto_tco.policz(seg, cena, wiek, lata, km, paliwo, ceny, _stopa(_liczba(args, "ladowanie_publiczne_pct", 20, minimum=0, maksimum=100)), fin,
-                        proc("stopa_alternatywna", 30), _stopa(_liczba(args, "wklad_wlasny_pct", 10, minimum=0, maksimum=100)), _tak(args, "z_ac", True),
-                        _liczba(args, "parking_mies", 0, minimum=0, maksimum=10_000), proc("oprocentowanie_kredytu", 40), proc("prowizja_kredytu_pct", 30), wlasne)
-    elektryk = seg == "elektryczne"
-    wynik = {"segment": dane["nazwa"], "cena": cena, "wiek_auta": wiek, "lata": lata, "km_rocznie": km, "paliwo": "prąd" if elektryk else paliwo,
-             "finansowanie": fin, **w}
-    uwagi = ["Kwoty orientacyjne, do porównywania aut i wariantów. Własną polisę, spalanie, serwis i opony wpisz w polach wejścia.",
-             "Utrata wartości: do 5. roku z rankingu Info-Ekspert i rozkładu FmLeasing. W rankingu są modele, które dobrze trzymają cenę, więc "
-             "przeciętne auto może tracić więcej.",
-             "Ceny paliw, prądu i polis są stałe przez cały okres, a krzywa wartości zakłada ok. 20 000 km rocznie. Większy przebieg podnosi tu "
-             "tylko koszt paliwa."]
-    if wiek + lata > 5 and fin != "najem":
-        uwagi.append("Po 5. roku przyjmujemy spadek o " + ("15" if elektryk else "12") + "% rocznie. To założenie do potwierdzenia, bo polskich badań "
-                     "dla starszych aut nie znaleźliśmy. `gdy_traci_wartosc` pokazuje 8% i 15,1%.")
-    if elektryk:
-        uwagi.append("Prąd: 1,10 zł za kWh w domu (G11) i 2,55 zł na szybkiej stacji. `ladowanie_publiczne_pct` to udział stacji.")
-    elif ceny == "bez_obnizki" and wlasne["cena_energii"] is None:
-        uwagi.append("Ceny paliw bez obniżki VAT i akcyzy, która obowiązuje do 31.12.2026. Na 22.12.2026 nie było decyzji o przedłużeniu. "
-                     "To nasze wyliczenie, nie prognoza: cena bez podatków z 14.12.2026 (Komisja Europejska) plus pełna akcyza (Dz.U. 2026 poz. 412), opłata "
-                     "paliwowa na 2027 r. (M.P. 2026 poz. 1132), opłata emisyjna 80 zł za 1000 l i VAT 23%. Wychodzi 6,99 zł za Pb95 i 8,07 zł za ON. "
-                     "Ceny z obniżką: `ceny_paliw` = `grudzien_2026`.")
+    potrzebne = ["zuzycie_na_100_km"] + (["cena_energii"] if paliwo == "prad" else []) + (
+        ["rata_najmu_mies"] if fin == "najem" else ["cena", "oc_ac_rocznie", "serwis_rocznie"]) + (["oprocentowanie_kredytu"] if fin == "kredyt" else [])
+    brak = [f"`{k}`" for k in potrzebne if not _jest(args, k)]
+    koniec, spadek = _jest(args, "wartosc_na_koniec"), _jest(args, "utrata_wartosci_pct_rocznie")
+    if fin != "najem" and not koniec and not spadek:
+        brak.append("`wartosc_na_koniec` albo `utrata_wartosci_pct_rocznie`")
+    if brak:
+        raise ValueError("podaj liczby swojego auta: " + ", ".join(brak) + ". Nie wstawiamy średnich, bo nie mamy dla nich urzędowego źródła")
+    if koniec and spadek:
+        raise ValueError("podaj `wartosc_na_koniec` albo `utrata_wartosci_pct_rocznie`, nie oba naraz")
+    lata = _calkowita(args, "lata", 5, 1, 20)
+    wiek = _calkowita(args, "wiek_auta", 0, 0, 40)
+    km = _liczba(args, "km_rocznie", 15_000, minimum=100, maksimum=200_000)
+    cena = koncowa = 0.0
+    if fin != "najem":
+        cena = _liczba(args, "cena", minimum=1000, maksimum=1e7)
+        koncowa = (_liczba(args, "wartosc_na_koniec", minimum=0, maksimum=cena) if koniec
+                   else cena * (1 - _stopa(_liczba(args, "utrata_wartosci_pct_rocznie", minimum=0, maksimum=90))) ** lata)
+    energia = _liczba(args, "cena_energii", auto_tco.PALIWA_KE[ceny].get(paliwo), minimum=0, maksimum=50)
+    kwota = lambda k, mx: _liczba(args, k, 0, minimum=0, maksimum=mx)
+    w = auto_tco.policz(cena, koncowa, lata, km, _liczba(args, "zuzycie_na_100_km", minimum=0, maksimum=100), energia, kwota("oc_ac_rocznie", 200_000),
+                        kwota("serwis_rocznie", 200_000), kwota("opony_rocznie", 50_000), kwota("parking_mies", 10_000), wiek, paliwo == "lpg", fin,
+                        _stopa(_liczba(args, "stopa_alternatywna", auto_tco.STOPA_EDO * 100, minimum=0, maksimum=30)),
+                        _stopa(kwota("wklad_wlasny_pct", 100)), _stopa(kwota("oprocentowanie_kredytu", 40)), _stopa(kwota("prowizja_kredytu_pct", 30)),
+                        kwota("rata_najmu_mies", 100_000))
+    pominiete = [k for k in ("opony_rocznie", "parking_mies") + (("oc_ac_rocznie", "serwis_rocznie") if fin == "najem" else ()) + (
+        ("prowizja_kredytu_pct",) if fin == "kredyt" else ()) if not _jest(args, k)]
+    wynik = {"cena": cena or None, "wiek_auta": wiek, "lata": lata, "km_rocznie": km, "paliwo": paliwo, "cena_za_litr_lub_kwh": energia,
+             "finansowanie": fin, **w, "policzone_jako_zero": pominiete}
+    uwagi = ["Cena, wartość na koniec, spalanie, polisa i serwis to liczby podane przez Ciebie. Wartość na koniec sprawdzisz w ogłoszeniach podobnych, "
+             "starszych aut, a spalanie w papierach auta albo na własnych tankowaniach.",
+             "Ceny paliwa i polisy są stałe przez cały okres. Kwoty nominalne."]
+    if pominiete:
+        uwagi.append("Nie podano, więc policzone jako 0 zł: " + ", ".join(f"`{k}`" for k in pominiete) + ".")
+    if paliwo != "prad" and not _jest(args, "cena_energii"):
+        uwagi.append("Ceny paliw to średnie dla Polski z 14.12.2026, jeszcze z obniżką VAT i akcyzy." if ceny == "grudzien_2026" else
+                     "Ceny paliw bez obniżki VAT i akcyzy, która obowiązuje do 31.12.2026. Na 22.12.2026 nie było decyzji o przedłużeniu. "
+                     "To nasze wyliczenie, nie prognoza: cena bez podatków z 14.12.2026 (Komisja Europejska) plus pełna akcyza (Dz.U. 2026 poz. 412), "
+                     "opłata paliwowa na 2027 r. (M.P. 2026 poz. 1132), opłata emisyjna 80 zł za 1000 l i VAT 23%. Wychodzi 6,99 zł za Pb95 i 8,07 zł "
+                     "za ON. Ceny z obniżką: `ceny_paliw` = `grudzien_2026`.")
     if fin == "gotowka":
         uwagi.append("Finansowanie gotówką to zysk, z którego rezygnujesz: domyślnie obligacje EDO 5,35% rocznie po podatku Belki.")
-    elif fin == "kredyt":
-        uwagi.append("Kredyt: domyślnie 9,59% i 7,5% prowizji (jedna oferta z grudnia 2026). Wpisz warunki swojej oferty.")
-    else:
-        uwagi.append(f"Najem: środek widełek rat brutto, warunki: {auto_tco.D['najem']['warunki']}. Inny okres i przebieg zmieniają ratę.")
-    uwagi.append("Auto na firmę z podatkami liczy `policz_leasing_co2_2027`.")
-    return _odp(wynik, ["Utrata wartości: Auto Świat / Info-Ekspert (ranking 2026) i FmLeasing; odczyt 22.12.2026",
-                        "Paliwo: Komisja Europejska, Weekly Oil Bulletin, ceny z 14.12.2026; prąd: URE i MOYA energia; spalanie: autocentrum.pl",
-                        "OC: średnia składka z danych KNF. Podaje je finwire.pl, w KNF nie sprawdzone: https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026; AC, serwis i opony: poradniki moneysimple.pl, kalkulato.pl, adrenalinemotorsport.pl",
-                        "Badanie techniczne: Dz.U. 2025 poz. 1223; kredyt: direct.money.pl; najem: supermotoryzacja.pl"], uwagi, STAN_21)
+    elif fin == "najem":
+        uwagi.append("Przy najmie polisa, serwis i badania są zwykle w racie. Jeśli płacisz je osobno, podaj je w polach wejścia.")
+    uwagi.append("Auto na firmę z limitami kosztów z ustawy liczy `policz_leasing_co2_2027`.")
+    zrodla = ["Dane auta: podane przez użytkownika"]
+    if paliwo != "prad" and not _jest(args, "cena_energii"):
+        zrodla.append(f"Paliwo: Komisja Europejska, Weekly Oil Bulletin, ceny z 14.12.2026, {auto_tco.PALIWA_KE['zrodlo']}")
+    if fin != "najem":
+        zrodla += ["Badanie techniczne: Dz.U. 2025 poz. 1223, https://api.sejm.gov.pl/eli/acts/DU/2025/1223/text.pdf",
+                   "Stopa EDO: oferta Ministerstwa Finansów, https://www.obligacjeskarbowe.pl/oferta/obligacje-10-letnie-edo"]
+    return _odp(wynik, zrodla, uwagi, STAN_21)
 
 
 # ================================================================ 33. koszt_brokera_ike_ikze_oki
@@ -1878,20 +1886,20 @@ NARZEDZIA = [
         "title": "Nowe czy używane auto: 10 lat kosztów",
         "description": "Porównuje całkowity koszt posiadania (TCO) nowego i używanego auta przez 10 lat (utrata wartości, "
                        "paliwo, OC/AC, serwis) i koszt alternatywny: ile więcej majątku ma ten, kto kupi tańsze i "
-                       "zainwestuje różnicę ceny i kosztów. Wszystkie parametry auta do podmiany.",
-        "inputSchema": {"type": "object", "properties": {
-            "cena_nowe": {**_LICZBA, "default": 120000, "description": "zł"},
-            "spadek_1_rok_nowe": {**_LICZBA, "default": 20, "description": "Utrata wartości w 1. roku, %"},
-            "spadek_roczny_nowe": {**_LICZBA, "default": 11, "description": "Utrata wartości w kolejnych latach, %/rok"},
-            "spalanie_nowe": {**_LICZBA, "default": 6.5, "description": "l/100 km"},
-            "ubezpieczenie_nowe": {**_LICZBA, "default": 3200, "description": "OC + AC, zł/rok"},
-            "serwis_nowe": {**_LICZBA, "default": 1500, "description": "Serwis i części, zł/rok"},
-            "cena_uzywane": {**_LICZBA, "default": 66000, "description": "zł"},
-            "spadek_1_rok_uzywane": {**_LICZBA, "default": 9, "description": "Utrata wartości w 1. roku, %"},
-            "spadek_roczny_uzywane": {**_LICZBA, "default": 9, "description": "Utrata wartości w kolejnych latach, %/rok"},
-            "spalanie_uzywane": {**_LICZBA, "default": 7.0, "description": "l/100 km"},
-            "ubezpieczenie_uzywane": {**_LICZBA, "default": 2200, "description": "OC + AC, zł/rok"},
-            "serwis_uzywane": {**_LICZBA, "default": 3000, "description": "Serwis i części, zł/rok"},
+                       "zainwestuje różnicę ceny i kosztów. Liczby obu aut podaje użytkownik: zapytaj o nie, nie zgaduj.",
+        "inputSchema": {"type": "object", "required": [f"{p}_{k}" for k in ("nowe", "uzywane") for p in _AUTO_POLA], "properties": {
+            "cena_nowe": {**_LICZBA, "description": "Cena nowego auta, zł"},
+            "spadek_roczny_nowe": {**_LICZBA, "description": "Ile % wartości traci co rok"},
+            "spadek_1_rok_nowe": {**_LICZBA, "description": "Osobny spadek w 1. roku, %; bez pola jak `spadek_roczny_nowe`"},
+            "spalanie_nowe": {**_LICZBA, "description": "l/100 km"},
+            "ubezpieczenie_nowe": {**_LICZBA, "description": "OC i AC, zł za rok"},
+            "serwis_nowe": {**_LICZBA, "description": "Serwis i części, zł za rok"},
+            "cena_uzywane": {**_LICZBA, "description": "Cena używanego auta, zł"},
+            "spadek_roczny_uzywane": {**_LICZBA, "description": "Ile % wartości traci co rok"},
+            "spadek_1_rok_uzywane": {**_LICZBA, "description": "Osobny spadek w 1. roku, %; bez pola jak `spadek_roczny_uzywane`"},
+            "spalanie_uzywane": {**_LICZBA, "description": "l/100 km"},
+            "ubezpieczenie_uzywane": {**_LICZBA, "description": "OC i AC, zł za rok"},
+            "serwis_uzywane": {**_LICZBA, "description": "Serwis i części, zł za rok"},
             "lata": {"type": "integer", "default": 10},
             "km_rocznie": {**_LICZBA, "default": 15000},
             "cena_paliwa": {**_LICZBA, "default": zycie.CENA_PB95, "description": "zł/l (Pb95, Komisja Europejska, 14.12.2026)"},
@@ -2201,30 +2209,31 @@ NARZEDZIA = [
     {
         "name": "policz_koszt_auta_tco",
         "title": "Ile naprawdę kosztuje auto",
-        "description": "Sumuje koszt posiadania prywatnego auta w Polsce: utrata wartości, paliwo albo prąd, OC i AC, serwis, opony, badania i "
-                       "koszt pieniędzy (gotówka, kredyt, najem). Zwraca kwotę razem, na miesiąc i na kilometr.",
-        "inputSchema": {"type": "object", "properties": {
-            "segment": {"type": "string", "enum": ["miejskie_kompakt", "suv_rodzinne", "elektryczne", "hybryda", "premium"], "default": "miejskie_kompakt"},
-            "cena": {**_LICZBA, "description": "Cena zakupu brutto, zł; bez pola średnia cena nowego auta w segmencie"},
-            "wiek_auta": {"type": "integer", "default": 0, "description": "Lata w chwili zakupu, 0 = nowe; razem z `lata` najwyżej 10"},
+        "description": "Sumuje koszt posiadania prywatnego auta: utrata wartości, paliwo albo prąd, polisy, serwis, opony, badania i koszt pieniędzy "
+                       "(gotówka, kredyt, najem). Zwraca kwotę razem, na miesiąc i na kilometr. Liczby auta podaje użytkownik: zapytaj o cenę, wartość "
+                       "na koniec, spalanie, polisę i serwis. Ceny paliw są z danych Komisji Europejskiej.",
+        "inputSchema": {"type": "object", "required": ["zuzycie_na_100_km"], "properties": {
+            "zuzycie_na_100_km": {**_LICZBA, "description": "Spalanie w litrach albo zużycie w kWh"},
+            "cena": {**_LICZBA, "description": "Cena zakupu brutto, zł (wymagana poza najmem)"},
+            "wartosc_na_koniec": {**_LICZBA, "description": "Za ile sprzedasz auto po tylu latach, zł"},
+            "utrata_wartosci_pct_rocznie": {**_LICZBA, "description": "Zamiast wartości na koniec: ile % wartości auto traci co rok"},
+            "oc_ac_rocznie": {**_LICZBA, "description": "Twoja polisa za rok, zł (wymagana poza najmem)"},
+            "serwis_rocznie": {**_LICZBA, "description": "Serwis i części za rok, zł (wymagane poza najmem)"},
+            "opony_rocznie": {**_LICZBA, "default": 0},
+            "parking_mies": {**_LICZBA, "default": 0},
+            "wiek_auta": {"type": "integer", "default": 0, "description": "Lata w chwili zakupu, 0 = nowe; od wieku zależą badania techniczne"},
             "lata": {"type": "integer", "default": 5, "description": "Ile lat jeździsz"},
             "km_rocznie": {**_LICZBA, "default": 15000},
-            "paliwo": {"type": "string", "enum": ["pb95", "on", "lpg"], "default": "pb95", "description": "Przy elektrycznym bez znaczenia"},
+            "paliwo": {"type": "string", "enum": ["pb95", "on", "lpg", "prad"], "default": "pb95", "description": "Przy prądzie podaj `cena_energii`"},
             "ceny_paliw": {"type": "string", "enum": ["bez_obnizki", "grudzien_2026"], "default": "bez_obnizki",
                            "description": "Ceny bez obniżki VAT i akcyzy (wyliczone) albo z obniżką, z grudnia 2026"},
-            "ladowanie_publiczne_pct": {**_LICZBA, "default": 20, "description": "Elektryk: % prądu z szybkich stacji, reszta w domu"},
+            "cena_energii": {**_LICZBA, "description": "Własna cena za litr albo kWh, zł"},
             "finansowanie": {"type": "string", "enum": ["gotowka", "kredyt", "najem"], "default": "gotowka"},
             "stopa_alternatywna": {**_LICZBA, "description": "Ile zarobiłyby te pieniądze, % rocznie brutto; bez pola 5,35 (EDO)"},
-            "wklad_wlasny_pct": {**_LICZBA, "default": 10, "description": "Kredyt: % ceny"},
-            "oprocentowanie_kredytu": {**_LICZBA, "description": "% rocznie; bez pola 9,59"},
-            "prowizja_kredytu_pct": {**_LICZBA, "description": "% kwoty; bez pola 7,5"},
-            "z_ac": {"type": "boolean", "default": True, "description": "Czy kupujesz AC"},
-            "parking_mies": {**_LICZBA, "default": 0},
-            "zuzycie_na_100_km": {**_LICZBA, "description": "Własne spalanie w litrach albo kWh"},
-            "cena_energii": {**_LICZBA, "description": "Własna cena za litr albo kWh, zł"},
-            "oc_ac_rocznie": {**_LICZBA, "description": "Twoja polisa za rok, zł"},
-            "serwis_rocznie": {**_LICZBA, "description": "Własna kwota za rok, zł"},
-            "opony_rocznie": {**_LICZBA, "description": "Własna kwota za rok, zł"},
+            "wklad_wlasny_pct": {**_LICZBA, "default": 0, "description": "Kredyt: % ceny"},
+            "oprocentowanie_kredytu": {**_LICZBA, "description": "Kredyt: % rocznie z Twojej oferty"},
+            "prowizja_kredytu_pct": {**_LICZBA, "default": 0, "description": "Kredyt: % kwoty"},
+            "rata_najmu_mies": {**_LICZBA, "description": "Najem: rata brutto, zł miesięcznie"},
         }},
     },
     {

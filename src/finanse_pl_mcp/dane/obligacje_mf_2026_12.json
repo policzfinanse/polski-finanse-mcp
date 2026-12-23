@@ -45,7 +45,7 @@
       "wyplata": "miesiac",
       "pierwsza": 0.0415,
       "marza": 0.0015,
-      "marzaZrodlo": "kapitalomierz.pl/obligacje-skarbowe/DOR1228: „Marża ponad stopę NBP 0,15 pp z listu emisyjnego”, odczyt 18.12.2026 (strona MF nie podaje marży DOR w treści)",
+      "marzaZrodlo": "Ministerstwo Finansów, dane o obligacjach detalicznych (xls): DOR1228, marża 0,15 pp z listu emisyjnego, https://www.gov.pl/attachment/7b775a9f-cd3b-465c-8b40-20aaec161b88, odczyt 22.12.2026",
       "oplata": 0.7,
       "oplataTryb": "pierwszyOkres",
       "tylko800": false,

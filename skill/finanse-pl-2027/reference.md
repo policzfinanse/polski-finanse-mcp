@@ -67,7 +67,7 @@ CPIAUCNS.
 
 ## Przykłady v1.1 (narzędzia 11–12)
 
-**Refinansowanie.** 400 000 zł, 20 lat, 7,02% → 6,02% (średnia nowych kredytów mieszkaniowych z X 2026, NBP-MIR),
+**Refinansowanie.** 400 000 zł, 20 lat, 7,02% → 6,02% (stopy przykładowe),
 umowa starsza niż 36 mies.: rata 3 106,00 → 2 870,34 zł (−235,66 zł), koszty 2 019 zł (300 zł sąd, 19 zł PCC,
 700 zł wycena, 1 000 zł pomost), zwrot w **9. miesiącu**, do końca kredytu **54 539 zł**. Umowa młodsza niż 36 mies.:
 rekompensata min(28 080 zł, 12 000 zł) = 12 000 zł, koszty 14 019 zł, zwrot w 60. miesiącu. Prowizja 1%: 26. miesiąc.
@@ -77,9 +77,9 @@ rekompensata min(28 080 zł, 12 000 zł) = 12 000 zł, koszty 14 019 zł, zwrot 
 daje 29 164 zł do ręki (4 641 zł do ZUS, 2 807 zł do Funduszu Pracy, Belka 2 289 zł), czyli o 15 293 zł więcej niż
 wypisanie.
 
-Źródła v1.1: ustawa o kredycie hipotecznym, Dz.U. 2017 poz. 819, art. 40 (dlajurysty.pl, odczyt 18.12.2026); ustawa
+Źródła v1.1: ustawa o kredycie hipotecznym, Dz.U. 2017 poz. 819, art. 40 (tekst jednolity Dz.U. 2025 poz. 720, odczyt 23.12.2026); ustawa
 o kosztach sądowych w sprawach cywilnych (wpis 200 zł, wykreślenie 100 zł) i ustawa o PCC (19 zł), stawki
-powszechnie znane, tekstów nie otwierałem; NBP-MIR za finwire.pl (6,02%, X 2026).
+powszechnie znane, tekstów nie otwierałem.
 
 ## Przykłady v1.2 (narzędzia 13–15)
 
@@ -90,7 +90,7 @@ Belce 336 973 zł; wobec wpłat w cenach 2044: −20,7% / +16,2% / +11,6% / +54,
 **Koszt czekania.** Realnie 5,38%, cel 60 lat, 1 000 zł/mies.: zwłoka 1 / 3 / 5 lat od 30. r.ż. = 1 069 / 1 225 /
 1 410 zł; od 40. r.ż. = 1 085 / 1 289 / 1 550 zł; od 50. r.ż. = 1 143 / 1 554 / 2 300 zł.
 
-**Auto.** Nowe 120 000 zł (−20% w 1. roku, −11%/rok), 5-letnie 66 000 zł (−9%/rok), 15 000 km, spalanie 6,5 / 7,0 l,
+**Auto (przykład, liczby aut wymyślone).** Nowe 120 000 zł (−20% w 1. roku, −11%/rok), 5-letnie 66 000 zł (−9%/rok), 15 000 km, spalanie 6,5 / 7,0 l,
 OC+AC 3 200 / 2 200 zł, serwis 1 500 / 3 000 zł, Pb95 5,82 zł: koszty roczne 10 374,50 / 11 311,00 zł, TCO 10 lat
 190 111 / 153 409 zł, przewaga używanego z inwestowaniem 70 629 zł (bez inwestowania 36 702 zł).
 
@@ -135,5 +135,4 @@ kapitał 4%: 309 819 / 327 212 / 458 200 zł.
 30 lat 951 327 vs 1 397 567 zł. **Acc vs Dist**, dywidenda 2%: +682 / +8 349 / +44 001 zł; 4%: +1 328 / +16 075 /
 +83 726 zł po 10 / 20 / 30 latach.
 
-Źródła v1.4: karta badań 06 (18.12.2026; składki 2026, GUS tablica trwania życia 2026/27 za analizy.pl i
-kadry.infor.pl); własny model kosztów ETF (18.12.2026).
+Źródła v1.4: karta badań 06 (18.12.2026; składki 2026, GUS tablica trwania życia 2026/27, M.P. 2026 poz. 319); własny model kosztów ETF (18.12.2026).

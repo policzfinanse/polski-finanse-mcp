@@ -16,7 +16,7 @@ cost of waiting, new vs used car, a 4-day work week, employment vs sole trader, 
 
 **Why:** a general chat model guesses. It mixes up the 25k / 100k PLN OKI exemption baskets, forgets that the tax rate
 from 2028 is rounded *down*, or divides the average by the days you held the account. This server does not guess:
-it runs code covered by 835 tests, including *golden* cases computed by hand straight from the statute text, the Ministry of
+it runs code covered by 839 tests, including *golden* cases computed by hand straight from the statute text, the Ministry of
 Finance bond tables and our research cards (`tests/test_zlote_*.py`), so the tests do not just check the code
 against itself, plus 10,000 seeded fuzz cases (`tests/test_fuzz_10k.py`): no unhandled errors, no NaN, no negative tax.
 

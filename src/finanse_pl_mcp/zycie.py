@@ -24,8 +24,8 @@ ZRODLO_800 = ("Świadczenie wychowawcze 800 zł miesięcznie do 18. r.ż. (ustaw
               "kwota powszechnie znana, tekstu ustawy nie otwierałem); ROD/ROS tylko dla beneficjentów 800+")
 CENA_PB95 = 5.82
 ZRODLO_PALIWO = ("Komisja Europejska, Weekly Oil Bulletin: średnia cena Pb95 w Polsce 14.12.2026: 5,82 zł/l (odczyt 22.12.2026), "
-                 "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en; pozostałe parametry auta "
-                 "to ZAŁOŻENIA do podmiany na konkretny model")
+                 "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en; liczby aut "
+                 "podaje użytkownik")
 
 
 # ================================================================ 800+ do 18 lat

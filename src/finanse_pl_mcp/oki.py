@@ -36,7 +36,7 @@ ZRODLA_OKI = {
     "UKH-40": "Ustawa z 23.03.2017 o kredycie hipotecznym (Dz.U. 2017 poz. 819 z późn. zm.), art. 40: przy zmiennej "
               "stopie rekompensata tylko w 36 miesiącach od zawarcia umowy, nie więcej niż odsetki za rok od spłaconej "
               "kwoty i nie więcej niż 3% tej kwoty; przy stałej stopie w okresie stałej stopy do kosztów banku (ust. 7); "
-              "dlajurysty.pl, stan „obowiązuje”, odczyt 18.12.2026",
+              "tekst jednolity Dz.U. 2025 poz. 720, https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf, odczyt 23.12.2026",
     "UKSC-42": "Ustawa o kosztach sądowych w sprawach cywilnych: wpis hipoteki 200 zł, wykreślenie 100 zł; ustawa o PCC: "
                "19 zł od hipoteki na zabezpieczenie wierzytelności o nieustalonej wysokości; stawki powszechnie znane, "
                "tekstów ustaw w tym repozytorium nie otwierałem; stan 18.12.2026",
@@ -54,8 +54,8 @@ ZRODLA_OKI = {
                    "zdrowotna 9% od podstawy po składkach społecznych; KUP 250 zł/mies., kwota zmniejszająca 300 zł/mies., "
                    "skala 12% / 32% z progiem 120 000 zł; stawki powszechnie znane, tekstów ustaw nie otwierałem; stan 18.12.2026",
     "GUS-TRWANIE": "GUS, tablica średniego dalszego trwania życia (komunikat z 25.03.2026, obowiązuje 1.04.2026–31.03.2027): "
-                   "60 lat = 268,9 mies., 65 lat = 222,7 mies. (analizy.pl 25.03.2026 i kadry.infor.pl; PDF M.P. 2026 poz. 319 "
-                   "nie dał się odczytać)",
+                   "60 lat = 268,9 mies., 65 lat = 222,7 mies. (M.P. 2026 poz. 319, "
+                   "https://api.sejm.gov.pl/eli/acts/MP/2026/319/text.pdf)",
     "ZUS-2027": "Składki ZUS i zdrowotna 2027: ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), płaca "
                 "minimalna 4 950 zł (Dz.U. 2026 poz. 1213), limit 30-krotności 300 990 zł i prognoza płac 10 033 zł "
                 "(M.P. 2026 poz. 1098), limit odliczenia zdrowotnej na liniowym 15 100 zł (M.P. 2026 poz. 1163); "

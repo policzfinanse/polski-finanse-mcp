@@ -14,13 +14,17 @@ def czekanie(**kw):
     return N.koszt_czekania_start_pl(kw)["wynik"]
 
 
+AUTA = {"cena_nowe": 120_000, "spadek_1_rok_nowe": 20, "spadek_roczny_nowe": 11, "spalanie_nowe": 6.5, "ubezpieczenie_nowe": 3200, "serwis_nowe": 1500,
+        "cena_uzywane": 66_000, "spadek_roczny_uzywane": 9, "spalanie_uzywane": 7.0, "ubezpieczenie_uzywane": 2200, "serwis_uzywane": 3000}   # karta 07
+
+
 def auto(**kw):
-    return N.auto_nowe_vs_uzywane_pl({"cena_paliwa": 5.85, **kw})["wynik"]   # karta 07 liczona przy Pb95 za 5,85 zł
+    return N.auto_nowe_vs_uzywane_pl({"cena_paliwa": 5.85, **AUTA, **kw})["wynik"]   # karta 07 liczona przy Pb95 za 5,85 zł
 
 
 def test_auto_domyslna_cena_paliwa_z_komisji_europejskiej():
     # nowe: 150 × 6,5 l × 5,82 zł = 5 674,50 + 3 200 + 1 500; używane: 150 × 7 × 5,82 = 6 111 + 2 200 + 3 000
-    t = N.auto_nowe_vs_uzywane_pl({})["wynik"]["tco"]
+    t = N.auto_nowe_vs_uzywane_pl(AUTA)["wynik"]["tco"]
     assert t["nowe"]["koszt_roczny"] == pytest.approx(10_374.5) and t["uzywane"]["koszt_roczny"] == pytest.approx(11_311)
 
 
@@ -91,6 +95,11 @@ def test_auto_koszt_roczny_reka():
     # nowe: 15 000 / 100 × 6,5 l × 5,85 zł = 5 703,75 + 3 200 + 1 500 = 10 403,75 zł; używane: 6 142,50 + 2 200 + 3 000
     t = auto()["tco"]
     assert t["nowe"]["koszt_roczny"] == pytest.approx(10_403.75) and t["uzywane"]["koszt_roczny"] == pytest.approx(11_342.5)
+
+
+def test_auto_bez_liczb_uzytkownika_nie_zgaduje():
+    with pytest.raises(ValueError, match="spalanie_uzywane"):
+        N.auto_nowe_vs_uzywane_pl({k: v for k, v in AUTA.items() if k != "spalanie_uzywane"})
 
 
 def test_auto_karta_07_przewaga():

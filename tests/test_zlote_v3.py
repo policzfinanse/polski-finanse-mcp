@@ -270,35 +270,57 @@ def test_zus_cel_i_wejscie():
 
 
 # ------------------------------------------------ koszt auta
-_AUTO = {"wiek": "wiek_auta", "km_rok": "km_rocznie", "udzial_publicznej": "ladowanie_publiczne_pct", "stopa_alternatywna_proc": "stopa_alternatywna"}
+AUTO = {"cena": 100_000, "wartosc_na_koniec": 60_000, "lata": 2, "km_rocznie": 10_000, "zuzycie_na_100_km": 6, "cena_energii": 7, "oc_ac_rocznie": 2000,
+        "serwis_rocznie": 1000}
 
 
-@pytest.mark.parametrize("p", K["auto"], ids=lambda p: "-".join(map(str, p["wejscie"].values())))
-def test_auto_jak_w_bazie(p):
-    a = {_AUTO.get(k, k): 100 * v if k == "udzial_publicznej" else v for k, v in p["wejscie"].items()}
-    x, o = w("policz_koszt_auta_tco", **a), p["wynik"]
-    for k, v in x["skladniki"].items():   # wzorzec podany w pełnych złotych, więc różnica to najwyżej jego zaokrąglenie
-        assert abs(v - o["skladniki"]["parking_i_drogi" if k == "parking" else k]) <= 0.501, k
-    assert abs(x["razem"] - o["razem"]) <= 0.501 and abs(x["miesiecznie"] - o["miesiecznie"]) <= 0.501 and abs(x["za_km"] - o["za_km"]) <= 0.0051
-    assert abs((x["wartosc_na_koniec"] or 0) - o["wartosc_na_koniec"]) <= 0.501
-    assert x["razem"] == pytest.approx(sum(x["skladniki"].values()))
+def tco(**kw):
+    return w("policz_koszt_auta_tco", **{k: v for k, v in {**AUTO, **kw}.items() if v is not None})
 
 
-def test_auto_wlasne_liczby_recznie():
-    # 10 000 km × 6 l × 7 zł = 4 200 zł rocznie; polisa 2 000, serwis 1 000, opony 500, parking 100 zł × 12; bez kosztu pieniędzy; 2 lata od nowości
-    x = w("policz_koszt_auta_tco", cena=100_000, lata=2, km_rocznie=10_000, zuzycie_na_100_km=6, cena_energii=7, oc_ac_rocznie=2000, serwis_rocznie=1000,
-          opony_rocznie=500, parking_mies=100, stopa_alternatywna=0)
-    assert x["skladniki"]["utrata_wartosci"] == pytest.approx(28_500) and x["skladniki"]["badania"] == 0   # po 2 latach zostaje 71,5%
-    assert x["razem"] == pytest.approx(28_500 + 2 * (4200 + 2000 + 1000 + 500 + 1200)) and "gdy_traci_wartosc" not in x
+def test_auto_gotowka_recznie():
+    # 10 000 km × 6 l × 7 zł = 4 200 zł rocznie; polisa 2 000, serwis 1 000, opony 500, parking 100 zł × 12; bez kosztu pieniędzy
+    x = tco(opony_rocznie=500, parking_mies=100, stopa_alternatywna=0)
+    assert x["skladniki"]["utrata_wartosci"] == 40_000 and x["skladniki"]["badania"] == 0 and x["policzone_jako_zero"] == []
+    assert x["razem"] == pytest.approx(40_000 + 2 * (4200 + 2000 + 1000 + 500 + 1200)) == pytest.approx(sum(x["skladniki"].values()))
+    assert x["miesiecznie"] == pytest.approx(x["razem"] / 24) and x["za_km"] == pytest.approx(x["razem"] / 20_000)
 
 
-def test_auto_kredyt_bez_odsetek_i_wejscie():
-    x = w("policz_koszt_auta_tco", finansowanie="kredyt", oprocentowanie_kredytu=0, prowizja_kredytu_pct=0, wklad_wlasny_pct=0)
-    assert x["skladniki"]["finansowanie"] == pytest.approx(0, abs=1e-6)
-    assert w("policz_koszt_auta_tco", z_ac=False)["skladniki"]["ubezpieczenie"] == pytest.approx(5 * 554)
-    z = w("policz_koszt_auta_tco", cena=60_000, wiek_auta=5)["gdy_traci_wartosc"]
-    assert z["wolniej"]["razem"] < z["szybciej"]["razem"]
-    for zle in ({"wiek_auta": 6, "cena": 5e4}, {"wiek_auta": 3}, {"segment": "premium", "finansowanie": "najem"}, {"segment": "hybryda", "paliwo": "on"},
-                {"finansowanie": "najem", "wiek_auta": 2, "cena": 5e4}, {"segment": "tir"}, {"km_rocznie": 0}):
-        with pytest.raises(ValueError):
-            w("policz_koszt_auta_tco", **zle)
+def test_auto_utrata_w_procentach_i_koszt_pieniedzy_edo():
+    x = tco(wartosc_na_koniec=None, utrata_wartosci_pct_rocznie=10)
+    assert x["wartosc_na_koniec"] == pytest.approx(81_000)
+    assert x["skladniki"]["finansowanie"] == pytest.approx(100_000 * (1.0535 ** 2 - 1) * 0.81)
+
+
+def test_auto_badania_z_rozporzadzenia():
+    # nowe auto: badania po 3, 5, 6 i 7 latach (149 zł), gaz +96 zł za każde
+    assert tco(lata=7)["skladniki"]["badania"] == 4 * 149
+    assert tco(lata=7, paliwo="lpg")["skladniki"]["badania"] == 4 * (149 + 96)
+    assert tco(lata=2, wiek_auta=10)["skladniki"]["badania"] == 2 * 149
+
+
+def test_auto_kredyt_recznie():
+    x = tco(finansowanie="kredyt", oprocentowanie_kredytu=0, prowizja_kredytu_pct=5, wklad_wlasny_pct=20, stopa_alternatywna=0)
+    assert x["skladniki"]["finansowanie"] == pytest.approx(4_000)   # 5% od 80 000 zł
+    assert tco(finansowanie="kredyt", oprocentowanie_kredytu=0)["policzone_jako_zero"] == ["opony_rocznie", "parking_mies", "prowizja_kredytu_pct"]
+
+
+def test_auto_najem_recznie():
+    x = w("policz_koszt_auta_tco", finansowanie="najem", rata_najmu_mies=1500, lata=3, km_rocznie=10_000, zuzycie_na_100_km=6, cena_energii=7)
+    assert x["razem"] == pytest.approx(36 * 1500 + 3 * 4200) and x["wartosc_na_koniec"] is None
+    assert "oc_ac_rocznie" in x["policzone_jako_zero"]
+
+
+def test_auto_paliwo_z_komisji_europejskiej():
+    p = json.loads((Path(__file__).resolve().parents[1] / "src/finanse_pl_mcp/dane/paliwa_ke_2026_12.json").read_text(encoding="utf-8"))
+    for k, s in p["skladniki_zl_l"].items():   # cena po końcu obniżki policzona drugi raz ze składników
+        assert round(sum(s.values()) * (1 + p["vat"]), 2) == p["bez_obnizki"][k]
+    assert tco(cena_energii=None)["cena_za_litr_lub_kwh"] == 6.99 and tco(cena_energii=None, ceny_paliw="grudzien_2026")["cena_za_litr_lub_kwh"] == 5.82
+
+
+@pytest.mark.parametrize("zle", [{"cena": None}, {"wartosc_na_koniec": None}, {"utrata_wartosci_pct_rocznie": 10}, {"oc_ac_rocznie": None}, {"serwis_rocznie": None},
+                                 {"zuzycie_na_100_km": None}, {"paliwo": "prad", "cena_energii": None}, {"finansowanie": "kredyt"}, {"finansowanie": "najem"},
+                                 {"wartosc_na_koniec": 100_001}, {"km_rocznie": 0}])
+def test_auto_brak_liczby_to_blad_a_nie_srednia(zle):
+    with pytest.raises(ValueError):
+        tco(**zle)

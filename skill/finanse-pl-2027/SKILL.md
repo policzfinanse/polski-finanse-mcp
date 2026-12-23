@@ -181,7 +181,7 @@ z tych samych własnych pieniędzy (39 632 zł: wpłaty pracownika + PIT).
   po Belce **336 973 zł**; konto 0% traci 20,7% siły nabywczej wpłat. ROD/ROS kupuje tylko beneficjent 800+.
 - **Koszt czekania** (cel: ten sam kapitał na 60. urodziny, 1 000 zł/mies.): start w 40. r.ż. odłożony o 5 lat =
   **1 550 zł** miesięcznie zamiast 1 000 zł; przy tej samej wpłacie o **150 877 zł** mniej. W 50. r.ż.: 2 300 zł.
-- **Auto przez 10 lat** (założenia do podmiany: nowe 120 000 zł, 5-letnie 66 000 zł, 15 000 km, Pb95 5,82 zł): TCO
+- **Auto przez 10 lat** (przykład na wymyślonych autach, liczby podaje użytkownik: nowe 120 000 zł, 5-letnie 66 000 zł, 15 000 km, Pb95 5,82 zł): TCO
   190 111 vs 153 409 zł; kupujący używane i inwestujący różnicę ma po 10 latach **70 629 zł** więcej majątku.
 
 ## 5a3. PIT-38: FIFO i dywidendy zagraniczne

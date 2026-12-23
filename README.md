@@ -20,7 +20,7 @@ emerytalną, porównanie ETF i mieszkanie na wynajem. **Deterministycznie:** ten
 odpowiedź ma artykuł ustawy albo źródło, datę danych i klauzulę edukacyjną.
 
 Zwykły czat zgaduje: myli koszyki 25/100 tys. zł, zapomina, że stawka od 2028 jest zaokrąglana w dół, liczy średnią
-z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (835 testy, w tym złote przypadki
+z dni posiadania konta. Ten serwer nie zgaduje, tylko liczy kodem pokrytym testami (839 testy, w tym złote przypadki
 policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść z fuzzingu, CI na Pythonie 3.10–3.12).
 
 - Python 3.10+, **zero zależności** (biblioteka standardowa). PDF z KID: opcjonalnie `pypdf`.
@@ -65,7 +65,7 @@ policzone ręcznie z ustaw, tabel MF i kart badań oraz 10 000 losowych wejść 
 | `policz_rsu_espp` | akcje pracownicze RSU i ESPP: PIT przy otrzymaniu, Belka przy sprzedaży od razu i później, dzień, z którego bierzesz kurs NBP |
 | `policz_leasing_co2_2027` | auto w JDG: leasing operacyjny, kredyt i gotówka przy limitach kosztów 100, 150 i 225 tys. zł zależnych od emisji CO2 |
 | `policz_luke_zus` | prognoza emerytury z ZUS dla roczników 1965–2005: stopa zastąpienia, luka co miesiąc, także przy dłuższym życiu |
-| `policz_koszt_auta_tco` | ile kosztuje prywatne auto razem, na miesiąc i na kilometr: utrata wartości, paliwo, polisy, serwis, koszt pieniędzy |
+| `policz_koszt_auta_tco` | ile kosztuje prywatne auto razem, na miesiąc i na kilometr: utrata wartości, paliwo, polisy, serwis, koszt pieniędzy; liczby auta podajesz Ty, ceny paliw są z Komisji Europejskiej |
 | `koszt_brokera_ike_ikze_oki` | ile zapłacisz brokerowi za zakup na IKE, IKZE albo OKI: prowizja z minimum, przewalutowanie, opłata za prowadzenie, za zakup i za rok |
 
 Stopy w wejściu podajesz w procentach (`8` = 8%). W wyniku stopy są ułamkami (`0.0085` = 0,85%).
@@ -246,7 +246,7 @@ python -m pip install -e ".[dev,sdk-test]"
 python -m pytest
 ```
 
-835 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
+839 testy sprawdzają liczby 1:1 z modelem źródłowym (`tests/wzorce/`: OKI, kolejność kont, nadpłata, 8 obligacji,
 rebalancing, emerytura i SWR z kalkulatora TS), zerwanie obligacji 1:1 z portem porównywarki i z przykładem MF
 (101,75 zł), PPK na rachunkach ręcznych, koszyki aktywów, ekstrakcję KID (także z PDF), protokół JSON-RPC,
 prawdziwy proces po stdio, **każde z 33 narzędzi przez klienta oficjalnego SDK `mcp`** i deterministyczny ZIP Skilla.
@@ -304,7 +304,7 @@ Pakiet nie łączy się z siecią. Dane publiczne są w nim zapisane na dzień o
 | `wskazniki_kredytowe_2026_11.json` | WIBOR 3M, WIBOR 6M i POLSTR, średnie z listopada 2026 | Eurostat, GPW Benchmark |
 | `obligacje_mf_2026_12.json` | oferta grudzień 2026 | obligacjeskarbowe.pl |
 | `zus_prognoza_2026.json` | waloryzacja kont, płace i limit składek 1999–2071 (od 2026 r. prognoza), tablica GUS | ZUS, GUS, Ministerstwo Finansów, Eurostat |
-| `auto_koszty_2026_12.json` | utrata wartości, spalanie, polisy, serwis i ceny paliw, kwoty orientacyjne | Auto Świat / Info-Ekspert, FmLeasing, Komisja Europejska (paliwa), KNF i poradniki wymienione w pliku. Średnia składka OC: za [finwire.pl](https://finwire.pl/artykuly/srednia-skladka-oc-iii-kwartal-2026), CC BY 4.0 |
+| `paliwa_ke_2026_12.json` | średnie ceny Pb95, ON i LPG w Polsce z 14.12.2026 i ceny bez obniżki podatków, wyliczone ze składników | Komisja Europejska (Weekly Oil Bulletin), Dz.U. 2026 poz. 412, M.P. 2026 poz. 1132 |
 
 ## Zastrzeżenie (licencja MIT / edukacja)
 
@@ -320,7 +320,7 @@ Biblioteka służy do nauki i do obliczeń. Dostajesz ją w stanie, w jakim jest
 **polski-finanse-mcp** is a deterministic, zero-dependency MCP server (stdio) with 33 tools for Polish personal finance in
 2027: the new OKI investment account, IKE/IKZE retirement accounts, treasury bonds, employment vs sole trader, state pension
 gap, 50 ETFs, mortgage overpayment, buy-to-let vs ETF, PIT-38 and more. Every answer cites its statute or source, the data date and
-an educational disclaimer. No network calls, no API keys, 835 tests.
+an educational disclaimer. No network calls, no API keys, 839 tests.
 
 Claude Desktop, Cursor and Google Antigravity use the same `mcpServers` entry:
 
