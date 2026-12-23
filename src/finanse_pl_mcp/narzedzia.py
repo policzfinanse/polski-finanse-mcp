@@ -1957,7 +1957,8 @@ def kolejnosc_wyplat_emerytura_60_90(args: dict) -> dict:
              "`brakuje_pieniedzy_od_wieku`: pierwszy rok, w którym nie ma całej wypłaty. Sprawdzamy do 109 lat; puste pole oznacza, że do tego wieku nie zabrakło. "
              "`najlepsza`: ta, przy której pieniędzy starcza najdłużej, a przy remisie zostaje najwięcej."]
     if k["ikze"] and wiek < 65:
-        uwagi.append("Do 65 lat IKZE jest zamknięte. Jeśli wcześniej brakuje pieniędzy, a na IKZE jeszcze są, to właśnie z tego powodu.")
+        uwagi.append("Przed 65. urodzinami nie wypłacisz części IKZE. Gdy inne konta są puste, liczymy zwrot całego IKZE z podatkiem według skali: 12% do 120 000 zł i 32% od nadwyżki. "
+                     "To, co zostanie, trafia na zwykłe konto. Zakładamy, że kwotę wolną zużywa już inny dochód (art. 20 ust. 1 ustawy o PIT).")
     return _odp(wynik, [oki.ZRODLA_OKI["BELKA"], oki.ZRODLA_OKI["ART25"], oki.ZRODLA_OKI["MP-IKE"], oki.ZRODLA_OKI["PIT"]], uwagi, STAN_23)
 
 

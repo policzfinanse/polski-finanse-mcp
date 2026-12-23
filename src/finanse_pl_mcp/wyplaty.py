@@ -2,6 +2,7 @@
 
 Rok to: wypłata na początku, wzrost całego portfela, podatek OKI na końcu. Rok 1 to 2027. Kwoty nominalne; wypłata i ZUS rosną z inflacją.
 Zwykłe konto: Belka od części zysku w wypłacie, koszt nabycia maleje proporcjonalnie. IKZE: 10% od 65 lat. IKE: bez podatku od 60 lat.
+Gdy przed 65. urodzinami inne konta są puste, wraca całe IKZE: podatek według skali od całej kwoty, a nadwyżka idzie na zwykłe konto.
 OKI: podatek od średniej wartości ponad zwolnienie, płacony z samego OKI.
 """
 from __future__ import annotations
@@ -12,6 +13,11 @@ STRATEGIE = {"proporcjonalnie": "po równo ze wszystkich kont",
              "zwykle_oki_ikze_ike": "najpierw zwykłe konto, potem OKI, IKZE i na końcu IKE",
              "nadwyzka_oki_zwykle_ikze_ike": "najpierw OKI ponad zwolnienie, potem zwykłe konto, IKZE, reszta OKI i na końcu IKE"}
 WIEK_IKE, WIEK_IKZE, KONIEC_SPRAWDZANIA = 60, 65, 110
+
+
+def podatek_zwrotu_ikze(kwota: float) -> float:
+    """Zwrot IKZE przed 65 rokiem życia to przychód z innych źródeł (art. 20 ust. 1 ustawy o PIT). Bez kwoty wolnej, bo zwykle zużywa ją emerytura."""
+    return oki.PIT_PROG_1 * min(kwota, oki.PIT_PROG_KWOTA) + oki.PIT_PROG_2 * max(kwota - oki.PIT_PROG_KWOTA, 0.0)
 
 
 class Konta:
@@ -43,6 +49,15 @@ class Konta:
         self.stan[konto] -= brutto
         return brutto - pod, pod
 
+    def zwroc_ikze(self, netto: float) -> tuple:
+        """Zwrot całego IKZE, gdy zwykłe konto jest już puste; zwraca (na rękę, podatek)."""
+        pod = podatek_zwrotu_ikze(self.stan["ikze"])
+        reszta = self.stan["ikze"] - pod
+        wzieto = min(netto, reszta)
+        self.stan["ikze"] = 0.0
+        self.stan["zwykle"] = self.koszt = reszta - wzieto
+        return wzieto, pod
+
 
 def symuluj(strategia: str, wiek: int, zwykle: float, koszt: float, w_oki: float, ikze: float, ike: float, wyplata_mies: float, zus_mies: float,
             wiek_zus: int, zwrot: float, inflacja: float, zwolnienie_oki: float, stopa_ref: float = oki.STOPA_REF_31_10_2026, do_wieku: int = 90) -> dict:
@@ -69,6 +84,10 @@ def symuluj(strategia: str, wiek: int, zwykle: float, koszt: float, w_oki: float
             wzieto, pod = k.wyplac(konto, zostalo if ile is None else ile, najwyzej)
             zostalo -= wzieto
             rok_pod += pod
+        if zostalo > 0.005 and lat < WIEK_IKZE and k.stan["ikze"] > 0:
+            wzieto, pod = k.zwroc_ikze(zostalo)
+            zostalo -= wzieto
+            rok_pod += pod
         if zostalo > 0.005 and brakuje is None:
             brakuje, starcza = lat, t + 1 - zostalo / potrzeba
         for x in k.stan:
@@ -83,7 +102,7 @@ def symuluj(strategia: str, wiek: int, zwykle: float, koszt: float, w_oki: float
             podatki_dzis += rok_pod / ceny
             przebieg.append({"wiek": lat, "wyplata_na_reke_rok": potrzeba - max(zostalo, 0.0), "podatek_rok": rok_pod, "portfel_na_koniec_roku": sum(k.stan.values())})
         if lat == do_wieku - 1:
-            koniec = sum(k.na_reke(x) for x in k.stan)
+            koniec = sum(k.na_reke(x) for x in k.stan) if do_wieku >= WIEK_IKZE else sum(k.na_reke(x) for x in ("zwykle", "oki", "ike")) + k.stan["ikze"] - podatek_zwrotu_ikze(k.stan["ikze"])
         if lat >= do_wieku - 1 and brakuje is not None:
             break
     return {"podatki": podatki, "podatki_dzis": podatki_dzis, "brakuje_od_wieku": brakuje, "starcza_na_lat": starcza, "zostaje": koniec,

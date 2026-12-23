@@ -434,6 +434,7 @@ def coast_fire(d: dict, p: dict = PARAMS) -> dict:
 def kolejnosc_wyplat(d: dict, p: dict = PARAMS) -> dict:
     """Trzy kolejności: a) po równo, b) zwykłe, OKI, IKZE, IKE, c) OKI ponad zwolnienie, zwykłe, IKZE, reszta OKI, IKE.
 
+    Gdy przed 65. urodzinami inne konta są puste, wraca całe IKZE z podatkiem według skali (bez kwoty wolnej), a nadwyżka idzie na zwykłe konto.
     Rok: wypłata na początku, wzrost, podatek OKI. Pola `_dzis` są w cenach z dziś. `starcza_na_lat`: do pierwszego roku bez pełnej wypłaty (null: nie zabrakło do 110 lat).
     """
     wiek, do, r, i = d.get("wiek", 60), d.get("do_wieku", 90), d.get("zwrot", 0.05), d.get("inflacja", 0.025)
@@ -442,6 +443,9 @@ def kolejnosc_wyplat(d: dict, p: dict = PARAMS) -> dict:
     sr = 1.0 if abs(r) < 1e-12 else r / math.log1p(r)
     belka, ryczalt = p["pit"]["belka"], p["ikze"]["podatek_wyplaty"]
     wynik, najlepsza, rekord = {}, "a", None
+
+    def zwrot_ikze(kw):
+        return p["pit"]["stawka_1"] * min(kw, p["pit"]["prog"]) + p["pit"]["stawka_2"] * max(kw - p["pit"]["prog"], 0.0)
     for s in "abc":
         z, koszt = d.get("zwykle", 0.0), d.get("zwykle_wplacone", d.get("zwykle", 0.0))
         o, x, e = d.get("oki", 0.0), d.get("ikze", 0.0), d.get("ike", 0.0)
@@ -452,7 +456,7 @@ def kolejnosc_wyplat(d: dict, p: dict = PARAMS) -> dict:
             ceny = (1 + i) ** t
             potrzeba = 12 * max(d["wyplata_mies"] - (d.get("zus_mies", 0.0) if wiek + t >= d.get("wiek_zus", 65) else 0.0), 0.0) * ceny
             fz = 1 - belka * max(1 - koszt / z, 0.0) if z > 0 else 1.0     # ile zostaje na rękę z 1 zł ze zwykłego konta
-            fx = 1 - ryczalt if wiek + t >= 65 else 0.0                  # przed 65. urodzinami IKZE jest zamknięte
+            fx = 1 - ryczalt if wiek + t >= 65 else 0.0                  # przed 65. urodzinami nie da się wypłacić części
             if s == "a":
                 razem = z * fz + o + x * fx + e
                 q = min(potrzeba / razem, 1.0) if razem > 0 else 0.0
@@ -473,17 +477,24 @@ def kolejnosc_wyplat(d: dict, p: dict = PARAMS) -> dict:
                     wo, brak = wo + reszta, brak - reszta
                 we = min(e, brak)
             wzieto = wz * fz + wo + wx * fx + we
+            koszt *= 1 - wz / z if z > 0 else 1.0
+            danina_ikze = 0.0
+            if potrzeba - wzieto > 0.005 and wiek + t < 65 and x > 0:
+                danina_ikze = zwrot_ikze(x)
+                ze_zwrotu = min(potrzeba - wzieto, x - danina_ikze)
+                rok_z = wz * (1 - fz)
+                z, wz, koszt = x - danina_ikze - ze_zwrotu, 0.0, x - danina_ikze - ze_zwrotu
+                x, wzieto, danina_ikze = 0.0, wzieto + ze_zwrotu, danina_ikze + rok_z
             if starcza is None and potrzeba - wzieto > 0.005:
                 starcza = t + wzieto / potrzeba
-            koszt *= 1 - wz / z if z > 0 else 1.0
             z, x, e, o = (z - wz) * (1 + r), (x - wx) * (1 + r), (e - we) * (1 + r), o - wo
             danina = min(_stawka_oki(2027 + t, ref, p) * max(o * sr - wolne, 0.0), o * (1 + r))
             o = o * (1 + r) - danina
             if wiek + t < do:
-                rok = wz * (1 - fz) + (wx * (1 - fx) if fx else 0.0) + danina
+                rok = wz * (1 - fz) + (wx * (1 - fx) if fx else 0.0) + danina_ikze + danina
                 podatki, dzis = podatki + rok, dzis + rok / ceny
             if wiek + t == do - 1:
-                zostaje = z - belka * max(z - koszt, 0.0) + o + x * (1 - ryczalt) + e
+                zostaje = z - belka * max(z - koszt, 0.0) + o + (x * (1 - ryczalt) if do >= 65 else x - zwrot_ikze(x)) + e
         wynik |= {f"{s}_podatki": podatki, f"{s}_podatki_dzis": dzis, f"{s}_starcza_na_lat": starcza, f"{s}_zostaje": zostaje,
                   f"{s}_zostaje_dzis": zostaje / (1 + i) ** (do - wiek)}
         klucz = (999.0 if starcza is None else starcza, zostaje)

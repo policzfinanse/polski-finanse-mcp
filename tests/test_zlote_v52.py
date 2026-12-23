@@ -16,8 +16,17 @@ def test_wyplaty_belka_tylko_od_zysku_i_ikze_od_65():
     s = w["strategie"]["zwykle_oki_ikze_ike"]
     assert s["przebieg"][0]["podatek_rok"] == G(12_000 / 0.905 - 12_000) and s["podatki_do_90_lat"] == G(2280)
     assert s["brakuje_pieniedzy_od_wieku"] == 66 and s["starcza_na_lat"] == G(1.81)
-    z = F["kolejnosc_wyplat_emerytura_60_90"]({"koszyki": {"ikze": 500_000}, "wyplata_miesieczna": 1000})
-    assert z["wynik"]["strategie"]["proporcjonalnie"]["brakuje_pieniedzy_od_wieku"] == 60 and "IKZE jest zamknięte" in " ".join(z["zalozenia_i_uwagi"])
+
+
+def test_wyplaty_zwrot_calego_ikze_przed_65():
+    # 14 400 + 32% × 80 000 = 40 000 zł podatku; 160 000 zł na rękę starcza na 160 miesięcy po 1000 zł
+    z = F["kolejnosc_wyplat_emerytura_60_90"]({"koszyki": {"ikze": 200_000}, "wyplata_miesieczna": 1000, "stopa_zwrotu": 0, "inflacja": 0})
+    for s in z["wynik"]["strategie"].values():
+        assert s["przebieg"][0]["podatek_rok"] == G(40_000) and s["podatki_do_90_lat"] == G(40_000) and s["starcza_na_lat"] == G(160 / 12)
+    assert "zwrot całego IKZE" in " ".join(z["zalozenia_i_uwagi"])
+    # od 65 lat zwykła wypłata z 10%
+    z = F["kolejnosc_wyplat_emerytura_60_90"]({"koszyki": {"ikze": 200_000}, "wyplata_miesieczna": 900, "stopa_zwrotu": 0, "inflacja": 0, "wiek": 65})
+    assert z["wynik"]["strategie"]["proporcjonalnie"]["przebieg"][0]["podatek_rok"] == G(1200)
 
 
 def test_wyplaty_oki_stawki_i_zwolnienie():

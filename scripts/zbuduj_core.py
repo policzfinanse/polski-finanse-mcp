@@ -259,6 +259,8 @@ RECZNE = [
     ("kolejnosc_wyplat", {"zwykle": 24_000, "zwykle_wplacone": 12_000, "wyplata_mies": 1000, "zwrot": 0, "inflacja": 0, "wiek": 65, "do_wieku": 67}, {"b_podatki": 2280, "b_starcza_na_lat": 1.81, "b_zostaje": 0},
      "cały zysk 12 000 × 19% = 2 280; na rękę 21 720 z 24 000, czyli 1,81 roku"),
     ("kolejnosc_wyplat", {"ikze": 40_000, "wyplata_mies": 1500, "zwrot": 0, "inflacja": 0, "wiek": 65, "do_wieku": 66}, {"a_podatki": 2000, "a_zostaje": 18_000}, "18 000 / 0,9 = 20 000; zostaje 20 000 × 0,9"),
+    ("kolejnosc_wyplat", {"ikze": 200_000, "wyplata_mies": 5000, "zwrot": 0, "inflacja": 0, "wiek": 62, "do_wieku": 64}, {"a_podatki": 40_000, "b_podatki": 40_000, "a_zostaje": 40_000},
+     "zwrot całego IKZE przed 65: 14 400 + 32% × 80 000 = 40 000; 160 000 - 2 × 60 000"),
     ("kolejnosc_wyplat", {"oki": 300_000, "zwykle": 50_000, "wyplata_mies": 5000, "zwrot": 0, "inflacja": 0, "do_wieku": 61}, {"b_podatki": 1615, "c_podatki": 1190, "a_zostaje": 288_737.142857},
      "b: OKI 290 000, 0,85% × 190 000; c: całe 60 000 z OKI, 0,85% × 140 000; a: OKI 248 571,43, podatek 1 262,86"),
     ("majatek_percentyl", {"aktywa": 0}, {"percentyl": 0.1, "tylko_granica": True}, "poniżej pierwszego progu badania"),

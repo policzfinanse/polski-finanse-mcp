@@ -71,12 +71,18 @@ def wyplaty(d):
                     else:
                         wzieto[c] = bisekcja(lambda y: netto({**wzieto, c: y}) - cel, juz, pelne[c], 80)
             brak = cel - netto(wzieto)
-            if brak > 0.005 and starcza is None:
-                starcza = t + 1 - brak / cel
             rok = sum(pod(c, wzieto[c]) for c in wzieto)
             if k["z"] > 0:
                 baza -= baza * wzieto["z"] / k["z"]
             k = {c: (k[c] - wzieto[c]) for c in k}
+            if brak > 0.005 and lat < 65 and k["x"] > 0:     # zwrot całego IKZE według skali
+                calosc = k["x"]
+                p_zwrotu = 0.12 * calosc if calosc <= 120_000 else 14_400 + 0.32 * (calosc - 120_000)
+                na_zycie = min(brak, calosc - p_zwrotu)
+                rok, brak, k["x"] = rok + p_zwrotu, brak - na_zycie, 0.0
+                k["z"] = baza = calosc - p_zwrotu - na_zycie
+            if brak > 0.005 and starcza is None:
+                starcza = t + 1 - brak / cel
             st = 0.0085 if t == 0 else 0.0071
             op = max(k["o"] * sr - g, 0) * st
             k = {c: v * (1 + r) for c, v in k.items()}

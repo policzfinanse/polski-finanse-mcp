@@ -5,6 +5,10 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
+### Zmienione
+- `kolejnosc_wyplat_emerytura_60_90` i `kolejnosc_wyplat` z `packages/`: gdy przed 65. urodzinami kończą się inne pieniądze, liczymy zwrot całego IKZE z podatkiem według skali
+  (art. 20 ust. 1 ustawy o PIT), a nadwyżka trafia na zwykłe konto. W 5.2.0 wynik mówił wtedy, że pieniędzy zabrakło.
+
 ## [5.2.0] – 2026-12-23
 
 ### Dodane

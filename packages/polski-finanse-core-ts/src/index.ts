@@ -478,6 +478,8 @@ export function kolejnoscWyplat(d: KolejnoscWyplat, p: Params = PARAMS): WynikWy
   const start = [d.zwykle ?? 0, d.zwykle_wplacone ?? d.zwykle ?? 0, d.oki ?? 0, d.ikze ?? 0, d.ike ?? 0] as const;
   wymagaj(Math.min(...start) >= 0, "kwoty nie mogą być ujemne");
   const sr = Math.abs(r) < 1e-12 ? 1 : r / Math.log1p(r), belka = p.pit.belka, ryczalt = p.ikze.podatek_wyplaty;
+  // zwrot IKZE przed 65. urodzinami: skala od całej kwoty, bez kwoty wolnej
+  const zwrotIkze = (k: number) => p.pit.stawka_1 * Math.min(k, p.pit.prog) + p.pit.stawka_2 * Math.max(k - p.pit.prog, 0);
   const w: Record<string, number | string | null> = {};
   let najlepsza: Strategia = "a", rekord: [number, number] | null = null;
   for (const s of ["a", "b", "c"] as const) {
@@ -486,7 +488,7 @@ export function kolejnoscWyplat(d: KolejnoscWyplat, p: Params = PARAMS): WynikWy
       const ceny = (1 + infl) ** t, lat = wiek + t;
       const potrzeba = 12 * Math.max(d.wyplata_mies - (lat >= (d.wiek_zus ?? 65) ? d.zus_mies ?? 0 : 0), 0) * ceny;
       const fz = z > 0 ? 1 - belka * Math.max(1 - koszt / z, 0) : 1; // ile zostaje na rękę z 1 zł ze zwykłego konta
-      const fx = lat >= 65 ? 1 - ryczalt : 0; // przed 65. urodzinami IKZE jest zamknięte
+      const fx = lat >= 65 ? 1 - ryczalt : 0; // przed 65. urodzinami nie da się wypłacić części
       let wz: number, wo: number, wx: number, we: number;
       if (s === "a") {
         const razem = z * fz + o + x * fx + e, q = razem > 0 ? Math.min(potrzeba / razem, 1) : 0;
@@ -507,18 +509,25 @@ export function kolejnoscWyplat(d: KolejnoscWyplat, p: Params = PARAMS): WynikWy
         }
         we = Math.min(e, brak);
       }
-      const wzieto = wz * fz + wo + wx * fx + we;
-      if (starcza === null && potrzeba - wzieto > 0.005) starcza = t + wzieto / potrzeba;
+      let wzieto = wz * fz + wo + wx * fx + we, daninaIkze = 0;
       if (z > 0) koszt *= 1 - wz / z;
+      if (potrzeba - wzieto > 0.005 && lat < 65 && x > 0) { // inne konta są puste, więc wraca całe IKZE, a nadwyżka idzie na zwykłe konto
+        const podatek = zwrotIkze(x), zeZwrotu = Math.min(potrzeba - wzieto, x - podatek);
+        daninaIkze = podatek + wz * (1 - fz);
+        z = koszt = x - podatek - zeZwrotu;
+        wz = x = 0;
+        wzieto += zeZwrotu;
+      }
+      if (starcza === null && potrzeba - wzieto > 0.005) starcza = t + wzieto / potrzeba;
       [z, x, e, o] = [(z - wz) * (1 + r), (x - wx) * (1 + r), (e - we) * (1 + r), o - wo];
       const danina = Math.min(stawkaOki(2027 + t, ref, p) * Math.max(o * sr - wolne, 0), o * (1 + r));
       o = o * (1 + r) - danina;
       if (lat < koniec) {
-        const rok = wz * (1 - fz) + (fx ? wx * (1 - fx) : 0) + danina;
+        const rok = wz * (1 - fz) + (fx ? wx * (1 - fx) : 0) + daninaIkze + danina;
         podatki += rok;
         dzis += rok / ceny;
       }
-      if (lat === koniec - 1) zostaje = z - belka * Math.max(z - koszt, 0) + o + x * (1 - ryczalt) + e;
+      if (lat === koniec - 1) zostaje = z - belka * Math.max(z - koszt, 0) + o + (koniec >= 65 ? x * (1 - ryczalt) : x - zwrotIkze(x)) + e;
     }
     Object.assign(w, { [`${s}_podatki`]: podatki, [`${s}_podatki_dzis`]: dzis, [`${s}_starcza_na_lat`]: starcza, [`${s}_zostaje`]: zostaje,
       [`${s}_zostaje_dzis`]: zostaje / (1 + infl) ** (koniec - wiek) });
