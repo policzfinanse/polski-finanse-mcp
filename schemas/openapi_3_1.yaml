@@ -2,7 +2,7 @@
 openapi: "3.1.0"
 info:
   title: "polski-finanse-mcp: polskie finanse osobiste 2027"
-  version: "5.2.0"
+  version: "5.2.1"
   description: "32 deterministycznych wyliczeń (OKI, IKE, IKZE, obligacje MF, PPK, PIT-38 i inne), te same co w serwerze MCP. Każda odpowiedź podaje źródła, stan danych i klauzulę. Obliczenia edukacyjne, nie stanowią porady inwestycyjnej ani podatkowej (KNF/ESMA). Wynik zależy od założeń podanych w wejściu. Przepisy i oferty sprawdzaj u źródła."
   license:
     name: "MIT"

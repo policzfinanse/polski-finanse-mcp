@@ -5,12 +5,15 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
-### Zmienione
+## [5.2.1] – 2026-12-23
+
+### Naprawione
 - `kolejnosc_wyplat_emerytura_60_90` i `kolejnosc_wyplat` z `packages/`: gdy przed 65. urodzinami kończą się inne pieniądze, liczymy zwrot całego IKZE z podatkiem według skali
   (art. 20 ust. 1 ustawy o PIT), a nadwyżka trafia na zwykłe konto. W 5.2.0 wynik mówił wtedy, że pieniędzy zabrakło.
 - `ulga_na_powrot` i `dzialalnosc` z `bez_pit` na ryczałcie: składki społeczne odliczamy tylko w części przypadającej na opodatkowany przychód (art. 26 ust. 1 pkt 2 ustawy o PIT,
   art. 11 ust. 1 ustawy o ryczałcie). Przy 20 000 zł miesięcznie, stawce 12% i dużym ZUS-ie zysk z ulgi spada z 10 263 zł do 9 286 zł rocznie. Drugi wariant podaje pole
   `zysk_rocznie_przy_odliczeniu_calych_skladek`. Skala i liniowy bez zmian: całe składki są w kosztach firmy (art. 22 ust. 3a, art. 23 ust. 10), a wynik mówi o tym wprost.
+- `packages/` 0.3.1: obie poprawki w Pythonie i TypeScripcie. 361 przypadków kontrolnych.
 
 ## [5.2.0] – 2026-12-23
 

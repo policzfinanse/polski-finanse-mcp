@@ -1,2 +1,2 @@
 """finanse-pl-mcp: deterministyczny serwer MCP z polską matematyką finansów osobistych 2027 (OKI, IKE, IKZE, obligacje)."""
-__version__ = "5.2.0"
+__version__ = "5.2.1"
