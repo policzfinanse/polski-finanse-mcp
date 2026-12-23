@@ -273,6 +273,7 @@ def xirr_z_konstrukcji() -> list:
         koniec, baza = dni[-1] + los.randint(20, 900), date(2018, 1, 1)
         wplaty = [(d, -los.randint(100, 20_000)) for d in dni]
         razem = sum(-k * (1 + stopa) ** ((koniec - d) / 365) for d, k in wplaty)
+        razem = round(razem, 6)
         w.append(("xirr", przeplywy(*(((baza + timedelta(d)).isoformat(), k) for d, k in wplaty), ((baza + timedelta(koniec)).isoformat(), razem)), {"stopa": stopa}))
     return w
 
@@ -305,8 +306,28 @@ def pliki() -> dict:
     return d
 
 
+def prawie_rowne(a, b) -> bool:
+    """Równe z dokładnością do 0,000001: ostatnie cyfry potęg i logarytmów różnią się między systemami."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(prawie_rowne(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(map(prawie_rowne, a, b))
+    if isinstance(a, float) and isinstance(b, (int, float)) or isinstance(b, float) and isinstance(a, int):
+        return abs(a - b) <= 1e-6
+    return a == b
+
+
+def nieaktualne() -> list:
+    def zgodny(f, s):
+        if not f.exists():
+            return False
+        jest = f.read_text(encoding="utf-8")
+        return jest == s or f == WEKTORY and prawie_rowne(json.loads(jest), json.loads(s))
+    return [f for f, s in pliki().items() if not zgodny(f, s)]
+
+
 if __name__ == "__main__":
-    stare = [f for f, s in pliki().items() if not f.exists() or f.read_text(encoding="utf-8") != s]
+    stare = nieaktualne()
     if "--sprawdz" in sys.argv:
         print("nieaktualne: " + ", ".join(f.name for f in stare) if stare else "pakiety aktualne")
         sys.exit(1 if stare else 0)

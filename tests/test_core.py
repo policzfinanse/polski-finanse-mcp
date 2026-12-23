@@ -26,8 +26,13 @@ def _node() -> bool:
 
 
 def test_pliki_pakietow_sa_aktualne():
-    stare = [p.name for p, s in B.pliki().items() if not p.exists() or p.read_text(encoding="utf-8") != s]
-    assert stare == [], "uruchom: python scripts/zbuduj_core.py"
+    assert [p.name for p in B.nieaktualne()] == [], "uruchom: python scripts/zbuduj_core.py"
+
+
+def test_porownanie_plikow_przepuszcza_tylko_ostatnie_cyfry():
+    a = {"x": [1.0, {"y": 2.123456789}], "z": 3}
+    assert B.prawie_rowne(a, {"x": [1, {"y": 2.12345679}], "z": 3})
+    assert not B.prawie_rowne(a, {"x": [1, {"y": 2.1235}], "z": 3}) and not B.prawie_rowne(a, {"x": [1.0], "z": 3}) and not B.prawie_rowne(a, {**a, "z": 4})
 
 
 def test_wektory_obejmuja_kazda_funkcje_i_kazdy_wymagany_temat():
