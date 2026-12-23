@@ -5,15 +5,13 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
 ## [Nieopublikowane]
 
-- `ulga_na_powrot`: na etacie powyżej 25 082 zł brutto miesięcznie składki od części bez PIT liczone od pierwszych zarobków w roku (wcześniej proporcjonalnie, PIT z ulgą wychodził za niski, przy 40 000 zł brutto o 1149 zł rocznie).
-
 ## [6.0.0] – 2026-12-23
 
 ### Dodane
 - Sześć narzędzi, razem 52: `czy_dostales_podwyzke_gus`, `koszt_godziny_zycia`, `kula_sniezna_vs_lawina`, `koszty_tfi_oficjalne_kid`, `jdg_vs_spolka_2027`, `timing_vs_dca_pln`;
   aliasy CLI `podwyzka`, `godzina`, `dlugi`, `koszty-tfi`, `spolka`, `timing`.
 - `koszty_tfi_oficjalne_kid` podaje tylko mediany z dokumentów KID 12 towarzystw. To nie jest cały rynek, a nazw funduszy tu nie ma.
-- `packages/` 0.4.0: te same sześć wzorów w Pythonie i TypeScripcie (`podwyzka`, `godzina_zycia`, `splata_dlugow`, `koszty_tfi`, `jdg_vs_spolka`, `timing_vs_dca`). 510 przypadków kontrolnych.
+- `packages/` 0.4.0: te same sześć wzorów w Pythonie i TypeScripcie (`podwyzka`, `godzina_zycia`, `splata_dlugow`, `koszty_tfi`, `jdg_vs_spolka`, `timing_vs_dca`). 511 przypadków kontrolnych.
 - Miesięczne wskaźniki cen GUS od 1995 r. w `dane/ceny_gus_1995_2026.json`.
 - Trzy narzędzia na danych GUS i NBP, razem 46: `percentyl_zarobkow_gus`, `powiat_finanse_gus`, `marza_bankow_nbp`; aliasy CLI `zarobki`, `powiat`, `banki`.
   W powiecie GUS podaje tylko medianę i średnią, więc miejsce pensji liczymy dla całego kraju.
@@ -22,6 +20,10 @@ Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 - `majatek_netto_percentyl_nbp` i `polska_vs_ue_eurostat` prowadzą do własnych stron na policzfinanse.pl.
 - Inflacja w USA w `usa_1928_2025.json` pochodzi teraz prosto z urzędu BLS (seria CUUR0000SA0), a nie z FRED. Wszystkie wartości są takie same, więc wyniki się nie zmieniają.
 - Dane do losowania historii (`HISTORIA_PLN`) podają właściwy plik GUS przy inflacji: wskaźniki miesiąc do miesiąca. Wcześniej był tam adres wag koszyka. Liczby bez zmian.
+
+### Naprawione
+- `ulga_na_powrot`: na etacie powyżej 25 082 zł brutto miesięcznie składki od części bez PIT liczone od pierwszych zarobków w roku (wcześniej proporcjonalnie, PIT z ulgą wychodził za niski, przy 40 000 zł brutto o 1149 zł rocznie).
+- `cztery_piate_etatu_pl`: składka emerytalna i rentowa do limitu 30-krotności (300 990 zł rocznie w 2027 r.), wcześniej bez limitu.
 
 ## [5.2.1] – 2026-12-23
 

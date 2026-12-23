@@ -5,7 +5,7 @@ Port 1:1 z modułów projektu policzfinanse.pl:
   12% / 32% (próg 120 000 zł), kwota zmniejszająca 3 600 zł; emerytura ZUS = 19,52% utraconego brutto, waloryzowane
   realnie, przez dalsze trwanie życia GUS; różnica netto inwestowana co miesiąc (wpłata z góry); „finansowy piątek”
   = kapitał, który przy wypłacie 4% rocznie oddaje różnicę netto. Składka emerytalna i rentowa do limitu
-  30-krotności z 2027 r. (od v6.0.1, zlecenie 447),
+  30-krotności z 2027 r. (od v6.0.0),
 - podatki_i_koszty_etf.py: stopy efektywne roczne, wpłaty na początku miesiąca, wzrost (1+r)^(1/12),
   TER co miesiąc × (1 − TER)^(1/12); Dist raz w roku wypłaca D = V·d/(1+d), po Belce reinwestuje (koszt nabycia rośnie),
   Acc płaci Belkę dopiero przy sprzedaży.
