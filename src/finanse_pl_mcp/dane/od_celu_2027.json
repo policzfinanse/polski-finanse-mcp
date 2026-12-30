@@ -1,0 +1,31 @@
+{
+ "_status": "szkic przed redakcją",
+ "emerytura": {
+  "krok_cel": "Emerytura z ZUS na rękę",
+  "krok_kapital": "Kapitał, który dopłaci resztę do 95. roku życia",
+  "krok_wynik": "Wpłata co miesiąc od dziś",
+  "gotowe": "Emerytura z ZUS już wystarcza na tę kwotę.",
+  "uwagi": ["Wszystkie kwoty są w dzisiejszych cenach, a zyski ponad inflację to założenia, a nie obietnica.", "Wpłatę podnoś co rok o inflację. Rachunek zakłada konto bez podatku od zysku, czyli IKE.", "Podział na PPK, IKZE, IKE i OKI poda `plan_wplat_na_emeryture_pl`."]
+ },
+ "poduszka": {
+  "krok_cel": "Pełna poduszka",
+  "krok_kapital": "Ile jeszcze brakuje",
+  "krok_wynik": "Odkładaj co miesiąc",
+  "gotowe": "Masz już całą poduszkę.",
+  "uwagi": ["Nie liczę odsetek, więc na koncie z odsetkami zbierzesz ją trochę szybciej."]
+ },
+ "nadplata_kredytu": {
+  "krok_cel": "Rata bez nadpłaty",
+  "krok_kapital": "Odsetki, których nie zapłacisz",
+  "krok_wynik": "Nadpłacaj co miesiąc",
+  "gotowe": "",
+  "uwagi": ["Zakładam stałe oprocentowanie, raty równe i nadpłatę, która skraca kredyt.", "Sprawdź w umowie, czy bank bierze prowizję za nadpłatę w pierwszych latach."]
+ },
+ "wklad_wlasny": {
+  "krok_cel": "Wkład przy cenie z dnia zakupu",
+  "krok_kapital": "Tyle dadzą odsetki po podatku",
+  "krok_wynik": "Odkładaj co miesiąc",
+  "gotowe": "Masz już dość na ten wkład.",
+  "uwagi": ["Odsetki z lokaty są po podatku 19%.", "Notariusz, PCC i remont to osobne pieniądze. Policzy je `sciezka_pierwsze_mieszkanie_pl`.", "Bez podanej zmiany cen i oprocentowania liczę po cenie z dziś i bez odsetek."]
+ }
+}

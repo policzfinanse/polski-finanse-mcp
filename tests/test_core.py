@@ -129,3 +129,10 @@ def test_kod_bez_zaleznosci_i_przegladarki():
     assert set(re.findall(r'from "([^"]+)"', kod)) == {"./params2027.ts", "./blockBootstrapPLN.ts", "./historiaPln.ts"}
     assert not re.search(r"\b(window|document|fetch|localStorage|process|Date\.now|Math\.random|React)\b", kod)
     assert '"dependencies"' not in (TS / "package.json").read_text(encoding="utf-8")
+
+
+def test_rowne_setki_po_latach_kupuja_komplet_obligacji():
+    # wyrocznia 506, ziarno 603: 242 000 zł było w pamięci 241 999,99999999997 zł i przepadała jedna obligacja (13,92 zł na koniec)
+    from finanse_pl_mcp import obligacje as ob
+    assert ob.symuluj_obligacje(ob.obligacja("DOR"), 163700, 114, 0.047, "ike", 0.069)["koniec"] == pytest.approx(302364.48, abs=0.005)
+    assert [ob.pelne_sztuki(x) for x in (241999.99999999997, 242000, 241999.99, 99.99, 0)] == [2420, 2420, 2419, 0, 0]

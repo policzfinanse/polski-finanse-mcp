@@ -1,9 +1,11 @@
 {
-  "pobrano": "2026-12-18T11:40:19.022Z",
-  "miesiacOferty": "2026-12",
-  "zrodlo": "https://www.obligacjeskarbowe.pl/ (strona główna i 8 stron /oferta/…), odczyt 18.12.2026",
+  "pobrano": "2026-12-30",
+  "miesiacOferty": "2027-01",
+  "zrodlo": "Ministerstwo Finansów, bieżąca oferta obligacji oszczędnościowych na styczeń 2027 i 8 listów emisyjnych, https://www.gov.pl/web/finanse/biezaca-oferta2, odczyt 30.12.2026",
   "status": "ok",
-  "uwagi": [],
+  "uwagi": [
+    "Stawki pierwszego okresu, marże i opłaty za wcześniejszy wykup są takie same jak w ofercie z grudnia 2026."
+  ],
   "obligacje": [
     {
       "kod": "OTS",
@@ -15,12 +17,14 @@
       "wyplata": "wykup",
       "pierwsza": 0.02,
       "odsetkiWykup": 0.49,
-      "odsetkiZrodlo": "List emisyjny Ministra Finansów i Gospodarki dla OTS0327, ust. 14: odsetki w dniu wykupu 0,49 zł",
+      "odsetkiZrodlo": "Ministerstwo Finansów, oferta OTS0427: do wypłaty 100,49 zł z jednej obligacji przy wykupie",
       "marza": 0,
       "oplata": 0,
       "oplataTryb": "brak",
       "tylko800": false,
-      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-3-miesieczne-ots"
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-3-miesieczne-ots",
+      "seria": "OTS0427",
+      "listEmisyjny": "nr 144/2026, https://www.gov.pl/attachment/78cd07b3-56d0-4f41-b437-26d67a1e7a46"
     },
     {
       "kod": "ROR",
@@ -35,7 +39,9 @@
       "oplata": 0.5,
       "oplataTryb": "pierwszyOkres",
       "tylko800": false,
-      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-1-roczne-ror"
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-1-roczne-ror",
+      "seria": "ROR0128",
+      "listEmisyjny": "nr 145/2026, https://www.gov.pl/attachment/2dcefda0-aae3-4ddb-bb17-ea38addc5222"
     },
     {
       "kod": "DOR",
@@ -47,11 +53,13 @@
       "wyplata": "miesiac",
       "pierwsza": 0.0415,
       "marza": 0.0015,
-      "marzaZrodlo": "Ministerstwo Finansów, dane o obligacjach detalicznych (xls): DOR1228, marża 0,15 pp z listu emisyjnego, https://www.gov.pl/attachment/7b775a9f-cd3b-465c-8b40-20aaec161b88, odczyt 22.12.2026",
+      "marzaZrodlo": "List emisyjny nr 146/2026 (DOR0129), ust. 16: marża 0,15%",
       "oplata": 0.7,
       "oplataTryb": "pierwszyOkres",
       "tylko800": false,
-      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-2-letnie-dor"
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-2-letnie-dor",
+      "seria": "DOR0129",
+      "listEmisyjny": "nr 146/2026, https://www.gov.pl/attachment/1496bcc5-63ee-41a7-aa25-975ff29b9508"
     },
     {
       "kod": "TOS",
@@ -66,7 +74,9 @@
       "oplata": 1,
       "oplataTryb": "odsetki",
       "tylko800": false,
-      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-3-letnie-tos"
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-3-letnie-tos",
+      "seria": "TOS0130",
+      "listEmisyjny": "nr 147/2026, https://www.gov.pl/attachment/98af9b72-33c2-49d7-98cc-88ba5c2cd000"
     },
     {
       "kod": "COI",
@@ -81,7 +91,9 @@
       "oplata": 2,
       "oplataTryb": "pierwszyOkres",
       "tylko800": false,
-      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-4-letnie-coi"
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-4-letnie-coi",
+      "seria": "COI0131",
+      "listEmisyjny": "nr 148/2026, https://www.gov.pl/attachment/2f998846-0346-4dea-95a9-de448e3cc128"
     },
     {
       "kod": "EDO",
@@ -96,7 +108,9 @@
       "oplata": 3,
       "oplataTryb": "odsetki",
       "tylko800": false,
-      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-10-letnie-edo"
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-10-letnie-edo",
+      "seria": "EDO0137",
+      "listEmisyjny": "nr 149/2026, https://www.gov.pl/attachment/094bed7c-db88-4025-8ca3-49f4c5c20aa1"
     },
     {
       "kod": "ROS",
@@ -111,7 +125,9 @@
       "oplata": 2,
       "oplataTryb": "odsetki",
       "tylko800": true,
-      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-6-letnie-ros"
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-6-letnie-ros",
+      "seria": "ROS0133",
+      "listEmisyjny": "nr 150/2026, https://www.gov.pl/attachment/312d2fb1-b92f-4d1e-8dd2-cb2fcf279c4b"
     },
     {
       "kod": "ROD",
@@ -126,8 +142,12 @@
       "oplata": 3,
       "oplataTryb": "odsetki",
       "tylko800": true,
-      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-12-letnie-rod"
+      "url": "https://www.obligacjeskarbowe.pl/oferta/obligacje-12-letnie-rod",
+      "seria": "ROD0139",
+      "listEmisyjny": "nr 151/2026, https://www.gov.pl/attachment/6649f1ed-5252-43e8-956c-fe272384e7a3"
     }
   ],
-  "sprawdzono": "2026-12-18T11:40:19.022Z"
+  "sprawdzono": "2026-12-18T11:40:19.022Z",
+  "sprzedazOd": "2027-01-01",
+  "sprzedazDo": "2027-01-31"
 }

@@ -83,7 +83,7 @@ def symuluj(cena: float, czynsz: float, lata_lista: list, wklad: float, stopa_kr
     g_cen = (1 + wzrost_cen) ** (1 / 12)
     wartosc, cz = cena, czynsz
     doplaty = suma_podatku = suma_odsetek = 0.0
-    wynik, pierwszy = {}, {}
+    wynik, pierwszy, przeplywy, konce_lat = {}, {}, [], []
     for m in range(max(lata_lista) * 12):
         if m % 12 == 0:
             if m:
@@ -106,11 +106,14 @@ def symuluj(cena: float, czynsz: float, lata_lista: list, wklad: float, stopa_kr
                         "dochod_netto": przychod - podatek - cena * koszty, "rata_kredytu_mies": rata if wklad < 1 else 0.0,
                         "na_plus_minus_mies": cf}
         doplaty += max(-cf, 0.0)
+        przeplywy.append(cf)
         for inw, wla in pary.values():
             (inw if cf < 0 else wla).wplac(abs(cf))
             inw.rosnij(m)
             wla.rosnij(m)
         wartosc *= g_cen
+        if (m + 1) % 12 == 0:
+            konce_lat.append((wartosc, saldo))
         if (m + 1) % 12 == 0 and (m + 1) // 12 in lata_lista:
             n = (m + 1) // 12
             koszt_sp = wartosc * sprzedaz
@@ -124,7 +127,7 @@ def symuluj(cena: float, czynsz: float, lata_lista: list, wklad: float, stopa_kr
             wynik[n] = {"wartosc_mieszkania": wartosc, "saldo_kredytu": saldo, "koszt_sprzedazy": koszt_sp,
                         "podatek_od_sprzedazy": pit, "wlozone_z_kieszeni": start + doplaty, "ryczalt_razem": suma_podatku,
                         "odsetki_kredytu_razem": suma_odsetek, "porownanie": por}
-    return {"koszty_zakupu": zak, "start": start, "rata": rata, "pierwszy_rok": pierwszy, "horyzonty": wynik}
+    return {"koszty_zakupu": zak, "start": start, "rata": rata, "pierwszy_rok": pierwszy, "horyzonty": wynik, "przeplywy": przeplywy, "konce_lat": konce_lat}
 
 
 def czynsz_rownowagi(lata: int, cena: float, **kw) -> float | None:

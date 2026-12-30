@@ -12,6 +12,7 @@ opłata pobierana co miesiąc jako wartość × (1 − TER)^(1/12), wzrost (1 + 
 """
 from __future__ import annotations
 
+import io
 import re
 from pathlib import Path
 
@@ -34,16 +35,33 @@ WZORCE = {
 }
 
 
+MAKS_PDF = 20 << 20
+
+
 def tekst_z_pdf(sciezka: str) -> str:
-    p = Path(sciezka).expanduser()
-    if not p.is_file():
-        raise ValueError(f"nie ma pliku: {p}")
+    # Ścieżkę podaje asystent, a do niego mogła ją podsunąć cudza strona. Dysk sieciowy (\\\\serwer\\udział) oddałby obcemu serwerowi logowanie do Windows, zanim plik się otworzy (1455).
+    s = str(sciezka)
+    if len(s) > 1000 or not s.isprintable() or re.match(r"[\\/]{2}|\w{2,}:", s) or not s.lower().endswith(".pdf") or re.search(r"(?i)(^|[\\/])(con|prn|aux|nul|com\d|lpt\d|conin\$|conout\$)\s*\.[^\\/]*$", s):
+        raise ValueError("podaj zwykłą ścieżkę do pliku .pdf na tym komputerze albo wklej tekst dokumentu w parametrze `tekst`")
+    try:
+        p = Path(s).expanduser()
+        if not p.is_file():                       # urządzenia i potoki nie są plikami, a czytanie z nich nigdy się nie kończy
+            raise OSError
+        with p.open("rb") as f:
+            surowe = f.read(MAKS_PDF + 1)
+    except (OSError, ValueError, RuntimeError):
+        raise ValueError("nie mogę otworzyć tego pliku PDF, sprawdź ścieżkę") from None
+    if b"%PDF" not in surowe[:1024] or len(surowe) > MAKS_PDF:
+        raise ValueError(f"to nie jest plik PDF albo ma ponad {MAKS_PDF >> 20} MB")
     try:
         from pypdf import PdfReader  # type: ignore
     except ImportError as e:  # pragma: no cover - zależy od środowiska
         raise ValueError("Do czytania PDF potrzebny jest pakiet pypdf: pip install pypdf "
                          "(albo wklej tekst KID w parametrze `tekst`).") from e
-    return "\n".join((s.extract_text() or "") for s in PdfReader(str(p)).pages)
+    try:
+        return "\n".join((x.extract_text() or "") for x in PdfReader(io.BytesIO(surowe)).pages[:50])
+    except Exception:  # noqa: BLE001  uszkodzony plik: treści błędu nie pokazuję, bo bywa w niej kawałek pliku
+        raise ValueError("ten plik PDF jest uszkodzony albo zabezpieczony hasłem, wklej jego tekst") from None
 
 
 def _liczba(s: str) -> float:

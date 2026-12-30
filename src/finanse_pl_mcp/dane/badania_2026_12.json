@@ -1,0 +1,395 @@
+{
+ "opis": "Wnioski z badań policzfinanse.pl na polskich danych (NBP, GUS, MF, Eurostat, Robert J. Shiller).",
+ "stan": "2026-12-25",
+ "badania": [
+  {
+   "id": "mieszkania_vs_gielda",
+   "tytul": "Mieszkanie na wynajem, S&P 500 i obligacje EDO w 17 miastach",
+   "odpowiedz": "Za gotówkę mieszkanie zwykle przegrywało z S&P 500 i wygrywało z EDO.",
+   "okres": "III kw. 2006 - III kw. 2026",
+   "strona": "https://policzfinanse.pl/badania/mieszkania-vs-gielda-2006-2026",
+   "wnioski": [
+    "Mieszkania używane zdrożały od 2,9 razy (Wrocław) do 4,4 razy (Łódź), a S&P 500 w złotych po podatku urósł 8,2 razy.",
+    "Żeby mieszkanie za gotówkę dogoniło S&P 500 w 10 lat, czynsz musiał zwykle wynosić 11,7% ceny rocznie. Do dogonienia EDO wystarczyło 0,7%.",
+    "Na kredyt próg dla S&P 500 spada do 6,9%."
+   ],
+   "ograniczenia": "Wynik mocno zależy od momentu zakupu: dla 10 lat próg czynszu wahał się od 2,7% do 20,4%.",
+   "slowa": "mieszkanie wynajem etf edo czynsz nieruchomości giełda miasto",
+   "liczby": {
+    "prog_czynszu_sp500_10_lat_proc": 11.7,
+    "prog_czynszu_edo_10_lat_proc": 0.7,
+    "prog_czynszu_sp500_na_kredyt_proc": 6.9
+   }
+  },
+  {
+   "id": "timing_vs_dca",
+   "tytul": "Czekanie na krach a wpłaty co miesiąc",
+   "odpowiedz": "Na S&P 500 czekanie na spadek typowo kosztowało, na giełdzie w Warszawie było odwrotnie.",
+   "okres": "1995-2026",
+   "strona": "https://policzfinanse.pl/badania/czekanie-na-krach-vs-dca",
+   "wnioski": [
+    "Po 20 latach wpłat po 1000 zł miesięcznie na S&P 500 było zwykle 616 000 zł, a przy czekaniu na spadek o 20% 529 000 zł, typowo 12% mniej.",
+    "Kto co roku trafiał w najgorszy miesiąc, typowo tracił 5% do wpłat co miesiąc.",
+    "W 42% okresów 10-letnich spadek S&P 500 o 20% w ogóle nie przyszedł."
+   ],
+   "ograniczenia": "Okresy zachodzą na siebie. Wynik z polskiej giełdy to w dużej części jeden krach z lat 2008-2009.",
+   "slowa": "krach czekanie wpłaty co miesiąc dca timing spadek dołek",
+   "liczby": {
+    "typowa_roznica_czekania_sp500_20_lat_proc": -12,
+    "okresy_bez_spadku_20_proc_10_lat": 42
+   }
+  },
+  {
+   "id": "inflacja_30_lat",
+   "tytul": "30 lat polskiej inflacji",
+   "odpowiedz": "Od 1995 roku ceny wzrosły 4,6 razy, a pieniądze bez odsetek straciły 78% siły nabywczej.",
+   "okres": "I 1995 - IX 2026",
+   "strona": "https://policzfinanse.pl/badania/30-lat-inflacji-w-polsce",
+   "wnioski": [
+    "100 000 zł bez odsetek od stycznia 1995 kupuje dziś tyle, ile wtedy 21 700 zł.",
+    "Od stycznia 2005 ze 100 000 zł zostało realnie: konto 48 900 zł, lokaty 84 400 zł, EDO 132 500 zł, S&P 500 443 400 zł, złoto 591 300 zł.",
+    "Średnia pensja od 1999 do 2025 wzrosła realnie o 113%."
+   ],
+   "ograniczenia": "Lokaty liczone są od 2005 roku, a EDO od października 2004, bo wcześniej nie ma danych.",
+   "slowa": "inflacja ceny gotówka siła nabywcza lokata konto pensja",
+   "liczby": {
+    "wzrost_cen_razy": 4.6,
+    "100_tys_z_1995_bez_odsetek_realnie": 21700,
+    "100_tys_z_2005_edo_realnie": 132500
+   }
+  },
+  {
+   "id": "mapa_podatkow",
+   "tytul": "IKE, IKZE, OKI czy zwykłe konto: 22 050 kombinacji",
+   "odpowiedz": "Dla pieniędzy na emeryturę wygrywało IKE albo IKZE, a dla potrzebnych wcześniej zwykle OKI.",
+   "okres": "przepisy na 2027 rok",
+   "strona": "https://policzfinanse.pl/badania/mapa-podatkow-oki-ike-ikze-2027",
+   "wnioski": [
+    "Po 60. i 65. urodzinach OKI ani razu nie wygrało samodzielnie.",
+    "W pierwszym progu PIT IKZE wygrywa przez 13 lat, potem IKE. Po 10 latach różnica to 47 zł na 10 000 zł.",
+    "W drugim progu 12 000 zł rocznie przez 20 lat przy 7% daje 615 848 zł na IKZE i 526 382 zł na IKE.",
+    "Dla ETF-u i pieniędzy potrzebnych wcześniej OKI wygrało ze zwykłym kontem w 90% kombinacji."
+   ],
+   "ograniczenia": "To udział pól na siatce założeń, a nie szansa dla konkretnej osoby.",
+   "slowa": "ike ikze oki podatek konto emerytura belka",
+   "liczby": {
+    "ikze_20_lat_prog_32": 615848,
+    "ike_20_lat_prog_32": 526382,
+    "oki_wygrywa_ze_zwyklym_proc_kombinacji": 90
+   }
+  },
+  {
+   "id": "kredyt_2006_2026",
+   "tytul": "Kredyt mieszkaniowy na prawdziwych stopach",
+   "odpowiedz": "Umowa ze stycznia 2021 ze zmienną stopą miała najwyższą ratę o 90% wyższą od pierwszej.",
+   "okres": "2006-2026",
+   "strona": "https://policzfinanse.pl/badania/anatomia-kredytu-2006-2026",
+   "wnioski": [
+    "300 000 zł na 25 lat ze stycznia 2021: pierwsza rata 1416 zł, najwyższa 2687 zł.",
+    "Ta sama umowa ze stałą stopą na 5 lat: najwyższa rata 1947 zł i 58 673 zł odsetek zamiast 121 592 zł.",
+    "Nadpłata 500 zł miesięcznie od 2006 roku kończyła kredyt w sierpniu 2022."
+   ],
+   "ograniczenia": "Jeden przykład: 300 000 zł, 25 lat, raty równe. W styczniu 2023 stała stopa kosztowała dotąd więcej niż zmienna.",
+   "slowa": "kredyt hipoteka rata stopa nadpłata odsetki",
+   "liczby": {
+    "pierwsza_rata_2021": 1416,
+    "najwyzsza_rata_2021": 2687,
+    "odsetki_zmienna": 121592,
+    "odsetki_stala": 58673
+   }
+  },
+  {
+   "id": "demografia_emerytury",
+   "tytul": "Starzenie się powiatów i emerytury roczników 1965-2005",
+   "odpowiedz": "W 2060 roku na osobę w wieku emerytalnym ma przypadać 1,4 osoby w wieku produkcyjnym zamiast 2,4.",
+   "okres": "2025-2060 (prognoza GUS)",
+   "strona": "https://policzfinanse.pl/badania/demografia-i-emerytury-2060",
+   "wnioski": [
+    "Osób w wieku produkcyjnym ma ubyć 30,4%, w 376 z 380 powiatów.",
+    "Rocznik 1985 ze średnią krajową: kobieta po 60. urodzinach dostanie 38,5% ostatniej pensji na rękę, mężczyzna po 65. 49,4%.",
+    "Żeby dojść do 65% pensji, kobieta z rocznika 1985 musiałaby odkładać 2252 zł miesięcznie, mężczyzna 900 zł."
+   ],
+   "ograniczenia": "Prognoza ludności, a nie pewna przyszłość. Praca od 23 lat bez przerw.",
+   "slowa": "emerytura zus demografia powiat rocznik ludność kobieta mężczyzna",
+   "liczby": {
+    "ubytek_w_wieku_produkcyjnym_proc": -30.4,
+    "stopa_zastapienia_kobieta_1985_proc": 38.5,
+    "stopa_zastapienia_mezczyzna_1985_proc": 49.4
+   }
+  },
+  {
+   "id": "koszt_banku",
+   "tytul": "Ile kosztowało trzymanie pieniędzy w banku",
+   "odpowiedz": "50 000 zł na średnim koncie od 2016 roku kupuje dziś tyle, co wtedy 31 815 zł.",
+   "okres": "2015-2026",
+   "strona": "https://policzfinanse.pl/badania/ile-kosztuje-trzymanie-pieniedzy-w-banku",
+   "wnioski": [
+    "Od listopada 2016 z 50 000 zł zrobiło się po podatku: konto 51 997 zł, lokata 60 994 zł, EDO 84 867 zł. Ceny wzrosły o 63,4%.",
+    "Z tych miejsc tylko EDO dogoniło ceny. Kupione w listopadzie 2021 już nie.",
+    "Oszczędności Polaków w bankach straciły od 2015 roku ok. 425 mld zł siły nabywczej."
+   ],
+   "ograniczenia": "Średnie oprocentowanie z NBP. Najlepsze promocje płaciły więcej.",
+   "slowa": "bank konto lokata oszczędności inflacja depozyt",
+   "liczby": {
+    "50_tys_konto_po_10_latach": 51997,
+    "50_tys_lokata_po_10_latach": 60994,
+    "50_tys_edo_po_10_latach": 84867
+   }
+  },
+  {
+   "id": "uop_vs_b2b",
+   "tytul": "Umowa o pracę i B2B aż do emerytury",
+   "odpowiedz": "Kto na B2B nic nie odkłada, ma na emeryturze mniej niż po etacie.",
+   "okres": "przepisy na 2027 rok, 10-30 lat",
+   "strona": "https://policzfinanse.pl/uop-czy-b2b-cale-zycie",
+   "wnioski": [
+    "Tak wyszło we wszystkich 1782 wariantach bez odkładania.",
+    "Budżet firmy 20 000 zł, ryczałt 12%, 30 lat: trzeba odkładać 70% różnicy, ok. 1490 zł miesięcznie.",
+    "Przy budżecie 10 000 zł B2B daje dziś mniej na rękę: 4712 zł zamiast 5718 zł."
+   ],
+   "ograniczenia": "Ten sam koszt dla firmy, 31 dni bez faktury w roku, zysk 4% ponad inflację. Zmiana etatu na B2B przy tych samych warunkach pracy jest zakazana (art. 22 Kodeksu pracy).",
+   "slowa": "b2b etat uop umowa firma ryczałt jdg emerytura",
+   "liczby": {
+    "prog_odkladania_20_tys_ryczalt_12_proc": 70,
+    "b2b_na_reke_10_tys": 4712,
+    "etat_na_reke_10_tys": 5718
+   }
+  },
+  {
+   "id": "wynajem_17_miast",
+   "tytul": "Mieszkanie na wynajem ze wszystkimi kosztami w 17 miastach",
+   "odpowiedz": "Za gotówkę mieszkanie dogoniło S&P 500 w 5 z 697 okresów 10-letnich.",
+   "okres": "2006-2026",
+   "strona": "https://policzfinanse.pl/badania/mieszkania-vs-gielda-2006-2026",
+   "wnioski": [
+    "Z kredytem i 20% wkładu szansa rosła do 32%.",
+    "Z obligacjami EDO mieszkanie za gotówkę wygrało w 79% okresów 10-letnich i we wszystkich 15-letnich.",
+    "Rok zakupu zmieniał więcej niż miasto."
+   ],
+   "ograniczenia": "Czynsz to założenie 5% ceny rocznie. Okresy zachodzą na siebie, osobne są tylko dwa okresy 10-letnie.",
+   "slowa": "mieszkanie wynajem kredyt etf edo miasto pustostan",
+   "liczby": {
+    "wygrane_z_sp500_gotowka": 5,
+    "okresow": 697,
+    "wygrane_z_sp500_kredyt_proc": 32,
+    "wygrane_z_edo_gotowka_proc": 79
+   }
+  },
+  {
+   "id": "zloto",
+   "tytul": "Złoto w Polsce",
+   "odpowiedz": "Przez 10 lat złoto wygrało z inflacją w 94 na 100 przypadków, ale najdłuższe odrabianie trwało 13 lat.",
+   "okres": "1995-2026",
+   "strona": "https://policzfinanse.pl/zloto-w-polsce-1995-2026",
+   "wnioski": [
+    "Przez 5 lat wygrało w 78 na 100 przypadków.",
+    "Zakup ze stycznia 1995 odzyskał siłę nabywczą w lutym 2008.",
+    "Na zwykłym koncie sztabka z marżą 5% zwykle wygrywa z ETC od 4. roku. Na IKE wygrywa ETC.",
+    "ETC ze złotem na OKI płaci podatek od pierwszej złotówki."
+   ],
+   "ograniczenia": "Marża dealera to założenie. Okresy zachodzą na siebie.",
+   "slowa": "złoto sztabka etc inflacja chroni portfel moneta",
+   "liczby": {
+    "wygrane_z_inflacja_5_lat_proc": 78,
+    "wygrane_z_inflacja_10_lat_proc": 94,
+    "miesiecy_do_odrobienia_1995": 157
+   }
+  },
+  {
+   "id": "regula_wyplat",
+   "tytul": "Polska reguła wypłat",
+   "odpowiedz": "4% rocznie przez 30 lat starczyło w 91 na 100 prób na zwykłym koncie i w 95 na 100 na IKE.",
+   "okres": "II 1995 - IX 2026, 10 000 losowań",
+   "strona": "https://policzfinanse.pl/bezpieczna-stopa-wyplat-polska",
+   "wnioski": [
+    "Portfel: 60% S&P 500 i 40% EDO.",
+    "Wypłata, która starczyła w 95 na 100 prób na IKE: 4,00% na danych od 1995 roku i 3,20% na danych od 2000 roku.",
+    "Barierki podnoszą szansę przy 4% do ponad 99,9%, ale w połowie prób najchudszy rok to najwyżej 92% pierwszej wypłaty."
+   ],
+   "ograniczenia": "Wynik mocno zależy od roku, od którego zaczynają się dane.",
+   "slowa": "emerytura wypłata 4 procent swr trinity portfel rentier",
+   "liczby": {
+    "szansa_4_proc_zwykle": 91.3,
+    "szansa_4_proc_ike": 95.1,
+    "bezpieczna_ike_od_1995_proc": 4.0,
+    "bezpieczna_ike_od_2000_proc": 3.2
+   }
+  },
+  {
+   "id": "wklad_10_vs_20",
+   "tytul": "Wkład 10% od razu czy 20% za kilka lat",
+   "odpowiedz": "Zakup od razu wygrał w 65% z 1173 przypadków, ale decydował rok startu.",
+   "okres": "2006-2026, 17 miast",
+   "strona": "https://policzfinanse.pl/wklad-10-czy-20-procent",
+   "wnioski": [
+    "Czekanie przegrywało, gdy ceny rosły szybciej niż typowo 1,9% rocznie przez 3 lata.",
+    "Start w latach 2009-2011: zawsze lepiej było poczekać. Start w 2006 albo od 2015: zawsze lepiej było kupić.",
+    "Po 3 latach 20% wkładu uzbierało 31% czekających."
+   ],
+   "ograniczenia": "Czynsz 5% ceny rocznie i wyższe oprocentowanie za niski wkład to założenia.",
+   "slowa": "wkład własny mieszkanie kredyt czekanie 10 20",
+   "liczby": {
+    "wygrane_od_razu_3_lata_proc": 65,
+    "wygrane_od_razu_2_lata_proc": 61,
+    "uzbieralo_20_proc_wkladu": 31
+   }
+  },
+  {
+   "id": "waluta",
+   "tytul": "Zabezpieczenie kursu dolara w złotych",
+   "odpowiedz": "Od 2005 roku na 10 lat zabezpieczenie wygrało w 19% okresów w akcjach i w 33% w obligacjach.",
+   "okres": "I 1995 - IX 2026",
+   "strona": "https://policzfinanse.pl/ryzyko-walutowe-pln",
+   "wnioski": [
+    "W 2008 roku akcje USA spadły w złotych o 31%, a z zabezpieczeniem o 49%.",
+    "W latach 2000-2003 było odwrotnie: 48% bez zabezpieczenia i 26% z nim.",
+    "W obligacjach USA kurs to większość wahań: 12,3% rocznie zamiast 6,2%."
+   ],
+   "ograniczenia": "Średnie miesięczne, więc dzienne spadki były większe. Okresy zaczęte do 2004 roku wygrywało zabezpieczenie, bo stopy w Polsce były dużo wyższe.",
+   "slowa": "dolar waluta kurs hedge zabezpieczenie hedged pln",
+   "liczby": {
+    "wygrane_zabezpieczenia_akcje_10_lat_proc": 19,
+    "wygrane_zabezpieczenia_obligacje_10_lat_proc": 33,
+    "spadek_2008_zl_proc": -31,
+    "spadek_2008_zabezpieczone_proc": -49
+   }
+  },
+  {
+   "id": "frankowicze",
+   "tytul": "Kredyt we frankach i w złotych, umowy z lat 2006-2011",
+   "odpowiedz": "Kredyt we frankach wyszedł drożej w 66 z 72 miesięcy startu. Najgorzej trafił rocznik 2008.",
+   "okres": "2006 - XI 2026",
+   "strona": "https://policzfinanse.pl/frankowicze-vs-zlotowkowicze",
+   "wnioski": [
+    "300 000 zł na 30 lat z czerwca 2008 r.: raty i dług razem to 758 tys. zł we frankach i 518 tys. zł w złotych.",
+    "Raty we frankach długo były niższe. Różnicę robi dług, który urósł razem z kursem.",
+    "Umowy z lat 2009-2011 wypadły łagodniej, bo frank był już droższy. Przy umowie z 2011 r. różnica to 12 tys. zł."
+   ],
+   "ograniczenia": "Przykładowy kredyt na 300 000 zł, umowa z czerwca. Prawdziwe umowy miały różne marże i spready.",
+   "slowa": "frank franki frankowicze chf kredyt ugoda niewazna umowa",
+   "liczby": {
+    "drozej_we_frankach_miesiecy_z_72": 66,
+    "rocznik_2008_franki_zl": 758000,
+    "rocznik_2008_zlote_zl": 518000
+   }
+  },
+  {
+   "id": "auto_6_klas",
+   "tytul": "Ile naprawdę kosztuje auto, sześć klas",
+   "odpowiedz": "Najtańsze jest małe miejskie, 1574 zł miesięcznie. SUV kosztuje 2666 zł.",
+   "okres": "10 lat, 15 000 km rocznie",
+   "strona": "https://policzfinanse.pl/koszt-auta-6-klas",
+   "wnioski": [
+    "W kompakcie paliwo to 56 745 zł z 252 244 zł. Więcej kosztuje sama utrata wartości, 82 413 zł.",
+    "Elektryk ładowany w domu kosztuje 2279 zł miesięcznie, a tylko na szybkich ładowarkach 2557 zł.",
+    "Od kompaktu elektryk jest tańszy dopiero od 28 600 km rocznie, i to z własnym gniazdkiem."
+   ],
+   "ograniczenia": "Ceny aut, zużycie, serwis i utrata wartości to przykłady, a nie dane o rynku. Do kosztu wlicza się też zysk, który przepada, bo pieniądze stoją w aucie.",
+   "slowa": "auto samochod elektryk suv hybryda paliwo kompakt utrata wartosci",
+   "liczby": {
+    "male_miejskie_mies_zl": 1574,
+    "kompakt_mies_zl": 2102,
+    "elektryk_dom_mies_zl": 2279,
+    "suv_mies_zl": 2666
+   }
+  },
+  {
+   "id": "ike_gdzie_trzymac",
+   "tytul": "Gdzie trzymać IKE: ETF, fundusz, obligacje czy lokata",
+   "odpowiedz": "Przy 30 latach fundusz z opłatą powyżej ok. 0,9% rocznie zjada całą ulgę z IKE.",
+   "okres": "symulacja, wpłaty przez 10, 20 i 30 lat",
+   "strona": "https://policzfinanse.pl/ike-gdzie-trzymac",
+   "wnioski": [
+    "500 zł miesięcznie przez 30 lat: ETF z opłatą 0,20% na IKE daje 704 203 zł, a fundusz z opłatą 2,81% 415 934 zł.",
+    "Brak podatku Belki daje w tym czasie 99 599 zł, a opłaty drogiego funduszu zabierają 288 269 zł.",
+    "Mediana opłaty z 115 funduszy akcji to 2,81%."
+   ],
+   "ograniczenia": "Rynek 8% rocznie przed kosztami i inflacja 2,5% to założenia, a nie prognoza. Prawdziwy fundusz może wypaść lepiej albo gorzej od rynku.",
+   "slowa": "ike oplata fundusz etf lokata edo gdzie trzymac",
+   "liczby": {
+    "oplata_graniczna_30_lat_proc": 0.94,
+    "etf_na_ike_30_lat_zl": 704203,
+    "fundusz_na_ike_30_lat_zl": 415934,
+    "ulga_ike_30_lat_zl": 99599
+   }
+  },
+  {
+   "id": "klin_podatkowy",
+   "tytul": "Ile z kosztu pracy zabierają podatki i składki",
+   "odpowiedz": "Przy koszcie 20 000 zł miesięcznie etat oddaje 45,8%, a ryczałt 12% 25,3%.",
+   "okres": "zasady na 2027 rok",
+   "strona": "https://policzfinanse.pl/kto-placi-najwiecej-podatkow",
+   "wnioski": [
+    "Przy płacy minimalnej jest odwrotnie: etat 37,9%, ryczałt 50,9%, bo firma płaci stałe składki.",
+    "Najwięcej oddaje etat przy koszcie ok. 30 200 zł, 49,9%. Potem część składek się kończy.",
+    "Bez składek emerytalnych i rentowych różnica mocno maleje: 23,0% i 17,0% przy 20 000 zł. Niski procent na ryczałcie to w dużej części niższa emerytura."
+   ],
+   "ograniczenia": "Ten sam budżet firmy dla każdej formy, pełny ZUS, bez kosztów i ulg.",
+   "slowa": "podatki skladki klin etat ryczalt liniowy skala kto placi najwiecej b2b",
+   "liczby": {
+    "etat_20000_proc": 45.8,
+    "ryczalt_20000_proc": 25.3,
+    "etat_minimalna_proc": 37.9,
+    "ryczalt_minimalna_proc": 50.9
+   }
+  },
+  {
+   "id": "dywidendy_vs_acc",
+   "tytul": "Dywidendy czy ETF, który je zostawia",
+   "odpowiedz": "Na zwykłym koncie sprzedaż kawałka ETF-u daje na rękę więcej niż dywidendy: 1499 zł i 1293 zł miesięcznie po 20 latach.",
+   "okres": "symulacja oraz 2006-2026",
+   "strona": "https://policzfinanse.pl/dywidendy-czy-etf-acc",
+   "wnioski": [
+    "Od dywidendy płacisz 19% od całej kwoty, a przy sprzedaży tylko od zysku.",
+    "Na IKE i na OKI nie ma różnicy.",
+    "Prawdziwe lata 2006-2026, 1000 zł miesięcznie w S&P 500 w złotych: 1 098 582 zł bez wypłacania dywidend i 1 075 182 zł z wypłacaniem."
+   ],
+   "ograniczenia": "Symulacja: 1000 zł miesięcznie, zysk 7% rocznie, dywidenda 4%. To założenia, a nie prognoza.",
+   "slowa": "dywidendy dywidenda acc akumulujacy dystrybuujacy etf wyplata",
+   "liczby": {
+    "sprzedaz_mies_zl": 1499,
+    "dywidendy_mies_zl": 1293,
+    "roznica_2006_2026_zl": 23400
+   }
+  },
+  {
+   "id": "ochrona_przed_inflacja",
+   "tytul": "Co chroniło pieniądze przed inflacją w Polsce",
+   "odpowiedz": "W pierwszym roku szoku cen nic nie dawało pewnej ochrony. Przez 10 lat EDO wygrały z cenami w 95 okresach na 100.",
+   "okres": "I 1995 - XI 2026, EDO od 2004",
+   "strona": "https://policzfinanse.pl/co-chroni-przed-inflacja",
+   "wnioski": [
+    "Gdy ceny rosły o ponad 10%, przez rok lokata traciła 12%, EDO 13%, a złoto 8%, po podatku i inflacji.",
+    "Start w marcu 2021 r., 5 lat: złoto +77%, akcje z USA +11%, mieszkanie +1%, EDO −4%, lokata −19%, gotówka −30%.",
+    "Akcje z USA wygrały z cenami w 77 okresach 10-letnich na 100, ale najgorszy wynik to −57%."
+   ],
+   "ograniczenia": "Szok cen był w Polsce dwa razy: w latach 90. i w latach 2021-2022. Lokaty, EDO i mieszkania mają dane tylko z drugiej fali.",
+   "slowa": "inflacja ochrona edo lokata gotowka szok cen",
+   "liczby": {
+    "edo_10_lat_wygrane_proc": 95,
+    "akcje_usa_10_lat_wygrane_proc": 77,
+    "zloto_2021_2026_proc": 77,
+    "gotowka_2021_2026_proc": -30
+   }
+  },
+  {
+   "id": "stala_vs_zmienna",
+   "tytul": "Kredyt: stała stopa na 5 lat czy zmienna",
+   "odpowiedz": "Zmienna wygrywała częściej, ale stała chroniła przed dużą stratą. Stała była tańsza w 76 z 203 startów.",
+   "okres": "I 2005 - XI 2021, po 5 lat",
+   "strona": "https://policzfinanse.pl/stala-czy-zmienna-stopa",
+   "wnioski": [
+    "300 000 zł na 25 lat: stała kosztowała zwykle o 7298 zł więcej przez 5 lat.",
+    "Kredyty z lat 2020-2021 ze stałą stopą były tańsze zwykle o 60 063 zł. Rata zmienna urosła nawet o 1313 zł miesięcznie.",
+    "Kredyty z lat 2008-2012 ze stałą stopą były droższe zwykle o 22 340 zł."
+   ],
+   "ograniczenia": "Od czerwca 2009 r. do października 2020 r. stała stopa to szacunek z rentowności obligacji, bo banki prawie nie dawały takich kredytów.",
+   "slowa": "stala zmienna stopa kredyt hipoteczny wibor rata oprocentowanie",
+   "liczby": {
+    "stala_tansza_startow_z_203": 76,
+    "stala_drozsza_zwykle_zl": 7298,
+    "stala_tansza_2020_2021_zl": 60063
+   }
+  }
+ ]
+}

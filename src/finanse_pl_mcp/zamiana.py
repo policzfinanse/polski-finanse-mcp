@@ -12,7 +12,6 @@ w gotówce bez odsetek (jak w `obligacje.py`).
 """
 from __future__ import annotations
 
-import math
 
 from . import obligacje
 from .obligacje import do_grosza
@@ -147,8 +146,8 @@ def porownaj(stara: dict, k0: int, n: int, stopy: list, nowa: dict, inflacja: fl
                           "podatek_belki": zerw["podatek"],
                           "koszt_zerwania": zerw["oplaty"] + zerw["podatek"],
                           "gotowka_na_nowa": kapital_nowej,
-                          "sztuk_nowej": math.floor(kapital_nowej / NOMINAL),
-                          "reszta_w_gotowce": kapital_nowej - math.floor(kapital_nowej / NOMINAL) * NOMINAL},
+                          "sztuk_nowej": obligacje.pelne_sztuki(kapital_nowej),
+                          "reszta_w_gotowce": kapital_nowej - obligacje.pelne_sztuki(kapital_nowej) * NOMINAL},
         "trzymaj_stara": a_H, "zamien_na_nowa": b_H, "roznica_zamiana_minus_trzymanie": b_H - a_H,
         "wygrywa": "zamiana" if b_H > a_H + 1e-9 else "trzymanie",
         "break_even_miesiac": break_even,

@@ -17,6 +17,7 @@ site/
 # Sekrety
 .env
 .env.*
+.dev.vars
 !.env.example
 *.pem
 *.key

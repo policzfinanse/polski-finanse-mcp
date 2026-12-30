@@ -1,0 +1,312 @@
+{
+ "opis": "Warianty zmian w prawie do symulacji. To nie są druki sejmowe ani obowiązujące prawo.",
+ "stan": "2026-12-24",
+ "projekty": [
+  {
+   "id": "kwota_wolna_60k",
+   "grupa": 1,
+   "nazwa": "Kwota wolna 60 000 zł",
+   "druk_sejmowy": null,
+   "dotyczy": [],
+   "nadpisz": {
+    "pit.2027.kwota_zmniejszajaca": {
+     "bylo": 3600.0,
+     "bedzie": 7200.0
+    }
+   },
+   "dodatkowe": {},
+   "zalozenia": [
+    "Od podatku odejmuje się 12% z 60 000 zł, czyli 7 200 zł zamiast 3 600 zł.",
+    "Próg 120 000 zł i stawki 12% i 32% bez zmian."
+   ]
+  },
+  {
+   "id": "prog_150k",
+   "grupa": 2,
+   "nazwa": "Drugi próg od 150 000 zł",
+   "druk_sejmowy": null,
+   "dotyczy": [],
+   "nadpisz": {
+    "pit.2027.prog": {
+     "bylo": 120000.0,
+     "bedzie": 150000.0
+    }
+   },
+   "dodatkowe": {},
+   "zalozenia": [
+    "Stawka 32% zaczyna się od 150 000 zł dochodu zamiast od 120 000 zł.",
+    "Kwota wolna 30 000 zł bez zmian."
+   ]
+  },
+  {
+   "id": "prog_200k",
+   "grupa": 2,
+   "nazwa": "Drugi próg od 200 000 zł",
+   "druk_sejmowy": null,
+   "dotyczy": [],
+   "nadpisz": {
+    "pit.2027.prog": {
+     "bylo": 120000.0,
+     "bedzie": 200000.0
+    }
+   },
+   "dodatkowe": {},
+   "zalozenia": [
+    "Stawka 32% zaczyna się od 200 000 zł dochodu zamiast od 120 000 zł.",
+    "Kwota wolna 30 000 zł bez zmian."
+   ]
+  },
+  {
+   "id": "belka_15",
+   "grupa": 3,
+   "nazwa": "Podatek Belki 15%",
+   "druk_sejmowy": null,
+   "dotyczy": [],
+   "nadpisz": {
+    "gielda.2027.podatek_proc": {
+     "bylo": 19.0,
+     "bedzie": 15.0
+    },
+    "konta_emerytalne.2027.belka_proc": {
+     "bylo": 19.0,
+     "bedzie": 15.0
+    },
+    "obligacje.2027.belka_proc": {
+     "bylo": 19.0,
+     "bedzie": 15.0
+    }
+   },
+   "dodatkowe": {},
+   "zalozenia": [
+    "Stawka 15% zamiast 19% od zysków z giełdy, funduszy, lokat i obligacji.",
+    "Podatek w OKI bez zmian."
+   ]
+  },
+  {
+   "id": "belka_wolne_10k",
+   "grupa": 3,
+   "nazwa": "Zyski do 10 000 zł rocznie bez podatku",
+   "druk_sejmowy": null,
+   "dotyczy": [
+    "zysk"
+   ],
+   "nadpisz": {},
+   "dodatkowe": {
+    "zysk_bez_podatku": 10000
+   },
+   "zalozenia": [
+    "Kwota 10 000 zł to przykład do dyskusji. Liczone dla zysku ze sprzedaży akcji i ETF-ów, jeden limit na osobę i rok.",
+    "Stawka 19% bez zmian."
+   ]
+  },
+  {
+   "id": "oki_150k",
+   "grupa": 4,
+   "nazwa": "OKI bez podatku do 150 000 zł",
+   "druk_sejmowy": null,
+   "dotyczy": [
+    "oki"
+   ],
+   "nadpisz": {
+    "oki.2027.limit_laczny": {
+     "bylo": 100000.0,
+     "bedzie": 150000.0
+    }
+   },
+   "dodatkowe": {},
+   "zalozenia": [
+    "Limit na oszczędności, 25 000 zł, bez zmian."
+   ]
+  },
+  {
+   "id": "oki_gotowka_50k",
+   "grupa": 4,
+   "nazwa": "OKI: 50 000 zł oszczędności bez podatku",
+   "druk_sejmowy": null,
+   "dotyczy": [
+    "oki"
+   ],
+   "nadpisz": {
+    "oki.2027.limit_oszczednosci": {
+     "bylo": 25000.0,
+     "bedzie": 50000.0
+    }
+   },
+   "dodatkowe": {},
+   "zalozenia": [
+    "Limit razem z inwestycjami, 100 000 zł, bez zmian."
+   ]
+  },
+  {
+   "id": "zdrowotna_nizszy_procent",
+   "grupa": 5,
+   "nazwa": "Niższy procent składki zdrowotnej dla firm",
+   "druk_sejmowy": null,
+   "dotyczy": [
+    "skala",
+    "liniowy"
+   ],
+   "nadpisz": {
+    "zus_zdrowotna.2027.zdrowotna_proc": {
+     "bylo": 9.0,
+     "bedzie": 7.0
+    },
+    "zus_zdrowotna.2027.zdrowotna_liniowy_proc": {
+     "bylo": 4.9,
+     "bedzie": 3.9
+    }
+   },
+   "dodatkowe": {},
+   "zalozenia": [
+    "Skala 7% zamiast 9%, liniowy 3,9% zamiast 4,9%. Procenty to przykład do dyskusji.",
+    "Najniższa składka bez zmian, dlatego firmy z niskim dochodem nic nie zyskują.",
+    "Ryczałt i etat bez zmian."
+   ]
+  },
+  {
+   "id": "zdrowotna_stala",
+   "grupa": 5,
+   "nazwa": "Jedna składka zdrowotna dla firm",
+   "druk_sejmowy": null,
+   "dotyczy": [
+    "skala",
+    "liniowy",
+    "ryczalt"
+   ],
+   "nadpisz": {
+    "zus_zdrowotna.2027.zdrowotna_stala": {
+     "bylo": null,
+     "bedzie": 334.13
+    }
+   },
+   "dodatkowe": {},
+   "zalozenia": [
+    "Każda firma płaci co miesiąc 9% z 75% płacy minimalnej, czyli 334,13 zł, niezależnie od dochodu. To przykład do dyskusji.",
+    "Na liniowym i ryczałcie składka dalej zmniejsza dochód albo przychód na dzisiejszych zasadach.",
+    "Pracownicy na etacie płacą jak dziś."
+   ]
+  },
+  {
+   "id": "minimalna_plus_5",
+   "grupa": 6,
+   "nazwa": "Płaca minimalna i progi ZUS wyższe o 5%",
+   "druk_sejmowy": null,
+   "dotyczy": [],
+   "nadpisz": {
+    "pit.2027.placa_minimalna": {
+     "bylo": [
+      [
+       1,
+       4950.0
+      ]
+     ],
+     "bedzie": [
+      [
+       1,
+       5197.5
+      ]
+     ]
+    },
+    "zus_zdrowotna.2027.podstawa_preferencyjna": {
+     "bylo": [
+      [
+       1,
+       1485.0
+      ]
+     ],
+     "bedzie": [
+      [
+       1,
+       1559.25
+      ]
+     ]
+    },
+    "zus_zdrowotna.2027.zdrowotna_min": {
+     "bylo": [
+      432.54,
+      445.5
+     ],
+     "bedzie": [
+      432.54,
+      467.78
+     ]
+    },
+    "zus_zdrowotna.2027.limit_30": {
+     "bylo": 300990.0,
+     "bedzie": 316040.0
+    },
+    "zus_zdrowotna.2027.podstawa_duzy": {
+     "bylo": 6019.8,
+     "bedzie": 6320.79
+    }
+   },
+   "dodatkowe": {},
+   "zalozenia": [
+    "Kto zarabia mniej niż nowa płaca minimalna, dostaje podwyżkę do niej. Pozostałe pensje bez zmian.",
+    "O 5% rosną: płaca minimalna, podstawa preferencyjnego i dużego ZUS, najniższa składka zdrowotna od lutego i roczny limit składek na emeryturę (do pełnych 10 zł w górę).",
+    "Średnia płaca z końca 2026 roku, od której zależy składka na ryczałcie, bez zmian."
+   ]
+  },
+  {
+   "id": "minimalna_plus_8",
+   "grupa": 6,
+   "nazwa": "Płaca minimalna i progi ZUS wyższe o 8%",
+   "druk_sejmowy": null,
+   "dotyczy": [],
+   "nadpisz": {
+    "pit.2027.placa_minimalna": {
+     "bylo": [
+      [
+       1,
+       4950.0
+      ]
+     ],
+     "bedzie": [
+      [
+       1,
+       5346.0
+      ]
+     ]
+    },
+    "zus_zdrowotna.2027.podstawa_preferencyjna": {
+     "bylo": [
+      [
+       1,
+       1485.0
+      ]
+     ],
+     "bedzie": [
+      [
+       1,
+       1603.8
+      ]
+     ]
+    },
+    "zus_zdrowotna.2027.zdrowotna_min": {
+     "bylo": [
+      432.54,
+      445.5
+     ],
+     "bedzie": [
+      432.54,
+      481.14
+     ]
+    },
+    "zus_zdrowotna.2027.limit_30": {
+     "bylo": 300990.0,
+     "bedzie": 325070.0
+    },
+    "zus_zdrowotna.2027.podstawa_duzy": {
+     "bylo": 6019.8,
+     "bedzie": 6501.38
+    }
+   },
+   "dodatkowe": {},
+   "zalozenia": [
+    "Kto zarabia mniej niż nowa płaca minimalna, dostaje podwyżkę do niej. Pozostałe pensje bez zmian.",
+    "O 8% rosną: płaca minimalna, podstawa preferencyjnego i dużego ZUS, najniższa składka zdrowotna od lutego i roczny limit składek na emeryturę (do pełnych 10 zł w górę).",
+    "Średnia płaca z końca 2026 roku, od której zależy składka na ryczałcie, bez zmian."
+   ]
+  }
+ ]
+}

@@ -14,7 +14,11 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "packages/polski-finanse-core-py/src"))
-from polski_finanse_core import FUNKCJE  # noqa: E402
+sys.path.insert(0, str(REPO / "src"))
+from finanse_pl_mcp import reguly  # noqa: E402
+from polski_finanse_core import FUNKCJE as CORE  # noqa: E402
+
+FUNKCJE = {**CORE, **{f"reguly.{n}": (lambda d, f=f: f(**d)) for n, f in reguly.FUNKCJE.items()}}
 
 STOPY = {"mnoznik_cen", "realnie", "kwotowo", "mediana", "oplata", "dsti_dzis", "dsti_po_zmianie", "percentyl", "percentyl_bez_poprawki_na_ceny", "a_starcza_na_lat", "b_starcza_na_lat", "c_starcza_na_lat", "akcje_obligacje", "akcje_zloto", "akcje_gotowka", "obligacje_zloto", "obligacje_gotowka", "zloto_gotowka", "strata_realna", "zabraklo",
          "spadek_typowy", "spadek_trudny", "spadek_w_historii", "stawka", "stopa", "rocznie", "najwiekszy_spadek"}
@@ -50,6 +54,11 @@ def roznice(a, b, pola=None) -> tuple:
         if any(isinstance(v, (bool, str)) or v is None for v in (x, y)) or k in CALE:
             zle += [] if x == y else [f"{k}: {x} i {y}"]
             continue
+        if isinstance(x, list) and isinstance(y, list) and len(x) == len(y) and x and isinstance(x[0], dict):     # np. lata obok siebie
+            for i, (p, q) in enumerate(zip(x, y)):
+                z, a1, b1 = roznice(p, q)
+                zle, kwoty, stopy = zle + [f"{k}[{i}].{o}" for o in z], max(kwoty, a1), max(stopy, b1)
+            continue
         if isinstance(x, list) and isinstance(y, list) and len(x) == len(y):
             r = max((abs(a - b) for a, b in zip(x, y)), default=0.0)
         else:
@@ -71,6 +80,9 @@ def sprawdz() -> dict:
     for w, z_ts in zip(wektory, ts):
         z_py, wzor = python(w), "blad" if w.get("blad") else w["wynik"]
         pola = None if w["wzorzec"] == "serwer" or wzor == "blad" else list(wzor)
+        if w["wzorzec"] == "wyrocznia":     # tu nie ma tolerancji: każde pole ma być identyczne
+            bledy += [f"{w['id']}: wzorzec {wzor}, Python {z_py}, TypeScript {z_ts}"] if not wzor == z_py == z_ts else []
+            continue
         for nazwa, a, b, p in (("Python i TypeScript", z_py, z_ts, None), ("wzorzec i Python", wzor, z_py, pola), ("wzorzec i TypeScript", wzor, z_ts, pola)):
             zle, k, s = roznice(a, b, p)
             kwoty, stopy = max(kwoty, k), max(stopy, s)

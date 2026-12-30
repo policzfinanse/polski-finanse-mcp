@@ -1,0 +1,1817 @@
+{
+ "opis": "40 badań policzfinanse.pl. Buduje scripts/zbuduj_badania_40.py, nie poprawiaj ręcznie.",
+ "stan": "2026-12-27",
+ "badania": [
+  {
+   "nr": "1",
+   "id": "mieszkania_vs_gielda",
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "średnie ceny transakcyjne m2 (BaRN), kursy, oprocentowanie nowych kredytów mieszkaniowych",
+     "url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "stawki każdej serii EDO",
+     "url": "https://www.finanse.mf.gov.pl/dlug-publiczny/obligacje-detaliczne/wyszukiwarka-obligacji"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 z dywidendami, średnie miesięczne. Dane: Robert J. Shiller, shillerdata.com",
+     "url": "https://shillerdata.com/"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "WIBOR 3M, średnie miesięczne",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "najwyższa taksa notarialna, Dz.U. 2024 poz. 1566",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1566/text.pdf"
+    }
+   ]
+  },
+  {
+   "nr": "2",
+   "id": "timing_vs_dca",
+   "zrodla": [
+    {
+     "instytucja": "GPW",
+     "co": "WIG (z dywidendami), zamknięcie ostatniej sesji miesiąca",
+     "url": "https://www.gpw.pl/archiwum-notowan"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 z dywidendami, średnie miesięczne. Dane: Robert J. Shiller, shillerdata.com",
+     "url": "https://shillerdata.com/"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "średnie kursy dolara i stopa referencyjna (od marca 1998)",
+     "url": "https://api.nbp.pl/"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "WIBOR 3M jako procent od gotówki przed marcem 1998",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    }
+   ]
+  },
+  {
+   "nr": "3",
+   "id": "inflacja_30_lat",
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna i roczna, średnia płaca w gospodarce narodowej",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "oprocentowanie i opłaty każdej serii EDO",
+     "url": "https://www.gov.pl/web/finanse/obligacje-detaliczne"
+    },
+    {
+     "instytucja": "NBP i EBC",
+     "co": "średnie oprocentowanie nowych lokat do 1 roku (od 2005 r.)",
+     "url": "https://data-api.ecb.europa.eu/service/data/MIR/M.PL.B.L22.F.R.A.2250.PLN.N"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "kursy dolara, cena złota od 2013 r.",
+     "url": "https://api.nbp.pl/"
+    },
+    {
+     "instytucja": "Bank Światowy",
+     "co": "cena złota w dolarach do 2012 r.",
+     "url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 z dywidendami, średnie miesięczne. Dane: Robert J. Shiller, shillerdata.com",
+     "url": "https://shillerdata.com/"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "ceny według działów wydatków, HICP dla Polski od 1999 r.",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table"
+    }
+   ]
+  },
+  {
+   "nr": "4",
+   "id": "mapa_podatkow",
+   "zrodla": [
+    {
+     "instytucja": "Ustawa o OKI",
+     "co": "Dz.U. 2026 poz. 1098: stawka 0,85% w 2027 roku, wolne 100 000 zł, w tym 25 000 zł oszczędności",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    },
+    {
+     "instytucja": "Ustawa o PIT",
+     "co": "Dz.U. 2026 poz. 592: 19% od zysku, skala, 10% od wypłaty z IKZE",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "EDO z oferty na grudzień 2026",
+     "url": "https://www.gov.pl/web/finanse/obligacje-detaliczne"
+    },
+    {
+     "instytucja": "polski-finanse-core",
+     "co": "wspólne wzory i parametry na 2027 rok",
+     "url": "https://github.com/policzfinanse/polski-finanse-mcp"
+    }
+   ]
+  },
+  {
+   "nr": "6",
+   "id": "kredyt_2006_2026",
+   "zrodla": [
+    {
+     "instytucja": "NBP i EBC",
+     "co": "średnie oprocentowanie nowych i renegocjowanych kredytów mieszkaniowych w zł (zmienne albo stałe do 3 miesięcy; stałe powyżej 1 roku)",
+     "url": "https://data-api.ecb.europa.eu/service/data/MIR"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "WIBOR 3M, średnie miesięczne",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    }
+   ]
+  },
+  {
+   "nr": "7",
+   "id": "demografia_emerytury",
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "prognoza ludności na lata 2023-2060, powiaty, płeć i wiek, scenariusz główny",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ludnosc/prognoza-ludnosci/prognoza-ludnosci-na-lata-2023-2060,11,1.html"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "Bank Danych Lokalnych: ludność i udział osób w wieku poprodukcyjnym w powiatach 2010-2025",
+     "url": "https://bdl.stat.gov.pl/bdl/start"
+    },
+    {
+     "instytucja": "ZUS",
+     "co": "waloryzacja konta i subkonta",
+     "url": "https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/wskazniki"
+    },
+    {
+     "instytucja": "GUS, Monitor Polski 2026 poz. 319",
+     "co": "średnie dalsze trwanie życia do wyliczania emerytur",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/319/text.pdf"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "płace, inflacja i PKB do 2060 roku (wytyczne z września 2026)",
+     "url": "https://www.gov.pl/web/finanse/wytyczne-sytuacja-makroekonomiczna"
+    }
+   ]
+  },
+  {
+   "nr": "8",
+   "id": "koszt_banku",
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "średnie oprocentowanie trwających depozytów gospodarstw domowych w zł (tabela 1)",
+     "url": "https://static.nbp.pl/dane/statystyka/inne/stopy_proc_pl_srdW.xlsx"
+    },
+    {
+     "instytucja": "EBC, dane NBP",
+     "co": "stan depozytów gospodarstw domowych",
+     "url": "https://data.ecb.europa.eu/data/datasets/BSI"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "kurs euro z ostatniego dnia miesiąca",
+     "url": "https://api.nbp.pl/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "oprocentowanie i opłaty serii EDO i TOS",
+     "url": "https://www.gov.pl/web/finanse/obligacje-detaliczne1"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    }
+   ]
+  },
+  {
+   "nr": "8b",
+   "id": "uop_vs_b2b",
+   "zrodla": [
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "PIT: skala, podatek liniowy, 19% od zysku (Dz.U. 2026 poz. 592)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "stawki ryczałtu (Dz.U. 2025 poz. 843)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "składki ZUS (Dz.U. 2026 poz. 1474)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "wpłaty do PPK (Dz.U. 2026 poz. 192)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "OKI: stawka na 2027 r. i zwolnienie, art. 26 i 43 (Dz.U. 2026 poz. 1098)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    },
+    {
+     "instytucja": "Monitor Polski",
+     "co": "limit wpłat na IKE w 2027 r. (M.P. 2026 poz. 1081)",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf"
+    },
+    {
+     "instytucja": "Monitor Polski",
+     "co": "limit wpłat na IKZE w 2027 r. (M.P. 2026 poz. 1062)",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "średnie dalsze trwanie życia (M.P. 2026 poz. 319)",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/319/text.pdf"
+    }
+   ]
+  },
+  {
+   "nr": "9",
+   "id": "wynajem_17_miast",
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "średnie ceny transakcyjne m2 (BaRN), kursy, oprocentowanie nowych kredytów mieszkaniowych",
+     "url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "stawki każdej serii EDO",
+     "url": "https://www.finanse.mf.gov.pl/dlug-publiczny/obligacje-detaliczne/wyszukiwarka-obligacji"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 z dywidendami, średnie miesięczne. Dane: Robert J. Shiller, shillerdata.com",
+     "url": "https://shillerdata.com/"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "WIBOR 3M, średnie miesięczne",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "najwyższa taksa notarialna, Dz.U. 2024 poz. 1566",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1566/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "PCC 2% od kupna mieszkania, Dz.U. 2026 poz. 191",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/191/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "ryczałt od najmu 8,5% i 12,5% ponad 100 000 zł",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf"
+    }
+   ]
+  },
+  {
+   "nr": "10",
+   "id": "zloto",
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "cena złota od 2013 r. i kursy dolara",
+     "url": "https://api.nbp.pl/"
+    },
+    {
+     "instytucja": "Bank Światowy",
+     "co": "cena uncji złota w dolarach 1995-2012",
+     "url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "oprocentowanie i opłaty każdej serii EDO",
+     "url": "https://www.gov.pl/web/finanse/obligacje-detaliczne"
+    },
+    {
+     "instytucja": "Dane: Robert J. Shiller, shillerdata.com",
+     "co": "S&P 500 z dywidendami",
+     "url": "https://shillerdata.com/"
+    },
+    {
+     "instytucja": "Sejm (ELI)",
+     "co": "PIT: art. 10 ust. 1 pkt 8 lit. d i art. 30b",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "instytucja": "Sejm (ELI)",
+     "co": "OKI: art. 26 i 43",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    }
+   ]
+  },
+  {
+   "nr": "11",
+   "id": "regula_wyplat",
+   "zrodla": [
+    {
+     "instytucja": "Dane: Robert J. Shiller, shillerdata.com",
+     "co": "S&P 500 z dywidendami",
+     "url": "https://shillerdata.com/"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "kurs dolara",
+     "url": "https://api.nbp.pl/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "oprocentowanie każdej serii EDO",
+     "url": "https://www.gov.pl/web/finanse/obligacje-detaliczne"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    },
+    {
+     "instytucja": "Sejm (ELI)",
+     "co": "OKI: art. 26 i 43",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    }
+   ]
+  },
+  {
+   "nr": "12",
+   "id": "wklad_10_vs_20",
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "średnie ceny transakcyjne m2 (BaRN), kursy, oprocentowanie nowych kredytów mieszkaniowych",
+     "url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "stawki każdej serii EDO",
+     "url": "https://www.finanse.mf.gov.pl/dlug-publiczny/obligacje-detaliczne/wyszukiwarka-obligacji"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "WIBOR 3M, średnie miesięczne",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "najwyższa taksa notarialna, Dz.U. 2024 poz. 1566",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1566/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "bez PCC od pierwszego mieszkania (art. 9 pkt 17 ustawy), Dz.U. 2026 poz. 191",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/191/text.pdf"
+    }
+   ]
+  },
+  {
+   "nr": "13",
+   "id": "waluta",
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "kursy średnie dolara i euro, stopa referencyjna od 1998 r.",
+     "url": "https://api.nbp.pl/"
+    },
+    {
+     "instytucja": "Rezerwa Federalna",
+     "co": "stopa Fed Funds i rentowność 10-letnich obligacji USA, H.15",
+     "url": "https://www.federalreserve.gov/releases/h15/"
+    },
+    {
+     "instytucja": "EBC",
+     "co": "stopa podstawowa",
+     "url": "https://data.ecb.europa.eu/"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "stopa jednodniowa w Polsce do lutego 1998 r. i WIBOR 3M",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 z dywidendami, średnie miesięczne. Dane: Robert J. Shiller, shillerdata.com",
+     "url": "https://shillerdata.com/"
+    }
+   ]
+  },
+  {
+   "nr": "14",
+   "id": "frankowicze",
+   "zrodla": [
+    {
+     "instytucja": "Szwajcarski Bank Narodowy",
+     "co": "CHF LIBOR 3M do 2021 r., potem SARON",
+     "url": "https://data.snb.ch/api/cube/zimoma/data/csv/en?dimSel=D0(3M0,SARON)&fromDate=2005-01"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "WIBOR 3M, średnie miesięczne",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_st_m?format=JSON&geo=PL&int_rt=IRT_M3&int_rt=IRT_M6"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "średnie oprocentowanie nowych kredytów mieszkaniowych w złotych",
+     "url": "https://static.nbp.pl/dane/statystyka/inne/stopy_proc_pl_srdW.xlsx"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "kurs średni franka, tabela A",
+     "url": "https://api.nbp.pl/api/exchangerates/rates/a/chf/"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "ceny, wskaźniki miesięczne",
+     "url": "https://stat.gov.pl/"
+    },
+    {
+     "instytucja": "KNF",
+     "co": "zasady porównania i kursy o 3% od średniego, prezentacja dla sejmowej Komisji Finansów Publicznych, 3.02.2015",
+     "url": "https://www.knf.gov.pl/knf/pl/komponenty/img/Prezentacja_KNF_na_posiedzeniu_KFP_60582.pdf"
+    },
+    {
+     "instytucja": "Komisja Europejska",
+     "co": "zamiennik CHF LIBOR, rozporządzenie wykonawcze (UE) 2021/1847",
+     "url": "https://eur-lex.europa.eu/eli/reg_impl/2021/1847/oj"
+    }
+   ]
+  },
+  {
+   "nr": "15",
+   "id": "auto_6_klas",
+   "zrodla": [
+    {
+     "instytucja": "Komisja Europejska",
+     "co": "ceny paliw, Weekly Oil Bulletin",
+     "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "prąd w domu ze wszystkimi opłatami, nrg_pc_204",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table"
+    },
+    {
+     "instytucja": "KNF",
+     "co": "średnia polisa OC i AC, biuletyn 3/2026",
+     "url": "https://www.knf.gov.pl/publikacje_i_opracowania/dane_statystyczne?articleId=101130&p_id=18"
+    },
+    {
+     "instytucja": "MF",
+     "co": "oprocentowanie EDO w pierwszym roku",
+     "url": "https://www.obligacjeskarbowe.pl/"
+    },
+    {
+     "instytucja": "GreenWay Polska",
+     "co": "cennik szybkiego ładowania, sprawdzony 25.12.2026",
+     "url": "https://greenwaynetwork.com/pl/cennik/"
+    }
+   ]
+  },
+  {
+   "nr": "16",
+   "id": "ike_gdzie_trzymac",
+   "zrodla": [
+    {
+     "instytucja": "Dokumenty KID towarzystw funduszy",
+     "co": "opłaty 115 funduszy akcji, tylko liczby zbiorcze",
+     "url": "https://policzfinanse.pl/raporty/koszty-tfi-2027"
+    },
+    {
+     "instytucja": "MF",
+     "co": "warunki EDO",
+     "url": "https://www.obligacjeskarbowe.pl/"
+    },
+    {
+     "instytucja": "PKO BP, Biuro Maklerskie",
+     "co": "opłata za IKE-Obligacje",
+     "url": "https://www.pkobp.pl/media_files/toip-pdf/82337.pdf?id=1"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "oprocentowanie nowych lokat",
+     "url": "https://static.nbp.pl/dane/statystyka/inne/stopy_proc_pl_srdW.xlsx"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "ceny",
+     "url": "https://stat.gov.pl/"
+    }
+   ]
+  },
+  {
+   "nr": "17",
+   "id": "klin_podatkowy",
+   "zrodla": [
+    {
+     "instytucja": "Ustawy i obwieszczenia",
+     "co": "PIT, ZUS i zdrowotna na 2027 r.",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "Budżety gospodarstw domowych w 2025 r., tablice 19, 30 i 37",
+     "url": "https://stat.gov.pl/"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "VAT, akcyza, spożycie i oszczędności gospodarstw",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag"
+    }
+   ]
+  },
+  {
+   "nr": "18",
+   "id": "dywidendy_vs_acc",
+   "zrodla": [
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "ustawa o PIT, art. 30a i 30b: 19% od dywidendy i od zysku ze sprzedaży",
+     "url": "https://isap.sejm.gov.pl/"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "ustawa o OKI, Dz.U. 2026 poz. 1098",
+     "url": "https://dziennikustaw.gov.pl/"
+    },
+    {
+     "instytucja": "GPW",
+     "co": "roczniki statystyczne, stopy dywidendy",
+     "url": "https://www.gpw.pl/statystyki-gpw"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 i dywidendy",
+     "url": "https://shillerdata.com/"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "kurs dolara",
+     "url": "https://nbp.pl/"
+    }
+   ]
+  },
+  {
+   "nr": "19",
+   "id": "ochrona_przed_inflacja",
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "ceny miesięcznie od 1995 r.",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    },
+    {
+     "instytucja": "NBP i EBC",
+     "co": "oprocentowanie nowych lokat od 2005 r.",
+     "url": "https://nbp.pl/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "każda seria EDO od października 2004 r.",
+     "url": "https://www.gov.pl/web/finanse/obligacje-detaliczne"
+    },
+    {
+     "instytucja": "NBP i Bank Światowy",
+     "co": "cena złota i kurs dolara",
+     "url": "https://api.nbp.pl/"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 z dywidendami",
+     "url": "https://shillerdata.com/"
+    },
+    {
+     "instytucja": "GPW",
+     "co": "WIG od stycznia 1995 r.",
+     "url": "https://www.gpw.pl/"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "ceny mieszkań w 17 miastach od III kwartału 2006 r.",
+     "url": "https://nbp.pl/publikacje/cykliczne-materialy-analityczne-nbp/rynek-nieruchomosci/"
+    }
+   ]
+  },
+  {
+   "nr": "20",
+   "id": "stala_vs_zmienna",
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "średnie oprocentowanie nowych kredytów mieszkaniowych",
+     "url": "https://static.nbp.pl/dane/statystyka/inne/stopy_proc_pl_srdW.xlsx"
+    },
+    {
+     "instytucja": "GPW Benchmark",
+     "co": "WIBOR 3M",
+     "url": "https://gpwbenchmark.pl/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "przetargi obligacji 5-letnich",
+     "url": "https://www.gov.pl/web/finanse/bony-i-obligacje-hurtowe1"
+    },
+    {
+     "instytucja": "UKNF",
+     "co": "stanowisko z 27.06.2023 r. o zmianie stałej stopy",
+     "url": "https://www.knf.gov.pl/knf/pl/komponenty/img/Stanowisko_UKNF_dot_ryzyka_przedplaty_w_umowach_o_kredyt_hipoteczny_z_okresowo_stala_stopa_procentowa_82902.pdf"
+    }
+   ]
+  },
+  {
+   "nr": "21",
+   "id": "emerytura_kobiety_i_mezczyzny",
+   "tytul": "Ta sama pensja, a emerytura kobiety i mężczyzny",
+   "odpowiedz": "Rocznik 1985, cały czas średnia krajowa: kobieta przechodzi na emeryturę w wieku 60 lat i dostaje 4 263 zł brutto, mężczyzna w wieku 65 lat 6 006 zł. Różnica to 1 743 zł, czyli 41%.",
+   "okres": "zasady na 2027 rok, roczniki 1975-1995",
+   "wnioski": [
+    "Przy medianie pensji jest to 3 409 zł i 4 802 zł.",
+    "Różnicy nie robi płeć, tylko 5 lat. Tablica GUS jest wspólna: kapitał dzieli się przez 268,9 miesiąca w wieku 60 lat i przez 222,7 w wieku 65 lat. Kobieta, która pracuje do 65. roku życia, dostaje tyle samo.",
+    "Z 1 743 zł różnicy 885 zł daje krótszy czas wypłaty, 752 zł pięć lat dodatkowych składek, a 106 zł pięć dodatkowych waloryzacji.",
+    "Kobieta dostaje emeryturę o 5 lat wcześniej, więc suma jej wypłat jest większa mniej więcej do 77. roku życia.",
+    "Dwa lata przerwy na dziecko obniżają emeryturę o 81 zł miesięcznie, bo składki w tym czasie płaci państwo. Dwa lata bez żadnych składek obniżają ją o 235 zł.",
+    "Różnica na rękę to 1 376 zł miesięcznie. Żeby ją wyrównać od 60. roku życia, trzeba wpłacać na IKE 1 328 zł miesięcznie od 2027 roku. Kto urodził się w 1995 roku, wpłaca 783 zł, bo ma więcej czasu.",
+    "Samo PPK z podstawową wpłatą pokrywa 26% tej różnicy, a przelew z pracy jest niższy o 207 zł."
+   ],
+   "ograniczenia": "Płace, inflacja i PKB od 2026 roku pochodzą z wytycznych Ministerstwa Finansów. Prawdziwe wyjdą inne, więc to model, a nie wyliczenie ZUS. Tablica GUS jest wspólna dla kobiet i mężczyzn. Biorę dzisiejszą dla obu osób. Gdy ludzie będą żyć dłużej, obie emerytury wyjdą niższe.",
+   "liczby": {
+    "roznica_brutto_srednia_1985_zl": 1743,
+    "kobieta_60_brutto_srednia_1985_zl": 4263,
+    "mezczyzna_65_brutto_srednia_1985_zl": 6006,
+    "kobieta_60_brutto_mediana_1985_zl": 3409,
+    "mezczyzna_65_brutto_mediana_1985_zl": 4802,
+    "ike_mies_zeby_wyrownac_1985_zl": 1328
+   },
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "rozkład wynagrodzeń w czerwcu 2026, mediana",
+     "url": "https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/rozklad-wynagrodzen-w-gospodarce-narodowej-w-czerwcu-2026-r-,32,30.html"
+    },
+    {
+     "instytucja": "GUS, Monitor Polski",
+     "co": "średnie dalsze trwanie życia, tablica z 2026 roku",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/319/text.pdf"
+    },
+    {
+     "instytucja": "ZUS",
+     "co": "waloryzacja konta i subkonta",
+     "url": "https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/wskazniki/waloryzacja-skladki-i-kapitalu-poczatkowego/wskazniki-waloryzacji-rocznej"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "wytyczne makroekonomiczne do 2060 roku",
+     "url": "https://www.gov.pl/web/finanse/wytyczne-sytuacja-makroekonomiczna"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "składki w czasie zasiłku macierzyńskiego i urlopu wychowawczego, art. 18 ust. 5b, 6 i 14 (Dz.U. 2026 poz. 1474)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "ustawa emerytalna, art. 24-26 (Dz.U. 2026 poz. 1533)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1533/text.pdf"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "22",
+   "id": "pensja_o_tej_samej_sile",
+   "tytul": "Ile zarabiać w 2027 roku, żeby żyć jak za średnią pensję z 2000, 2010 i 2020",
+   "odpowiedz": "Żeby w 2027 roku kupić tyle samo co za średnią pensję z 2010 roku, trzeba zarabiać 5 785 zł brutto. Prognozowana średnia to 10 033 zł, więc sklep i rachunki podrożały wolniej niż pensje.",
+   "okres": "2000-2027",
+   "wnioski": [
+    "Średnia z 2000 roku to 1 924 zł. Tyle samo kupi w 2027 roku 4 527 zł. Średnia z 2020 roku, 5 167 zł, odpowiada 7 866 zł.",
+    "Na rękę: pensji z 2010 roku odpowiada 4 150 zł, a z 2020 roku 5 680 zł. Prognozowana średnia na 2027 rok to 7 169 zł na rękę.",
+    "Mieszkanie z drugiej ręki w 7 największych miastach: roczna średnia pensja brutto wystarczała na 8,0 m² w 2006 roku, 7,0 m² w 2010, 9,3 m² w 2015, 8,1 m² w 2020 i 9,2 m² w 2026. Mieszkania nie uciekły więc od 2010 roku, ale od 2015 roku pensja nie nadrabia już ich cen.",
+    "Warszawa: 5,0 m² w 2010 roku i 6,8 m² w 2026.",
+    "Od 2010 roku najwięcej metrów przybyło w mieście Kielce: z 9,3 do 14,0 m². Na końcu listy jest Zielona Góra: z 12,8 do 13,2 m².",
+    "Od 2010 do 2025 roku średnia pensja urosła realnie o 63%. Najbardziej w przeliczeniu na: ubrania i buty (271% więcej). Najmniej na: utrzymanie mieszkania i energia (36% więcej).",
+    "W euro średnia pensja wzrosła z 480 euro w 2000 roku do 2 206 euro w 2026. W złocie z 49,4 do 17,8 grama, a w 2020 roku było to 23,1 grama."
+   ],
+   "ograniczenia": "Średnia to nie typowa pensja: środkowa pracująca osoba zarabia mniej. Średnią biorę, bo tylko ją GUS podaje w ten sam sposób od 2000 roku. Średnia pensja brutto w gospodarce narodowej według GUS. Lata 2026 i 2027 to prognoza z wytycznych Ministerstwa Finansów, tak samo inflacja w tych latach.",
+   "liczby": {
+    "potrzeba_w_2027_brutto_za_srednia_2000_zl": 4527,
+    "potrzeba_w_2027_brutto_za_srednia_2010_zl": 5785,
+    "potrzeba_w_2027_brutto_za_srednia_2020_zl": 7866,
+    "srednia_2027_prognoza_brutto_zl": 10033.0,
+    "srednia_2027_prognoza_na_reke_zl": 7169,
+    "metry_za_roczna_pensje_7_miast_2010": 7.0,
+    "metry_za_roczna_pensje_7_miast_2026": 9.2
+   },
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "przeciętne wynagrodzenie od 1950 roku",
+     "url": "https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/przecietne-miesieczne-wynagrodzenie-w-gospodarce-narodowej-w-latach-1950-2025,2,1.html"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "roczne wskaźniki cen",
+     "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultstronaopisowa/5239/1/1/rocznewskaznikicentowarowiuslugkonsumpcyjnychod1950roku_2.csv"
+    },
+    {
+     "instytucja": "GUS, Bank Danych Lokalnych",
+     "co": "ceny według grup zakupów",
+     "url": "https://bdl.stat.gov.pl/bdl/start"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "ceny mieszkań w 17 miastach",
+     "url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "kursy walut i cena złota",
+     "url": "https://api.nbp.pl/"
+    },
+    {
+     "instytucja": "Bank Światowy",
+     "co": "cena złota w dolarach do 2012 roku",
+     "url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "prognoza płac i inflacji na 2026 i 2027 rok",
+     "url": "https://www.gov.pl/web/finanse/wytyczne-sytuacja-makroekonomiczna"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "23",
+   "id": "kredyt_po_inflacji",
+   "tytul": "Kredyt mieszkaniowy 2004-2026 po odjęciu inflacji",
+   "odpowiedz": "Po odjęciu inflacji kredyt ze zmienną stopą kosztował rocznie od 0,1% (umowy z 2019 roku) do 4,5% (umowy z 2023 roku).",
+   "okres": "I 2004 - XI 2026",
+   "wnioski": [
+    "Umowa z 2008 roku na 300 000 zł: do dziś 206 893 zł odsetek, ale po inflacji to koszt 71 110 zł. Resztę oddałeś w pieniądzach, które były już mniej warte.",
+    "Rata z 2008 roku zabierała na starcie 112% średniej pensji na rękę, a w 2026 roku 26%.",
+    "Inflacja była wyższa niż oprocentowanie nowego kredytu w 36 z 274 miesięcy. Najdłużej od marca 2021 do sierpnia 2023, najwięcej o 9,1%.",
+    "Tani dług nie znaczy lekka rata. Przy umowie z września 2021 rata poszła z 1 409 zł do 2 667 zł. Przez 3 lata było 75 153 zł odsetek, a inflacja zjadła z długu 75 693 zł.",
+    "Stała stopa na 5 lat wyszła taniej w 76 z 203 sprawdzonych miesięcy umowy. Zwykle była droższa o 7 298 zł. Dla umów z 2020 i 2021 roku wygrała 23 razy na 23 i oszczędziła zwykle 60 063 zł.",
+    "Stała stopa jest więc ceną za spokój, a nie sposobem na zarobek: nikt nie wie wcześniej, czy trafi na rok 2012 czy 2021."
+   ],
+   "ograniczenia": "Średnie NBP zaczynają się w styczniu 2005. Dla umów z 2004 roku stopa to szacunek: WIBOR 3M plus 1,72 pkt proc., czyli typowa różnica z 2005 roku. Wynik rocznika to środkowa z 12 umów, po jednej z każdego miesiąca. Świeże umowy mają mało rat, więc ich koszt w złotych jest niski. Porównuj je po rocznym koszcie w procentach.",
+   "liczby": {
+    "koszt_po_inflacji_umowy_2008_zl": 71110,
+    "odsetki_umowy_2008_zl": 206893,
+    "najdrozszy_rocznik_koszt_roczny_po_inflacji_proc": 4.54,
+    "najtanszy_rocznik_koszt_roczny_po_inflacji_proc": 0.12,
+    "miesiecy_z_inflacja_powyzej_stopy": 36,
+    "miesiecy_razem": 274
+   },
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "średnie oprocentowanie kredytów mieszkaniowych od stycznia 2005",
+     "url": "https://static.nbp.pl/dane/statystyka/inne/stopy_proc_pl_srdW.xlsx"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "WIBOR 3M, średnie miesięczne",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "przeciętne wynagrodzenie",
+     "url": "https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/przecietne-miesieczne-wynagrodzenie-w-gospodarce-narodowej-w-latach-1950-2025,2,1.html"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "24",
+   "id": "start_odkladania",
+   "tytul": "Ile kosztuje start odkładania 5 i 10 lat później",
+   "odpowiedz": "Symulacja, nie obietnica: rocznik 1995, 500 zł miesięcznie na IKE, zysk 4% ponad inflację. Start w 2027 roku daje 306 262 zł w wieku 60 lat, a start 5 lat później 224 439 zł.",
+   "okres": "symulacja od 2027 roku, roczniki 1975-2005",
+   "wnioski": [
+    "Różnica to 81 823 zł, choć przez te 5 lat nie wpłacasz tylko 30 000 zł. Resztę zarobiłyby pieniądze, które miałyby najwięcej czasu.",
+    "Żeby dogonić, trzeba potem wpłacać 682 zł zamiast 500 zł. Przy starcie 10 lat później już 974 zł.",
+    "Rocznik 1985 dogania kwotą 771 zł po 5 latach i 1 392 zł po 10. Rocznik 2005 po 5 latach potrzebuje 649 zł.",
+    "IKZE, rocznik 1995: 5 lat później to razem 93 196 zł mniej w pierwszym progu i 99 196 zł w drugim. W tym zwrot podatku, którego nie będzie: 3 600 zł albo 9 600 zł.",
+    "PPK przy medianie pensji, rocznik 1995: zapis 5 lat później to 49 913 zł mniej. Firma i państwo nie wpłacą 8 490 zł, a w kieszeni zostanie 10 724 zł.",
+    "Wynik zależy od zysku. Na IKE rocznik 1995 traci na 5 latach 49 769 zł przy 2% i 104 570 zł przy 5% ponad inflację."
+   ],
+   "ograniczenia": "Symulacja, nie obietnica. Zysk 2%, 4% i 5% rocznie to zysk ponad inflację, co roku taki sam. Prawdziwy będzie skakał i może być ujemny. Dopłata 240 zł nie rośnie z cenami, więc co roku jest warta mniej. Bez opłat za prowadzenie konta i funduszu.",
+   "liczby": {
+    "ike_5_lat_pozniej_mniej_zl": 81823,
+    "ike_start_2027_zl": 306262,
+    "ike_zeby_dogonic_po_5_latach_mies_zl": 682,
+    "ike_zeby_dogonic_po_10_latach_mies_zl": 974,
+    "ppk_5_lat_pozniej_mniej_zl": 49913
+   },
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "rozkład wynagrodzeń w czerwcu 2026, mediana",
+     "url": "https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/rozklad-wynagrodzen-w-gospodarce-narodowej-w-czerwcu-2026-r-,32,30.html"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "płace i inflacja do 2060 roku",
+     "url": "https://www.gov.pl/web/finanse/wytyczne-sytuacja-makroekonomiczna"
+    },
+    {
+     "instytucja": "Dziennik Ustaw i Monitor Polski",
+     "co": "wpłaty i dopłaty do PPK (Dz.U. 2026 poz. 192)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw i Monitor Polski",
+     "co": "limit wpłat na IKE w 2027 roku (M.P. 2026 poz. 1081)",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw i Monitor Polski",
+     "co": "limit wpłat na IKZE w 2027 roku (M.P. 2026 poz. 1062)",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw i Monitor Polski",
+     "co": "podatek przy wypłacie z IKZE i zwolnienia dla IKE i PPK (Dz.U. 2026 poz. 592)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "25",
+   "id": "bledy_inwestora",
+   "tytul": "10 błędów małego inwestora na polskich danych 1995-2026",
+   "odpowiedz": "Z 10 znanych błędów 6 kosztowało w prawie każdym okresie od 1995 roku. Pozostałe 4 czasem się opłacały, i to też pokazujemy.",
+   "okres": "I 1995 - IX 2026",
+   "wnioski": [
+    "1. Konto bez odsetek: z 10 000 zł przez 10 lat traciło się zwykle 4 015 zł w porównaniu z obligacjami EDO.",
+    "2. Fundusz za 2,5% zamiast za 0,2%: na 10 000 zł przez 20 lat 11 713 zł mniej na akcjach z USA i 7 156 zł na akcjach z GPW.",
+    "3. Sprzedaż po spadku o 20% i powrót po roku: na GPW kosztowała w 58% okresów, zwykle 1 077 zł. Na akcjach z USA kosztowała tylko w 4% okresów, a zwykle dawała 1 888 zł więcej, bo spadki z lat 2000-2002 i 2008 trwały dłużej niż rok.",
+    "4. Czekanie na krach do 5 lat: na akcjach z USA kosztowało w 65% okresów, zwykle 6 648 zł. Na GPW w 32%, a zwykle dawało 1 958 zł więcej.",
+    "5. Zwykłe konto przez 20 lat przy 500 zł miesięcznie w akcje z USA: 42 047 zł mniej niż na IKE, 25 280 zł mniej niż na IKZE i 31 584 zł mniej niż na OKI.",
+    "6. Bez PPK przez 10 lat: 15 297 zł mniej, nawet jeśli odkładasz tyle samo sam.",
+    "7. Bez poduszki i ze sprzedażą w dołku: zwykle 9 086 zł mniej na akcjach z USA i 4 630 zł na GPW.",
+    "8. Prowizja 5 zł od zakupu za 200 zł: 3 082 zł mniej po 20 latach.",
+    "9. Pogoń za zwycięzcą ostatniego roku: kosztowała tylko w 21% okresów, zwykle dawała 19 730 zł więcej, a w najgorszym zabrała 12 507 zł. To kilka długich trendów z jednej historii, a nie przepis na przyszłość.",
+    "10. Bez wyrównywania proporcji przez 20 lat: na akcjach z USA kosztowało w 55% okresów, zwykle 1 241 zł."
+   ],
+   "ograniczenia": "Błąd 7: 30 000 zł i wydatek 10 000 zł w najgorszym miesiącu. To najgorszy możliwy moment, więc wynik pokazuje skrajny przypadek, a nie średni. Okresy zachodzą na siebie, więc 100 startów to nie 100 niezależnych prób. Polska giełda ma tylko jedną historię od 1995 roku.",
+   "liczby": {
+    "konto_bez_odsetek_10_tys_10_lat_koszt_zl": 4015,
+    "droga_oplata_usa_10_tys_20_lat_koszt_zl": 11713,
+    "droga_oplata_gpw_10_tys_20_lat_koszt_zl": 7156,
+    "czekanie_na_krach_usa_koszt_zl": 6648,
+    "panika_usa_koszt_zl": -1888,
+    "bez_ike_20_lat_koszt_zl": 42047,
+    "bez_ppk_10_lat_koszt_zl": 15297,
+    "bledow_ktore_kosztowaly_prawie_zawsze": 6
+   },
+   "zrodla": [
+    {
+     "instytucja": "GPW",
+     "co": "WIG z dywidendami",
+     "url": "https://www.gpw.pl/archiwum-notowan"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 z dywidendami. Dane: Robert J. Shiller, shillerdata.com",
+     "url": "https://shillerdata.com/"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "kurs dolara, stopa referencyjna, oprocentowanie lokat, cena złota",
+     "url": "https://api.nbp.pl/"
+    },
+    {
+     "instytucja": "Bank Światowy",
+     "co": "cena złota w dolarach do 2012 roku",
+     "url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "stawki wszystkich serii EDO i COI",
+     "url": "https://www.obligacjeskarbowe.pl/"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    },
+    {
+     "instytucja": "Biura maklerskie",
+     "co": "tabele opłat, minimalna prowizja na GPW (adresy w bazie: konta_emerytalne_koszty)",
+     "url": "https://dane.policzfinanse.pl/"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "26",
+   "id": "koszt_dziecka",
+   "tytul": "Ile kosztuje wychowanie dziecka od urodzenia do 18. urodzin",
+   "odpowiedz": "Po urodzeniu pierwszego dziecka wydatki średniej rodziny rosną o 1 490 zł miesięcznie, czyli o 321 751 zł przez 18 lat. Świadczenia i ulga oddają 208 117 zł. Do zapłacenia zostaje 113 634 zł, około 526 zł miesięcznie.",
+   "okres": "18 lat, w cenach z listopada 2026",
+   "wnioski": [
+    "W rodzinie, która wydaje mało, to 224 306 zł przez 18 lat, a w mieście od 500 tysięcy mieszkańców 438 493 zł. Po odjęciu świadczeń w dużym mieście zostaje 230 376 zł.",
+    "Drugie dziecko podnosi wydatki domu dużo mniej, o 786 zł miesięcznie i 169 696 zł przez 18 lat. To mniej niż świadczenia. Część rzeczy już jest w domu, ale rodzice mogą też wydawać mniej na siebie.",
+    "Inny sposób liczenia: ile z wydatków domu przypada na dziecko. Wtedy jedno dziecko to 287 289 zł przez 18 lat, a każde z dwojga 267 720 zł.",
+    "Gdy ceny rosną, a 800+ stoi w miejscu, świadczenia przez 18 lat są warte 166 812 zł zamiast 208 117 zł. Wtedy przy pierwszym dziecku zostaje do zapłacenia 154 939 zł.",
+    "Gdy oboje rodzice wrócą do pracy po roku, program Aktywny Rodzic daje 24 000 zł więcej, ale dochodzi koszt opieki.",
+    "Nie ma tu zarobków, których rodzic nie dostał w czasie przerwy, ani raty za większe mieszkanie. Trzeba je doliczyć osobno."
+   ],
+   "ograniczenia": "To mówi, o ile rosną wydatki domu, a nie ile zużywa dziecko. Rodzice często ograniczają wtedy własne wydatki, więc wynik może być za niski. Dlatego obok stoi drugi sposób: udział dziecka w wydatkach domu według skali OECD, której używa GUS. Bez utraconych zarobków rodzica i bez większego mieszkania na kredyt. Raty kapitału GUS nie zalicza do wydatków.",
+   "liczby": {
+    "wydatki_mies_pierwsze_dziecko_zl": 1490,
+    "wydatki_18_lat_pierwsze_dziecko_zl": 321751,
+    "zostaje_po_swiadczeniach_18_lat_pierwsze_dziecko_zl": 113634,
+    "wydatki_mies_drugie_dziecko_zl": 786,
+    "wydatki_18_lat_drugie_dziecko_zl": 169696,
+    "zostaje_po_swiadczeniach_18_lat_drugie_dziecko_zl": -38421,
+    "swiadczenia_i_ulga_18_lat_zl": 208117,
+    "swiadczenia_gdy_stoja_w_miejscu_zl": 166812,
+    "pierwsze_dziecko_duze_miasto_18_lat_zl": 438493
+   },
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "Budżety gospodarstw domowych w 2025 r., tablice 3, 30, 31 i 34",
+     "url": "https://stat.gov.pl/obszary-tematyczne/warunki-zycia/dochody-wydatki-i-warunki-zycia-ludnosci/budzety-gospodarstw-domowych-w-2025-r-,9,24.html"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "miesięczne wskaźniki cen konsumpcyjnych",
+     "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultstronaopisowa/4741/1/1/miesieczne_wskazniki_cen_towarow_i_uslug_konsumpcyjnych_od_1982_roku__3.csv"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "inflacja do 2060 roku",
+     "url": "https://www.gov.pl/web/finanse/wytyczne-sytuacja-makroekonomiczna"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "kiedy zaczyna się szkoła (Dz.U. 2026 poz. 820, art. 35 ust. 2)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/820/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "800+ (Dz.U. 2026 poz. 508, art. 5 ust. 1)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/508/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "ulga na dziecko w PIT (Dz.U. 2026 poz. 592, art. 27f ust. 2)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "Aktywny Rodzic (aktywnie w domu) (Dz.U. 2026 poz. 532, art. 19 ust. 2 i art. 20 ust. 1)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/532/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "Dobry Start (Dz.U. 2021 poz. 1092, § 5 ust. 1)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2021/1092/text.pdf"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "27",
+   "id": "samochod_drugi_czynsz",
+   "tytul": "Samochód jako drugi czynsz, cztery auta przez 10 lat",
+   "odpowiedz": "Nowy kompakt kosztuje 1 638 zł miesięcznie, a nowy SUV na kredyt 2 324 zł. 8-letnie małe auto kosztuje 1 057 zł, 5-letni kompakt 1 451 zł. Tyle wychodzi po dodaniu wszystkich wydatków, a nie samego paliwa.",
+   "okres": "10 lat od 2027 roku, 12 000 km rocznie",
+   "wnioski": [
+    "W nowym kompakcie paliwo to 28% rachunku. Przez 10 lat auto traci 82 413 zł na wartości, a paliwo kosztuje 54 522 zł.",
+    "Kto wybierze 8-letnie małe auto zamiast nowego kompaktu, w dniu zakupu ma w kieszeni 90 000 zł. Gdy odkłada całą różnicę w obligacjach EDO, po 10 latach ma o 82 407 zł więcej niż właściciel nowego auta, już po odjęciu ceny, za którą tamten sprzeda swoje.",
+    "W akcjach z USA (S&P 500) typowy wynik z ostatnich 30 lat to 136 299 zł, a najgorszy 16 050 zł. W 31% okresów obligacje dałyby więcej.",
+    "Przy nowym SUV-ie na kredyt różnica wobec małego auta to 162 267 zł w obligacjach i 215 192 zł w akcjach z USA (S&P 500). Same odsetki kosztują 37 207 zł.",
+    "Ceny aut, serwis i utrata wartości to przykłady. Zanim zdecydujesz, wpisz liczby ze swojego auta."
+   ],
+   "ograniczenia": "Ceny aut, zużycie paliwa, serwis z oponami, parking i utrata wartości to przykłady, a nie dane o rynku. Żaden urząd ich nie podaje. Podstaw swoje liczby. Nie ma tu ryzyka, że stare auto się zepsuje i trzeba kupić następne, ani różnicy w bezpieczeństwie. Na końcu jedno auto ma 18 lat, a drugie 10.",
+   "liczby": {
+    "nowy_kompakt_miesiecznie_zl": 1638,
+    "male_auto_8_lat_miesiecznie_zl": 1057,
+    "kompakt_5_lat_miesiecznie_zl": 1451,
+    "nowy_suv_na_kredyt_miesiecznie_zl": 2324,
+    "nowy_kompakt_utrata_wartosci_10_lat_zl": 82413,
+    "nowy_kompakt_paliwo_10_lat_zl": 54522,
+    "roznica_kompakt_i_male_auto_w_edo_zl": 82407,
+    "roznica_kompakt_i_male_auto_w_akcjach_usa_typowo_zl": 136299
+   },
+   "zrodla": [
+    {
+     "instytucja": "Komisja Europejska",
+     "co": "ceny paliw, Weekly Oil Bulletin",
+     "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+    },
+    {
+     "instytucja": "KNF",
+     "co": "średnia składka OC i AC, biuletyn 3/2026",
+     "url": "https://www.knf.gov.pl/publikacje_i_opracowania/dane_statystyczne?articleId=101130&p_id=18"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "cena badania technicznego, Dz.U. 2025 poz. 1223",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1223/text.pdf"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "oprocentowanie nowych kredytów konsumpcyjnych, październik 2026",
+     "url": "https://static.nbp.pl/dane/statystyka/inne/stopy_proc_pl_srdW.xlsx"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "warunki EDO0137",
+     "url": "https://www.obligacjeskarbowe.pl/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "inflacja do 2060 roku",
+     "url": "https://www.gov.pl/web/finanse/wytyczne-sytuacja-makroekonomiczna"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 z dywidendami, przeliczone na złote kursem NBP",
+     "url": "https://shillerdata.com/"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "28",
+   "id": "nadplata_okres_czy_rata",
+   "tytul": "Nadpłata kredytu, krótszy okres czy niższa rata",
+   "odpowiedz": "Niższa rata i dokładanie różnicy daje co do grosza to samo, co skrócenie kredytu. Przy nadpłacie 500 zł miesięcznie oba sposoby zmniejszają odsetki o 127 034 zł, a kredyt na 25 lat trwa 17 lat i 7 miesięcy.",
+   "okres": "stała stopa 6,05% i prawdziwe stopy z lat 2004-2026",
+   "wnioski": [
+    "Różnica jest w tym, ile musisz płacić. Po 10 latach przy krótszym kredycie bank wymaga 2 589 zł miesięcznie, a przy niższej racie 1 894 zł. Resztę dokładasz sam i w trudnym miesiącu możesz przestać.",
+    "Sama niższa rata, bez dokładania różnicy, zmniejsza odsetki o 66 144 zł. To mniej, ale do dnia, w którym krótszy kredyt byłby spłacony, w kieszeni zostaje 82 466 zł. Zostaje też 119 522 zł długu.",
+    "Na prawdziwych stopach od 2004 roku jest tak samo. Nadpłata 500 zł daje 101 493 zł mniej odsetek w obu sposobach, a kredyt trwa 17 lat i 5 miesięcy. Sama niższa rata daje 54 377 zł.",
+    "Warunek jest jeden: różnicę trzeba naprawdę dokładać co miesiąc. Kto ją wyda, zapłaci więcej odsetek.",
+    "Przed pierwszą nadpłatą sprawdź w umowie, czy bank bierze za nią opłatę i czy po niej sam nie zmienia okresu."
+   ],
+   "ograniczenia": "Niższa rata i dokładanie: rata z banku plus taka nadpłata, żeby razem z konta wychodziło tyle samo, co przy krótszym kredycie. Bank może pobrać opłatę za nadpłatę: przy zmiennej stopie tylko przez pierwsze 36 miesięcy i najwyżej 3% nadpłaty, przy stałej także później, dopóki ta stopa obowiązuje. Sprawdź swoją umowę. Kredyty sprzed lipca 2017 mają własne zapisy.",
+   "liczby": {
+    "krotszy_okres_500_zl_mniej_odsetek_zl": 127033.94,
+    "nizsza_rata_z_dokladaniem_500_zl_mniej_odsetek_zl": 127033.94,
+    "sama_nizsza_rata_500_zl_mniej_odsetek_zl": 66143.95,
+    "krotszy_okres_500_zl_liczba_rat": 211,
+    "bez_nadplaty_odsetki_zl": 376831.69,
+    "prawdziwe_stopy_500_zl_mniej_odsetek_zl": 101492.73,
+    "roznica_dlugu_miedzy_sposobami_gr": 0
+   },
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "średnie oprocentowanie kredytów mieszkaniowych",
+     "url": "https://static.nbp.pl/dane/statystyka/inne/stopy_proc_pl_srdW.xlsx"
+    },
+    {
+     "instytucja": "Eurostat",
+     "co": "WIBOR 3M, średnie miesięczne (irt_st_m)",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/irt_st_m/default/table"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "ustawa o kredycie hipotecznym, Dz.U. 2025 poz. 720, art. 38-40",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "29",
+   "id": "konto_i_lokata_a_inflacja",
+   "tytul": "Konto i lokata kontra inflacja od 2005 roku",
+   "odpowiedz": "Średnia lokata po podatku była lepsza od inflacji w 11 z 21 lat. Konto w 4, obligacje EDO w 16, a akcje z USA (S&P 500) w 15.",
+   "okres": "I 2005 - IX 2026",
+   "wnioski": [
+    "100 000 zł włożone na lokaty w styczniu 2005 straciło do września 2026 15 479 zł siły zakupu, od 2015 roku 23 222 zł, a od 2020 roku 23 051 zł. To już po dodaniu odsetek.",
+    "Na koncie strata jest większa: 41 739 zł od 2005 roku, 36 044 zł od 2015 i 32 928 zł od 2020. Bez żadnych odsetek: 51 186 zł, 38 984 zł i 34 684 zł.",
+    "Najgorszy dla lokaty był 2022 rok: po podatku i inflacji 11,8% straty. Od 2019 do 2024 roku lokata przegrywała z inflacją co rok.",
+    "Obligacje EDO kupione w 2005 roku i odnowione po 10 latach są dziś warte 132 735 zł w cenach z 2005 roku. Kupione w styczniu 2020 straciły 1 321 zł, bo nie nadążyły za cenami z 2021 i 2022 roku.",
+    "Akcje z USA (S&P 500) dały najwięcej, 440 070 zł z każdych 100 000 zł, ale w 2008 roku straciły 29,4%. Na pieniądze potrzebne za rok to złe miejsce.",
+    "To średnie z całego kraju. Kto co kilka miesięcy przenosił pieniądze na najlepszą promocję, mógł mieć więcej."
+   ],
+   "ograniczenia": "Konto: średnie oprocentowanie wszystkich pieniędzy na kontach osób prywatnych. NBP liczy razem konta zwykłe i oszczędnościowe, więc na samym zwykłym koncie jest mniej, często zero. Dlatego obok stoi też wiersz bez odsetek. Lokata: średnie oprocentowanie nowych lokat do 1 roku. Co 3 miesiące pieniądze idą na nową lokatę. To średnia, więc promocje dla nowych klientów dawały więcej, a stara lokata odnawiana sama często mniej.",
+   "liczby": {
+    "lokata_lat_powyzej_inflacji": 11,
+    "konto_lat_powyzej_inflacji": 4,
+    "edo_lat_powyzej_inflacji": 16,
+    "sp500_lat_powyzej_inflacji": 15,
+    "wszystkich_lat": 21,
+    "lokata_najgorszy_rok_proc": -11.82,
+    "sto_tysiecy_od_2005_lokata_zmiana_sily_zakupu_zl": -15479,
+    "sto_tysiecy_od_2005_konto_zmiana_sily_zakupu_zl": -41739,
+    "sto_tysiecy_od_2005_edo_zmiana_sily_zakupu_zl": 32735,
+    "sto_tysiecy_od_2005_sp500_zmiana_sily_zakupu_zl": 340070
+   },
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "średnie oprocentowanie depozytów bieżących gospodarstw domowych",
+     "url": "https://static.nbp.pl/dane/statystyka/inne/stopy_proc_pl_srdW.xlsx"
+    },
+    {
+     "instytucja": "Europejski Bank Centralny",
+     "co": "oprocentowanie nowych lokat gospodarstw domowych w złotych (dane przekazuje NBP)",
+     "url": "https://data-api.ecb.europa.eu/service/data/MIR/M.PL.B.L22..R.A.2250.PLN.N?format=csvdata&detail=dataonly"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "miesięczne wskaźniki cen konsumpcyjnych",
+     "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultstronaopisowa/4741/1/1/miesieczne_wskazniki_cen_towarow_i_uslug_konsumpcyjnych_od_1982_roku__3.csv"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "oprocentowanie serii EDO",
+     "url": "https://www.obligacjeskarbowe.pl/"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 z dywidendami, przeliczone na złote kursem NBP",
+     "url": "https://shillerdata.com/"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "30",
+   "id": "sila_pensji_wojewodztwa",
+   "tytul": "Siła pensji w 16 województwach",
+   "odpowiedz": "Najwyższą pensję ma mazowieckie: 6 125 zł na rękę. Po racie za 50 m² i rachunkach spada z miejsca 1 na 15 i zostaje 1 719 zł. Najwięcej zostaje w województwie, które w pensjach jest na miejscu 7: opolskie, 2 964 zł.",
+   "okres": "pensje z czerwca 2026, ceny mieszkań i rachunki z 2025 roku",
+   "wnioski": [
+    "Najmniej zostaje w województwie małopolskie: 1 353 zł z jednej typowej pensji.",
+    "Najmocniej w górę idzie warmińsko-mazurskie: z miejsca 14 w pensjach na 4 po opłaceniu mieszkania. Najmocniej w dół mazowieckie: z 1 na 15.",
+    "Mieszkanie 50 m² kosztuje od 57,1 pensji na rękę (opolskie) do 114,0 (małopolskie).",
+    "Gdy mieszkanie jest już spłacone, mazowieckie wraca na miejsce 1. Przy dwóch pensjach w jednym mieszkaniu ma miejsce 5. O wszystkim decyduje rata, a nie sam region.",
+    "Nie ma tu wynajmu, bo żaden urząd nie podaje stawek dla województw, ani różnic w cenach w sklepach."
+   ],
+   "ograniczenia": "GUS i NBP nie publikują stawek najmu w województwach, więc nie ma tu wynajmu. Oferty z portali to nie jest źródło urzędowe. Pensje są z czerwca 2026, ceny mieszkań i rachunki z 2025 roku, bo nowszych GUS jeszcze nie podał.",
+   "liczby": {
+    "opolskie_zostaje_zl": 2964,
+    "opolskie_pensja_na_reke_zl": 5339,
+    "slaskie_zostaje_zl": 2759,
+    "slaskie_pensja_na_reke_zl": 5516,
+    "lubuskie_zostaje_zl": 2689,
+    "lubuskie_pensja_na_reke_zl": 5289,
+    "warminsko_mazurskie_zostaje_zl": 2610,
+    "warminsko_mazurskie_pensja_na_reke_zl": 5154,
+    "dolnoslaskie_zostaje_zl": 2486,
+    "dolnoslaskie_pensja_na_reke_zl": 5754,
+    "swietokrzyskie_zostaje_zl": 2454,
+    "swietokrzyskie_pensja_na_reke_zl": 5128,
+    "kujawsko_pomorskie_zostaje_zl": 2451,
+    "kujawsko_pomorskie_pensja_na_reke_zl": 5184,
+    "podlaskie_zostaje_zl": 2436,
+    "podlaskie_pensja_na_reke_zl": 5317,
+    "podkarpackie_zostaje_zl": 2376,
+    "podkarpackie_pensja_na_reke_zl": 5109,
+    "lodzkie_zostaje_zl": 2347,
+    "lodzkie_pensja_na_reke_zl": 5289,
+    "zachodniopomorskie_zostaje_zl": 2292,
+    "zachodniopomorskie_pensja_na_reke_zl": 5379,
+    "lubelskie_zostaje_zl": 2171,
+    "lubelskie_pensja_na_reke_zl": 5216,
+    "wielkopolskie_zostaje_zl": 2119,
+    "wielkopolskie_pensja_na_reke_zl": 5277,
+    "pomorskie_zostaje_zl": 1952,
+    "pomorskie_pensja_na_reke_zl": 5594,
+    "mazowieckie_zostaje_zl": 1719,
+    "mazowieckie_pensja_na_reke_zl": 6125,
+    "malopolskie_zostaje_zl": 1353,
+    "malopolskie_pensja_na_reke_zl": 5549
+   },
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "rozkład wynagrodzeń w czerwcu 2026 według miejsca zamieszkania",
+     "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultaktualnosci/5474/32/30/1/rozklad_wynagrodzen_w_gospodarce_narodowej_w_czerwcu_2026._tablice.xlsx"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "mediana cen m² w 2025 roku, Bank Danych Lokalnych",
+     "url": "https://bdl.stat.gov.pl/bdl/start"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "Budżety gospodarstw domowych w 2025 r., tablice 8 i 36",
+     "url": "https://stat.gov.pl/obszary-tematyczne/warunki-zycia/dochody-wydatki-i-warunki-zycia-ludnosci/budzety-gospodarstw-domowych-w-2025-r-,9,24.html"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "średnie oprocentowanie nowych kredytów mieszkaniowych",
+     "url": "https://nbp.pl/statystyka-i-sprawozdawczosc/statystyka-monetarna-i-finansowa/"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "31",
+   "id": "ulgi_pit",
+   "tytul": "Ile zostaje w kieszeni dzięki ulgom w PIT",
+   "odpowiedz": "Małżeństwo z pensjami 16 000 zł i 4 950 zł brutto płaci 8 536 zł mniej podatku, gdy rozlicza się razem. Nie musi nic kupować ani wpłacać, wystarczy zaznaczyć to w zeznaniu.",
+   "okres": "rok 2027, dane o odliczeniach z 2024 roku",
+   "wnioski": [
+    "Ocieplenie domu za 40 000 zł zmniejsza podatek o 4 800 zł. Ulga na dwoje dzieci daje 2 224 zł, a samotny rodzic z jednym dzieckiem płaci mniej o 4 712 zł.",
+    "Na IKZE dużo zależy od progu. W progu 12% z 300 zł miesięcznie wraca 432 zł w roku. W progu 32% z pełnego limitu wraca 3 853 zł.",
+    "W 2024 roku pieniądze wpłynęły na 397 963 kont IKZE, a wpłatę odliczyło 344 573 podatników. Różnica to 53 390 kont i 114 mln zł wpłat bez odliczenia.",
+    "Ulgę na ocieplenie i ogrzewanie domu odliczyło 310 996 podatników, a na internet 450 971.",
+    "Ilu ludzi miało prawo do ulgi i jej nie wpisało, nie wiadomo. Ministerstwo Finansów takiej liczby nie podaje."
+   ],
+   "ograniczenia": "Przy każdym domu liczę tylko ulgę z tabeli. Ulgi można łączyć, ale nie można odliczyć więcej, niż wynosi podatek. Przy dzieciach nadwyżka może wrócić do wysokości składek. Zwrot z IKZE to dopiero połowa rachunku. Przy wypłacie po 65. roku życia od całej kwoty płaci się 10% podatku.",
+   "liczby": {
+    "mniej_podatku_singiel_12_zl": 432.0,
+    "mniej_podatku_singiel_32_zl": 3853.0,
+    "mniej_podatku_malzenstwo_zl": 8536,
+    "mniej_podatku_rodzina_zl": 2224.0,
+    "mniej_podatku_dom_zl": 4800.0,
+    "mniej_podatku_samotny_rodzic_zl": 4712,
+    "kont_ikze_bez_odliczenia_2024": 53390,
+    "wplaty_na_ikze_bez_odliczenia_2024_mln_zl": 114.2
+   },
+   "zrodla": [
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "rozliczenie PIT za 2024 rok, skala i podatek liniowy",
+     "url": "https://www.podatki.gov.pl/media/sj0bmwos/informacja-dotycz%C4%85ca-rozliczenia-pit-za-2024.pdf"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "rozliczenie ryczałtu za 2024 rok",
+     "url": "https://podatki.gov.pl/media/htglabgr/informacja-rycza%C5%82t-za-2024.pdf"
+    },
+    {
+     "instytucja": "KNF",
+     "co": "rynek IKZE, stan na koniec 2024 roku",
+     "url": "https://www.knf.gov.pl/knf/pl/komponenty/img/IKZE_12_2024_92781.xlsx"
+    },
+    {
+     "instytucja": "Sejm RP",
+     "co": "ustawa o podatku dochodowym od osób fizycznych, tekst jednolity Dz.U. 2026 poz. 592",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "32",
+   "id": "ikze_ike_oki",
+   "tytul": "IKZE, IKE czy OKI",
+   "odpowiedz": "IKZE wygrywa, gdy zwrot podatku też odkładasz. Po 30 latach po 500 zł miesięcznie daje o 84 099 zł więcej niż IKE w progu 32% i o 5 953 zł więcej w progu 12%.",
+   "okres": "500 zł miesięcznie od 2027 roku, 10-30 lat",
+   "wnioski": [
+    "W progu 12% wystarczy wydawać zwroty, żeby przewaga zniknęła. Z IKZE wychodzi wtedy o 40 935 zł mniej niż z IKE, a wydane zwroty to 21 600 zł.",
+    "Na ryczałcie 8,5% IKZE przegrywa nawet wtedy, gdy zwroty odkładasz. Brakuje 7 723 zł, bo przy wypłacie oddajesz 10%, a dziś odliczasz 8,5%.",
+    "OKI po 10 latach daje dokładnie tyle samo co IKE. Po 30 latach brakuje 21 026 zł, bo ponad 100 000 zł płaci się podatek co roku.",
+    "OKI wygrywa, gdy pieniądze będą potrzebne wcześniej. Po 10 latach z OKI zostaje 77 496 zł, z IKE 74 172 zł, a z IKZE 58 697 zł i 7 200 zł zwrotów z wcześniejszych lat.",
+    "Kolejność kont zależy więc od dwóch rzeczy: jaki podatek płacisz dziś i czy dotrwasz do 60. albo 65. urodzin."
+   ],
+   "ograniczenia": "Zysk 3, 5, 7% rocznie to założenie, a nie prognoza. Kwoty są bez poprawki na wzrost cen. Przepisy zostają takie jak w 2027 roku przez cały okres. To najsłabszy punkt rachunku na 30 lat.",
+   "liczby": {
+    "skala_12_30_lat_ike_zl": 290070,
+    "skala_12_30_lat_oki_zl": 278632,
+    "skala_12_30_lat_ikze_zwroty_odkladane_zl": 294907,
+    "skala_12_30_lat_ikze_zwroty_wydane_zl": 261063,
+    "skala_32_30_lat_ike_zl": 290070,
+    "skala_32_30_lat_oki_zl": 278632,
+    "skala_32_30_lat_ikze_zwroty_odkladane_zl": 351313,
+    "skala_32_30_lat_ikze_zwroty_wydane_zl": 261063,
+    "zysk_roczny_proc": 3,
+    "po_10_latach_przed_czasem_oki_zl": 77496,
+    "po_10_latach_przed_czasem_ike_zl": 74172,
+    "po_10_latach_przed_czasem_ikze_zl": 58697
+   },
+   "zrodla": [
+    {
+     "instytucja": "Sejm RP",
+     "co": "ustawa o osobistych kontach inwestycyjnych",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    },
+    {
+     "instytucja": "Sejm RP",
+     "co": "ustawa o IKE i IKZE, tekst jednolity",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/91/text.pdf"
+    },
+    {
+     "instytucja": "Sejm RP",
+     "co": "ustawa o podatku dochodowym od osób fizycznych, tekst jednolity",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "stopa referencyjna, listopad 2026",
+     "url": "https://nbp.pl/polityka-pieniezna/decyzje-rpp/podstawowe-stopy-procentowe-nbp/"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "33",
+   "id": "inflacja_trzech_domow",
+   "tytul": "Inflacja emeryta, singla i rodziny",
+   "odpowiedz": "Od końca 2014 roku życie emeryta podrożało o 66,1%, singla o 63,8%, a rodziny z dwojgiem dzieci o 59,4%. Różnica między domami jest mniejsza, niż wielu osobom się wydaje.",
+   "okres": "XI 2014 - XI 2026",
+   "wnioski": [
+    "Co kosztowało wtedy 1000 zł, dziś kosztuje emeryta 1 661 zł, a rodzinę 1 594 zł.",
+    "Paragon boli bardziej niż średnia, bo jedzenie podrożało o 77,1%, a mieszkanie i energia o 109,2%. Średnią 62,8% obniżają głównie ubrania i buty, tańsze o 14,9%, oraz transport, droższy tylko o 24,6%.",
+    "Emeryt na jedzenie, mieszkanie i energię wydaje 54,2% wszystkich pieniędzy, a rodzina 39,7%. Stąd bierze się jego wyższa inflacja.",
+    "Rachunek zgadza się z GUS. Według urzędu życie emerytów i rencistów podrożało średnio w latach 2015-2025 o 59,9%, a tu wychodzi 59,0%. Średnia dla wszystkich to 55,7%.",
+    "Nie ma tu rat kredytu ani cen mieszkań, bo GUS nie wlicza ich do inflacji."
+   ],
+   "ograniczenia": "Singiel to osoba mieszkająca sama i pracująca umysłowo, z całej Polski. Osobnej grupy dla samych dużych miast GUS nie podaje. Nie ma tu rat kredytów ani cen mieszkań, bo GUS nie wlicza ich do inflacji. Czynsz najmu jest.",
+   "liczby": {
+    "podrozalo_emeryt_proc": 66.1,
+    "podrozalo_singiel_proc": 63.8,
+    "podrozalo_rodzina_proc": 59.4,
+    "podrozalo_ogolem_proc": 62.8,
+    "tysiac_zl_dzis_emeryt_zl": 1661,
+    "tysiac_zl_dzis_singiel_zl": 1638,
+    "tysiac_zl_dzis_rodzina_zl": 1594,
+    "tysiac_zl_dzis_ogolem_zl": 1628,
+    "dzial_zywnosc_proc": 77.1,
+    "dzial_mieszkanie_energia_proc": 109.2,
+    "dzial_transport_proc": 24.6,
+    "dzial_odziez_obuwie_proc": -14.9
+   },
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "ceny i wagi 12 działów koszyka, baza Dziedzinowe Bazy Wiedzy",
+     "url": "https://dbw.stat.gov.pl/"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "Budżety gospodarstw domowych w 2025 r., tablice 31 i 38",
+     "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultaktualnosci/5486/9/24/1/budzety_gospodarstw_domowych_w_2025_r_tablice.zip"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "wskaźnik cen dla gospodarstw domowych emerytów i rencistów w 2025 r., Monitor Polski 2026 poz. 80 i wcześniejsze lata",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/80/text.pdf"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "34",
+   "id": "zdolnosc_i_rata",
+   "tytul": "Zdolność kredytowa i rata za 50 m²",
+   "odpowiedz": "Od 2015 do 2026 roku ceny mieszkań w siedmiu największych miastach i średnie pensje urosły tyle samo, 2,4 raza. O tym, czy mieszkanie było w zasięgu, decydowało więc głównie oprocentowanie kredytu.",
+   "okres": "2015-2027, siedem największych miast",
+   "wnioski": [
+    "Najłatwiej było w 2021 roku. Rata za 50 m² zabierała 20,4% dwóch średnich pensji, a zdolność kredytowa wystarczała na 75,8 m².",
+    "Najtrudniej było w 2022 roku: 32,1% pensji i zdolność na 42,5 m². Zdolność pary spadła w rok z 525 000 zł do 331 800 zł, bo wzrosły stopy, a KNF zaleciła bankom większy zapas.",
+    "W 2027 roku, przy cenach i oprocentowaniu z jesieni 2026, rata zabierze 23,5%, a zdolność 709 316 zł wystarczy na 68,3 m².",
+    "Gdyby od 2015 roku zmieniły się tylko ceny, rata zabierałaby 51,4% pensji. Gdyby zmieniły się tylko pensje, 8,6%. Razem prawie się zniosły i zostało samo oprocentowanie, które podniosło ratę z 21,1% do 24,5%.",
+    "To rachunek dla dwóch średnich pensji i średnich cen. Połowa ludzi zarabia mniej, a bank odejmie jeszcze koszty życia i inne raty."
+   ],
+   "ograniczenia": "Para to dwie średnie pensje z GUS na rękę, bez PPK i ulg. Połowa ludzi zarabia mniej niż średnia, więc u wielu par rata zabiera więcej. Pensje z 2026 i 2027 roku to prognoza rządu. 2027 rok to szacunek: ceny z III kwartału 2026, oprocentowanie z października 2026 i prognoza pensji. Nie zgaduję, jak zmienią się ceny i stopy.",
+   "liczby": {
+    "rata_do_dwoch_pensji_2015_proc": 21.1,
+    "rata_do_dwoch_pensji_2021_proc": 20.4,
+    "rata_do_dwoch_pensji_2022_proc": 32.1,
+    "rata_do_dwoch_pensji_2027_proc": 23.5,
+    "zdolnosc_pary_2015_zl": 315773,
+    "zdolnosc_pary_2021_zl": 525000,
+    "zdolnosc_pary_2022_zl": 331800,
+    "zdolnosc_pary_2027_zl": 709316,
+    "zdolnosc_wystarcza_na_2015_m2": 74.7,
+    "zdolnosc_wystarcza_na_2021_m2": 75.8,
+    "zdolnosc_wystarcza_na_2022_m2": 42.5,
+    "zdolnosc_wystarcza_na_2027_m2": 68.3
+   },
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "ceny mieszkań, rynek wtórny, ceny zapłacone",
+     "url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "średnie oprocentowanie nowych kredytów mieszkaniowych",
+     "url": "https://nbp.pl/statystyka-i-sprawozdawczosc/statystyka-monetarna-i-finansowa/"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "przeciętne wynagrodzenie w gospodarce narodowej",
+     "url": "https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/przecietne-miesieczne-wynagrodzenie-w-gospodarce-narodowej-w-latach-1950-2025,2,1.html"
+    },
+    {
+     "instytucja": "KNF",
+     "co": "stanowisko w sprawie oceny zdolności kredytowej, 7 lutego 2023",
+     "url": "https://www.knf.gov.pl/knf/pl/komponenty/img/stanowisko_uknf_ws_oceny_zdolnosci_kredytowej_81068.pdf"
+    },
+    {
+     "instytucja": "KNF",
+     "co": "Rekomendacja S, tekst z 2023 roku",
+     "url": "https://www.knf.gov.pl/knf/pl/komponenty/img/Rekomendacja_S_nowelizacja_czerwiec_2023_82872.pdf"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "35",
+   "id": "drobne_i_duze",
+   "tytul": "Drobne wydatki czy duże decyzje",
+   "odpowiedz": "Kawa na mieście raz w tygodniu to 10 074 zł po 10 latach. Przeniesienie kredytu z 2023 roku na dzisiejsze oprocentowanie to 88 203 zł, a tańsze auto zamiast nowego 90 050 zł. Zacznij od dużych rachunków.",
+   "okres": "10 lat od 2027 roku",
+   "wnioski": [
+    "Z dużych decyzji najwięcej dają trzy: auto, oprocentowanie kredytu i to, gdzie leżą oszczędności. Samo przeniesienie 50 000 zł z konta do obligacji EDO daje 21 213 zł, a nie trzeba z niczego rezygnować.",
+    "PPK dokłada 19 717 zł z wpłat firmy i państwa przy pensji 8000 zł. Pełną kwotę dostaniesz dopiero po 60. urodzinach.",
+    "Szum to opłata za konto (1 550 zł), dwie subskrypcje (9 300 zł) i kawa raz w tygodniu. Zwrot z IKZE przy 300 zł miesięcznie też jest tu mały: 5 580 zł.",
+    "Nie każdy drobny wydatek jest drobny. Kawa za 15 zł w każdy dzień pracy to 281 zł miesięcznie i 43 592 zł po 10 latach. Liczy się to, jak często płacisz.",
+    "Przeciętna osoba wydaje na restauracje i hotele 108 zł miesięcznie, a singiel z pracą biurową 426 zł. Połowa tej drugiej kwoty to po 10 latach 32 992 zł."
+   ],
+   "ograniczenia": "Zaoszczędzona kwota co miesiąc trafia na OKI i rośnie o 5% rocznie. To założenie, nie prognoza. Kto oszczędzi, a potem wyda, nie będzie miał nic. Zmian nie wolno po prostu dodać. Nie każdy ma kredyt z 2023 roku, nowe auto i 50 000 zł na koncie naraz.",
+   "liczby": {
+    "auto_male_po_10_latach_zl": 90050,
+    "kredyt_po_10_latach_zl": 88203,
+    "kawa_dzien_po_10_latach_zl": 43592,
+    "jedzenie_singiel_po_10_latach_zl": 32992,
+    "auto_po_10_latach_zl": 28984,
+    "oszczednosci_po_10_latach_zl": 21213,
+    "ppk_po_10_latach_zl": 19717,
+    "kawa_tydzien_po_10_latach_zl": 10074,
+    "subskrypcje_po_10_latach_zl": 9300,
+    "jedzenie_po_10_latach_zl": 8339,
+    "ikze_po_10_latach_zl": 5580,
+    "konto_po_10_latach_zl": 1550,
+    "zysk_roczny_proc": 5
+   },
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "Budżety gospodarstw domowych w 2025 r., tablice 31 i 38",
+     "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultaktualnosci/5486/9/24/1/budzety_gospodarstw_domowych_w_2025_r_tablice.zip"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "oprocentowanie nowych kredytów mieszkaniowych i kont osobistych",
+     "url": "https://nbp.pl/statystyka-i-sprawozdawczosc/statystyka-monetarna-i-finansowa/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "obligacje EDO0137",
+     "url": "https://www.obligacjeskarbowe.pl/"
+    },
+    {
+     "instytucja": "Sejm RP",
+     "co": "ustawa o pracowniczych planach kapitałowych, tekst jednolity",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf"
+    },
+    {
+     "instytucja": "Komisja Europejska",
+     "co": "ceny paliw do kosztu aut z badania 27",
+     "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+    },
+    {
+     "instytucja": "KNF",
+     "co": "średnia składka OC i AC do kosztu aut z badania 27",
+     "url": "https://www.knf.gov.pl/publikacje_i_opracowania/dane_statystyczne?articleId=101130&p_id=18"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "36",
+   "id": "dojazdy",
+   "tytul": "Ile zarabiasz za godzinę, gdy doliczysz dojazdy",
+   "odpowiedz": "Przy pensji 5 500 zł na rękę godzina pracy to 36,67 zł. Kto dojeżdża autem 45 km, po odjęciu paliwa i doliczeniu drogi ma 25,79 zł.",
+   "okres": "rok 2027, 225 dni pracy",
+   "wnioski": [
+    "Paliwo na 45 km w jedną stronę kosztuje 826 zł miesięcznie. W drodze mija 375 godzin rocznie, czyli tyle co 47 dni pracy po 8 godzin.",
+    "Przy 20 km paliwo to 367 zł miesięcznie, a prawdziwa stawka to 30,42 zł za godzinę.",
+    "Autobus albo tramwaj, 30 minut w jedną stronę: bilet za 110 zł i 225 godzin rocznie. Zostaje 31,94 zł za godzinę.",
+    "Żeby praca z dojazdem 45 km płaciła za godzinę tyle samo co praca z domu, pensja na rękę musi być wyższa o 1 972 zł. Przy pensji 8 000 zł o 2 492 zł.",
+    "Kto trzyma auto głównie po to, żeby dojeżdżać, płaci więcej niż za samo paliwo. Według urzędowej stawki za kilometr to 1 941 zł miesięcznie."
+   ],
+   "ograniczenia": "Czas jazdy to przykład: 30 minut na 20 km i 50 minut na 45 km. Nie ma urzędowych danych o tym, ile trwa taka droga. Podstaw swój. Auto: samo paliwo, 7,0 litra na 100 km i benzyna po 6,99 zł, czyli bez obniżki podatków, która wygasa 31 grudnia 2026. Z obniżką 5,82 zł. Bez parkingu.",
+   "liczby": {
+    "pensja_5500_zdalnie_stawka_za_godzine_zl": 36.67,
+    "pensja_5500_zdalnie_koszt_mies_zl": 0,
+    "pensja_5500_zdalnie_godzin_w_drodze_rok": 0,
+    "pensja_5500_komunikacja_stawka_za_godzine_zl": 31.94,
+    "pensja_5500_komunikacja_koszt_mies_zl": 110,
+    "pensja_5500_komunikacja_godzin_w_drodze_rok": 225,
+    "pensja_5500_auto_20_stawka_za_godzine_zl": 30.42,
+    "pensja_5500_auto_20_koszt_mies_zl": 367,
+    "pensja_5500_auto_20_godzin_w_drodze_rok": 225,
+    "pensja_5500_auto_45_stawka_za_godzine_zl": 25.79,
+    "pensja_5500_auto_45_koszt_mies_zl": 826,
+    "pensja_5500_auto_45_godzin_w_drodze_rok": 375
+   },
+   "zrodla": [
+    {
+     "instytucja": "Komisja Europejska",
+     "co": "ceny paliw, Weekly Oil Bulletin",
+     "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+    },
+    {
+     "instytucja": "Urząd Miejski Wrocławia",
+     "co": "cennik biletów MPK",
+     "url": "https://www.wroclaw.pl/komunikacja/mpk-wroclaw-ceny-biletow"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "stawka za kilometr, Dz.U. 2023 poz. 5",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/5/text.pdf"
+    },
+    {
+     "instytucja": "Dziennik Ustaw",
+     "co": "dni wolne od pracy, Dz.U. 2025 poz. 296",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/296/text.pdf"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "37",
+   "id": "cztery_piate_etatu",
+   "tytul": "Ile kosztuje wolny piątek, czyli praca na 4/5 etatu",
+   "odpowiedz": "Przy pensji 14 000 zł brutto pracujesz o 20% mniej, a na rękę dostajesz mniej o 16,2%, czyli o 1 543 zł miesięcznie. Resztę oddaje niższy podatek.",
+   "okres": "rok 2027, wiek 40 lat",
+   "wnioski": [
+    "Przy 10 000 zł brutto różnica jest prawie pełna: 19,1%, czyli 1 363 zł miesięcznie. Jeden wolny piątek kosztuje wtedy 364 zł.",
+    "Najwięcej oddaje podatek w drugim progu. Przy 18 000 zł brutto na rękę jest mniej o 15,9%, czyli o 1 833 zł.",
+    "Przy 6 000 zł brutto na rękę jest mniej o 18,5%, czyli o 818 zł miesięcznie, bo kwota wolna zostaje taka sama.",
+    "ZUS liczy inaczej. Składki spadają o całe 20%, a niższy podatek tego nie zmienia.",
+    "Dziesięć lat z wolnym piątkiem od 40. urodzin, przy 10 000 zł brutto, to emerytura niższa o 239 zł brutto miesięcznie u kobiety i o 293 zł u mężczyzny. Jeden taki rok zabiera 24 zł albo 30 zł."
+   ],
+   "ograniczenia": "Pensja brutto spada dokładnie o jedną piątą. Firma może się na to nie zgodzić. O czterech dniach pracy za tę samą pensję to badanie nie mówi. Emerytura: osoba, która w 2027 roku ma 40 lat. Kobieta przechodzi na nią w wieku 60 lat, mężczyzna w wieku 65. Kwoty brutto, w cenach z 2026 roku. Pensja rośnie tak jak średnia, waloryzacja według prognozy Ministerstwa Finansów, czas życia z dzisiejszej tablicy GUS. Gdy będziemy żyć dłużej, wszystkie emerytury wyjdą niższe, więc i różnica będzie mniejsza.",
+   "liczby": {
+    "brutto_6000_mniej_na_reke_mies_zl": 818,
+    "brutto_6000_mniej_na_reke_proc": 18.5,
+    "brutto_10000_mniej_na_reke_mies_zl": 1363,
+    "brutto_10000_mniej_na_reke_proc": 19.1,
+    "brutto_14000_mniej_na_reke_mies_zl": 1543,
+    "brutto_14000_mniej_na_reke_proc": 16.2,
+    "brutto_18000_mniej_na_reke_mies_zl": 1833,
+    "brutto_18000_mniej_na_reke_proc": 15.9,
+    "brutto_10000_10_lat_emerytura_mniej_kobieta_mies_zl": 239,
+    "brutto_10000_10_lat_emerytura_mniej_mezczyzna_mies_zl": 293
+   },
+   "zrodla": [
+    {
+     "instytucja": "Sejm RP",
+     "co": "ustawa o podatku dochodowym od osób fizycznych, tekst jednolity Dz.U. 2026 poz. 592",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "instytucja": "Sejm RP",
+     "co": "ustawa o systemie ubezpieczeń społecznych, tekst jednolity Dz.U. 2026 poz. 1474",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "płace i inflacja do 2060 roku",
+     "url": "https://www.gov.pl/web/finanse/wytyczne-sytuacja-makroekonomiczna"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "tablica średniego dalszego trwania życia, Monitor Polski 2026 poz. 319",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/319/text.pdf"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "38",
+   "id": "nadplata_edo_akcje",
+   "tytul": "Nadpłacać kredyt, kupować EDO czy akcje",
+   "odpowiedz": "Przy kredycie na 6% i 1 000 zł ponad ratę nadpłata daje po 10 latach 163 879 zł na pewno. Obligacje EDO na IKE dają 147 802 zł. Akcje z USA (S&P 500) wygrały z nadpłatą w 63% okresów od 1995 roku, a w pozostałych dały mniej.",
+   "okres": "10 i 20 lat, akcje na okresach od 1995 roku",
+   "wnioski": [
+    "EDO przegrywa z nadpłatą, dopóki inflacja jest niska. Przy kredycie na 6% obligacje na IKE wygrywają dopiero, gdy ceny rosną szybciej niż 4,6% rocznie. Bez IKE potrzeba 5,7%.",
+    "Przy kredycie na 4% ten próg na IKE to 2,5%, a przy 8% już 6,7%.",
+    "Akcje na IKE dały po 10 latach 202 681 zł w środkowym okresie. W słabym okresie zostało 107 371 zł, czyli mniej, niż się włożyło.",
+    "Po 20 latach akcje wygrały z nadpłatą w 100% okresów. To jednak tylko około półtora osobnego dwudziestolecia, bo dane zaczynają się w 1995 roku.",
+    "Nadpłata po 1 000 zł miesięcznie zamyka 25-letni kredyt na 6% po 14 latach."
+   ],
+   "ograniczenia": "Okresy 20-letnie zachodzą na siebie. Jest ich dużo, ale opisują prawie te same lata, więc 100% nie znaczy, że tak będzie zawsze. Nadpłata daje zysk na pewno, akcje nie. Nadpłaconych pieniędzy bank nie odda, gdy będą potrzebne, więc najpierw poduszka.",
+   "liczby": {
+    "kredyt_6_proc_10_lat_nadplata_zl": 163879,
+    "kredyt_6_proc_10_lat_edo_ike_zl": 147802,
+    "kredyt_6_proc_10_lat_akcje_usa_ike_srodek_zl": 202681,
+    "kredyt_6_proc_10_lat_akcje_usa_ike_slaby_okres_zl": 107371,
+    "kredyt_6_proc_10_lat_akcje_usa_wygraly_proc_okresow": 63,
+    "edo_ike_wygrywa_od_inflacji_kredyt_4_proc": 2.5,
+    "edo_ike_wygrywa_od_inflacji_kredyt_6_proc": 4.6,
+    "edo_ike_wygrywa_od_inflacji_kredyt_8_proc": 6.7
+   },
+   "zrodla": [
+    {
+     "instytucja": "NBP",
+     "co": "oprocentowanie nowych kredytów mieszkaniowych od 2005 roku",
+     "url": "https://static.nbp.pl/dane/statystyka/inne/stopy_proc_pl_srdW.xlsx"
+    },
+    {
+     "instytucja": "GUS",
+     "co": "inflacja miesięczna",
+     "url": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "warunki obligacji EDO",
+     "url": "https://www.obligacjeskarbowe.pl/"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 z dywidendami, przeliczone na złote kursem NBP",
+     "url": "https://shillerdata.com/"
+    },
+    {
+     "instytucja": "Sejm RP",
+     "co": "ustawa o osobistych kontach inwestycyjnych, Dz.U. 2026 poz. 1098",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "39",
+   "id": "wlasna_emerytura",
+   "tytul": "Ile odłożyć, żeby mieć własne 1 000 zł miesięcznie do emerytury",
+   "odpowiedz": "Na dodatkowe 1 000 zł miesięcznie przez 25 lat emerytury potrzeba 236 812 zł na IKE. Kto ma dziś 35 lat, musi na to wpłacać 344 zł miesięcznie do 65. urodzin.",
+   "okres": "w cenach z 2027 roku, zysk 4% ponad inflację",
+   "wnioski": [
+    "Im później start, tym drożej. W wieku 25 lat wystarczy 203 zł miesięcznie, w wieku 45 lat potrzeba 649 zł, a w wieku 55 lat już 1 609 zł.",
+    "Żeby kapitał został dla dzieci, trzeba mieć więcej: 300 000 zł, gdy wypłacasz 4% rocznie, albo 342 857 zł przy 3,5%.",
+    "Dodatek 3 000 zł przez 25 lat to 710 436 zł na IKE. Dla 35-latka oznacza to 1 033 zł miesięcznie.",
+    "Na zwykłym koncie ten sam 35-latek musi wpłacać 406 zł zamiast 344 zł. Różnicę zabiera podatek od zysku.",
+    "Osoba w wieku 65 lat żyje według GUS jeszcze średnio 19 lat. Dlatego liczę na 25 lat, z zapasem. Wszystkie kwoty są w cenach z 2027 roku."
+   ],
+   "ograniczenia": "Zysk 4,0% ponad inflację podczas odkładania i 2,0% na emeryturze. To założenia, nie prognoza. Niżej jest tabela z innym zyskiem. Limity na 2027 rok to 30 099 zł na IKE i 12 039,60 zł na IKZE. W tabelach są też wpłaty wyższe od limitów: reszta musi wtedy pójść na inne konto. Każdy z małżonków ma swoje limity.",
+   "liczby": {
+    "dodatek_1000_od_25_lat_ike_wplata_mies_zl": 203,
+    "dodatek_1000_od_35_lat_ike_wplata_mies_zl": 344,
+    "dodatek_1000_od_45_lat_ike_wplata_mies_zl": 649,
+    "dodatek_1000_od_55_lat_ike_wplata_mies_zl": 1609,
+    "dodatek_2000_od_25_lat_ike_wplata_mies_zl": 407,
+    "dodatek_2000_od_35_lat_ike_wplata_mies_zl": 689,
+    "dodatek_2000_od_45_lat_ike_wplata_mies_zl": 1297,
+    "dodatek_2000_od_55_lat_ike_wplata_mies_zl": 3218,
+    "dodatek_3000_od_25_lat_ike_wplata_mies_zl": 610,
+    "dodatek_3000_od_35_lat_ike_wplata_mies_zl": 1033,
+    "dodatek_3000_od_45_lat_ike_wplata_mies_zl": 1946,
+    "dodatek_3000_od_55_lat_ike_wplata_mies_zl": 4827,
+    "kapital_ike_na_1000_zl_mies_25_lat_zl": 236812,
+    "kapital_ike_na_2000_zl_mies_25_lat_zl": 473624,
+    "kapital_ike_na_3000_zl_mies_25_lat_zl": 710436
+   },
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "tablica średniego dalszego trwania życia, Monitor Polski 2026 poz. 319",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/319/text.pdf"
+    },
+    {
+     "instytucja": "Sejm RP",
+     "co": "ustawa o IKE i IKZE, tekst jednolity Dz.U. 2026 poz. 91",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/91/text.pdf"
+    },
+    {
+     "instytucja": "Sejm RP",
+     "co": "ustawa o podatku dochodowym od osób fizycznych, tekst jednolity Dz.U. 2026 poz. 592",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  },
+  {
+   "nr": "40",
+   "id": "trzydziesci_lat_pieniedzy",
+   "tytul": "30 lat pieniędzy w Polsce, 1996-2026",
+   "odpowiedz": "1 000 zł schowane w domu w styczniu 1996 roku kupuje dziś tyle, co wtedy 262 zł. W złocie byłoby to 4 175 zł, a w akcjach z USA (S&P 500) 6 250 zł, już po podatku i po inflacji.",
+   "okres": "I 1996 - IX 2026",
+   "wnioski": [
+    "Ceny wzrosły przez ten czas 3,8 razy. Akcje z warszawskiej giełdy (WIG) zamieniły 1 000 zł na 2 829 zł w cenach z 1996 roku.",
+    "Średnia pensja wzrosła z 1 707 zł brutto w 1999 roku do 8 904 zł w 2025 roku. Za taką pensję można kupić o 113% więcej.",
+    "Od września 2006 roku można porównać wszystko naraz. Z 1 000 zł po inflacji zostało 818 zł na lokacie, 1 269 zł w obligacjach EDO, 1 674 zł w cenie mieszkania, 3 965 zł w akcjach z USA i 4 271 zł w złocie.",
+    "Za roczną średnią pensję brutto w 2007 roku można było kupić 5,5 metra mieszkania w dużym mieście, a w 2025 roku 8,5 metra.",
+    "Ceny mieszkań NBP publikuje od 2006 roku, lokat od 2005, a EDO sprzedaje się od 2004. Starszych liczb nie zgaduję."
+   ],
+   "ograniczenia": "Pensje: przeciętne wynagrodzenie brutto w gospodarce. Więcej niż połowa ludzi zarabia mniej od średniej. Wynik zależy od dnia startu. Styczeń 1996 był dobrym momentem na akcje z USA, a wrzesień 2006 przypadł dwa lata przed krachem.",
+   "liczby": {
+    "tysiac_zl_od_1996_gotowka_po_inflacji_zl": 262,
+    "tysiac_zl_od_1996_zloto_po_inflacji_zl": 4175,
+    "tysiac_zl_od_1996_wig_po_inflacji_zl": 2829,
+    "tysiac_zl_od_1996_sp500_po_inflacji_zl": 6250,
+    "tysiac_zl_od_2006_gotowka_po_inflacji_zl": 499,
+    "tysiac_zl_od_2006_lokata_po_inflacji_zl": 818,
+    "tysiac_zl_od_2006_edo_po_inflacji_zl": 1269,
+    "tysiac_zl_od_2006_mieszkanie_po_inflacji_zl": 1674,
+    "tysiac_zl_od_2006_zloto_po_inflacji_zl": 4271,
+    "tysiac_zl_od_2006_wig_po_inflacji_zl": 1409,
+    "tysiac_zl_od_2006_sp500_po_inflacji_zl": 3965,
+    "ceny_wzrosly_od_1996_razy": 3.81,
+    "pensja_1999_2025_po_inflacji_proc": 113.2
+   },
+   "zrodla": [
+    {
+     "instytucja": "GUS",
+     "co": "inflacja i przeciętne wynagrodzenie",
+     "url": "https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/przecietne-miesieczne-wynagrodzenie-w-gospodarce-narodowej-w-latach-1950-2025,2,1.html"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "ceny mieszkań, baza BaRN",
+     "url": "https://static.nbp.pl/dane/rynek-nieruchomosci/ceny_mieszkan.xlsx"
+    },
+    {
+     "instytucja": "NBP i EBC",
+     "co": "oprocentowanie nowych lokat",
+     "url": "https://data-api.ecb.europa.eu/service/data/MIR/M.PL.B.L22.F.R.A.2250.PLN.N"
+    },
+    {
+     "instytucja": "NBP",
+     "co": "kursy walut i cena złota od 2013 roku",
+     "url": "https://api.nbp.pl/"
+    },
+    {
+     "instytucja": "Bank Światowy",
+     "co": "cena złota do 2012 roku",
+     "url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    {
+     "instytucja": "Ministerstwo Finansów",
+     "co": "oprocentowanie serii EDO",
+     "url": "https://www.gov.pl/web/finanse/obligacje-detaliczne"
+    },
+    {
+     "instytucja": "GPW",
+     "co": "indeks WIG",
+     "url": "https://www.gpw.pl/"
+    },
+    {
+     "instytucja": "Robert J. Shiller",
+     "co": "S&P 500 z dywidendami",
+     "url": "https://shillerdata.com/"
+    }
+   ],
+   "status_opisu": "szkic przed redakcją"
+  }
+ ]
+}

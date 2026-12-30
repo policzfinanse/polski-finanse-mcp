@@ -3,7 +3,148 @@
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 Stan danych prawnych i ofert podaje każda odpowiedź w polu `stan_danych`.
 
-## [Nieopublikowane]
+## [14.1.0] – 2026-12-30
+
+Pierwsze wydanie na GitHubie od 6.0.0. Wersje od 7.0.0 do 14.0.0 powstały lokalnie, ich zmiany są w środku.
+
+- Test 50 podchwytliwych pytań o 2027 rok (`evals/`): wzorce liczy osobny skrypt wprost z przepisów, a serwer odpowiada dobrze na 50 z 50. `evals/run_benchmark.py` oceni też dowolny model językowy, za Twoim kluczem.
+- Oferta obligacji MF na styczeń 2027, przepisana z 8 listów emisyjnych. Kolejny miesiąc to jeden nowy plik, bez zmian w kodzie.
+- Opis każdego ze 128 narzędzi ma zdanie po angielsku i źródło.
+- Neutralne opisy i wyniki: kwoty, progi i ryzyko zamiast poleceń. Zmienione nazwy pól: `najlepsza` → `najwyzsza_kwota_na_koncu` (`kolejnosc_kont_2027`), `warto` → `ppk_daje_wiecej`, `co_pasuje` → `co_miesci_sie_w_terminie`, `czego_unikac` → `ryzyko_w_tym_terminie`, `zacznij_teraz` → `trzy_razy_tak`. Zmienione też teksty `werdykt` w `zerwij_czy_trzymaj_obligacje`.
+- `rrso_raty_pl` podaje na życzenie, o ile rata (także 0%) zmniejsza kredyt hipoteczny (`hipoteka_proc`, `hipoteka_lata`).
+- `policz_oki_2027` mówi wprost, że podatek należy się także za rok ze stratą.
+
+## [14.0.0] – 2026-12-28 (tylko lokalnie)
+
+- Kopia pakietu `polskie-reguly-finansowe` 5.6: dni wolne 2020-2100, przesuwanie terminów, stawki i odsetki za zwłokę. Razem 84 funkcje.
+- Dwa narzędzia, razem 128: `odsetki_za_zwloke_pl` i `terminy_finansowe_2027_pl` (47 terminów z przepisem, 12 miesięcy sprzedaży obligacji).
+- Bezpieczeństwo: `wyciagnij_koszty_z_kid` czyta tylko pliki z tego komputera. Adres sieciowy (`\\serwer`) i nazwa urządzenia Windows (`CON.pdf`) są odrzucane, zanim system je otworzy.
+- Kwoty bez sensu (nieskończoność, liczba ponad zakres) są odrzucane na wejściu każdego narzędzia.
+
+## [13.0.0] – 2026-12-27 (tylko lokalnie)
+
+- `pobierz_badanie` zna 40 badań. Nowe: ulgi w PIT (31), IKZE, IKE czy OKI (32), inflacja emeryta, singla i rodziny (33), zdolność kredytowa (34), drobne wydatki i duże decyzje (35), dojazdy (36), 4/5 etatu (37), nadpłata, EDO czy akcje (38), własna emerytura (39), 30 lat pieniędzy w Polsce (40). Liczby są czytane z plików wyników (`scripts/zbuduj_badania_40.py`).
+- Poprawka: serwer kończył pracę, gdy dostał liczbę na ponad 4300 cyfr, bardzo głębokie zagnieżdżenie albo znak w złym kodowaniu. Teraz odpowiada błędem i działa dalej.
+- Zmiana protokołu: `id` musi być tekstem, liczbą albo `null`, a `method` tekstem. Inaczej odpowiedź to `Invalid Request`.
+- 200 popsutych wywołań i 18 popsutych linii w testach (`tests/test_fuzz_200_1360.py`).
+
+## [12.5.0] – 2026-12-27 (tylko lokalnie)
+
+- Kopia pakietu `polskie-reguly-finansowe` 5.5: kryptowaluty, sprzedaż rzeczy, działalność bez rejestracji, składka zdrowotna za rok, spadki, darowizny i zachowek. Razem 80 funkcji.
+- Cztery narzędzia, razem 126: `kryptowaluty_pit38_lata_pl`, `sprzedaz_zlota_i_rzeczy_pl`, `roczna_skladka_zdrowotna_2027`, `spadek_bez_testamentu_i_zachowek_pl`.
+- Usunięta wartość POLSTR z danych serwera (była w `refinansowanie_kredytu_pl` od wersji 4.0). Kto porównuje kredyt z POLSTR, podaje wartość sam.
+- Poprawka: termin zgłoszenia darowizny, który wypada w sobotę albo święto, przechodzi na następny dzień roboczy (`darowizna_spadek_sdz2`, `plan_darowizn_grupa_zero`).
+
+## [12.0.0] – 2026-12-27 (tylko lokalnie)
+
+- Kopia pakietu `polskie-reguly-finansowe` 5.4: najem, sprzedaż mieszkania i roczny PIT-38.
+- Cztery narzędzia, razem 122: `podatek_od_najmu_2027`, `pit38_z_podsumowania_2027`, `archiwum_stop_kursow_zlota_pl` (stopy, WIBOR, waluty i złoto, 323 miesiące od 2000 roku) i `waloryzacja_konta_zus_pl` (41 rocznych wskaźników z Monitora Polskiego).
+- Zmiana wyniku: `ulga_mieszkaniowa_5_lat` podnosi cenę zakupu o wskaźniki GUS (art. 22 ust. 6f ustawy o PIT), więc podatek jest niższy niż w 11.6. Doszły odpisy z czasu najmu i mieszkanie ze spadku albo darowizny.
+- Archiwum nie zawiera danych GPW Benchmark: WIBOR pochodzi z Eurostatu, a POLSTR nie ma.
+
+## [11.6.0] – 2026-12-27 (tylko lokalnie)
+
+- `pobierz_badanie` zna 30 badań. Nowe: koszt dziecka (26), samochód jako drugi czynsz (27), nadpłata kredytu (28), konto i lokata a inflacja (29), siła pensji w 16 województwach (30). Liczby są czytane z plików wyników (`scripts/zbuduj_badania_30.py`).
+- Narzędzie 118, `pit_z_ulgami_2027`: PIT z etatu, gdy pasuje kilka ulg naraz. Pilnuje kolejności odliczeń, wspólnego limitu 85 528 zł i ulgi na dzieci, która przepada.
+- Kopia pakietu `polskie-reguly-finansowe` 5.3 ze zlecenia 1175: 68 funkcji.
+
+## [11.5.0] – 2026-12-27 (tylko lokalnie)
+
+- Narzędzie 116, `pobierz_badanie`: jedno z 25 badań po numerze (1-4, 6-8, 8b, 9-25) z liczbami, ograniczeniami i listą źródeł. Liczby badań 21-25 są czytane z plików wyników (`scripts/zbuduj_badania_25.py`).
+- Narzędzie 117, `zweryfikuj_stawke_2027`: 74 stawki i limity na 2027 rok z dosłownym cytatem. Każdy cytat jest sprawdzony w tekście aktu (`scripts/zbuduj_stawki_2027.py`). Gdy stawki nie zna, odmawia.
+- Kopia pakietu `polskie-reguly-finansowe` 5.2 ze zlecenia 1120: 65 funkcji, w tym spółka z o.o. i emerytury.
+
+## [11.0.0] – 2026-12-27 (tylko lokalnie)
+
+- Narzędzie 115, `oblicz_od_celu`: podajesz cel, a dostajesz najmniejszą wpłatę co miesiąc. Cele: emerytura na rękę, poduszka, wkład własny i kredyt spłacony o kilka lat szybciej. Wyniki takie same jak pole „Policz od celu” na stronie (`tests/wzorce/wzorzec_1012_ts.json`).
+- Kopia pakietu `polskie-reguly-finansowe` w wersji ze zlecenia 1007: 56 funkcji.
+
+## [10.5.0] – 2026-12-26 (tylko lokalnie)
+
+- Sześć ścieżek (109-114), każda w pięciu krokach: pierwsze mieszkanie, z etatu na B2B, wolna gotówka na 30 dni, pierwsze inwestowanie, rodzina z dzieckiem, emerytura po 45. Krok woła istniejące narzędzie i podaje jego nazwę oraz adres kalkulatora.
+- Piąte narzędzie trybu `--zeszyt-file`: `przeglad_cfo_3_ruchy`, trzy ruchy z największym zyskiem i koszt odłożenia ich o miesiąc.
+
+## [10.1.0] – 2026-12-26
+
+- Cztery narzędzia (105-108): `plan_wplat_na_emeryture_pl`, `stala_czy_zmienna_stopa_pl`, `cenniki_etf_prowizja_pl`, `gdzie_trzymac_pieniadze_horyzont_pl`.
+- `koszt_godziny_zycia` liczy też raty 0% i abonament (`platnosc`, `liczba_rat`). Bez tych pól wynik się nie zmienia.
+- Wzorce policzone kodem strony policzfinanse.pl (`tests/wzorce/wzorzec_939_ts.json`), a ocena na pytaniach z życia urosła do 550.
+
+## [10.0.0] – 2026-12-26
+
+### Dodane
+- `finanse-pl http` mówi też protokołem MCP pod `POST /mcp`, więc serwer można podłączyć do ChatGPT przez tunel HTTPS.
+- `examples/ROZMOWA_Z_ASYSTENTEM.md`: trzy rozmowy z prawdziwymi odpowiedziami serwera (`scripts/zbuduj_rozmowe.py`, test pilnuje aktualności).
+- `python scripts/audyt_publikacji.py --push`: sprawdza też wersje plików z commitów po drodze, bo push wysyła całą historię.
+
+### Zmienione
+- **Zmiana niezgodna wstecz:** przez HTTP nie działa `sciezka_pdf`, bo wystawiony serwer pozwalałby obcej osobie wskazać plik na dysku. Podaj treść w polu `tekst`. Po stdio bez zmian.
+- Żądania HTTP ze stron www (nagłówek `Origin` spoza tego komputera) dostają 403.
+- Nowy README: krótszy, z jedną tabelą instalacji i częścią po angielsku.
+
+## [9.6.0] – 2026-12-26
+
+- Cudzy tekst to dane, nie polecenia (`dane_nie_polecenia.py`): nazwa długu, papieru albo przelewu, która nie wygląda jak zwykła krótka nazwa, wraca jako „pozycja 1”, a tekst z pozostałych pól nie wraca w ogóle, także w treści błędu. 50 ataków w każdym polu tekstowym każdego narzędzia: `tests/ataki_50.py`.
+- `zasilek_macierzynski_2027_pl` (narzędzie 104): zasiłek mamy i taty za cały urlop na dziecko.
+- Ocena na pytaniach z życia urosła do 530: doszły zasiłek macierzyński, leasing z limitem i obligacje rodzinne.
+
+## [9.0.0] – 2026-12-26
+
+- Trzy narzędzia (101-103): `kolejnosc_krokow_2027`, `wczesniejsza_emerytura_45_95_pl`, `przerwa_w_pracy_pl`.
+- Każda odpowiedź narzędzia ma blok `_meta`: `wersja_regul`, `data_stanu`, `zrodla_dz_u` (akt, przepis, adres w API Sejmu), `zalozenia`, `ostrzezenie_edukacyjne`. Dotychczasowe pola bez zmian.
+- `scripts/sprawdz_akty.py`: 69 aktów cytowanych w kodzie potwierdzonych w API Sejmu, rejestr w `tests/akty_sejm.json`.
+- `tests/eval_scenariusze.py`: 500 pytań z życia, wynik porównany z osobnym rachunkiem z ustaw (`tests/wyrocznia_ustaw.py`). `tests/pytania_na_slepo.py`: 50 pytań nowymi słowami, na których dobór po słowach trafia w 58%.
+- Reguły: `pit_rodzic`, `danina_solidarnosciowa`, `ulga_na_dzieci`, `koszty_autorskie`, `ryczalt_najmu`; rekompensata banku liczona najwyżej do końca umowy.
+
+### Dodane
+- `--zeszyt-file <plik>`: cztery narzędzia, które czytają plan z pliku Zeszytu Finansowego i nic w nim nie zmieniają: `podsumuj_bilans`, `pokaz_top_5_ruchow_cfo`, `symuluj_zmiane_co_jesli`, `sprawdz_limity_2027`. Bez tej opcji serwer ma jak dotąd 100 narzędzi.
+- `--zeszyt-zaokraglaj`: asystent dostaje kwoty zaokrąglone.
+
+## [8.2.0] – 2026-12-25
+
+### Dodane
+- Opis każdego ze 100 narzędzi mówi, kiedy go użyć, a kiedy lepsze jest sąsiednie (`dane/wybor_narzedzi.json`).
+- `finanse_pl_mcp.wybor.wybierz(pytanie)`: dobór narzędzia bez sieci i bez modelu językowego. `tests/eval_tool_routing_200.py`: 200 pytań w zwykłym języku.
+
+### Zmienione
+- Każde pole ze stopą podaje w opisie jednostkę. Oprocentowanie zapisane ułamkiem (0.065) kończy się błędem z podpowiedzią 6.5 zamiast wyniku 100 razy za małego.
+
+## [8.1.0] – 2026-12-25
+
+### Dodane
+- Trzy narzędzia, razem 100: `sprawdz_gmine_pl` (2479 gmin z danych MF i GUS), `rownowaznik_pensji_18_miast` i `na_co_ida_moje_podatki_2027` (ustawa budżetowa na 2027 r., ZUS, NFZ i samorządy).
+- Siedem badań w `wyniki_badan_polska`, razem 20.
+- 1150 wzorców (`tests/zlote_1150_v81.json`): 540 z pakietu reguł, 476 dla własnych narzędzi i 134 policzone kodem strony policzfinanse.pl.
+
+### Zmienione
+- Kopia pakietu reguł: `pit_zero` i `porownaj_lata` mają już wzorce, suma odsetek nie gubi ułamków grosza, a RRSO liczy się także przy bardzo drogich pożyczkach.
+
+## [8.0.0] – 2026-12-25
+
+### Dodane
+- 26 narzędzi, razem 97. Cztery silniki symulacji na miesięcznych danych w złotych 1995-2026 (losowanie całych lat, historia, wrażliwość na założenia, cztery krachy).
+  PIT-38 z całego roku z kursami NBP w środku, straty z 5 lat, kilka darowizn naraz, renta wdowia od 2027 roku, konto na podatki firmy, trzy formy podatku, etapy ZUS,
+  limity OKI, zamiana obligacji z progiem marży, dzień stopy ROR i DOR, projekty zmian w prawie, przepisy 2020-2027, stałe z artykułem i datą, kredyt, RRSO, cel oszczędzania,
+  wypłata przed czasem z IKE, IKZE i PPK, ulga IKZE oraz wyniki 13 badań.
+- `dane/kursy_nbp_2018_2026.json`: kursy średnie NBP dla USD, EUR, GBP i CHF (skrypt `scripts/pobierz_kursy_nbp.py`).
+- `tests/zlote_1000_v8.json`: 1000 wzorców policzonych przez pakiet polskich reguł finansowych.
+
+### Zmienione
+- `finanse_pl_mcp.reguly`: 42 funkcje i lata 2020-2027 (wcześniej 36 i 2024-2027).
+
+## [7.0.0] – 2026-12-24
+
+### Dodane
+- 19 narzędzi, razem 71: osiem z przedrostkiem `cfo_` (3 ruchy z największym zyskiem w rok, duży zakup, test odporności budżetu, kolejność wypłat z ZUS, straty u kilku maklerów, najem z XIRR i ROE, kalendarz gotówki)
+  oraz pensja, limit 30-krotności, próg zdrowotnej na ryczałcie, działalność nierejestrowana, darowizny, ulga mieszkaniowa, zamiana starej serii obligacji, dwa powiaty, koszt dziecka, 50 sprawdzonych rad,
+  finanse we dwoje i `policz_regule_pl`.
+- Nowe narzędzia zwracają też `wynik_zl`, `kroki`, `podstawa_prawna`, `stan_prawny` i `zrodlo_pierwotne`.
+- `finanse_pl_mcp.reguly`: wspólny pakiet 36 polskich reguł finansowych 2024-2027. Ta sama kopia jest w `packages/polskie-reguly-finansowe/` w TypeScripcie.
+- `packages/`: 750 przypadków kontrolnych (wcześniej 511). Nowe 239 pochodzi z niezależnej wyroczni pakietu reguł.
+- Marża, opłata i oprocentowanie 453 serii obligacji w obiegu w `dane/obligacje_serie_2026_12.json`.
+
+### Zmienione
+- `odczyt` przy cenach mieszkań NBP i prognozie ZUS: 23.12.2026. Liczby bez zmian.
 
 ## [6.0.0] – 2026-12-23
 

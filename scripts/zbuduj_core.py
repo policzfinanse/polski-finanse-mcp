@@ -499,15 +499,45 @@ def _krotko(v):
     return [round(x, 4) for x in v] if isinstance(v, list) else round(v, 8) if isinstance(v, float) else v
 
 
+def wektory_regul(ile: int) -> list:
+    """Przypadki pakietu polskie-reguly-finansowe, po równo z każdej funkcji. Wzorzec policzył osobny kod w liczbach dziesiętnych."""
+    wszystkie = json.loads((PACZKI / "polskie-reguly-finansowe/golden_2027.json").read_text(encoding="utf-8"))["wektory"]
+    grupy: dict = {}
+    for w in wszystkie:
+        grupy.setdefault(w["funkcja"], []).append(w)
+    # funkcje dodane później mają wzorzec tylko w zbiorze 500 przypadków z ustaw
+    stare = set(grupy)
+    for w in json.loads((PACZKI / "polskie-reguly-finansowe/zloty_zbior_500.json").read_text(encoding="utf-8"))["przypadki"]:
+        if w["funkcja"] not in stare:
+            grupy.setdefault(w["funkcja"], []).append(w)
+    # a najnowsze (1007) tylko w zbiorze skrajnych przypadków
+    stare = set(grupy)
+    for w in json.loads((PACZKI / "polskie-reguly-finansowe/skrajne_200.json").read_text(encoding="utf-8"))["przypadki"]:
+        if w["funkcja"] not in stare:
+            grupy.setdefault(w["funkcja"], []).append(w)
+    # z każdej funkcji co któryś przypadek, żeby trafiły też ostatnie lata i skrajne kwoty
+    kolejki = {f: [x[(i * 7) % len(x)] for i in range(len(x))] if len(x) % 7 else x[::-1] for f, x in grupy.items()}
+    wybrane, i = [], 0
+    while len(wybrane) < ile:
+        wybrane += [k[i] for k in kolejki.values() if i < len(k)][:ile - len(wybrane)]
+        i += 1
+    return [{"funkcja": "reguly." + w["funkcja"], "dane": w["dane"], **({"blad": True} if w.get("blad") else {"wynik": w["wynik"]}), "wzorzec": "wyrocznia"} for w in wybrane]
+
+
+ILE_WEKTOROW = 750
+
+
 @lru_cache(maxsize=1)
 def wektory() -> dict:
     lista = [{"funkcja": f, "dane": d, "wynik": w, "wzorzec": "reczny", "rachunek": r} for f, d, w, r in RECZNE]
     lista += [{"funkcja": f, "dane": d, "wynik": w, "wzorzec": "konstrukcja"} for f, d, w in xirr_z_konstrukcji()]
     lista += [{"funkcja": f, "dane": d, "blad": True, "wzorzec": "reczny"} for f, d in BLEDY]
     lista += [{"funkcja": f, "dane": d, "wynik": {k: _krotko(v) for k, v in SERWER[f](**d).items()}, "wzorzec": "serwer"} for f, d in siatka()]
-    return {"wersja": "2027.1", "opis": "Złote wektory wspólnych wzorów. Kwoty w zł, stopy jako ułamek. `blad`: funkcja ma odrzucić dane. "
+    lista += wektory_regul(ILE_WEKTOROW - len(lista))
+    return {"wersja": "2027.2", "opis": "Złote wektory wspólnych wzorów. Kwoty w zł, stopy jako ułamek. `blad`: funkcja ma odrzucić dane. "
             "`reczny`: wynik policzony na kartce (tylko podane pola), `konstrukcja`: dane zbudowane ze znanej "
-            "z góry odpowiedzi, `serwer`: wynik serwera polski-finanse-mcp, czyli osobnego kodu.",
+            "z góry odpowiedzi, `serwer`: wynik serwera polski-finanse-mcp, czyli osobnego kodu, `wyrocznia`: wynik osobnego kodu pakietu polskie-reguly-finansowe "
+            "(funkcje z przedrostkiem `reguly.`, stopy w procentach, zgodność co do grosza).",
             "tolerancja": {"kwoty_zl": 0.01, "stopy": 0.0001}, "wektory": [{"id": f"{i:03d}-{x['funkcja']}", **x} for i, x in enumerate(lista, 1)]}
 
 

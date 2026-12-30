@@ -51,7 +51,7 @@ def fifo(transakcje: list[dict]) -> dict:
             raise ValueError(f"transakcja {nr + 1}: sprzedaż {ilosc:g} szt. {klucz[1]} bez tylu kupionych wcześniej "
                              "(podaj pełną historię zakupów z tego rachunku)")
         zostalo, koszt_nabycia, zuzyte = ilosc, 0.0, []
-        while zostalo > 1e-12:
+        while partie and zostalo > 1e-12:      # ułamki sztuk: reszta z zaokrągleń nie szuka partii, której nie ma
             p = partie[0]
             bierz = min(p[0], zostalo)
             koszt_nabycia += bierz * p[1]

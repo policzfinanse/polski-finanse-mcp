@@ -1,0 +1,186 @@
+{
+ "_status": "szkic przed redakcją",
+ "pierwsze_mieszkanie": {
+  "na_start": [
+   "Ile musisz mieć na start",
+   "Zbierz tę kwotę, zanim podpiszesz umowę przedwstępną."
+  ],
+  "rata": [
+   "Czy udźwigniesz ratę, także wyższą",
+   "Sprawdź domowy budżet na wyższej racie, a nie na dzisiejszej."
+  ],
+  "dwie_oferty": [
+   "Porównaj dwie oferty banku",
+   "Porównaj całą kwotę do oddania, a nie samą ratę. Dolicz ubezpieczenia i konto, których wymaga bank."
+  ],
+  "poduszka": [
+   "Ile gotówki zostanie po zakupie",
+   "Tu widać, na ile miesięcy wydatków z nową ratą wystarczy reszta gotówki."
+  ],
+  "piec_lat": [
+   "Pierwsze 5 lat kredytu",
+   "Rachunek pokazuje saldo i odsetki bez nadpłaty i z nadpłatą."
+  ]
+ },
+ "etat_na_b2b": {
+  "faktura": [
+   "Jaka faktura daje tyle samo co etat",
+   "Poniżej tej kwoty na firmie zostaje mniej niż na etacie."
+  ],
+  "forma": [
+   "Która forma podatku zostawia najwięcej",
+   "Formę wybierasz na cały rok. Policz ją na swoich kosztach."
+  ],
+  "zus": [
+   "Jak rośnie składka ZUS",
+   "Nie licz domowego budżetu na najniższej składce, bo trwa tylko kilka miesięcy."
+  ],
+  "odkladaj": [
+   "Ile odkładać na podatek i ZUS",
+   "Przelewaj tę kwotę na osobne konto po każdej fakturze. Termin to 20. dzień miesiąca."
+  ],
+  "formalnosci": [
+   "Zanim podpiszesz umowę",
+   "Sprawdź, dla kogo wystawisz pierwszą fakturę."
+  ]
+ },
+ "wolna_gotowka": {
+  "podatek": [
+   "Podatek i zgłoszenie",
+   "Zanim cokolwiek kupisz, sprawdź, czy musisz zgłosić te pieniądze."
+  ],
+  "dlug_i_poduszka": [
+   "Drogi dług i poduszka",
+   "Tu widać odsetki od długu i kwotę, której brakuje do poduszki."
+  ],
+  "terminy": [
+   "Podział według terminu",
+   "Podział pokazuje, kiedy każda część jest potrzebna."
+  ],
+  "konta": [
+   "Ile zmieści się na kontach z ulgą",
+   "To limity na 2027 rok, a nie rada, ile wpłacić."
+  ],
+  "raty": [
+   "Od razu czy w ratach",
+   "Rachunek pokazuje wielkość jednej z równych rat."
+  ]
+ },
+ "pierwsze_inwestowanie": {
+  "trzy_pytania": [
+   "Czy to już czas",
+   "Trzy pytania o dług, poduszkę i termin. Odpowiedzi wynikają z podanych kwot."
+  ],
+  "porownanie": [
+   "Lokata, obligacje skarbowe czy ETF",
+   "Zestawienie pokazuje terminy i wyniki z przeszłości."
+  ],
+  "czekanie_i_oplaty": [
+   "Ile kosztuje czekanie i ile opłaty",
+   "Opłatę funduszu sprawdzisz w jego karcie KID."
+  ],
+  "spadek": [
+   "Gdy na koncie ubywa",
+   "Tyle zostałoby z tej wpłaty po spadku, jaki już się zdarzył."
+  ],
+  "prowizja": [
+   "Prowizja przy małych wpłatach",
+   "Przy małych wpłatach najdroższa bywa najniższa prowizja za zlecenie."
+  ]
+ },
+ "rodzina": {
+  "zasilek": [
+   "Dochód na macierzyńskim i rodzicielskim",
+   "Złóż wniosek o cały urlop w 21 dni po porodzie. Wtedy zasiłek jest równy co miesiąc."
+  ],
+  "koszt": [
+   "Koszt niemowlęcia i żłobka",
+   "To średnie z danych GUS dla wybranego poziomu wydatków. Swoje wpisz w kalkulatorze."
+  ],
+  "pit": [
+   "Wspólny PIT i ulga na dziecko",
+   "Policz oba warianty przed 30 kwietnia."
+  ],
+  "jedna_pensja": [
+   "Gdy przez jakiś czas jest jedna pensja",
+   "Sprawdź też pełnomocnictwo w banku i osoby uprawnione na PPK, IKE i IKZE."
+  ],
+  "do_18": [
+   "800+ odkładane do 18. urodzin",
+   "Każda kwota jest po inflacji. Wynik ETF-a to założenie, a nie obietnica."
+  ]
+ },
+ "emerytura_po_45": {
+  "zus": [
+   "Ile wypłaci ZUS",
+   "Porównaj to z kwotą na swoim koncie w PUE ZUS."
+  ],
+  "brakuje": [
+   "Ile zabraknie co miesiąc",
+   "To różnica między kwotą, którą chcesz mieć, a emeryturą z ZUS."
+  ],
+  "wplaty": [
+   "Ile odkładać i na jakie konta",
+   "Jeśli tej wpłaty nie udźwigniesz, policz też pracę o rok lub dwa dłużej."
+  ],
+  "we_dwoje": [
+   "Emerytura we dwoje",
+   "Zapiszcie, jakie konta ma każde z Was."
+  ],
+  "zeszyt": [
+   "Zapisz plan w jednym miejscu",
+   "Wróć do tych liczb raz w roku, na przykład po podwyżce."
+  ]
+ },
+ "uwagi": {
+  "porada": "To rachunek według podanych kwot, a nie porada inwestycyjna, podatkowa ani kredytowa.",
+  "te_same_liczby": "Każdy krok liczy to samo narzędzie, które podaje pole `policzone_przez`.",
+  "sprzedaz": "Bez podatku sprzedajesz po 5 latach, licząc od końca roku, w którym kupiono mieszkanie. Wcześniej jest 19% od zysku, chyba że wydasz pieniądze na własne mieszkanie w 3 lata.",
+  "oszczednosci": "Od własnych oszczędności nie ma nic do zgłoszenia."
+ },
+ "listy": {
+  "porownaj_oferty": [
+   "kwota do oddania razem",
+   "prowizja",
+   "ubezpieczenia wymagane przez bank",
+   "marża po zakończeniu promocji",
+   "opłata za wcześniejszą spłatę"
+  ],
+  "byly_pracodawca": [
+   "ulga na start i niższy ZUS: gdy zakres pracy jest ten sam co na etacie w tej firmie w tym albo poprzednim roku",
+   "ryczałt: gdy zakres pracy jest ten sam co na etacie w tej firmie w tym albo poprzednim roku",
+   "podatek liniowy: gdy zakres pracy jest ten sam co na etacie w tej firmie w tym samym roku"
+  ],
+  "przed_startem_firmy": [
+   "wpis do CEIDG z wyborem formy podatku",
+   "zgłoszenie do ZUS w 7 dni",
+   "sprawdzenie, czy musisz być na VAT",
+   "dostęp do KSeF",
+   "księgowość"
+  ],
+  "bliscy": [
+   "pełnomocnictwo do konta w banku",
+   "osoby uprawnione na PPK, IKE, IKZE i OFE",
+   "ubezpieczenie na życie, jeśli jest kredyt"
+  ]
+ },
+ "uwagi_sciezek": {
+  "pierwsze_mieszkanie_1": "Notariusza liczę po najwyższej dozwolonej stawce, z VAT. Opłat sądowych i wyceny z banku tu nie ma.",
+  "pierwsze_mieszkanie_2": "Raty i nadpłatę liczę przy stałym oprocentowaniu przez cały okres.",
+  "pierwsze_mieszkanie_3": "PCC wynosi 0 zł, gdy żadna z kupujących osób nie ma i nie miała mieszkania ani domu. Wyjątek: do 50% udziału ze spadku.",
+  "etat_na_b2b_1": "Przyjmuję 12 miesięcy w roku, w tym urlop i chorobę bez faktury. Składki liczę tak, jakby cały rok był na wybranym ZUS-ie.",
+  "etat_na_b2b_2": "Na emeryturę z samych składek firmy odłoży się mniej niż z etatu. Policzy to `luka_emerytalna_zus` z formą `jdg`.",
+  "etat_na_b2b_3": "Zaznaczono faktury dla byłego pracodawcy. Jeśli zakres pracy jest ten sam, wybrana forma może być w tym roku niedostępna i zostaje skala.",
+  "wolna_gotowka_30_dni_1": "Limity IKE i IKZE są na cały 2027 rok. Odejmij to, co już wpłacone.",
+  "wolna_gotowka_30_dni_2": "Na OKI zwolnienie do 100 000 zł dotyczy polskich aktywów, a lokaty i obligacje oszczędnościowe mieszczą się w nim do 25 000 zł. ETF na cały świat zwolnienia nie ma.",
+  "wolna_gotowka_30_dni_3": "Podatku od sprzedaży mieszkania nie odejmuję. Policz go w `ulga_mieszkaniowa_5_lat` i podaj kwotę już po podatku.",
+  "pierwsze_inwestowanie_1": "Dane z przeszłości dotyczą akcji z USA, a nie całego świata. Przyszłość może być gorsza.",
+  "pierwsze_inwestowanie_2": "Zysk w kosztach opłat i prowizji to założenie 8% rocznie, a w koszcie czekania 5,38% ponad inflację.",
+  "pierwsze_inwestowanie_3": "Cenniki są przykładowe i nie wskazują żadnej firmy.",
+  "rodzina_i_dziecko_1": "Wspólny PIT liczę dla małżeństwa z całym rokiem pracy. W roku z zasiłkiem wynik będzie inny.",
+  "rodzina_i_dziecko_2": "Ulga na dziecko jest za cały rok. Na jedno dziecko przysługuje małżeństwu z dochodem do 112 000 zł rocznie.",
+  "rodzina_i_dziecko_3": "Zasiłek na rękę jest w przybliżeniu.",
+  "emerytura_po_45_1": "Emerytura jest w dzisiejszych cenach i zakłada stałe zarobki. Przy podanym `kapital_w_zus` wynik jest dokładniejszy.",
+  "emerytura_po_45_2": "Zysk na wpłatach to 4% rocznie ponad inflację. To założenie, nie obietnica."
+ }
+}

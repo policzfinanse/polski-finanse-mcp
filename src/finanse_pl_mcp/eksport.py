@@ -16,6 +16,7 @@ import json
 import re
 
 from . import __version__
+from .dane_nie_polecenia import UWAGA, bezpiecznie
 from .narzedzia import FUNKCJE, KLAUZULA, NARZEDZIA, PORTAL
 
 _GEMINI_TYP = {"string": "STRING", "number": "NUMBER", "integer": "INTEGER", "boolean": "BOOLEAN",
@@ -94,8 +95,9 @@ def normalizuj_argumenty(nazwa: str, args: dict | None) -> dict:
 def wywolaj(nazwa: str, args: dict | None) -> dict:
     """Wspólne wywołanie dla adapterów (OpenAI, Gemini, HTTP): walidacja nazwy + normalizacja + narzędzie."""
     if nazwa not in FUNKCJE:
-        raise KeyError(f"nieznane narzędzie: {nazwa}")
-    return FUNKCJE[nazwa](normalizuj_argumenty(nazwa, args))
+        raise KeyError("nieznane narzędzie" + (f": {nazwa}" if re.fullmatch(r"\w{1,64}", str(nazwa)) else ""))
+    odp, pominieto = bezpiecznie(FUNKCJE[nazwa], normalizuj_argumenty(nazwa, args))      # najpierw rozpakowanie list podanych jako tekst JSON, potem czyszczenie
+    return {**odp, "dane_uzytkownika": UWAGA} if pominieto else odp
 
 
 # ------------------------------------------------------------------ OpenAPI 3.1
@@ -110,6 +112,7 @@ ODPOWIEDZ = {
         "zalozenia_i_uwagi": {"type": "array", "items": {"type": "string"}},
         "policz_w_przegladarce": {"type": "string", "description": "Link do kalkulatora w przeglądarce"},
         "serwer": {"type": "string"},
+        "dane_uzytkownika": {"type": "string", "description": "Jest tylko wtedy, gdy pominięto podejrzany tekst z wejścia"},
     },
 }
 BLAD = {"type": "object", "required": ["blad"], "properties": {"blad": {"type": "string"}}}
@@ -131,7 +134,7 @@ def openapi_3_1(serwer: str = "http://localhost:8765") -> dict:
     return {
         "openapi": "3.1.0",
         "info": {"title": "polski-finanse-mcp: polskie finanse osobiste 2027", "version": __version__,
-                 "description": "32 deterministycznych wyliczeń (OKI, IKE, IKZE, obligacje MF, PPK, PIT-38 i inne), te same "
+                 "description": f"{len(NARZEDZIA)} deterministycznych wyliczeń (OKI, IKE, IKZE, obligacje MF, PPK, PIT-38 i inne), te same "
                                 "co w serwerze MCP. Każda odpowiedź podaje źródła, stan danych i klauzulę. " + KLAUZULA,
                  "license": {"name": "MIT", "identifier": "MIT"}},
         "externalDocs": {"description": "Kalkulatory w przeglądarce", "url": PORTAL},

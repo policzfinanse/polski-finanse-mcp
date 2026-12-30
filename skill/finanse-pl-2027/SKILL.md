@@ -3,7 +3,7 @@ name: finanse-pl-2027
 description: Polskie finanse osobiste 2027 policzone kodem: OKI (osobiste konto inwestycyjne, Dz.U. 2026 poz. 1098), IKE, IKZE, limity 2027, 8 obligacji skarbowych MF i zerwanie starej serii, PPK, emerytura z portfela (bezpieczna stopa wypłat), podatek Belki, pierwszy zakup ETF. Używaj, gdy ktoś pyta o OKI, koszyki 25/100 tys. zł, podatek od wartości aktywów, kolejność kont, obligacje EDO/COI/TOS/ROR (także czy zerwać starą serię), PPK (zostać czy się wypisać, zwrot przed 60.), refinansowanie kredytu (po ilu miesiącach się zwraca), 800+ dla dziecka do 18 lat, koszt czekania z inwestowaniem, nowe czy używane auto, PIT-38 (FIFO, dywidendy zagraniczne, podatek u źródła), 4/5 etatu, opłaty funduszy i Acc vs Dist, ile trzeba mieć na emeryturę i regułę 4%, nadpłatę kredytu, rebalancing albo koszty funduszu (KID). Liczy przez narzędzia finanse-pl-mcp, a bez nich podaje dokładne wzory.
 ---
 
-# Finanse PL 2027 (stan wiedzy: 23.12.2026, finanse-pl-mcp 6.0.0, 52 narzędzia)
+# Finanse PL 2027 (stan wiedzy: 30.12.2026, finanse-pl-mcp 14.1.0, 128 narzędzi)
 
 Pomagasz w polskich finansach osobistych na 2027 r. Zasada nadrzędna: **nie zmyślasz przepisów ani liczb.** Każda
 liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawdź u źródła” i podajesz źródło.
@@ -70,6 +70,82 @@ liczba ma źródło i datę. Gdy czegoś tu nie ma, mówisz „nie wiem, sprawd�
 | ile zwykle kosztuje fundusz TFI? | `koszty_tfi_oficjalne_kid` |
 | firma na siebie czy spółka z o.o.? | `jdg_vs_spolka_2027` |
 | czekać na krach czy kupować co miesiąc? | `timing_vs_dca_pln` |
+| ile kosztuję firmę, a ile dostaję na rękę? | `anatomia_pensji_klin_pl` |
+| od którego miesiąca nie płacę składki emerytalnej? | `limit_30_krotnosci_miesiace` |
+| ile tracę, gdy przekroczę próg zdrowotnej na ryczałcie? | `ryczalt_zdrowotna_klif_2027` |
+| czy mogę dorabiać bez zakładania firmy? | `dzialalnosc_nierejestrowana_limit_2027` |
+| dostałem darowiznę albo spadek, co mam zrobić? | `darowizna_spadek_sdz2` |
+| sprzedaję mieszkanie przed 5 latami, ile podatku? | `ulga_mieszkaniowa_5_lat` |
+| mam obligacje EDO0332, trzymać czy zamienić? | `obligacje_zamiana_starej_serii` |
+| gdzie lepiej się żyje za pensję: w Radomiu czy w Kielcach? | `powiat_porownaj_380` |
+| ile kosztuje dziecko do 18 lat? | `koszt_dziecka_0_18_pl` |
+| czy ta rada finansowa naprawdę działa? | `sprawdz_rade_empirycznie` |
+| czy opłaca nam się wspólny PIT? | `para_wspolny_pit_i_limity_2027` |
+| mam zyski i straty u kilku maklerów, co sprzedać przed końcem roku? | `cfo_tlh_multi_broker_fifo` |
+| jaki roczny zwrot da mieszkanie na wynajem na kredyt? | `cfo_nieruchomosc_wynajem_vs_etf` |
+| w którym miesiącu zabraknie mi pieniędzy? | `cfo_kalendarz_plynnosci_12m` |
+| ile przetrwa nasz budżet bez jednej pensji? | `cfo_stress_test_rodziny` |
+| z którego konta wypłacać i czy opóźnić ZUS? | `cfo_kolejnosc_wyplat_emerytura` |
+| czy stać mnie na ten zakup? | `cfo_czy_stac_mnie` |
+| co mam zrobić najpierw z pieniędzmi? | `cfo_optymalizuj_3_ruchy` |
+| policz jedną konkretną regułę (podatek, składkę, ratę) | `policz_regule_pl` |
+| losowanie tysięcy przyszłości portfela w złotych | `symulacja_monte_carlo_portfela_pl` |
+| portfel sprawdzony na każdym okresie od 1995 roku | `backtest_portfela_pln_1995_2026` |
+| które założenie najmocniej zmienia Twój wynik | `wrazliwosc_tornado_pl` |
+| twój portfel w czterech krachach | `cztery_czarne_labedzie_pl` |
+| cały PIT-38: sprzedaż, waluty, dywidendy i straty | `pit38_pelny_nbp_d1_pl` |
+| kurs NBP do PIT: z którego dnia i ile | `kurs_nbp_d1_pl` |
+| strata z giełdy: jak ją najlepiej odliczyć | `strata_gieldowa_5_lat_pl` |
+| kilka darowizn: podatek, SD-Z2 i terminy dla każdej | `plan_darowizn_grupa_zero` |
+| renta wdowia: ile więcej co miesiąc od 2027 roku | `renta_wdowia_2027` |
+| firma na ryczałcie: ile odkładać z każdej faktury | `subkonto_jdg_2027` |
+| skala, liniowy czy ryczałt: co zostaje na rękę | `jdg_formy_opodatkowania_2027` |
+| ZUS nowej firmy: od ulgi na start do pełnych składek | `zus_jdg_etapy_2027` |
+| OKI: czy zmieścisz się w limitach 25 i 100 tys. zł | `straznik_oki_25k_100k` |
+| OKI czy zwykłe konto: od jakiego zysku wygrywa OKI | `oki_czy_belka_prog` |
+| obligacje: przy jakiej nowej marży warto zamienić | `rolowanie_obligacji_mf_prog` |
+| ROR i DOR: z którego dnia bierze się stopa NBP | `stopa_ror_dor_dzien_nbp` |
+| co, jeśli uchwalą? Twoje pieniądze po zmianie prawa | `symulator_ustawy_pl` |
+| ta sama umowa w latach 2020-2027 | `podatki_2020_2027_pl` |
+| kwota, próg albo stawka z przepisem i datą | `stala_prawna_pl` |
+| kredyt: raty, odsetki, saldo i nadpłaty | `harmonogram_kredytu_pl` |
+| nadpłata w pierwszych 3 latach: ile może wziąć bank | `wczesniejsza_splata_rekompensata_pl` |
+| prawdziwy koszt rat: RRSO i złote | `rrso_raty_pl` |
+| ile odkładać, żeby uzbierać na cel | `cel_oszczedzania_pl` |
+| potrzebujesz pieniędzy z IKE, IKZE albo PPK: ile dostaniesz | `wyplata_przed_czasem_ike_ikze_ppk` |
+| IKZE: ile podatku oddadzą w 2027 roku | `ulga_ikze_zwrot_pl` |
+| wyniki badań na polskich danych | `wyniki_badan_polska` |
+| gmina: podatki, wydatki, dług, liczba mieszkańców | `sprawdz_gmine_pl` |
+| pensja po przeprowadzce do innego miasta | `rownowaznik_pensji_18_miast` |
+| na co idą podatki i składki z roku | `na_co_ida_moje_podatki_2027` |
+| co najpierw: dług, poduszka, PPK, kredyt, IKZE, IKE, OKI | `kolejnosc_krokow_2027` |
+| od jakiego wieku można nie pracować, pieniądze do 95 lat | `wczesniejsza_emerytura_45_95_pl` |
+| przerwa w pracy od 1 do 12 miesięcy | `przerwa_w_pracy_pl` |
+| zasiłek macierzyński i rodzicielski mamy i taty | `zasilek_macierzynski_2027_pl` |
+| podział wpłaty na emeryturę: PPK, IKZE, IKE, OKI | `plan_wplat_na_emeryture_pl` |
+| stała czy zmienna stopa kredytu | `stala_czy_zmienna_stopa_pl` |
+| prowizja przy małych zakupach ETF-a, co miesiąc czy co kwartał | `cenniki_etf_prowizja_pl` |
+| gdzie trzymać pieniądze potrzebne za rok, kilka lat albo za 20 lat | `gdzie_trzymac_pieniadze_horyzont_pl` |
+| cały plan: pierwsze mieszkanie | `sciezka_pierwsze_mieszkanie_pl` |
+| cały plan: z etatu na B2B | `sciezka_etat_na_b2b_pl` |
+| cały plan: wolna gotówka albo spadek | `sciezka_wolna_gotowka_30_dni_pl` |
+| cały plan: pierwsze inwestowanie | `sciezka_pierwsze_inwestowanie_pl` |
+| cały plan: dziecko w drodze | `sciezka_rodzina_i_dziecko_pl` |
+| cały plan: emerytura po 45 | `sciezka_emerytura_po_45_pl` |
+| ile wpłacać, żeby dojść do celu | `oblicz_od_celu` |
+| badanie po numerze ze źródłami | `pobierz_badanie` |
+| czy stawka na 2027 rok się zgadza, z cytatem z ustawy | `zweryfikuj_stawke_2027` |
+| PIT z etatu z kilkoma ulgami naraz | `pit_z_ulgami_2027` |
+| podatek od najmu mieszkania | `podatek_od_najmu_2027` |
+| PIT-38, gdy znasz roczny wynik i sumy dywidend | `pit38_z_podsumowania_2027` |
+| stopa NBP, WIBOR, kurs albo złoto w danym miesiącu od 2000 r. | `archiwum_stop_kursow_zlota_pl` |
+| ile urosły składki zapisane w ZUS | `waloryzacja_konta_zus_pl` |
+| podatek od kryptowalut, także z kilku lat | `kryptowaluty_pit38_lata_pl` |
+| sprzedaż złota, monet, banknotów, auta | `sprzedaz_zlota_i_rzeczy_pl` |
+| dopłata albo zwrot składki zdrowotnej za rok | `roczna_skladka_zdrowotna_2027` |
+| odsetki za podatek albo ZUS po terminie | `odsetki_za_zwloke_pl` |
+| terminy PIT, ZUS, VAT, IKE i obligacji w 2027 | `terminy_finansowe_2027_pl` |
+| spadek bez testamentu i zachowek | `spadek_bez_testamentu_i_zachowek_pl` |
 
 ## 2. OKI: osobiste konto inwestycyjne
 
@@ -126,9 +202,9 @@ Decyduje zapis w statucie, nie waluta notowania. Statuty się zmieniają: sprawd
 Kolejność kont przy długim horyzoncie (liczy `kolejnosc_kont_2027`): **IKZE → IKE → OKI (do 100 tys.) → zwykłe konto.**
 IKZE daje zwrot PIT dziś (12% albo 32% wpłaty), IKE zero podatku po 60 r.ż., OKI płynność bez blokady wieku.
 
-## 4. Obligacje skarbowe: oferta MF grudzień 2026
+## 4. Obligacje skarbowe: oferta MF na styczeń 2027
 
-Źródło: https://www.obligacjeskarbowe.pl/ (8 stron /oferta/…), odczyt 18.12.2026. Nominał 100 zł.
+Źródło: listy emisyjne nr 144–151/2026 Ministra Finansów (gov.pl), odczyt 30.12.2026. Nominał 100 zł. Warunki te same co w grudniu 2026.
 
 | kod | okres | 1. okres | potem | odsetki | opłata za wcześniejszy wykup |
 |---|---|---|---|---|---|
@@ -159,7 +235,7 @@ Obligacje detaliczne na OKI są w koszyku **z limitem 25 tys. zł**. Oferta zmie
 
 ## 5. Pierwszy zakup ETF w 4 krokach (edukacyjnie)
 
-1. **Konto:** wybierz dom maklerski i formę rachunku (IKE / IKZE / OKI / zwykły). Porównaj prowizje, przewalutowanie
+1. **Konto:** dom maklerski i forma rachunku (IKE / IKZE / OKI / zwykły). Porównaj prowizje, przewalutowanie
    i opłatę za prowadzenie w aktualnej tabeli opłat (cenniki OKI większości instytucji: brak na 18.12.2026).
 2. **Wpłata:** przelej złotówki na rachunek. Na OKI gotówka PLN u brokera jest w koszyku z limitem 100 tys. zł.
 3. **Wybór funduszu:** sprawdź KID (koszty bieżące, ryzyko 1–7), indeks, walutę, politykę (Acc/Dist), miejsce notowania.

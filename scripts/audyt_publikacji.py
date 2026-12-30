@@ -26,7 +26,9 @@ MAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}", re.I)
 PROJEKT = re.compile("|".join(("ai-" + "finanse-lab", "system-" + "finansowy", "baza-" + "danych-pl")), re.I)
 FRAZA = re.compile("|".join(("po " + "inżyniersku", r"\bdorad" + r"ztwo\b", "System " + "Finansowy Polaka", "bez " + "zgadywania", "w " + "dzisiejszych złotych",
                              r"\bOKI " + r"25\b", chr(0x2014))), re.I)
-WZORCE = {"sekret": SEKRET, "ścieżka użytkownika": SCIEZKA, "prywatny projekt": PROJEKT, "zakazana fraza": FRAZA}
+# nazwa towarzystwa funduszy; AgioFunds jest emitentem ETF-ów BETA z porównywarki
+TFI = re.compile(r"\b(?!AgioFunds|Fundusz)[A-ZŁŚŻ][\w&-]+ TFI\b|\bTFI (?!kontra)[A-ZŁŚŻ]{3,}\b")
+WZORCE = {"nazwa TFI": TFI, "sekret": SEKRET, "ścieżka użytkownika": SCIEZKA, "prywatny projekt": PROJEKT, "zakazana fraza": FRAZA}
 
 
 def skanuj(nazwa: str, dane: bytes, tylko_sekrety: bool = False) -> list:
@@ -100,10 +102,22 @@ def audyt_historii() -> list:
     return sorted(zle) + [f"mail autora commita: {a}" for a in autorzy if a not in MAIL_OK]
 
 
+def audyt_nowych_commitow() -> list:
+    """Wszystko, co push HEAD dołoży do publicznego `origin/main`, także wersje plików z commitów po drodze."""
+    zle = set()
+    for w in _git("rev-list", "--objects", "origin/main..HEAD").decode().splitlines():
+        h, _, nazwa = w.partition(" ")
+        if "." in nazwa and not nazwa.endswith((".zip", ".png")) and not nazwa.endswith(("audyt_publikacji.py", "test_wydanie.py")):
+            zle.update(skanuj(f"commit po drodze {nazwa}", _git("cat-file", "-p", h)))
+    return sorted(zle)
+
+
 def main(argv=None) -> int:
     kroki = {"pliki repo": audyt_plikow, "paczki w dist/": audyt_paczek, "odpowiedzi narzędzi": audyt_odpowiedzi}
     if "--historia" in (sys.argv[1:] if argv is None else argv):
         kroki["historia gita"] = audyt_historii
+    if "--push" in (sys.argv[1:] if argv is None else argv):
+        kroki["push HEAD"] = audyt_nowych_commitow
     razem = 0
     for nazwa, f in kroki.items():
         zle = f()

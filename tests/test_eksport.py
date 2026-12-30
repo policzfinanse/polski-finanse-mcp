@@ -129,4 +129,54 @@ def test_http_wywolanie_i_bledy(serwer_http):
     kod, d = _post(serwer_http + "/narzedzia/nie_ma", {})
     assert kod == 404
     with urllib.request.urlopen(serwer_http + "/openapi.json", timeout=10) as r:
-        assert len(json.loads(r.read())["paths"]) == 52
+        assert len(json.loads(r.read())["paths"]) == 128
+
+
+def _mcp(url, cialo, **naglowki):
+    req = urllib.request.Request(url + "/mcp", data=json.dumps(cialo).encode(), headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream", **naglowki})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            t = r.read()
+            return r.status, json.loads(t) if t else None
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read())
+
+
+def test_mcp_po_http_jak_po_stdio(serwer_http):
+    from finanse_pl_mcp.server import obsluz
+    for m in ({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}},
+              {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+              {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "policz_oki_2027", "arguments": {"srednia_oki100": 150000}}}):
+        assert _mcp(serwer_http, m) == (200, json.loads(json.dumps(obsluz(m))))
+    assert _mcp(serwer_http, {"jsonrpc": "2.0", "method": "notifications/initialized"}) == (202, None)
+
+
+def test_http_nie_czyta_plikow_i_nie_slucha_stron_www(serwer_http, tmp_path):
+    plik = tmp_path / "tajne.pdf"
+    plik.write_bytes(b"%PDF-1.4 tajne")
+    kid = {"sciezka_pdf": str(plik)}
+    assert _post(serwer_http + "/narzedzia/wyciagnij_koszty_z_kid", kid)[0] == 400
+    m = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "wyciagnij_koszty_z_kid", "arguments": kid}}
+    kod, d = _mcp(serwer_http, m)
+    assert kod == 400 and "nie czytam plików" in d["blad"] and "tajne" not in json.dumps(d)
+    assert _mcp(serwer_http, [m, m])[0] == 400
+    ping = {"jsonrpc": "2.0", "id": 1, "method": "ping"}
+    assert _mcp(serwer_http, ping, Origin="https://zla-strona.example")[0] == 403
+    assert _mcp(serwer_http, ping, Origin="http://localhost.zla-strona.example")[0] == 403
+    assert _mcp(serwer_http, ping, Origin="http://localhost:6274")[0] == 200
+
+
+def test_oficjalny_klient_laczy_sie_po_http(serwer_http):
+    pytest.importorskip("mcp")
+    import anyio
+    from mcp import ClientSession
+    from mcp.client import streamable_http as sh
+    klient = getattr(sh, "streamable_http_client", None) or sh.streamablehttp_client
+
+    async def idz():
+        async with klient(serwer_http + "/mcp") as (r, w, *_), ClientSession(r, w) as s:
+            await s.initialize()
+            assert len((await s.list_tools()).tools) == 128
+            x = await s.call_tool("policz_oki_2027", {"srednia_oki100": 150000})
+            return json.loads(x.content[0].text)["wynik"]["podatek_2027"]["do_zaplaty_zl"]
+    assert anyio.run(idz) == 425

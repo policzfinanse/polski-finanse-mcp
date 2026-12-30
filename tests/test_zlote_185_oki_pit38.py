@@ -63,7 +63,7 @@ def test_stopa_nbp_nie_rusza_zwyklego_konta_i_ike():
 
 def test_dor_ma_marze_015_pp():
     dor = obligacje.obligacja("DOR")
-    assert dor["marza"] == 0.0015 and "listu emisyjnego" in dor["marzaZrodlo"]
+    assert dor["marza"] == 0.0015 and "List emisyjny" in dor["marzaZrodlo"]
     assert all(o["marza"] is not None for o in obligacje.OBLIGACJE)
 
 

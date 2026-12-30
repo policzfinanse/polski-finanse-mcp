@@ -1,0 +1,12 @@
+{
+"opis":"Ustawa budżetowa na 2027 r. (tekst Sejmu) i wydatki samorządów (MF). p: część wydatków państwa, s: część wydatków samorządów.",
+"ustawa":"https://api.sejm.gov.pl/sejm/term10/processes/3150/attachment/3150_u3.pdf",
+"uzasadnienie":"https://api.sejm.gov.pl/sejm/term10/prints/3150/3150-uzasadnienie.pdf",
+"samorzady":"https://www.gov.pl/web/finanse/bazy-danych8",
+"wydatki":977.6,
+"dochody":696.4,
+"pitSamorzady":0.8609,
+"grupy":[{"id":"zdrowie","n":"Zdrowie","p":0.071342,"s":0.015102},{"id":"emerytury","n":"Emerytury i renty","p":0.206031,"s":0},{"id":"obrona","n":"Wojsko i obrona","p":0.118375,"s":0.000517},{"id":"dlug","n":"Odsetki od długu","p":0.110432,"s":0.017271},{"id":"rodzina","n":"Rodzina, w tym 800+","p":0.11042,"s":0.023788},{"id":"edukacja","n":"Szkoły i uczelnie","p":0.074257,"s":0.424414},{"id":"transport","n":"Drogi, kolej i komunikacja","p":0.036236,"s":0.138634},{"id":"bezpieczenstwo","n":"Policja, straż i sądy","p":0.069273,"s":0.010216},{"id":"pomoc","n":"Pomoc społeczna i praca","p":0.012562,"s":0.061694},{"id":"urzedy","n":"Urzędy","p":0.044282,"s":0.114514},{"id":"otoczenie","n":"Mieszkania, woda i śmieci","p":0.016315,"s":0.111226},{"id":"kultura","n":"Kultura, sport i przyroda","p":0.010748,"s":0.067042},{"id":"rolnictwo","n":"Rolnictwo i lasy","p":0.011371,"s":0.010727},{"id":"ue","n":"Składka do Unii Europejskiej","p":0.046617,"s":0},{"id":"rezerwy","n":"Rezerwy budżetu","p":0.051145,"s":0},{"id":"inne","n":"Górnictwo, turystyka i reszta","p":0.010594,"s":0.004855}],
+"vat_punkty":[[1192.11,1,0.1546],[2416.61,0.9904,0.1545],[3088.78,0.9216,0.1558],[3939.2,0.8746,0.1572],[6910.12,0.7265,0.1605]],
+"vat_opis":"zł na rękę miesięcznie, część wydawana na zakupy, część VAT i akcyzy w cenie. Szacunek z GUS i Eurostatu."
+}

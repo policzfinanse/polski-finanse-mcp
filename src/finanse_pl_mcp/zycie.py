@@ -7,7 +7,7 @@ Port 1:1 z modułów badań PLN 2027 (projekt policzfinanse.pl, 18.12.2026):
 - b10_zwloka.py: wpłaty na początku miesiąca, stała stopa realna; potrzebna wpłata = cel / FV(krótszy okres),
 - b07_samochod.py: TCO = utrata wartości + eksploatacja; kupujący tańsze inwestuje różnicę ceny dziś i różnicę
   kosztów co rok (na początku roku), ujemna różnica pomniejsza portfel.
-Parametry obligacji z oferty MF (dane/obligacje_mf_2026_12.json). Biblioteka standardowa.
+Parametry obligacji z oferty MF (dane/obligacje_mf_2027_01.json). Biblioteka standardowa.
 """
 from __future__ import annotations
 

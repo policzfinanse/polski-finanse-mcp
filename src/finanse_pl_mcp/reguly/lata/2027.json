@@ -1,0 +1,784 @@
+{
+ "rok": "2027",
+ "opis": "Zasady obowiązujące w 2027 roku.",
+ "stan_prawny": "2026-12-24",
+ "stale": [
+  {
+   "modul": "pit",
+   "nazwa": "stawka_1_proc",
+   "wartosc": 12,
+   "podstawa_prawna": "art. 27 ust. 1 ustawy o PIT",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "stawka_2_proc",
+   "wartosc": 32,
+   "podstawa_prawna": "art. 27 ust. 1 ustawy o PIT",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "prog",
+   "wartosc": 120000.0,
+   "podstawa_prawna": "art. 27 ust. 1 ustawy o PIT",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "kwota_zmniejszajaca",
+   "wartosc": 3600.0,
+   "podstawa_prawna": "art. 27 ust. 1 ustawy o PIT",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "koszty_etat",
+   "wartosc": 3000.0,
+   "podstawa_prawna": "art. 22 ust. 2 pkt 1 ustawy o PIT",
+   "data_obowiazywania": "2019-10-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "liniowy_proc",
+   "wartosc": 19.0,
+   "podstawa_prawna": "art. 30c ust. 1 ustawy o PIT",
+   "data_obowiazywania": "2004-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "limit_zdrowotnej_liniowy",
+   "wartosc": 15100.0,
+   "podstawa_prawna": "art. 30c ust. 2 pkt 2 ustawy o PIT",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "ulga_na_powrot",
+   "wartosc": 85528.0,
+   "podstawa_prawna": "art. 21 ust. 1 pkt 148 i 152–154 ustawy o PIT",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "ulga_na_powrot_lat",
+   "wartosc": 4,
+   "podstawa_prawna": "art. 21 ust. 1 pkt 152 ustawy o PIT",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "nierejestrowana_okres",
+   "wartosc": "kwartał",
+   "podstawa_prawna": "art. 5 ust. 1 Prawa przedsiębiorców",
+   "data_obowiazywania": "2026-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1484/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "nierejestrowana_proc_minimalnej",
+   "wartosc": 225,
+   "podstawa_prawna": "art. 5 ust. 1 Prawa przedsiębiorców",
+   "data_obowiazywania": "2026-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1484/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "placa_minimalna",
+   "wartosc": [
+    [
+     1,
+     4950.0
+    ]
+   ],
+   "podstawa_prawna": "art. 2 ustawy o minimalnym wynagrodzeniu za pracę",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1213/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "danina_proc",
+   "wartosc": 4.0,
+   "podstawa_prawna": "art. 30h ust. 1 ustawy o PIT",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "danina_ponad",
+   "wartosc": 1000000.0,
+   "podstawa_prawna": "art. 30h ust. 2 ustawy o PIT",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "dzieci_mies",
+   "wartosc": [
+    92.67,
+    92.67,
+    166.67,
+    225.0
+   ],
+   "podstawa_prawna": "art. 27f ust. 2 ustawy o PIT",
+   "data_obowiazywania": "2014-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "dzieci_limit_dochodu",
+   "wartosc": [
+    112000.0,
+    56000.0
+   ],
+   "podstawa_prawna": "art. 27f ust. 2 pkt 1 ustawy o PIT",
+   "data_obowiazywania": "2013-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "termo_limit",
+   "wartosc": 53000.0,
+   "podstawa_prawna": "art. 26h ust. 2 ustawy o PIT",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "termo_lat",
+   "wartosc": 6,
+   "podstawa_prawna": "art. 26h ust. 7 ustawy o PIT",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "rzeczy_miesiecy",
+   "wartosc": 6,
+   "podstawa_prawna": "art. 10 ust. 1 pkt 8 lit. d ustawy o PIT",
+   "data_obowiazywania": "1992-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "mieszkanie_proc",
+   "wartosc": 19.0,
+   "podstawa_prawna": "art. 30e ust. 1 ustawy o PIT",
+   "data_obowiazywania": "2009-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "mieszkanie_lat",
+   "wartosc": 5,
+   "podstawa_prawna": "art. 10 ust. 1 pkt 8 ustawy o PIT",
+   "data_obowiazywania": "2009-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "mieszkanie_cele_lat",
+   "wartosc": 3,
+   "podstawa_prawna": "art. 21 ust. 1 pkt 131 ustawy o PIT",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "mieszkanie_ceny_proc",
+   "wartosc": [
+    13.2,
+    3.3,
+    4.0,
+    2.9
+   ],
+   "podstawa_prawna": "art. 22 ust. 6f ustawy o PIT",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "najem_powiazany_proc",
+   "wartosc": 15.0,
+   "podstawa_prawna": "art. 12 ust. 1 pkt 4 ustawy o ryczałcie w brzmieniu z Dz.U. 2026 poz. 1585",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "najem_proc",
+   "wartosc": [
+    8.5,
+    12.5
+   ],
+   "podstawa_prawna": "art. 12 ust. 1 pkt 4 ustawy o ryczałcie",
+   "data_obowiazywania": "2021-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "najem_prog",
+   "wartosc": 100000.0,
+   "podstawa_prawna": "art. 12 ust. 1 pkt 4 ustawy o ryczałcie",
+   "data_obowiazywania": "2021-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf"
+  },
+  {
+   "modul": "pit",
+   "nazwa": "najem_prog_malzonkow",
+   "wartosc": 200000.0,
+   "podstawa_prawna": "art. 12 ust. 13 ustawy o ryczałcie",
+   "data_obowiazywania": "2023-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "emerytalna_proc",
+   "wartosc": 19.52,
+   "podstawa_prawna": "art. 22 ust. 1 ustawy o systemie ubezpieczeń społecznych",
+   "data_obowiazywania": "1999-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "rentowa_proc",
+   "wartosc": 8.0,
+   "podstawa_prawna": "art. 22 ust. 1 ustawy o systemie ubezpieczeń społecznych",
+   "data_obowiazywania": "2012-02-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "chorobowa_proc",
+   "wartosc": 2.45,
+   "podstawa_prawna": "art. 22 ust. 1 ustawy o systemie ubezpieczeń społecznych",
+   "data_obowiazywania": "1999-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "wypadkowa_proc",
+   "wartosc": 1.67,
+   "podstawa_prawna": "art. 22 ust. 1 ustawy o systemie ubezpieczeń społecznych",
+   "data_obowiazywania": "2018-04-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "fundusz_pracy_proc",
+   "wartosc": 2.45,
+   "podstawa_prawna": "ustawa budżetowa i art. 257 ustawy o rynku pracy (Fundusz Pracy i Fundusz Solidarnościowy)",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "fgsp_proc",
+   "wartosc": 0.1,
+   "podstawa_prawna": "art. 29 ustawy o ochronie roszczeń pracowniczych",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "emerytalna_pracownik_proc",
+   "wartosc": 9.76,
+   "podstawa_prawna": "art. 16 ustawy o systemie ubezpieczeń społecznych",
+   "data_obowiazywania": "1999-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "rentowa_pracownik_proc",
+   "wartosc": 1.5,
+   "podstawa_prawna": "art. 16 ustawy o systemie ubezpieczeń społecznych",
+   "data_obowiazywania": "2012-02-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "limit_30",
+   "wartosc": 300990.0,
+   "podstawa_prawna": "art. 19 ust. 1 ustawy o systemie ubezpieczeń społecznych",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1098/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "podstawa_duzy",
+   "wartosc": 6019.8,
+   "podstawa_prawna": "art. 18 ust. 8 ustawy o systemie ubezpieczeń społecznych (60% prognozowanego przeciętnego wynagrodzenia)",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1098/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "podstawa_preferencyjna",
+   "wartosc": [
+    [
+     1,
+     1485.0
+    ]
+   ],
+   "podstawa_prawna": "art. 18a ust. 1 ustawy o systemie ubezpieczeń społecznych (30% płacy minimalnej)",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1213/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "zdrowotna_proc",
+   "wartosc": 9.0,
+   "podstawa_prawna": "art. 79 ust. 1 ustawy o świadczeniach opieki zdrowotnej",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "zdrowotna_liniowy_proc",
+   "wartosc": 4.9,
+   "podstawa_prawna": "art. 79a ustawy o świadczeniach opieki zdrowotnej",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "zdrowotna_rok_podstawa",
+   "wartosc": 4950.0,
+   "podstawa_prawna": "art. 81 ust. 2b ustawy o świadczeniach opieki zdrowotnej",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "zdrowotna_wspolpracujaca_proc",
+   "wartosc": 75.0,
+   "podstawa_prawna": "art. 81 ust. 2ya ustawy o świadczeniach opieki zdrowotnej",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "zdrowotna_min",
+   "wartosc": [
+    432.54,
+    445.5
+   ],
+   "podstawa_prawna": "art. 81 ust. 2b ustawy o świadczeniach opieki zdrowotnej",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "srednia_iv_kw",
+   "wartosc": 9782.77,
+   "podstawa_prawna": "art. 81 ust. 2e ustawy o świadczeniach opieki zdrowotnej, obwieszczenie Prezesa GUS",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "srednia_iv_kw_status",
+   "wartosc": "szacunek",
+   "podstawa_prawna": "art. 81 ust. 2e ustawy o świadczeniach opieki zdrowotnej, obwieszczenie Prezesa GUS",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf"
+  },
+  {
+   "modul": "zus_zdrowotna",
+   "nazwa": "ryczalt_progi",
+   "wartosc": [
+    [
+     60000.0,
+     60.0
+    ],
+    [
+     300000.0,
+     100.0
+    ],
+    [
+     null,
+     180.0
+    ]
+   ],
+   "podstawa_prawna": "art. 81 ust. 2e ustawy o świadczeniach opieki zdrowotnej",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "ike",
+   "wartosc": 30099.0,
+   "podstawa_prawna": "art. 13 ust. 1 ustawy o IKE oraz IKZE",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "ikze",
+   "wartosc": 12039.6,
+   "podstawa_prawna": "art. 13a ust. 1 ustawy o IKE oraz IKZE",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "ikze_firma",
+   "wartosc": 18059.4,
+   "podstawa_prawna": "art. 13a ust. 1a ustawy o IKE oraz IKZE",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "wyplata_ikze_proc",
+   "wartosc": 10.0,
+   "podstawa_prawna": "art. 30 ust. 1 pkt 14 ustawy o PIT",
+   "data_obowiazywania": "2012-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "ppk_pracownik_proc",
+   "wartosc": 2.0,
+   "podstawa_prawna": "art. 27 ust. 1 ustawy o PPK",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "ppk_firma_proc",
+   "wartosc": 1.5,
+   "podstawa_prawna": "art. 26 ust. 1 ustawy o PPK",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "ppk_powitalna",
+   "wartosc": 250.0,
+   "podstawa_prawna": "art. 31 ustawy o PPK",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "ppk_doplata_roczna",
+   "wartosc": 240.0,
+   "podstawa_prawna": "art. 32 ustawy o PPK",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "ppk_do_zus_proc",
+   "wartosc": 30.0,
+   "podstawa_prawna": "art. 105 ustawy o PPK",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "belka_proc",
+   "wartosc": 19.0,
+   "podstawa_prawna": "art. 30a ust. 1 ustawy o PIT",
+   "data_obowiazywania": "2004-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "oipe",
+   "wartosc": 30099.0,
+   "podstawa_prawna": "art. 12 ust. 1 ustawy o OIPE",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1146/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "ppe_dodatkowa",
+   "wartosc": 45148.5,
+   "podstawa_prawna": "art. 25 ust. 4 ustawy o PPE",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1051/text.pdf"
+  },
+  {
+   "modul": "konta_emerytalne",
+   "nazwa": "ppe_podstawowa_proc",
+   "wartosc": 7.0,
+   "podstawa_prawna": "art. 24 ust. 2 ustawy o PPE",
+   "data_obowiazywania": "2004-06-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/777/text.pdf"
+  },
+  {
+   "modul": "oki",
+   "nazwa": "stawka_proc",
+   "wartosc": 0.85,
+   "podstawa_prawna": "art. 43 ustawy o OKI",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+  },
+  {
+   "modul": "oki",
+   "nazwa": "czesc_stopy_nbp_proc",
+   "wartosc": 19.0,
+   "podstawa_prawna": "art. 25 ustawy o OKI",
+   "data_obowiazywania": "2028-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+  },
+  {
+   "modul": "oki",
+   "nazwa": "stawka_min_proc",
+   "wartosc": 0.1,
+   "podstawa_prawna": "art. 25 ustawy o OKI",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+  },
+  {
+   "modul": "oki",
+   "nazwa": "limit_oszczednosci",
+   "wartosc": 25000.0,
+   "podstawa_prawna": "art. 26 ust. 1 pkt 1 ustawy o OKI",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+  },
+  {
+   "modul": "oki",
+   "nazwa": "limit_laczny",
+   "wartosc": 100000.0,
+   "podstawa_prawna": "art. 26 ust. 2 ustawy o OKI",
+   "data_obowiazywania": "2027-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+  },
+  {
+   "modul": "spolka",
+   "nazwa": "cit_proc",
+   "wartosc": 9.0,
+   "podstawa_prawna": "art. 19 ust. 1 pkt 2 ustawy o CIT",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/554/text.pdf"
+  },
+  {
+   "modul": "spolka",
+   "nazwa": "estonski_proc",
+   "wartosc": 10.0,
+   "podstawa_prawna": "art. 28o ust. 1 pkt 1 ustawy o CIT",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/554/text.pdf"
+  },
+  {
+   "modul": "spolka",
+   "nazwa": "dywidenda_proc",
+   "wartosc": 19.0,
+   "podstawa_prawna": "art. 30a ust. 1 pkt 4 ustawy o PIT",
+   "data_obowiazywania": "2004-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "spolka",
+   "nazwa": "estonski_odliczenie_proc",
+   "wartosc": 90.0,
+   "podstawa_prawna": "art. 30a ust. 19 pkt 1 ustawy o PIT",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "spolka",
+   "nazwa": "zdrowotna_czesc_sredniej_proc",
+   "wartosc": 100.0,
+   "podstawa_prawna": "art. 81 ust. 2za ustawy o świadczeniach opieki zdrowotnej",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf"
+  },
+  {
+   "modul": "spolka",
+   "nazwa": "cit_zwykly_proc",
+   "wartosc": 19.0,
+   "podstawa_prawna": "art. 19 ust. 1 pkt 1 ustawy o CIT",
+   "data_obowiazywania": "2004-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/554/text.pdf"
+  },
+  {
+   "modul": "spolka",
+   "nazwa": "estonski_zwykly_proc",
+   "wartosc": 20.0,
+   "podstawa_prawna": "art. 28o ust. 1 pkt 2 ustawy o CIT",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/554/text.pdf"
+  },
+  {
+   "modul": "spolka",
+   "nazwa": "estonski_odliczenie_zwykly_proc",
+   "wartosc": 70.0,
+   "podstawa_prawna": "art. 30a ust. 19 pkt 2 ustawy o PIT",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "spolka",
+   "nazwa": "maly_limit_euro",
+   "wartosc": 2000000.0,
+   "podstawa_prawna": "art. 4a pkt 10 i art. 19 ust. 1 pkt 2 ustawy o CIT",
+   "data_obowiazywania": "2020-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/554/text.pdf"
+  },
+  {
+   "modul": "spolka",
+   "nazwa": "ukryte_zyski_krotnosc",
+   "wartosc": 5,
+   "podstawa_prawna": "art. 28m ust. 4 pkt 1 ustawy o CIT",
+   "data_obowiazywania": "2022-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/554/text.pdf"
+  },
+  {
+   "modul": "auto",
+   "nazwa": "limit",
+   "wartosc": {
+    "spalinowe": 100000.0,
+    "niskoemisyjne": 150000.0,
+    "elektryk": 225000.0
+   },
+   "podstawa_prawna": "art. 23 ust. 1 pkt 4 i 47a oraz ust. 5e ustawy o PIT",
+   "data_obowiazywania": "2026-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "auto",
+   "nazwa": "vat_proc",
+   "wartosc": 23.0,
+   "podstawa_prawna": "art. 146ef ustawy o VAT",
+   "data_obowiazywania": "2024-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf"
+  },
+  {
+   "modul": "auto",
+   "nazwa": "vat_mieszany_proc",
+   "wartosc": 50.0,
+   "podstawa_prawna": "art. 86a ust. 1 ustawy o VAT",
+   "data_obowiazywania": "2014-04-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf"
+  },
+  {
+   "modul": "auto",
+   "nazwa": "poza_kosztami_mieszany_proc",
+   "wartosc": 25.0,
+   "podstawa_prawna": "art. 23 ust. 1 pkt 46a ustawy o PIT",
+   "data_obowiazywania": "2019-01-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "macierzynski_tygodni",
+   "wartosc": 20,
+   "podstawa_prawna": "art. 180 i 182(1a) Kodeksu pracy",
+   "data_obowiazywania": "2023-04-26",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1245/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "rodzicielski_tygodni",
+   "wartosc": 41,
+   "podstawa_prawna": "art. 180 i 182(1a) Kodeksu pracy",
+   "data_obowiazywania": "2023-04-26",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1245/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "drugi_rodzic_tygodni",
+   "wartosc": 9,
+   "podstawa_prawna": "art. 180 i 182(1a) Kodeksu pracy",
+   "data_obowiazywania": "2023-04-26",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1245/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "macierzynski_proc",
+   "wartosc": 100.0,
+   "podstawa_prawna": "art. 31 ustawy zasiłkowej",
+   "data_obowiazywania": "2023-04-26",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/854/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "rodzicielski_proc",
+   "wartosc": 70.0,
+   "podstawa_prawna": "art. 31 ustawy zasiłkowej",
+   "data_obowiazywania": "2023-04-26",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/854/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "rowny_proc",
+   "wartosc": 81.5,
+   "podstawa_prawna": "art. 31 ustawy zasiłkowej",
+   "data_obowiazywania": "2023-04-26",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/854/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "aktywny_praca",
+   "wartosc": 1500.0,
+   "podstawa_prawna": "art. 10, 11, 15 i 20 ustawy Aktywny Rodzic",
+   "data_obowiazywania": "2024-10-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/532/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "aktywny_zlobek",
+   "wartosc": 1500.0,
+   "podstawa_prawna": "art. 10, 11, 15 i 20 ustawy Aktywny Rodzic",
+   "data_obowiazywania": "2024-10-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/532/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "aktywny_dom",
+   "wartosc": 500.0,
+   "podstawa_prawna": "art. 10, 11, 15 i 20 ustawy Aktywny Rodzic",
+   "data_obowiazywania": "2024-10-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/532/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "aktywny_miesiace",
+   "wartosc": [
+    12,
+    36
+   ],
+   "podstawa_prawna": "art. 10, 11, 15 i 20 ustawy Aktywny Rodzic",
+   "data_obowiazywania": "2024-10-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/532/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "aktywny_kazdy_proc_minimalnej",
+   "wartosc": 50.0,
+   "podstawa_prawna": "art. 10, 11, 15 i 20 ustawy Aktywny Rodzic",
+   "data_obowiazywania": "2024-10-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/532/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "aktywny_razem_proc_minimalnej",
+   "wartosc": 100.0,
+   "podstawa_prawna": "art. 10, 11, 15 i 20 ustawy Aktywny Rodzic",
+   "data_obowiazywania": "2024-10-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/DU/2026/532/text.pdf"
+  },
+  {
+   "modul": "rodzina",
+   "nazwa": "zlobek_limit_oplaty",
+   "wartosc": 2200.0,
+   "podstawa_prawna": "art. 15 ust. 4 ustawy Aktywny Rodzic",
+   "data_obowiazywania": "2026-04-01",
+   "zrodlo_url": "https://api.sejm.gov.pl/eli/acts/MP/2026/318/text.pdf"
+  }
+ ]
+}

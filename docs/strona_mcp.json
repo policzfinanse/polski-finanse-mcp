@@ -1,13 +1,13 @@
 {
  "adres": "https://policzfinanse.pl/mcp",
- "wersja": "6.0.0",
- "liczba_narzedzi": 52,
+ "wersja": "14.1.0",
+ "liczba_narzedzi": 128,
  "seo": {
   "title": "Polskie finanse w Twoim AI: darmowy serwer MCP",
-  "description": "52 narzędzia do polskich finansów dla Claude, Cursor i VS Code: OKI, IKE, IKZE, PPK, obligacje, kredyt, PIT-38. Otwarty kod MIT, działa na Twoim komputerze."
+  "description": "128 narzędzi do polskich finansów dla Claude, Cursor i VS Code: OKI, IKE, IKZE, PPK, obligacje, kredyt, PIT-38. Otwarty kod MIT, działa na Twoim komputerze."
  },
  "naglowek": "Policz polskie finanse prosto w swoim AI",
- "wstep": "To darmowy dodatek do Claude, Cursor i VS Code. Pytasz zwykłym zdaniem, a odpowiedź liczy kod, nie model. Serwer ma 52 narzędzia, zna polskie przepisy na 2027 rok i przy każdym wyniku podaje źródło.",
+ "wstep": "To darmowy dodatek do Claude, Cursor i VS Code. Pytasz zwykłym zdaniem, a odpowiedź liczy kod, nie model. Serwer ma 128 narzędzi, zna polskie przepisy na 2027 rok i przy każdym wyniku podaje źródło.",
  "zalety": [
   "Przy każdym wyniku dostajesz źródło danych i datę, z której pochodzą.",
   "Serwer liczy na Twoim komputerze i niczego nie wysyła. Samo pytanie widzi jednak Twój asystent AI, tak jak każdą rozmowę.",
@@ -56,10 +56,39 @@
  "przykladowe_pytania": [
   "Mam średnio 30 tys. zł na koncie oszczędnościowym OKI i 90 tys. zł w polskich akcjach. Ile podatku zapłacę za 2027 rok?",
   "Zrezygnowałem z PPK, mam 41 lat i zarabiam 8000 zł brutto. Co się stanie 1 kwietnia 2027 i czy warto zostać?",
-  "Kredyt 400 tys. zł na 25 lat, marża 2,2% i WIBOR 3M. Nowy bank daje 1,9% i POLSTR. Kiedy zwrócą się koszty?",
+  "Kredyt 400 tys. zł na 25 lat, marża 2,2% i WIBOR 3M. Nowy bank daje 1,9% i POLSTR 3,6%. Kiedy zwrócą się koszty?",
   "Kupuję co miesiąc ETF za 500 zł na IKE. Ile zapłacę u różnych brokerów?"
  ],
  "grupy_narzedzi": [
+  {
+   "nazwa": "Domowy budżet",
+   "narzedzia": [
+    {
+     "nazwa": "cfo_kalendarz_plynnosci_12m",
+     "tytul": "Kalendarz gotówki na 12 miesięcy",
+     "opis": "Stan konta miesiąc po miesiącu i najsłabszy miesiąc.",
+     "kalkulator": "/poduszka-finansowa"
+    },
+    {
+     "nazwa": "cfo_stress_test_rodziny",
+     "tytul": "Test odporności domowego budżetu: 0-100",
+     "opis": "Cztery kryzysy i wynik od 0 do 100.",
+     "kalkulator": "/poduszka-finansowa"
+    },
+    {
+     "nazwa": "cfo_czy_stac_mnie",
+     "tytul": "Czy stać Cię na duży zakup",
+     "opis": "Czy zakup nie naruszy poduszki i ile naprawdę kosztują raty.",
+     "kalkulator": "/ile-godzin-pracy"
+    },
+    {
+     "nazwa": "cfo_optymalizuj_3_ruchy",
+     "tytul": "3 ruchy, które dają najwięcej złotych w rok",
+     "opis": "Trzy ruchy, które dadzą Ci najwięcej w 12 miesięcy.",
+     "kalkulator": "/rentgen-2027"
+    }
+   ]
+  },
   {
    "nazwa": "OKI, IKE, IKZE i inwestowanie",
    "narzedzia": [
@@ -77,13 +106,13 @@
     },
     {
      "nazwa": "kolejnosc_kont_2027",
-     "tytul": "Kolejność kont IKZE → IKE → OKI",
+     "tytul": "Podział kwoty między limity IKZE, IKE i OKI w 2027 roku",
      "opis": "Czy lepiej wpłacać tylko na OKI, czy najpierw na IKZE i IKE. Wynik po 10 i 20 latach.",
      "kalkulator": "/rentgen-2027"
     },
     {
      "nazwa": "optymalizuj_kolejnosc_kont",
-     "tytul": "Gdzie wpłacać co miesiąc: poduszka, PPK, IKZE, IKE, OKI",
+     "tytul": "Miesięczna wpłata a limity PPK, IKZE, IKE i OKI",
      "opis": "Gdzie wpłacać co miesiąc: poduszka, PPK, IKZE, IKE, OKI czy zwykłe konto.",
      "kalkulator": "/rentgen-2027"
     },
@@ -158,6 +187,228 @@
      "tytul": "Czekać na krach czy kupować co miesiąc",
      "opis": "Czekać na spadek czy kupować co miesiąc.",
      "kalkulator": "/badania/czekanie-na-krach-vs-dca"
+    },
+    {
+     "nazwa": "straznik_oki_25k_100k",
+     "tytul": "OKI: czy zmieścisz się w limitach 25 i 100 tys. zł",
+     "opis": "Czy zmieścisz się w tym roku w limitach OKI i ile możesz jeszcze dołożyć.",
+     "kalkulator": "/kalkulator-oki-2027"
+    },
+    {
+     "nazwa": "oki_czy_belka_prog",
+     "tytul": "OKI czy zwykłe konto: od jakiego zysku wygrywa OKI",
+     "opis": "Od jakiego zysku OKI wygrywa ze zwykłym kontem.",
+     "kalkulator": "/kalkulator-oki-2027"
+    },
+    {
+     "nazwa": "kolejnosc_krokow_2027",
+     "tytul": "Podział wolnych pieniędzy: dług, poduszka, PPK, kredyt i limity kont",
+     "opis": "Co najpierw: dług, poduszka, PPK, kredyt, IKZE, IKE czy OKI, z kwotą na każdy krok.",
+     "kalkulator": "/kolejnosc-pieniedzy"
+    },
+    {
+     "nazwa": "wczesniejsza_emerytura_45_95_pl",
+     "tytul": "Od kiedy możesz nie pracować: pieniądze do 95 lat",
+     "opis": "Od jakiego wieku możesz nie pracować, żeby pieniędzy starczyło do 95 lat.",
+     "kalkulator": "/emerytura-4-procent"
+    },
+    {
+     "nazwa": "przerwa_w_pracy_pl",
+     "tytul": "Przerwa w pracy: ile pieniędzy trzeba mieć obok",
+     "opis": "Ile pieniędzy trzeba mieć na kilka miesięcy bez pracy.",
+     "kalkulator": "/cztery-piate-etatu"
+    },
+    {
+     "nazwa": "zasilek_macierzynski_2027_pl",
+     "tytul": "Zasiłek macierzyński i rodzicielski: ile dostaniecie",
+     "opis": "Ile zasiłku dostaną mama i tata za cały urlop na dziecko.",
+     "kalkulator": "/finanse-w-parze"
+    },
+    {
+     "nazwa": "plan_wplat_na_emeryture_pl",
+     "tytul": "Ile wpłacać na PPK, IKZE, IKE i OKI, żeby nie zabrakło na emeryturze",
+     "opis": "Ile wpłacać na PPK, IKZE, IKE i OKI, żeby pokryć to, czego zabraknie do emerytury.",
+     "kalkulator": "/kalkulator-emerytura-zus-luka"
+    },
+    {
+     "nazwa": "cenniki_etf_prowizja_pl",
+     "tytul": "Prowizja przy ETF-ie: cztery cenniki i Twój własny",
+     "opis": "Ile zabiera prowizja przy małych wpłatach i czy kupować co miesiąc, czy co kwartał.",
+     "kalkulator": "/prowizja-etf"
+    },
+    {
+     "nazwa": "gdzie_trzymac_pieniadze_horyzont_pl",
+     "tytul": "Termin a pieniądze: co kończy się na czas i jak często była strata",
+     "opis": "Co pasuje do pieniędzy na rok, kilka lat i na długo, a czego unikać.",
+     "kalkulator": "/horyzont-pieniedzy"
+    },
+    {
+     "nazwa": "sciezka_pierwsze_mieszkanie_pl",
+     "tytul": "Pierwsze mieszkanie w 5 krokach",
+     "opis": "Pierwsze mieszkanie: pieniądze na start, rata, poduszka i pierwsze 5 lat kredytu.",
+     "kalkulator": "/wklad-10-czy-20-procent"
+    },
+    {
+     "nazwa": "sciezka_etat_na_b2b_pl",
+     "tytul": "Z etatu na własną firmę w 5 krokach",
+     "opis": "Z etatu na własną firmę: równa faktura, podatek, etapy ZUS i kwota do odkładania.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "sciezka_wolna_gotowka_30_dni_pl",
+     "tytul": "Wolne pieniądze albo spadek: plan na 30 dni",
+     "opis": "Wolna kwota albo spadek: podatek, dług, poduszka, terminy i limity kont.",
+     "kalkulator": "/spadek-i-darowizna"
+    },
+    {
+     "nazwa": "sciezka_pierwsze_inwestowanie_pl",
+     "tytul": "Pierwsze inwestowanie w 5 krokach",
+     "opis": "Pierwsze inwestowanie: czy to już czas, koszt czekania i opłat, spadek i prowizja.",
+     "kalkulator": "/zacznij-tutaj"
+    },
+    {
+     "nazwa": "sciezka_rodzina_i_dziecko_pl",
+     "tytul": "Dziecko w drodze: finanse rodziny w 5 krokach",
+     "opis": "Dziecko w drodze: zasiłek, pierwszy rok, PIT, poduszka i 800+ do 18. urodzin.",
+     "kalkulator": "/macierzynski-i-rodzina-2027"
+    },
+    {
+     "nazwa": "sciezka_emerytura_po_45_pl",
+     "tytul": "Emerytura po 45: 5 kroków",
+     "opis": "Emerytura po 45: ZUS na rękę, ile zabraknie, wpłaty na konta i renta wdowia.",
+     "kalkulator": "/ile-dostane-emerytury-z-zus-luka"
+    },
+    {
+     "nazwa": "pobierz_badanie",
+     "tytul": "Jedno z 40 badań na polskich danych, po numerze",
+     "opis": "Jedno z 40 badań po numerze, z listą źródeł.",
+     "kalkulator": "/badania/30-lat-inflacji-w-polsce"
+    },
+    {
+     "nazwa": "zweryfikuj_stawke_2027",
+     "tytul": "Sprawdź stawkę albo limit na 2027 rok z cytatem z ustawy",
+     "opis": "Stawka na 2027 rok z cytatem z Dziennika Ustaw.",
+     "kalkulator": "/benchmark-ai"
+    },
+    {
+     "nazwa": "pit_z_ulgami_2027",
+     "tytul": "PIT z etatu z kilkoma ulgami naraz",
+     "opis": "Podatek z etatu, gdy masz kilka ulg naraz: młodzi, dzieci, IKZE, ocieplenie domu.",
+     "kalkulator": "/anatomia-pensji"
+    },
+    {
+     "nazwa": "podatek_od_najmu_2027",
+     "tytul": "Podatek od najmu mieszkania w 2027 roku",
+     "opis": "Ryczałt od najmu: dwie stawki, próg dla małżonków i najem własnej spółce.",
+     "kalkulator": "/mieszkanie-na-wynajem-vs-edo-i-etf-polska"
+    },
+    {
+     "nazwa": "pit38_z_podsumowania_2027",
+     "tytul": "PIT-38 za 2027 rok z samych sum",
+     "opis": "PIT-38, gdy znasz już roczny wynik z giełdy i sumy dywidend.",
+     "kalkulator": "/pit-38-etf-fifo-dywidendy"
+    },
+    {
+     "nazwa": "archiwum_stop_kursow_zlota_pl",
+     "tytul": "Archiwum od 2000 roku: stopa NBP, WIBOR, euro, dolar, frank, złoto",
+     "opis": "Stopa NBP, WIBOR, waluty i złoto w dowolnym miesiącu od 2000 roku.",
+     "kalkulator": "/badania/30-lat-inflacji-w-polsce"
+    },
+    {
+     "nazwa": "waloryzacja_konta_zus_pl",
+     "tytul": "Ile urosły pieniądze zapisane w ZUS",
+     "opis": "Ile urosła kwota zapisana na koncie albo subkoncie w ZUS.",
+     "kalkulator": "/kalkulator-emerytura-zus-luka"
+    },
+    {
+     "nazwa": "kryptowaluty_pit38_lata_pl",
+     "tytul": "Kryptowaluty w PIT-38 rok po roku",
+     "opis": "Podatek od kryptowalut, także gdy kupiłeś je kilka lat temu.",
+     "kalkulator": "/pit-38-etf-fifo-dywidendy"
+    },
+    {
+     "nazwa": "sprzedaz_zlota_i_rzeczy_pl",
+     "tytul": "Sprzedaż złota, monet, walut z ręki, auta: czy jest podatek",
+     "opis": "Od kiedy sprzedasz złoto albo auto bez podatku.",
+     "kalkulator": "/pit-38-etf-fifo-dywidendy"
+    },
+    {
+     "nazwa": "roczna_skladka_zdrowotna_2027",
+     "tytul": "Składka zdrowotna z firmy: dopłata albo zwrot za rok",
+     "opis": "Ile dopłacisz albo odzyskasz ze składki zdrowotnej za rok.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "spadek_bez_testamentu_i_zachowek_pl",
+     "tytul": "Kto ile dziedziczy bez testamentu i ile wynosi zachowek",
+     "opis": "Kto ile dziedziczy bez testamentu i ile wynosi zachowek.",
+     "kalkulator": "/spadek-i-darowizna"
+    },
+    {
+     "nazwa": "odsetki_za_zwloke_pl",
+     "tytul": "Odsetki za podatek albo ZUS po terminie",
+     "opis": "Ile odsetek dopłacisz, gdy spóźnisz się z podatkiem albo ZUS.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "terminy_finansowe_2027_pl",
+     "tytul": "Terminy PIT, ZUS, VAT, IKE i obligacji w 2027 roku",
+     "opis": "Prawdziwe ostatnie dni na PIT, ZUS, VAT i IKE w 2027 roku.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "oblicz_od_celu",
+     "tytul": "Policz od celu: ile wpłacać co miesiąc",
+     "opis": "Policz od celu: ile wpłacać na emeryturę, poduszkę, wkład albo szybszą spłatę kredytu.",
+     "kalkulator": "/nadplata-kredytu"
+    },
+    {
+     "nazwa": "stala_czy_zmienna_stopa_pl",
+     "tytul": "Kredyt: stała czy zmienna stopa",
+     "opis": "O ile muszą się zmienić stopy, żeby stała i zmienna kosztowały tyle samo.",
+     "kalkulator": "/stala-czy-zmienna-stopa"
+    },
+    {
+     "nazwa": "ulga_ikze_zwrot_pl",
+     "tytul": "IKZE: ile podatku oddadzą w 2027 roku",
+     "opis": "Ile podatku odzyskasz za wpłatę na IKZE.",
+     "kalkulator": "/rentgen-2027"
+    },
+    {
+     "nazwa": "wyplata_przed_czasem_ike_ikze_ppk",
+     "tytul": "Potrzebujesz pieniędzy z IKE, IKZE albo PPK: ile dostaniesz",
+     "opis": "Ile dostaniesz na rękę, gdy wypłacisz pieniądze przed czasem.",
+     "kalkulator": "/kalkulator-ppk"
+    },
+    {
+     "nazwa": "cel_oszczedzania_pl",
+     "tytul": "Ile odkładać, żeby uzbierać na cel",
+     "opis": "Ile odkładać co miesiąc, żeby uzbierać na cel.",
+     "kalkulator": "/koszt-czekania"
+    },
+    {
+     "nazwa": "symulacja_monte_carlo_portfela_pl",
+     "tytul": "Losowanie tysięcy przyszłości portfela w złotych",
+     "opis": "Tysiące możliwych przyszłości portfela w złotych.",
+     "kalkulator": "/backtester-pln"
+    },
+    {
+     "nazwa": "backtest_portfela_pln_1995_2026",
+     "tytul": "Portfel sprawdzony na każdym okresie od 1995 roku",
+     "opis": "Portfel sprawdzony na każdym okresie od 1995 roku.",
+     "kalkulator": "/backtester-pln"
+    },
+    {
+     "nazwa": "cztery_czarne_labedzie_pl",
+     "tytul": "Twój portfel w czterech krachach",
+     "opis": "Twój portfel w krachach 2000, 2008, 2020 i 2022.",
+     "kalkulator": "/backtester-pln?tryb=krachy"
+    },
+    {
+     "nazwa": "wrazliwosc_tornado_pl",
+     "tytul": "Które założenie najmocniej zmienia Twój wynik",
+     "opis": "Które założenie najmocniej zmienia wynik.",
+     "kalkulator": "/koszt-czekania"
     }
    ]
   },
@@ -216,6 +467,24 @@
      "tytul": "Drabina obligacji skarbowych",
      "opis": "Jak kupować obligacje, żeby po latach co miesiąc dostawać pieniądze.",
      "kalkulator": "/obligacje-skarbowe"
+    },
+    {
+     "nazwa": "obligacje_zamiana_starej_serii",
+     "tytul": "Twoja seria obligacji: trzymać czy zamienić na nową",
+     "opis": "Wpisujesz kod serii i widzisz, czy lepiej trzymać, czy zamienić.",
+     "kalkulator": "/zrywanie-obligacji-edo-tos-kiedy-sie-oplaca"
+    },
+    {
+     "nazwa": "rolowanie_obligacji_mf_prog",
+     "tytul": "Obligacje: przy jakiej nowej marży zamiana daje więcej",
+     "opis": "Przy jakiej marży nowej serii warto zamienić starą.",
+     "kalkulator": "/zrywanie-obligacji-edo-tos-kiedy-sie-oplaca"
+    },
+    {
+     "nazwa": "stopa_ror_dor_dzien_nbp",
+     "tytul": "ROR i DOR: z którego dnia bierze się stopa NBP",
+     "opis": "Z którego dnia bierze się stopa NBP dla ROR i DOR.",
+     "kalkulator": "/obligacje-skarbowe"
     }
    ]
   },
@@ -251,6 +520,36 @@
      "tytul": "Kilka długów: który spłacać najpierw",
      "opis": "Który z kilku długów spłacać najpierw.",
      "kalkulator": "/nadplata-kredytu"
+    },
+    {
+     "nazwa": "ulga_mieszkaniowa_5_lat",
+     "tytul": "Sprzedaż mieszkania przed 5 latami: podatek i ulga",
+     "opis": "Podatek od sprzedaży mieszkania przed 5 latami i ulga.",
+     "kalkulator": "/mieszkanie-na-wynajem-vs-edo-i-etf-polska"
+    },
+    {
+     "nazwa": "cfo_nieruchomosc_wynajem_vs_etf",
+     "tytul": "Mieszkanie na wynajem: XIRR i ROE obok ETF i EDO",
+     "opis": "Roczny zwrot z mieszkania na wynajem obok ETF-u i obligacji.",
+     "kalkulator": "/mieszkanie-na-wynajem-vs-edo-i-etf-polska"
+    },
+    {
+     "nazwa": "harmonogram_kredytu_pl",
+     "tytul": "Kredyt: raty, odsetki, saldo i nadpłaty",
+     "opis": "Raty, odsetki, saldo i nadpłaty.",
+     "kalkulator": "/nadplata-kredytu"
+    },
+    {
+     "nazwa": "wczesniejsza_splata_rekompensata_pl",
+     "tytul": "Nadpłata w pierwszych 3 latach: ile może wziąć bank",
+     "opis": "Ile najwyżej może wziąć bank za nadpłatę w pierwszych 3 latach.",
+     "kalkulator": "/nadplata-kredytu"
+    },
+    {
+     "nazwa": "rrso_raty_pl",
+     "tytul": "Prawdziwy koszt rat: RRSO i złote",
+     "opis": "Prawdziwy koszt rat w złotych i RRSO.",
+     "kalkulator": "/ile-godzin-pracy"
     }
    ]
   },
@@ -304,6 +603,24 @@
      "tytul": "Ile godzin pracy kosztuje zakup",
      "opis": "Ile godzin pracy kosztuje zakup, razem z dojazdami.",
      "kalkulator": "/ile-godzin-pracy"
+    },
+    {
+     "nazwa": "anatomia_pensji_klin_pl",
+     "tytul": "Anatomia pensji: ile kosztujesz firmę, a ile dostajesz",
+     "opis": "Ile z pensji idzie na składki i podatki, a ile zostaje na rękę.",
+     "kalkulator": "/anatomia-pensji"
+    },
+    {
+     "nazwa": "limit_30_krotnosci_miesiace",
+     "tytul": "Limit 30-krotności: od którego miesiąca wyższa pensja",
+     "opis": "Od którego miesiąca wyższa pensja przez limit składek.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027?tryb=mapa"
+    },
+    {
+     "nazwa": "cfo_kolejnosc_wyplat_emerytura",
+     "tytul": "Emerytura: 4 kolejności wypłat i późniejszy ZUS",
+     "opis": "Cztery kolejności wypłat i późniejsza emerytura z ZUS.",
+     "kalkulator": "/poduszka-gotowkowa-a-emerytura-sekwencja-stop"
     }
    ]
   },
@@ -351,6 +668,84 @@
      "tytul": "Własna firma czy spółka z o.o. w 2027 roku",
      "opis": "Własna firma czy spółka z o.o., także na estońskim CIT.",
      "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "ryczalt_zdrowotna_klif_2027",
+     "tytul": "Ryczałt: ile kosztuje złotówka ponad próg zdrowotnej",
+     "opis": "Ile kosztuje złotówka ponad próg składki zdrowotnej na ryczałcie.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "dzialalnosc_nierejestrowana_limit_2027",
+     "tytul": "Działalność nierejestrowana: czy mieścisz się w limicie",
+     "opis": "Czy możesz dorabiać bez zakładania firmy.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "cfo_tlh_multi_broker_fifo",
+     "tytul": "Straty u kilku maklerów: ile podatku mniej w tym roku",
+     "opis": "Które stratne pozycje sprzedać, żeby zapłacić mniejszy PIT-38.",
+     "kalkulator": "/pit-38-etf-fifo-dywidendy"
+    },
+    {
+     "nazwa": "policz_regule_pl",
+     "tytul": "Dowolna reguła podatkowa, ZUS, kredytu i obligacji",
+     "opis": "Jedna z 42 reguł: podatek, składka, rata albo limit.",
+     "kalkulator": "/benchmark-ai"
+    },
+    {
+     "nazwa": "pit38_pelny_nbp_d1_pl",
+     "tytul": "Cały PIT-38: sprzedaż, waluty, dywidendy i straty",
+     "opis": "Cały PIT-38: sprzedaż, dywidendy, straty i kursy NBP w środku.",
+     "kalkulator": "/pit-38-etf-fifo-dywidendy"
+    },
+    {
+     "nazwa": "kurs_nbp_d1_pl",
+     "tytul": "Kurs NBP do PIT: z którego dnia i ile",
+     "opis": "Kurs NBP z właściwego dnia, od 2018 roku.",
+     "kalkulator": "/pit-38-etf-fifo-dywidendy"
+    },
+    {
+     "nazwa": "strata_gieldowa_5_lat_pl",
+     "tytul": "Strata z giełdy: sposoby odliczenia i podatek",
+     "opis": "Jak najlepiej odliczyć stratę z giełdy.",
+     "kalkulator": "/pit-38-etf-fifo-dywidendy"
+    },
+    {
+     "nazwa": "jdg_formy_opodatkowania_2027",
+     "tytul": "Skala, liniowy czy ryczałt: co zostaje na rękę",
+     "opis": "Skala, liniowy i ryczałt obok siebie.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "subkonto_jdg_2027",
+     "tytul": "Firma na ryczałcie: ile odkładać z każdej faktury",
+     "opis": "Ile odkładać z każdej faktury na podatki i ZUS.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "zus_jdg_etapy_2027",
+     "tytul": "ZUS nowej firmy: od ulgi na start do pełnych składek",
+     "opis": "Składki nowej firmy od ulgi na start do pełnych.",
+     "kalkulator": "/kalkulator-uop-vs-jdg-2027"
+    },
+    {
+     "nazwa": "podatki_2020_2027_pl",
+     "tytul": "Ta sama umowa w latach 2020-2027",
+     "opis": "Ta sama umowa według przepisów z każdego roku.",
+     "kalkulator": "/anatomia-pensji"
+    },
+    {
+     "nazwa": "symulator_ustawy_pl",
+     "tytul": "Co, jeśli uchwalą? Twoje pieniądze po zmianie prawa",
+     "opis": "Co zmieniłby projekt ustawy. To symulacja, a nie obowiązujące prawo.",
+     "kalkulator": "/anatomia-pensji"
+    },
+    {
+     "nazwa": "stala_prawna_pl",
+     "tytul": "Kwota, próg albo stawka z przepisem i datą",
+     "opis": "Każda kwota i stawka z artykułem i datą.",
+     "kalkulator": "/benchmark-ai"
     }
    ]
   },
@@ -374,6 +769,36 @@
      "tytul": "Ile naprawdę kosztuje auto",
      "opis": "Ile naprawdę kosztuje auto na miesiąc i na kilometr.",
      "kalkulator": "/nowe-czy-uzywane-auto"
+    },
+    {
+     "nazwa": "darowizna_spadek_sdz2",
+     "tytul": "Darowizna i spadek: podatek, SD-Z2 i terminy",
+     "opis": "Podatek od darowizny albo spadku, formularz i termin.",
+     "kalkulator": "/spadek-i-darowizna"
+    },
+    {
+     "nazwa": "koszt_dziecka_0_18_pl",
+     "tytul": "Ile kosztuje dziecko do 18 lat",
+     "opis": "Ile kosztuje dziecko do 18 lat po odjęciu pomocy państwa.",
+     "kalkulator": "/koszt-dziecka-polska"
+    },
+    {
+     "nazwa": "para_wspolny_pit_i_limity_2027",
+     "tytul": "Finanse we dwoje: wspólny PIT i podwójne limity",
+     "opis": "Wspólny PIT i podwójne limity kont.",
+     "kalkulator": "/finanse-w-parze"
+    },
+    {
+     "nazwa": "plan_darowizn_grupa_zero",
+     "tytul": "Kilka darowizn: podatek, SD-Z2 i terminy dla każdej",
+     "opis": "Kilka darowizn: limity, zgłoszenia i terminy dla każdej osoby.",
+     "kalkulator": "/spadek-i-darowizna"
+    },
+    {
+     "nazwa": "renta_wdowia_2027",
+     "tytul": "Renta wdowia: ile więcej co miesiąc od 2027 roku",
+     "opis": "Ile więcej co miesiąc z rentą wdowią od 2027 roku.",
+     "kalkulator": "/kalkulator-emerytura-zus-luka"
     }
    ]
   },
@@ -409,6 +834,42 @@
      "tytul": "Ile banki płacą, a ile biorą",
      "opis": "Ile banki płacą na lokatach, a ile biorą za kredyty.",
      "kalkulator": "/marza-bankow-nbp"
+    },
+    {
+     "nazwa": "powiat_porownaj_380",
+     "tytul": "Dwa powiaty obok siebie: pensja, praca, mieszkanie",
+     "opis": "Dwa powiaty obok siebie: pensje, praca i mieszkania.",
+     "kalkulator": "/mapa-polski-powiaty"
+    },
+    {
+     "nazwa": "sprawdz_rade_empirycznie",
+     "tytul": "Popularna rada finansowa sprawdzona na danych",
+     "opis": "50 popularnych rad sprawdzonych na polskich danych.",
+     "kalkulator": "/sprawdzam"
+    },
+    {
+     "nazwa": "wyniki_badan_polska",
+     "tytul": "Wyniki badań na polskich danych",
+     "opis": "Wyniki 20 badań na polskich danych.",
+     "kalkulator": "/badania/30-lat-inflacji-w-polsce"
+    },
+    {
+     "nazwa": "sprawdz_gmine_pl",
+     "tytul": "Twoja gmina: podatki, wydatki, dług i liczba mieszkańców",
+     "opis": "Podatki, wydatki, dług i liczba mieszkańców Twojej gminy na tle 2479.",
+     "kalkulator": "/mapa-gmin-3d"
+    },
+    {
+     "nazwa": "rownowaznik_pensji_18_miast",
+     "tytul": "Pensja w innym mieście: ile musisz zarabiać, żeby zostało tyle samo",
+     "opis": "Ile musisz zarabiać po przeprowadzce, żeby po mieszkaniu i bilecie zostało tyle samo.",
+     "kalkulator": "/ile-warta-pensja-w-innym-miescie"
+    },
+    {
+     "nazwa": "na_co_ida_moje_podatki_2027",
+     "tytul": "Na co idą Twoje podatki w 2027 roku",
+     "opis": "Paragon podatnika: ile Twoich podatków idzie na zdrowie, emerytury, wojsko i szkoły.",
+     "kalkulator": "/twoj-rachunek-od-panstwa-2027"
     }
    ]
   }

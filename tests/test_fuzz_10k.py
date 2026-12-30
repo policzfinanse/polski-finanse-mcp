@@ -12,7 +12,6 @@ Niezmienniki:
 4. odpowiedź ma źródła, datę stanu danych i klauzulę.
 """
 import json
-import math
 import random
 
 import pytest
@@ -118,6 +117,12 @@ def _tablica(rnd, nazwa, prop, zly=True):
     if nazwa == "dlugi":
         return [{"nazwa": rnd.choice(["karta", "", None, 5]), "saldo": rnd.choice([1, 0.01, 5000, 1e8] + ([0, -1, "x"] if zly else [])), "oprocentowanie": rnd.choice([0, 14.5, 100, 7.25] + ([-1, 200] if zly else [])),
                  "rata": rnd.choice([0, 0.01, 300, 1e6] + ([-1, None] if zly else []))} for _ in range(rnd.randint(0 if zly else 1, 6))]
+    if nazwa == "ceny_teraz":
+        return [{"instrument": i, "cena": rnd.choice([0, 0.01, 100, 1e6] + ([-1, "x", None] if zly else [])), "kurs": rnd.choice([1, 4.27])} for i in ("VWCE", "CSPX", "PKO") if rnd.random() < 0.8]
+    if nazwa == "zdarzenia":
+        return [{"miesiac": rnd.choice([1, 7, 12] + ([0, 13, "x"] if zly else [])), "kwota": rnd.choice([-9000, 500, 1e8, -1e8]), "opis": rnd.choice(["wakacje", "", None, 5])} for _ in range(rnd.randint(0, 5))]
+    if nazwa == "przychody_miesieczne":
+        return [rnd.choice([0, 0.01, 3000, 11_137.5, 1e6] + ([-1, "x"] if zly else [])) for _ in range(rnd.randint(0 if zly else 1, 13 if zly else 12))]
     if nazwa == "etfy":
         return [rnd.choice(["VWCE", "sxr8", "IE00BK5BQT80", "XYZ", "", 5]) for _ in range(rnd.randint(0, 4))]
     if nazwa in ("lata", "dywidendy_pct"):
@@ -143,11 +148,26 @@ def _wartosc(rnd, nazwa, prop, zly=True):
         pola = {"saldo_kredytu": 4e5, "oprocentowanie": 6.5, "lata_do_konca": 9, "nadwyzka_miesieczna": 900, "cena_mieszkania": 5e5, "pensja_brutto": 9000, "cena_netto": 15e4, "lata": 10,
                 "kwota": 20_000, "stopa_dywidendy": 4, "miesiecy": 36, "stopa_zwrotu": 6}
         return {k: v * rnd.choice([1, 1, 1, 2, 0.5] + ([0, -1, 1e9] if zly else [])) for k, v in pola.items() if rnd.random() < 0.9}
+    if nazwa == "profil":
+        pola = {"brutto_mies": 9000, "gotowka": 40_000, "wydatki_mies": 5000, "drogi_dlug": 8000, "drogi_dlug_proc": 20, "saldo_kredytu": 3e5, "oprocentowanie_kredytu": 7, "lat_do_konca_kredytu": 20, "oferta_refinansowania_proc": 6,
+                "koszt_refinansowania": 2000, "fundusz_kwota": 5e4, "fundusz_oplata_proc": 2, "ikze_wplacone": 1000, "malzonek_brutto_mies": 5000, "oprocentowanie_konta": 3}
+        return {**{k: v * rnd.choice([1, 1, 0.5, 2] + ([0, -1, 1e6] if zly else [])) for k, v in pola.items() if rnd.random() < 0.7}, **{k: rnd.random() < 0.5 for k in ("ma_ppk", "wspolny_pit") if rnd.random() < 0.6}, **({"imie": "x"} if zly and rnd.random() < 0.1 else {})}
+    if nazwa == "dane":
+        pola = {"rok": 2027, "brutto_mies": 9000, "kwota": 4e5, "proc": 6.5, "miesiecy": 300, "dochod": 1e5, "forma": "skala", "przychod": 1e5, "wplata": 5000, "kapital": 5e5, "wiek_mies": 780, "rata": 320, "liczba_rat": 10, "kod": "EDO", "sztuki": 100, "inflacja": 3}
+        return {k: rnd.choice([v, v, v, *([0, -1, 1e15, "x", None, [], 1e12] if zly else [])]) for k, v in pola.items() if rnd.random() < 0.6}
     if typ == "object":
         return rnd.choice([{}, {"oszcz": {"wyceny": [1, 2, 3]}}, {"inw": {"wyceny": [0] * 365}}, "x"])
     if nazwa == "aktywo":
         return rnd.choice(["VWCE", "BETA ETF WIG20TR", "EDO", "złoto", "opcje", "", "xyz", "S&P 500"])
-    if nazwa in ("data_zakupu", "data_wyceny"):
+    if nazwa == "seria":
+        return rnd.choice(["EDO0332", "coi0728", "TOS0128", "ROR0127", "DOR0128", "OTS0327", "ROD0737", "ROS0630", "XYZ1234", "", "EDO"])
+    if nazwa in ("powiat_a", "powiat_b", "powiat"):
+        return rnd.choice(["Radom", "Kielce", "Kraków", "krakowski", "nowy sacz", "", "xyz"])
+    if nazwa == "miasto":
+        return rnd.choice(["Warszawa", "lodz", "Zielona Góra", "xyz"])
+    if nazwa == "rada":
+        return rnd.choice(["nadpłacaj kredyt", "złoto chroni przed inflacją", "xyz", "", "a" * 900])
+    if nazwa in ("data_zakupu", "data_wyceny", "data"):
         return rnd.choice(["2024-02-29", "2026-12-22", "2025-01-31", "2026-13-01", "", 7, None])
     if nazwa == "tekst":
         return rnd.choice(["Koszty bieżące 1,85% wartości inwestycji rocznie.", "", "Opłata za wejście 4,00%",
@@ -205,7 +225,7 @@ PRZYPADKI = przypadki()
 
 def test_jest_10000_przypadkow_dla_wszystkich_narzedzi():
     assert len(PRZYPADKI) == LACZNIE
-    assert {n for n, _ in PRZYPADKI} == set(FUNKCJE) and len(FUNKCJE) == 52
+    assert {n for n, _ in PRZYPADKI} == set(FUNKCJE) and len(FUNKCJE) == 128
 
 
 @pytest.mark.parametrize("nazwa", sorted(FUNKCJE))

@@ -160,7 +160,7 @@ def test_coast_wzor_zamkniety():
 # ---------------------------------------------------------------- drabina obligacji
 def test_drabina_doplyw_edo_od_nowa():
     # EDO z oferty na grudzień 2026: 1. rok i marża z pliku oferty, inflacja 2,5%, Belka 19% od zysku przy wykupie
-    o = {x["kod"]: x for x in json.loads((SRC / "dane" / "obligacje_mf_2026_12.json").read_text(encoding="utf-8"))["obligacje"]}["EDO"]
+    o = {x["kod"]: x for x in json.loads((SRC / "dane" / "obligacje_mf_2027_01.json").read_text(encoding="utf-8"))["obligacje"]}["EDO"]
     r1, marza = o["pierwsza"], o["marza"]
     brutto = 100 * (1 + r1) * (1 + 0.025 + marza) ** 9
     na_reke = brutto - 0.19 * (brutto - 100)

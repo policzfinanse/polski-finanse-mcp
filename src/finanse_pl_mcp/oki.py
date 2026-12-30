@@ -5,7 +5,6 @@ Skopiowane bez zmian w logice; usunięte tylko generowanie raportów i ścieżki
 """
 from __future__ import annotations
 
-import json
 import math
 
 # ================================================================ źródła (odczyt 17.12.2026)

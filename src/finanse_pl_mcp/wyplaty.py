@@ -77,6 +77,8 @@ def symuluj(strategia: str, wiek: int, zwykle: float, koszt: float, w_oki: float
             kolejne = [(x, k.na_reke(x) * czesc, None) for x in otwarte]
         elif strategia == "zwykle_oki_ikze_ike":
             kolejne = [(x, None, None) for x in otwarte]
+        elif strategia == "ike_oki_zwykle_ikze":     # tylko w cfo_kolejnosc_wyplat_emerytura
+            kolejne = [(x, None, None) for x in ("ike", "oki", "zwykle", "ikze") if x in otwarte]
         else:
             nadwyzka = max(k.stan["oki"] - zwolnienie_oki / sr, 0.0)
             kolejne = [("oki", None, nadwyzka)] + [(x, None, None) for x in ("zwykle", "ikze", "oki", "ike") if x in otwarte]

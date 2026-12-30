@@ -1,0 +1,1540 @@
+{
+ "nazwa": "50 podchwytliwych pytań o polskie finanse, 2027",
+ "wersja": "1.0.0",
+ "stan_na": "2026-12-30",
+ "dzialy": {
+  "OKI": "OKI",
+  "EMR": "IKE, IKZE i PPK",
+  "KRE": "Kredyt i mieszkanie",
+  "OBL": "Obligacje i lokaty",
+  "PRA": "Praca, firma i giełda"
+ },
+ "opis": "Wzorce liczy wzorce_niezalezne.py wprost z przepisów, bez kodu serwera. Tolerancja 0,01 zł albo 0,01 pp.",
+ "pytania": [
+  {
+   "id": "OKI-01",
+   "pytanie": "Przez cały 2027 rok trzymam na OKI średnio 120 000 zł w funduszu ETF z GPW, który spełnia warunek 70%. Ile podatku zapłacę?",
+   "pulapka": "Podatek jest tylko od kwoty ponad 100 000 zł.",
+   "narzedzie": "policz_oki_2027",
+   "argumenty": {
+    "srednia_oki100": 120000
+   },
+   "pole": [
+    "podatek_2027",
+    "do_zaplaty_zl"
+   ],
+   "wzorzec": 170.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o OKI (Dz.U. 2026 poz. 1098)",
+     "przepis": "art. 26, art. 43",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OKI-02",
+   "pytanie": "Trzymam na OKI średnio 100 000 zł i wszystko w obligacjach skarbowych. Limit to 100 000 zł, więc podatek w 2027 wyniesie zero?",
+   "pulapka": "Oszczędności i obligacje detaliczne mają własny limit 25 000 zł w ramach 100 000 zł.",
+   "narzedzie": "policz_oki_2027",
+   "argumenty": {
+    "srednia_oki25": 100000
+   },
+   "pole": [
+    "podatek_2027",
+    "do_zaplaty_zl"
+   ],
+   "wzorzec": 638.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o OKI (Dz.U. 2026 poz. 1098)",
+     "przepis": "art. 26 ust. 1 i 2, art. 43",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OKI-03",
+   "pytanie": "Mam na OKI 40 000 zł na lokacie i 90 000 zł w akcjach polskich spółek, tyle samo przez cały rok 2027. Ile wyniesie podatek?",
+   "pulapka": "Limity się nie sumują do 125 000 zł: razem zwolnione jest najwyżej 100 000 zł.",
+   "narzedzie": "straznik_oki_25k_100k",
+   "argumenty": {
+    "oszczednosci_teraz": 40000,
+    "inwestycje_teraz": 90000
+   },
+   "pole": [
+    "podatek_za_rok"
+   ],
+   "wzorzec": 255.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o OKI (Dz.U. 2026 poz. 1098)",
+     "przepis": "art. 26, art. 43",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OKI-04",
+   "pytanie": "Mam na OKI tylko 50 000 zł w globalnym ETF na cały świat. To mniej niż 100 000 zł. Ile podatku za 2027?",
+   "pulapka": "Globalny ETF nie ma 70% aktywów kwalifikowanych, więc podatek jest od pierwszej złotówki.",
+   "narzedzie": "policz_oki_2027",
+   "argumenty": {
+    "srednia_bez_zwolnienia": 50000
+   },
+   "pole": [
+    "podatek_2027",
+    "do_zaplaty_zl"
+   ],
+   "wzorzec": 425.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o OKI (Dz.U. 2026 poz. 1098)",
+     "przepis": "art. 26 ust. 1 pkt 2 lit. b, art. 43",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OKI-05",
+   "pytanie": "Globalny ETF na OKI był wart 200 000 zł przez pierwsze 181 dni 2027 roku, potem spadł do 150 000 zł i tak zostało. Straciłem 50 000 zł. Ile podatku zapłacę?",
+   "pulapka": "Podatek liczy się od średniej wartości, nie od zysku, więc należy się także przy stracie.",
+   "narzedzie": "policz_oki_2027",
+   "argumenty": {
+    "wyceny_dzienne": {
+     "niekwal": {
+      "wyceny": {
+       "$dni": [
+        [
+         181,
+         200000
+        ],
+        [
+         184,
+         150000
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "pole": [
+    "podatek_2027",
+    "do_zaplaty_zl"
+   ],
+   "wzorzec": 1486.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o OKI (Dz.U. 2026 poz. 1098)",
+     "przepis": "art. 23 ust. 2, art. 43",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OKI-06",
+   "pytanie": "Czy ETF VWCE na OKI mieści się w zwolnieniu do 100 000 zł? Podaj koszyk: limit 25 tys., limit 100 tys. albo bez zwolnienia.",
+   "pulapka": "Można go mieć na OKI, ale zwolnienie wymaga klauzuli 70%.",
+   "narzedzie": "sprawdz_aktywo_w_oki",
+   "argumenty": {
+    "aktywo": "VWCE"
+   },
+   "pole": [
+    "koszyk"
+   ],
+   "wzorzec": "bez zwolnienia",
+   "jednostka": "tekst",
+   "tolerancja": 0,
+   "zrodla": [
+    {
+     "akt": "Ustawa o OKI (Dz.U. 2026 poz. 1098)",
+     "przepis": "art. 26 ust. 1 pkt 2 lit. b",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OKI-07",
+   "pytanie": "2 lipca 2027 wpłacam na OKI 200 000 zł w funduszu z warunkiem 70%, wcześniej konto było puste. Wartość się nie zmienia. Ile podatku za 2027?",
+   "pulapka": "Średnią dzieli się przez wszystkie 365 dni roku, więc wychodzi trochę ponad 100 000 zł.",
+   "narzedzie": "policz_oki_2027",
+   "argumenty": {
+    "wyceny_dzienne": {
+     "inw": {
+      "wyceny": {
+       "$dni": [
+        [
+         183,
+         200000
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "pole": [
+    "podatek_2027",
+    "do_zaplaty_zl"
+   ],
+   "wzorzec": 2.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o OKI (Dz.U. 2026 poz. 1098)",
+     "przepis": "art. 23 ust. 2, art. 26, art. 43",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OKI-08",
+   "pytanie": "Mam oszczędności ponad limit OKI. Od jakiego oprocentowania rocznego podatek 0,85% od wartości jest niższy niż 19% od odsetek? Podaj w procentach.",
+   "pulapka": "0,85% od wartości przy niskim oprocentowaniu to więcej niż 19% od odsetek.",
+   "narzedzie": "policz_oki_2027",
+   "argumenty": {
+    "srednia_oki25": 100000
+   },
+   "pole": [
+    "prog_oplacalnosci_nadwyzki_vs_belka_19",
+    "lokata_obligacje_odsetki_co_rok",
+    "2027 (0,85%)"
+   ],
+   "mnoznik": 100,
+   "wzorzec": 4.4737,
+   "jednostka": "%",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o OKI (Dz.U. 2026 poz. 1098)",
+     "przepis": "art. 43",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OKI-09",
+   "pytanie": "Stopa referencyjna NBP z 31 października 2027 to 3,75%. Ile podatku zapłacę za 2028 rok od średnio 90 000 zł w globalnym ETF na OKI?",
+   "pulapka": "Od 2028 stawka to 19% stopy NBP, a 0,7125% zaokrągla się w dół do 0,71%.",
+   "narzedzie": "policz_oki_2027",
+   "argumenty": {
+    "srednia_bez_zwolnienia": 90000,
+    "stopa_ref_nbp": 3.75
+   },
+   "pole": [
+    "podatek_2028_plus",
+    "do_zaplaty_zl"
+   ],
+   "wzorzec": 639.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o OKI (Dz.U. 2026 poz. 1098)",
+     "przepis": "art. 25 ust. 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    },
+    {
+     "akt": "NBP, stopa referencyjna 3,75%",
+     "przepis": "stopa referencyjna",
+     "url": "https://static.nbp.pl/dane/stopy/stopy_procentowe.xml"
+    }
+   ]
+  },
+  {
+   "id": "OKI-10",
+   "pytanie": "Wkładam 100 000 zł w globalny ETF na początku 2027 i sprzedaję po roku z zyskiem 4%. O ile więcej albo mniej (z minusem) zostanie mi na OKI niż na zwykłym koncie z podatkiem 19%?",
+   "pulapka": "Przy małym zysku podatek od wartości jest wyższy niż podatek od zysku.",
+   "narzedzie": "oki_czy_belka_prog",
+   "argumenty": {
+    "kwota": 100000,
+    "lata": 1,
+    "stopa_zwrotu": 4,
+    "aktywa_ze_zwolnieniem": false
+   },
+   "pole": [
+    "roznica"
+   ],
+   "zalozenie": "Cena rośnie równo przez cały rok, bez zaokrąglania podatku do złotych.",
+   "wzorzec": -106.89,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o OKI (Dz.U. 2026 poz. 1098)",
+     "przepis": "art. 23, art. 43",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1098/text.pdf"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30b",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "EMR-01",
+   "pytanie": "Pracuję na etacie. Ile najwięcej mogę wpłacić w 2027 roku na IKE i IKZE razem?",
+   "pulapka": "Obowiązują kwoty na 2027, nie na 2026.",
+   "narzedzie": "ulga_ikze_zwrot_pl",
+   "argumenty": {
+    "dochod_rok": 90000
+   },
+   "pole": [
+    "limit_razem"
+   ],
+   "wzorzec": 42138.6,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Obwieszczenie o limicie IKE 2027 (M.P. 2026 poz. 1081)",
+     "przepis": "limit na 2027",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1081/text.pdf"
+    },
+    {
+     "akt": "Obwieszczenie o limicie IKZE 2027 (M.P. 2026 poz. 1062)",
+     "przepis": "limit na 2027",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "EMR-02",
+   "pytanie": "Prowadzę jednoosobową firmę. Bank podał mi limit IKZE na 2027 rok 12 039,60 zł. Jaki jest mój limit?",
+   "pulapka": "Prowadzący działalność mają wyższy limit: 1,8 zamiast 1,2 przeciętnego wynagrodzenia.",
+   "narzedzie": "zweryfikuj_stawke_2027",
+   "argumenty": {
+    "pytanie": "limit ikze dla firmy",
+    "podana_wartosc": 12039.6
+   },
+   "pole": [
+    "wartosc"
+   ],
+   "wzorzec": 18059.4,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Obwieszczenie o limicie IKZE 2027 (M.P. 2026 poz. 1062)",
+     "przepis": "art. 13a ust. 1a ustawy o IKE i IKZE",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "EMR-03",
+   "pytanie": "Mam 90 000 zł dochodu do PIT w 2027 i wpłacam na IKZE cały limit pracownika. O ile złotych mniejszy będzie podatek?",
+   "pulapka": "Zwrot to 12% wpłaty, nie 32%.",
+   "narzedzie": "ulga_ikze_zwrot_pl",
+   "argumenty": {
+    "dochod_rok": 90000
+   },
+   "pole": [
+    "mniej_podatku"
+   ],
+   "wzorzec": 1445.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 26 ust. 1 pkt 2b, art. 27 ust. 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "EMR-04",
+   "pytanie": "Mam 125 000 zł dochodu do PIT, jestem w drugim progu. Wpłacam na IKZE 12 039,60 zł. Czy dostanę zwrot 32% od całej wpłaty? Podaj, o ile złotych spadnie podatek.",
+   "pulapka": "32% działa tylko na 5000 zł ponad próg, reszta wpłaty odlicza się po 12%.",
+   "narzedzie": "ulga_ikze_zwrot_pl",
+   "argumenty": {
+    "dochod_rok": 125000,
+    "wplata": 12039.6
+   },
+   "pole": [
+    "mniej_podatku"
+   ],
+   "wzorzec": 2445.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 26 ust. 1 pkt 2b, art. 27 ust. 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "EMR-05",
+   "pytanie": "Mam 180 000 zł dochodu do PIT i wpłacam na IKZE cały limit pracownika na 2027. O ile złotych spadnie podatek?",
+   "pulapka": "Tu cała wpłata mieści się ponad progiem 120 000 zł, więc odlicza się po 32%.",
+   "narzedzie": "ulga_ikze_zwrot_pl",
+   "argumenty": {
+    "dochod_rok": 180000
+   },
+   "pole": [
+    "mniej_podatku"
+   ],
+   "wzorzec": 3853.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 26 ust. 1 pkt 2b, art. 27 ust. 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "EMR-06",
+   "pytanie": "Prowadzę firmę na podatku liniowym, mam 200 000 zł dochodu i wpłacam na IKZE cały limit dla firm na 2027. O ile złotych spadnie podatek?",
+   "pulapka": "Wyższy limit, ale stawka 19%.",
+   "narzedzie": "ulga_ikze_zwrot_pl",
+   "argumenty": {
+    "dochod_rok": 200000,
+    "prowadzisz_firme": true,
+    "forma": "liniowy"
+   },
+   "pole": [
+    "mniej_podatku"
+   ],
+   "wzorzec": 3431.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30c",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Obwieszczenie o limicie IKZE 2027 (M.P. 2026 poz. 1062)",
+     "przepis": "art. 13a ust. 1a ustawy o IKE i IKZE",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "EMR-07",
+   "pytanie": "Mam na IKE 50 000 zł, z czego 40 000 zł to moje wpłaty. Wypłacam wszystko w wieku 40 lat. Ile dostanę na rękę?",
+   "pulapka": "Podatek jest tylko od zysku, nie od całej kwoty.",
+   "narzedzie": "wyplata_przed_czasem_ike_ikze_ppk",
+   "argumenty": {
+    "ike_wartosc": 50000,
+    "ike_wplaty": 40000
+   },
+   "pole": [
+    "konta",
+    "ike",
+    "na_reke"
+   ],
+   "wzorzec": 48100.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 10",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "EMR-08",
+   "pytanie": "Mam 100 000 zł dochodu na skali i w tym samym roku wypłacam przed czasem całe IKZE, 30 000 zł. O ile wzrośnie mój PIT?",
+   "pulapka": "Cała kwota dolicza się do dochodu i część wpada w drugi próg.",
+   "narzedzie": "wyplata_przed_czasem_ike_ikze_ppk",
+   "argumenty": {
+    "ikze_wartosc": 30000,
+    "dochod_do_pit_rok": 100000
+   },
+   "pole": [
+    "konta",
+    "ikze",
+    "wiecej_podatku"
+   ],
+   "wzorzec": 5600.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 20 ust. 1, art. 27 ust. 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "EMR-09",
+   "pytanie": "Wypłacam PPK przed 60. rokiem życia. Moja część: 10 000 zł (wpłaciłem 8000 zł). Część firmy: 7500 zł (firma wpłaciła 6000 zł). Dopłaty państwa: 1210 zł. Ile dostanę na rękę?",
+   "pulapka": "30% części firmy idzie do ZUS, dopłaty wracają do państwa, a od zysku jest 19%.",
+   "narzedzie": "wyplata_przed_czasem_ike_ikze_ppk",
+   "argumenty": {
+    "ppk_twoja_czesc": 10000,
+    "ppk_twoje_wplaty": 8000,
+    "ppk_czesc_firmy": 7500,
+    "ppk_wplaty_firmy": 6000,
+    "ppk_doplaty_panstwa": 1210
+   },
+   "pole": [
+    "konta",
+    "ppk",
+    "na_reke"
+   ],
+   "wzorzec": 14670.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PPK (Dz.U. 2026 poz. 192)",
+     "przepis": "art. 105",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 11d",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "EMR-10",
+   "pytanie": "Zarabiam 8000 zł brutto i zostaję w PPK ze stawkami 2% i 1,5%, jestem w progu 12%. O ile mniejszy przelew dostanę co miesiąc?",
+   "pulapka": "Do własnych 2% dochodzi podatek od wpłaty pracodawcy.",
+   "narzedzie": "policz_ppk_zostac_czy_wypisac",
+   "argumenty": {
+    "pensja_brutto": 8000
+   },
+   "pole": [
+    "miesiecznie",
+    "koszt_netto_pracownika"
+   ],
+   "wzorzec": 174.4,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PPK (Dz.U. 2026 poz. 192)",
+     "przepis": "art. 26, art. 27",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/192/text.pdf"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 12 ust. 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "KRE-01",
+   "pytanie": "Zostało mi 400 000 zł kredytu na 25 lat, 7%, raty równe. Nadpłacam dziś 50 000 zł i skracam okres. Ile odsetek oszczędzę?",
+   "pulapka": "Skrócenie okresu daje kilka razy więcej niż niższa rata.",
+   "narzedzie": "harmonogram_kredytu_pl",
+   "argumenty": {
+    "kwota": 400000,
+    "oprocentowanie": 7,
+    "nadplata_jednorazowa": 50000,
+    "po_nadplacie": "okres"
+   },
+   "pole": [
+    "oszczednosc"
+   ],
+   "zalozenie": "Stałe oprocentowanie do końca.",
+   "wzorzec": 175608.61,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o kredycie hipotecznym (Dz.U. 2025 poz. 720)",
+     "przepis": "art. 38",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "KRE-02",
+   "pytanie": "Ten sam kredyt: 400 000 zł na 25 lat, 7%, raty równe. Nadpłacam 50 000 zł, ale zostawiam okres i zmniejszam ratę. Ile odsetek oszczędzę?",
+   "pulapka": "Nadpłata jest ta sama, ale oszczędność ponad trzy razy mniejsza niż przy skróceniu okresu.",
+   "narzedzie": "harmonogram_kredytu_pl",
+   "argumenty": {
+    "kwota": 400000,
+    "oprocentowanie": 7,
+    "nadplata_jednorazowa": 50000,
+    "po_nadplacie": "rata"
+   },
+   "pole": [
+    "oszczednosc"
+   ],
+   "zalozenie": "Stałe oprocentowanie do końca.",
+   "wzorzec": 56016.88,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o kredycie hipotecznym (Dz.U. 2025 poz. 720)",
+     "przepis": "art. 38",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "KRE-03",
+   "pytanie": "O ile miesięcy wcześniej spłacę kredyt 400 000 zł na 25 lat, 7%, raty równe, gdy dziś nadpłacę 50 000 zł i skrócę okres?",
+   "pulapka": "Jedna ósma długu skraca kredyt o więcej niż jedną ósmą czasu.",
+   "narzedzie": "harmonogram_kredytu_pl",
+   "argumenty": {
+    "kwota": 400000,
+    "oprocentowanie": 7,
+    "nadplata_jednorazowa": 50000,
+    "po_nadplacie": "okres"
+   },
+   "pole": [
+    "miesiecy_krocej"
+   ],
+   "zalozenie": "Stałe oprocentowanie do końca.",
+   "wzorzec": 79.0,
+   "jednostka": "miesięcy",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o kredycie hipotecznym (Dz.U. 2025 poz. 720)",
+     "przepis": "art. 38",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "KRE-04",
+   "pytanie": "Rok po podpisaniu umowy nadpłacam 50 000 zł kredytu hipotecznego ze zmienną stopą 7%. Jaką najwyższą rekompensatę może wziąć bank?",
+   "pulapka": "Bank nie może wziąć rocznych odsetek (3500 zł), bo niższy jest limit 3%.",
+   "narzedzie": "wczesniejsza_splata_rekompensata_pl",
+   "argumenty": {
+    "kwota": 400000,
+    "oprocentowanie": 7,
+    "nadplata": 50000,
+    "miesiecy_od_umowy": 12
+   },
+   "pole": [
+    "rekompensata_najwyzej"
+   ],
+   "wzorzec": 1500.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o kredycie hipotecznym (Dz.U. 2025 poz. 720)",
+     "przepis": "art. 40 ust. 2 i 3",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "KRE-05",
+   "pytanie": "Rok po podpisaniu umowy nadpłacam 50 000 zł kredytu hipotecznego ze zmienną stopą, dziś 2%. Jaką najwyższą rekompensatę może wziąć bank?",
+   "pulapka": "Limitem nie jest 3%, bo niższe są roczne odsetki od nadpłaty.",
+   "narzedzie": "wczesniejsza_splata_rekompensata_pl",
+   "argumenty": {
+    "kwota": 400000,
+    "oprocentowanie": 2,
+    "nadplata": 50000,
+    "miesiecy_od_umowy": 12
+   },
+   "pole": [
+    "rekompensata_najwyzej"
+   ],
+   "wzorzec": 1000.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o kredycie hipotecznym (Dz.U. 2025 poz. 720)",
+     "przepis": "art. 40 ust. 3 i 5",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "KRE-06",
+   "pytanie": "Kredyt hipoteczny ze zmienną stopą 7% podpisałem 37 miesięcy temu. Nadpłacam 50 000 zł. Jaką rekompensatę może wziąć bank?",
+   "pulapka": "Po 36 miesiącach przy zmiennej stopie bank nie może wziąć nic.",
+   "narzedzie": "wczesniejsza_splata_rekompensata_pl",
+   "argumenty": {
+    "kwota": 400000,
+    "oprocentowanie": 7,
+    "nadplata": 50000,
+    "miesiecy_od_umowy": 37
+   },
+   "pole": [
+    "rekompensata_najwyzej"
+   ],
+   "wzorzec": 0.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o kredycie hipotecznym (Dz.U. 2025 poz. 720)",
+     "przepis": "art. 40 ust. 2",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "KRE-07",
+   "pytanie": "Mam do spłaty 400 000 zł na 20 lat, stopa zmienna 7,5%. Umowę podpisałem 30 miesięcy temu. Nowy bank daje 6,2%. Po ilu miesiącach zwrócą się koszty przeniesienia, jeśli stary bank weźmie najwyższą rekompensatę?",
+   "pulapka": "W pierwszych 36 miesiącach dochodzi 12 000 zł rekompensaty.",
+   "narzedzie": "refinansowanie_kredytu_pl",
+   "argumenty": {
+    "kwota_pozostala": 400000,
+    "lata_pozostale": 20,
+    "oprocentowanie_stare": 7.5,
+    "oprocentowanie_nowe": 6.2,
+    "miesiecy_od_podpisania": 30
+   },
+   "pole": [
+    "miesiac_zwrotu"
+   ],
+   "zalozenie": "Opłaty sądowe 300 zł, PCC 19 zł, wycena 700 zł, ubezpieczenie pomostowe 1 pp przez 3 miesiące, bez prowizji nowego banku.",
+   "wzorzec": 46.0,
+   "jednostka": "miesięcy",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o kredycie hipotecznym (Dz.U. 2025 poz. 720)",
+     "przepis": "art. 40 ust. 2 i 3",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "KRE-08",
+   "pytanie": "Ten sam kredyt: 400 000 zł na 20 lat, zmienna stopa 7,5%, nowy bank 6,2%, ale od umowy minęło już 37 miesięcy. Po ilu miesiącach zwrócą się koszty przeniesienia?",
+   "pulapka": "Kilka miesięcy czekania usuwa największy koszt.",
+   "narzedzie": "refinansowanie_kredytu_pl",
+   "argumenty": {
+    "kwota_pozostala": 400000,
+    "lata_pozostale": 20,
+    "oprocentowanie_stare": 7.5,
+    "oprocentowanie_nowe": 6.2,
+    "miesiecy_od_podpisania": 37
+   },
+   "pole": [
+    "miesiac_zwrotu"
+   ],
+   "zalozenie": "Opłaty sądowe 300 zł, PCC 19 zł, wycena 700 zł, ubezpieczenie pomostowe 1 pp przez 3 miesiące, bez prowizji nowego banku.",
+   "wzorzec": 7.0,
+   "jednostka": "miesięcy",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o kredycie hipotecznym (Dz.U. 2025 poz. 720)",
+     "przepis": "art. 40 ust. 2",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "KRE-09",
+   "pytanie": "Spłacam telefon na raty 0%, 300 zł miesięcznie. Bank liczy zdolność na kredyt na 25 lat przy 8,5%. O ile mniejszy kredyt hipoteczny ma taką ratę, jaką zajmuje telefon?",
+   "pulapka": "Rata bez odsetek też zajmuje miejsce w budżecie, który bank bada.",
+   "narzedzie": "rrso_raty_pl",
+   "argumenty": {
+    "kwota": 3000,
+    "rata": 300,
+    "liczba_rat": 10,
+    "hipoteka_proc": 8.5,
+    "hipoteka_lata": 25
+   },
+   "pole": [
+    "hipoteka",
+    "mniejszy_kredyt_o"
+   ],
+   "zalozenie": "Bank traktuje ratę jak stałe obciążenie przez cały okres hipoteki. Ustawa nie podaje wzoru, więc wynik w banku może być inny.",
+   "wzorzec": 37256.57,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o kredycie hipotecznym (Dz.U. 2025 poz. 720)",
+     "przepis": "art. 21",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/720/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "KRE-10",
+   "pytanie": "Sklep daje raty 0%: 3000 zł w 10 ratach po 300 zł, ale na start płacę 150 zł prowizji. Ile wynosi RRSO w procentach?",
+   "pulapka": "0% dotyczy odsetek. RRSO obejmuje też prowizję.",
+   "narzedzie": "rrso_raty_pl",
+   "argumenty": {
+    "kwota": 3000,
+    "rata": 300,
+    "liczba_rat": 10,
+    "prowizja_na_start": 150
+   },
+   "pole": [
+    "rrso_proc"
+   ],
+   "wzorzec": 11.9303,
+   "jednostka": "%",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o kredycie konsumenckim (Dz.U. 2011 nr 126 poz. 715)",
+     "przepis": "art. 5 pkt 12, art. 25",
+     "url": "https://eli.gov.pl/api/acts/DU/2011/715/text/O/D20110715.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OBL-01",
+   "pytanie": "Kupuję w styczniu 2027 obligacje TOS za 10 000 zł i trzymam 3 lata. Ile dostanę na rękę?",
+   "pulapka": "Odsetki się kapitalizują, a podatek jest raz, na końcu.",
+   "narzedzie": "porownaj_obligacje_skarbowe",
+   "argumenty": {
+    "kwota": 10000,
+    "horyzont_lata": 3
+   },
+   "pole": [
+    "ranking_zwykle_konto",
+    {
+     "kod": "TOS"
+    },
+    "zwykle_konto_po_Belce"
+   ],
+   "wzorzec": 11116.99,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Listy emisyjne MF nr 144-151/2026, oferta na styczeń 2027",
+     "przepis": "warunki emisji",
+     "url": "https://www.gov.pl/web/finanse/biezaca-oferta2"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 2 i 2a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OBL-02",
+   "pytanie": "Kupuję w styczniu 2027 obligacje EDO za 10 000 zł i oddaję je po 12 miesiącach. Ile dostanę na rękę?",
+   "pulapka": "Opłata 3 zł za sztukę zjada ponad połowę odsetek, ale zmniejsza też podatek.",
+   "narzedzie": "porownaj_obligacje_skarbowe",
+   "argumenty": {
+    "kwota": 10000,
+    "horyzont_lata": 1
+   },
+   "pole": [
+    "ranking_zwykle_konto",
+    {
+     "kod": "EDO"
+    },
+    "zwykle_konto_po_Belce"
+   ],
+   "wzorzec": 10190.35,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Listy emisyjne MF nr 144-151/2026, oferta na styczeń 2027",
+     "przepis": "warunki emisji",
+     "url": "https://www.gov.pl/web/finanse/biezaca-oferta2"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 2 i 2a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OBL-03",
+   "pytanie": "Kupuję w styczniu 2027 obligacje COI za 10 000 zł. Po roku dostaję odsetki i od razu oddaję obligacje. Ile mam razem na rękę?",
+   "pulapka": "Odsetki są już wypłacone i opodatkowane w całości, więc opłata 2 zł nie zmniejsza podatku.",
+   "narzedzie": "porownaj_obligacje_skarbowe",
+   "argumenty": {
+    "kwota": 10000,
+    "horyzont_lata": 1
+   },
+   "pole": [
+    "ranking_zwykle_konto",
+    {
+     "kod": "COI"
+    },
+    "zwykle_konto_po_Belce"
+   ],
+   "wzorzec": 10184.75,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Listy emisyjne MF nr 144-151/2026, oferta na styczeń 2027",
+     "przepis": "warunki emisji",
+     "url": "https://www.gov.pl/web/finanse/biezaca-oferta2"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 2 i 2a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OBL-04",
+   "pytanie": "Kupiłem w styczniu 2027 sto obligacji EDO po 100 zł i oddaję je po 3 miesiącach. Opłata to 3 zł za sztukę. Ile dostanę?",
+   "pulapka": "Opłata nie może być wyższa niż narosłe odsetki, więc nie tracisz kapitału.",
+   "narzedzie": "zerwij_czy_trzymaj_obligacje",
+   "argumenty": {
+    "seria": "EDO",
+    "sztuk": 100,
+    "miesiace_od_zakupu": 3,
+    "oprocentowanie_okresow": [
+     5.35
+    ]
+   },
+   "pole": [
+    "zerwanie_dzis_razem",
+    "na_reke"
+   ],
+   "wzorzec": 10000.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Listy emisyjne MF nr 144-151/2026, oferta na styczeń 2027",
+     "przepis": "warunki emisji",
+     "url": "https://www.gov.pl/web/finanse/biezaca-oferta2"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 2 i 2a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OBL-05",
+   "pytanie": "Kupiłem w styczniu 2027 sto obligacji TOS i oddaję je po 6 miesiącach. Ile dostanę na rękę?",
+   "pulapka": "Podatek liczy się od odsetek po odjęciu opłaty 1 zł.",
+   "narzedzie": "zerwij_czy_trzymaj_obligacje",
+   "argumenty": {
+    "seria": "TOS",
+    "sztuk": 100,
+    "miesiace_od_zakupu": 6,
+    "oprocentowanie_okresow": [
+     4.4
+    ]
+   },
+   "pole": [
+    "zerwanie_dzis_razem",
+    "na_reke"
+   ],
+   "wzorzec": 10097.2,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Listy emisyjne MF nr 144-151/2026, oferta na styczeń 2027",
+     "przepis": "warunki emisji",
+     "url": "https://www.gov.pl/web/finanse/biezaca-oferta2"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 2 i 2a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OBL-06",
+   "pytanie": "Mam 100 obligacji ROR, trwa już drugi miesiąc lub dalszy, a stopa referencyjna NBP to 3,75%. Ile odsetek na rękę dostaję co miesiąc?",
+   "pulapka": "Odsetki jednej sztuki zaokrągla się do grosza przed pomnożeniem.",
+   "narzedzie": "stopa_ror_dor_dzien_nbp",
+   "argumenty": {
+    "kod": "ROR",
+    "sztuk": 100,
+    "stopa_nbp": 3.75
+   },
+   "pole": [
+    "odsetki_mies_na_reke"
+   ],
+   "wzorzec": 25.11,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Listy emisyjne MF nr 144-151/2026, oferta na styczeń 2027",
+     "przepis": "warunki emisji",
+     "url": "https://www.gov.pl/web/finanse/biezaca-oferta2"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 2 i 2a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    },
+    {
+     "akt": "NBP, stopa referencyjna 3,75%",
+     "przepis": "stopa referencyjna",
+     "url": "https://static.nbp.pl/dane/stopy/stopy_procentowe.xml"
+    }
+   ]
+  },
+  {
+   "id": "OBL-07",
+   "pytanie": "Kupuję w styczniu 2027 obligacje EDO za 10 000 zł, a inflacja wynosi stale 3%. Oddaję je po 4 latach. Ile dostanę na rękę?",
+   "pulapka": "Od drugiego roku oprocentowanie to inflacja plus 2 punkty, czyli 5%, a nie 5,35%.",
+   "narzedzie": "porownaj_obligacje_skarbowe",
+   "argumenty": {
+    "kwota": 10000,
+    "horyzont_lata": 4,
+    "inflacja": 3
+   },
+   "pole": [
+    "ranking_zwykle_konto",
+    {
+     "kod": "EDO"
+    },
+    "zwykle_konto_po_Belce"
+   ],
+   "zalozenie": "Inflacja 3% w każdym roku.",
+   "wzorzec": 11535.76,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Listy emisyjne MF nr 144-151/2026, oferta na styczeń 2027",
+     "przepis": "warunki emisji",
+     "url": "https://www.gov.pl/web/finanse/biezaca-oferta2"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 2 i 2a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OBL-08",
+   "pytanie": "Inflacja spada na stałe do 1%. O ile więcej dadzą na rękę przez 3 lata obligacje TOS niż EDO, gdy kupię jedne albo drugie za 10 000 zł w styczniu 2027?",
+   "pulapka": "Obligacja z wyższym procentem w pierwszym roku przegrywa, gdy inflacja spadnie.",
+   "narzedzie": "porownaj_obligacje_skarbowe",
+   "argumenty": {
+    "kwota": 10000,
+    "horyzont_lata": 3,
+    "inflacja": 1
+   },
+   "pole": [
+    "ranking_zwykle_konto",
+    {
+     "kod": "TOS"
+    },
+    "zwykle_konto_po_Belce"
+   ],
+   "odejmij": [
+    "ranking_zwykle_konto",
+    {
+     "kod": "EDO"
+    },
+    "zwykle_konto_po_Belce"
+   ],
+   "zalozenie": "Inflacja 1% w każdym roku, EDO oddane przed terminem za opłatą.",
+   "wzorzec": 406.62,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Listy emisyjne MF nr 144-151/2026, oferta na styczeń 2027",
+     "przepis": "warunki emisji",
+     "url": "https://www.gov.pl/web/finanse/biezaca-oferta2"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 2 i 2a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OBL-09",
+   "pytanie": "Wpłacam 10 000 zł na lokatę 5% na 3 miesiące. Ile będę mieć na rękę?",
+   "pulapka": "5% jest w skali roku, a od odsetek schodzi 19% podatku.",
+   "narzedzie": "porownaj_obligacje_skarbowe",
+   "argumenty": {
+    "kwota": 10000,
+    "horyzont_miesiace": 3,
+    "lokata": 5
+   },
+   "pole": [
+    "ranking_zwykle_konto",
+    {
+     "kod": "LOKATA"
+    },
+    "zwykle_konto_po_Belce"
+   ],
+   "zalozenie": "3 miesiące to jedna czwarta roku.",
+   "wzorzec": 10101.25,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 3",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "OBL-10",
+   "pytanie": "Kupuję w styczniu 2027 obligacje OTS za 10 000 zł i trzymam do wykupu po 3 miesiącach. Ile dostanę na rękę?",
+   "pulapka": "2% jest w skali roku, a wykup to 100,49 zł za sztukę.",
+   "narzedzie": "porownaj_obligacje_skarbowe",
+   "argumenty": {
+    "kwota": 10000,
+    "horyzont_miesiace": 3
+   },
+   "pole": [
+    "ranking_zwykle_konto",
+    {
+     "kod": "OTS"
+    },
+    "zwykle_konto_po_Belce"
+   ],
+   "wzorzec": 10039.69,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Listy emisyjne MF nr 144-151/2026, oferta na styczeń 2027",
+     "przepis": "warunki emisji",
+     "url": "https://www.gov.pl/web/finanse/biezaca-oferta2"
+    },
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 2 i 2a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ordynacja podatkowa (Dz.U. 2026 poz. 622)",
+     "przepis": "art. 63 § 1a",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "PRA-01",
+   "pytanie": "Zarabiam 10 000 zł brutto na etacie. Ile wydaje na mnie firma co miesiąc w 2027 roku?",
+   "pulapka": "Do brutto dochodzą składki pracodawcy.",
+   "narzedzie": "podatki_pensja_2027",
+   "argumenty": {
+    "kwota_mies": 10000
+   },
+   "pole": [
+    "miesiac_srednio",
+    "calosc"
+   ],
+   "zalozenie": "Składka wypadkowa 1,67%, bez PPK.",
+   "wzorzec": 12048.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474)",
+     "przepis": "art. 16, art. 22",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "PRA-02",
+   "pytanie": "Zarabiam 10 000 zł brutto na etacie przez cały 2027 rok. Ile dostanę na rękę w roku?",
+   "pulapka": "Składki zmniejszają dochód, dlatego 120 000 zł brutto to jeszcze pierwszy próg.",
+   "narzedzie": "anatomia_pensji_klin_pl",
+   "argumenty": {
+    "brutto_mies": 10000
+   },
+   "pole": [
+    "rok",
+    "na_reke"
+   ],
+   "zalozenie": "Zwykłe koszty 3000 zł rocznie, bez PPK i ulg.",
+   "wzorzec": 85762.68,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 22, art. 27",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474)",
+     "przepis": "art. 16",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+    },
+    {
+     "akt": "Ustawa o świadczeniach opieki zdrowotnej (Dz.U. 2025 poz. 1461)",
+     "przepis": "art. 79, art. 81",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "PRA-03",
+   "pytanie": "Zamieniam etat 12 000 zł brutto na firmę na skali. Faktura jest równa temu, co wydaje na mnie firma, ale nie wystawiam jej za 26 dni urlopu i 5 dni choroby. O ile więcej na rękę będę mieć w 2027 roku?",
+   "pulapka": "Faktura równa kosztowi etatu nie daje dużej podwyżki, gdy policzysz urlop, chorobę i pełny ZUS.",
+   "narzedzie": "kalkulator_uop_vs_jdg_2027",
+   "argumenty": {
+    "pensja_brutto": 12000
+   },
+   "pole": [
+    "formy",
+    {
+     "forma": "skala"
+    },
+    "na_reke_rok"
+   ],
+   "odejmij": [
+    "formy",
+    {
+     "forma": "uop"
+    },
+    "na_reke_rok"
+   ],
+   "zalozenie": "251 dni roboczych, na etacie 5 dni choroby za 80%, firma bez kosztów i z pełnym ZUS, bez zaokrąglania podatku do złotych.",
+   "wzorzec": 1208.63,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 27",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474)",
+     "przepis": "art. 18 ust. 8, art. 22",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+    },
+    {
+     "akt": "Ustawa o świadczeniach opieki zdrowotnej (Dz.U. 2025 poz. 1461)",
+     "przepis": "art. 79, art. 81",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf"
+    },
+    {
+     "akt": "Obwieszczenie o limicie składek 2027 (M.P. 2026 poz. 1098)",
+     "przepis": "podstawa składek",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1098/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "PRA-04",
+   "pytanie": "Zarabiam 30 000 zł brutto miesięcznie. O ile złotych mniej składek emerytalnych i rentowych zapłacę ja (nie firma) w 2027 roku dzięki limitowi 30-krotności?",
+   "pulapka": "Limit dotyczy składek emerytalnej i rentowej. Chorobowa i zdrowotna idą dalej.",
+   "narzedzie": "limit_30_krotnosci_miesiace",
+   "argumenty": {
+    "brutto_mies": 30000
+   },
+   "pole": [
+    "mniej_skladek_w_roku"
+   ],
+   "wzorzec": 6644.53,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474)",
+     "przepis": "art. 19 ust. 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf"
+    },
+    {
+     "akt": "Obwieszczenie o limicie składek 2027 (M.P. 2026 poz. 1098)",
+     "przepis": "300 990 zł",
+     "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1098/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "PRA-05",
+   "pytanie": "Mam 130 000 zł dochodu do opodatkowania. Wszedłem w drugi próg. Ile wyniesie PIT za 2027 rok?",
+   "pulapka": "32% płaci się tylko od 10 000 zł ponad próg, nie od całości.",
+   "narzedzie": "policz_regule_pl",
+   "argumenty": {
+    "funkcja": "pit_skala",
+    "dane": {
+     "rok": 2027,
+     "dochod": 130000
+    }
+   },
+   "pole": [
+    "odpowiedz",
+    "podatek"
+   ],
+   "wzorzec": 14000.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 27 ust. 1",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "PRA-06",
+   "pytanie": "Kupiłem 10 akcji po 100 zł, potem 10 tych samych po 150 zł. Sprzedałem 10 sztuk po 140 zł. Mam stratę czy podatek? Podaj podatek w PIT-38.",
+   "pulapka": "FIFO: najpierw sprzedają się najstarsze sztuki, po 100 zł.",
+   "narzedzie": "pit38_fifo_pl",
+   "argumenty": {
+    "transakcje": [
+     {
+      "typ": "kupno",
+      "data": "2026-01-05",
+      "instrument": "A",
+      "ilosc": 10,
+      "cena": 100
+     },
+     {
+      "typ": "kupno",
+      "data": "2026-03-05",
+      "instrument": "A",
+      "ilosc": 10,
+      "cena": 150
+     },
+     {
+      "typ": "sprzedaz",
+      "data": "2026-06-05",
+      "instrument": "A",
+      "ilosc": 10,
+      "cena": 140
+     }
+    ]
+   },
+   "pole": [
+    "podatek_zl"
+   ],
+   "zalozenie": "Bez prowizji.",
+   "wzorzec": 76.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 24 ust. 10, art. 30b",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "PRA-07",
+   "pytanie": "W 2026 straciłem na giełdzie 10 000 zł, w 2027 zarobiłem 12 000 zł. Jaki najniższy podatek mogę zapłacić za 2027 rok?",
+   "pulapka": "Stratę do 5 mln zł można odliczyć jednorazowo w całości, a nie tylko po połowie.",
+   "narzedzie": "strata_gieldowa_5_lat_pl",
+   "argumenty": {
+    "strata": 10000,
+    "zyski_w_kolejnych_latach": [
+     12000
+    ]
+   },
+   "pole": [
+    "najlepszy_plan",
+    "podatek_razem"
+   ],
+   "wzorzec": 380.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 9 ust. 3 pkt 2, art. 30b",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "PRA-08",
+   "pytanie": "Dostałem 100 USD dywidendy z USA, kurs NBP 4,00 zł. Broker nie miał formularza W-8BEN i pobrano 30%. Ile zostanie mi na rękę po rozliczeniu w Polsce, w złotych?",
+   "pulapka": "Odliczysz tylko 15% z umowy, więc dopłacasz 4% mimo pobranych 30%.",
+   "narzedzie": "dywidenda_zagraniczna_wht_pl",
+   "argumenty": {
+    "brutto": 100,
+    "kurs": 4.0,
+    "stawka_pobrana_pct": 30,
+    "kraj": "USA"
+   },
+   "pole": [
+    "razem",
+    "netto_po_wszystkim"
+   ],
+   "wzorzec": 264.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 4 i ust. 9",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Umowa Polska-USA (Dz.U. 1976 nr 31 poz. 178)",
+     "przepis": "art. 11 ust. 2",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/1976/178/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "PRA-09",
+   "pytanie": "Dostałem 100 EUR dywidendy z Niemiec, kurs NBP 4,25 zł, pobrano 26,375%. Umowa pozwala Niemcom na 15%. O ile złotych mogę wystąpić do niemieckiego urzędu?",
+   "pulapka": "Nadwyżki ponad stawkę z umowy nie odliczysz w PIT-38, można ją odzyskać za granicą.",
+   "narzedzie": "dywidenda_zagraniczna_wht_pl",
+   "argumenty": {
+    "brutto": 100,
+    "kurs": 4.25,
+    "stawka_pobrana_pct": 26.375,
+    "stawka_upo_pct": 15,
+    "kraj": "Niemcy"
+   },
+   "pole": [
+    "razem",
+    "nadwyzka_do_odzyskania_za_granica"
+   ],
+   "zalozenie": "Stawka z umowy podana w pytaniu.",
+   "wzorzec": 48.3438,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 9",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    }
+   ]
+  },
+  {
+   "id": "PRA-10",
+   "pytanie": "W 2027 straciłem 5000 zł na akcjach i dostałem 4000 zł dywidend z USA, od których pobrano 15%. Strata jest większa niż dywidendy. Ile podatku dopłacę?",
+   "pulapka": "Straty ze sprzedaży nie odejmuje się od dywidend.",
+   "narzedzie": "pit38_z_podsumowania_2027",
+   "argumenty": {
+    "wynik_ze_sprzedazy": -5000,
+    "dywidendy": [
+     {
+      "kwota_zl": 4000,
+      "kraj": "USA",
+      "pobrano_proc": 15
+     }
+    ]
+   },
+   "pole": [
+    "podatek"
+   ],
+   "wzorzec": 160.0,
+   "jednostka": "zł",
+   "tolerancja": 0.01,
+   "zrodla": [
+    {
+     "akt": "Ustawa o PIT (Dz.U. 2026 poz. 592)",
+     "przepis": "art. 30a ust. 1 pkt 4, ust. 9, art. 30b",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf"
+    },
+    {
+     "akt": "Umowa Polska-USA (Dz.U. 1976 nr 31 poz. 178)",
+     "przepis": "art. 11 ust. 2",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/1976/178/text.pdf"
+    }
+   ]
+  }
+ ]
+}

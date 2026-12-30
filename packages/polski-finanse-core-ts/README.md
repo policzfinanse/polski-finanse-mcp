@@ -36,6 +36,9 @@ Każda funkcja dostaje dane i parametry, a zwraca wynik: `funkcja(dane, params)`
 | `jdg_vs_spolka` / `jdgVsSpolka` | działalność w trzech formach obok spółki z o.o. na zwykłym i estońskim CIT |
 | `timing_vs_dca` / `timingVsDca` | sześć sposobów zakupu akcji z USA w złotych: od razu, co miesiąc, w najlepszym i najgorszym miesiącu, po spadku i wcale |
 
+Folder [`polskie-reguly-finansowe/`](polskie-reguly-finansowe/) to osobny pakiet 42 reguł podatkowych, składkowych i kredytowych na lata 2020-2027. W Pythonie jest w `finanse_pl_mcp.reguly`.
+W wektorach te funkcje mają przedrostek `reguly.` i wzorzec `wyrocznia`: wynik policzył osobny program, a obie wersje muszą go oddać co do grosza.
+
 ## Użycie
 
 Kwoty są w złotych, stopy jako ułamek (`0.05` to 5%). Wyniki nie są zaokrąglane, oprócz pól z końcówką `_zl`: to pełne złote, jak w zeznaniu podatkowym.

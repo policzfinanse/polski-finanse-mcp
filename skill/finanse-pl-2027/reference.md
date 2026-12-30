@@ -33,7 +33,7 @@ dopłata 5 000 zł: całość w EDO; największe odchylenie spada z 10 do 6,67 p
 - Ustawa o osobistych kontach inwestycyjnych, Dz.U. 2026 poz. 1098: https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf
 - Stopa referencyjna NBP 3,75% (NBP, od 5.03.2026): https://static.nbp.pl/dane/stopy/stopy_procentowe.xml
 - Limit IKE 2027: M.P. 2026 poz. 1081; limit IKZE 2027: M.P. 2026 poz. 1062 (https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf)
-- Oferta obligacji MF, grudzień 2026: https://www.obligacjeskarbowe.pl/
+- Oferta obligacji MF na styczeń 2027 (listy emisyjne nr 144–151/2026, odczyt 30.12.2026): https://www.gov.pl/web/finanse/obligacje-detaliczne1
 - AgioFunds TFI, dokumenty BETA ETF: https://agiofunds.pl/dokumenty/dokumenty-beta-etf/
 - Format KID: rozporządzenie delegowane Komisji (UE) 2017/653
 - Zaokrąglenie podatku do pełnych złotych: Ordynacja podatkowa, art. 63 § 1 (reguła ogólna)

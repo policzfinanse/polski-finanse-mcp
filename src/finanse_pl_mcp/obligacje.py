@@ -1,8 +1,6 @@
 """Porównanie 8 detalicznych obligacji skarbowych (OTS, ROR, DOR, TOS, COI, EDO, ROS, ROD) i lokaty.
 
-Zasady z listów emisyjnych Ministra Finansów i Gospodarki na grudzień 2026 (nr 116/2026 ROR1227, 117/2026 DOR1228
-i pozostałe sześć). Parametry ofert: dane/obligacje_mf_2026_12.json (obligacjeskarbowe.pl, oferta grudzień 2026,
-odczyt 18.12.2026).
+Zasady z listów emisyjnych Ministra Finansów i Gospodarki na styczeń 2027 (nr 144/2026 do 151/2026). Parametry ofert: dane/obligacje_mf_2027_01.json (gov.pl/finanse, bieżąca oferta, odczyt 30.12.2026).
 
 Symulacja miesiąc po miesiącu na sztukach po 100 zł:
 - Odsetki i należność z jednej obligacji są zaokrąglane do grosza (załączniki do listów), dopiero potem mnożone przez
@@ -30,7 +28,16 @@ from .oki import BELKA, LIMIT_OSZCZ as LIMIT_OKI_OSZCZ, STOPA_REF_31_10_2026, st
 
 NOMINAL = 100.0
 
-_PLIK = Path(__file__).resolve().parent / "dane" / "obligacje_mf_2026_12.json"
+
+
+def najnowsza_oferta(folder: Path) -> Path:
+    """Plik z najpóźniejszym miesiącem w nazwie. Nowa oferta MF to jeden nowy plik `obligacje_mf_RRRR_MM.json`, bez zmian w kodzie.
+
+    Wybór nie zależy od zegara komputera, więc to samo wydanie serwera zawsze liczy tak samo."""
+    return max(folder.glob("obligacje_mf_[0-9][0-9][0-9][0-9]_[0-9][0-9].json"), key=lambda p: p.name)
+
+
+_PLIK = najnowsza_oferta(Path(__file__).resolve().parent / "dane")
 DANE = json.loads(_PLIK.read_text(encoding="utf-8"))
 OBLIGACJE = DANE["obligacje"]
 OFERTA = {"miesiac": DANE["miesiacOferty"], "pobrano": DANE["pobrano"], "zrodlo": DANE["zrodlo"]}
@@ -55,6 +62,11 @@ def do_grosza(x: float) -> float:
     return math.floor(x * 100 + 0.5 + 1e-7) / 100
 
 
+def pelne_sztuki(kwota: float) -> int:
+    """Ile obligacji po 100 zł. Po latach dodawania 242 000 zł bywa w pamięci 241 999,99999999997 zł i bez zapasu przepadałaby jedna sztuka."""
+    return math.floor(kwota / NOMINAL + 1e-7)
+
+
 def stopa_okresu(o: dict, p: int, inflacja: float, stopa_ref: float = STOPA_REF_31_10_2026) -> float:
     """Oprocentowanie roczne w okresie odsetkowym p (0 = pierwszy); ROR i DOR: okres to miesiąc."""
     if p == 0 or o["typ"] == "staly":
@@ -71,7 +83,7 @@ def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, kon
     def tax(dochod):
         return BELKA * max(0.0, dochod) if zwykle else 0.0
 
-    n = math.floor(kwota / NOMINAL)
+    n = pelne_sztuki(kwota)
     gotowka = kwota - n * NOMINAL
     V = NOMINAL
     k = 0
@@ -126,7 +138,7 @@ def symuluj_obligacje(o: dict, kwota: float, miesiecy: int, inflacja: float, kon
             if t % 12 == 0:
                 oki_rok(t // 12 - 1)
             if t < miesiecy:
-                n = math.floor(gotowka / NOMINAL)
+                n = pelne_sztuki(gotowka)
                 gotowka -= n * NOMINAL
             continue
         if t % 12 == 0:

@@ -66,7 +66,7 @@ def test_linki_kotwice_pliki_i_portal():
         assert (DOCS / s).exists(), s
     portal = {h for h in p.hrefy if h.startswith(PORTAL + "/")}
     assert portal == {f"{PORTAL}/{s}" for s in SCIEZKI_PORTALU.values()}
-    assert sum(h.startswith(PORTAL + "/") for h in p.hrefy) == 52
+    assert sum(h.startswith(PORTAL + "/") for h in p.hrefy) == 128
 
 
 def test_strona_bez_zasobow_z_sieci():
@@ -74,3 +74,9 @@ def test_strona_bez_zasobow_z_sieci():
     for zakazane in ("<script src=\"http", "@import", "fonts.googleapis", "//cdn.", " src=\"http"):
         assert zakazane not in tresc
     assert (DOCS / ".nojekyll").exists()
+
+
+def test_przykladowa_rozmowa_ma_prawdziwe_liczby():
+    sys.path.insert(0, str(REPO / "scripts"))
+    import zbuduj_rozmowe as r
+    assert r.PLIK.read_text(encoding="utf-8") == r.tresc(), "uruchom python scripts/zbuduj_rozmowe.py"

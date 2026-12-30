@@ -81,7 +81,7 @@ def _r(**a):
 
 
 def test_refinansowanie_marza_i_wskaznik_to_samo_co_stopa():
-    a = _r(marza_stara=2.2, wskaznik_stary="wibor3m", marza_nowa=1.9, wskaznik_nowy="polstr")["wynik"]
+    a = _r(marza_stara=2.2, wskaznik_stary="wibor3m", marza_nowa=1.9, wskaznik_nowy="polstr", wartosc_wskaznika_nowy=3.62)["wynik"]
     b = _r(oprocentowanie_stare=6.10, oprocentowanie_nowe=5.52)["wynik"]   # 2,2 + 3,90 i 1,9 + 3,62
     assert a["oprocentowanie_stare"] == pytest.approx(0.061) and a["oprocentowanie_nowe"] == pytest.approx(0.0552)
     assert a["roznica_raty"] == pytest.approx(b["roznica_raty"]) and a["miesiac_zwrotu"] == b["miesiac_zwrotu"]

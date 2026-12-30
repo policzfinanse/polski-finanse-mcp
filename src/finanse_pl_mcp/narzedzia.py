@@ -214,6 +214,7 @@ def policz_oki_2027(args: dict) -> dict:
              "Średnia (art. 23 ust. 2 i 4): (suma dziennych wycen + suma min(wpłaty, wypłaty) z każdego dnia) / 365 "
              "albo 366. Zwykła wpłata jest już w wycenie i nie liczy się drugi raz.",
              "Średnie ze wszystkich OKI podatnika sumuje się (art. 23 ust. 1).",
+             "Podatek liczy się od wartości aktywów, nie od zysku, więc należy się także za rok zakończony stratą.",
              "Stopa NBP z 31.10.2027 i dalej jest nieznana: 2028+ to ZAŁOŻENIE (domyślnie 3,75%, stan z 31.10.2026).",
              "Próg ETF akumulującego: model ze stałą stopą i Belką raz przy sprzedaży; None = zwykłe konto wygrywa "
              "przy każdej stopie 0–100%."]
@@ -257,7 +258,7 @@ def kolejnosc_kont_2027(args: dict) -> dict:
             "roznica_optymalna_minus_wszystko_na_OKI": opt["razem"] - wszystkie["wszystko na OKI"],
             "czesci_optymalnej": opt["czesci"],
             "wszystkie_strategie": wszystkie,
-            "najlepsza": max(wszystkie, key=wszystkie.get),
+            "najwyzsza_kwota_na_koncu": max(wszystkie, key=wszystkie.get),
         }
     uwagi = [f"Kolejność: IKZE (limit 2027: {oki.LIMIT_IKZE_2027:,.2f} zł) → IKE ({oki.LIMIT_IKE_2027:,.0f} zł) → "
              f"OKI (do {oki.LIMIT_LACZNY:,.0f} zł aktywów kwalifikowanych) → zwykłe konto.".replace(",", " "),
@@ -493,7 +494,7 @@ def policz_zamiane_obligacji(args: dict) -> dict:
              "przed terminem też płaci opłatę i Belkę). Kupony po drodze leżą w gotówce bez odsetek.",
              "break_even_miesiac: pierwszy miesiąc, od którego zamiana wygrywa aż do końca horyzontu; None = do końca "
              "horyzontu trzymanie starej daje więcej.",
-             "Starsze serie mają inne marże i opłaty niż oferta z grudnia 2026: podaj `marza_starej` i "
+             "Starsze serie mają inne marże i opłaty niż bieżąca oferta: podaj `marza_starej` i "
              "`oplata_wykupu_starej_zl` z listu emisyjnego swojej serii, inaczej narzędzie przyjmie wartości z "
              "bieżącej oferty (ZAŁOŻENIE).",
              "Inflacja = Twoja prognoza, stała; ROR/DOR od następnego miesiąca: stopa NBP + marża, bez zmian (ZAŁOŻENIE).",
@@ -618,6 +619,8 @@ def _oprocentowanie_kredytu(args: dict, stopa: str, marza: str, wskaznik: str) -
     if not _jest(args, k_m):
         raise ValueError(f"brak `{k_op}` (albo `{k_m}` i `{k_w}`)")
     x = refinansowanie.WSKAZNIKI["wskazniki"][_wybor(args, k_w, tuple(refinansowanie.WSKAZNIKI["wskazniki"]))]
+    if x["pct"] is None and not _jest(args, k_v):
+        raise ValueError(f"wartości {x['nazwa']} nie dołączamy, bo zależy od licencji jej administratora. Wpisz ją w `{k_v}`: znajdziesz ją w umowie, w piśmie z banku albo na https://gpwbenchmark.pl")
     m, v = _liczba(args, k_m, minimum=0, maksimum=15), _liczba(args, k_v, x["pct"], minimum=0, maksimum=35)
     zr = "wartość podana przez Ciebie" if _jest(args, k_v) else x["zrodlo"]
     return round(_stopa(m + v), 8), {"wskaznik": x["nazwa"], "wartosc_wskaznika": round(_stopa(v), 8), "marza": round(_stopa(m), 8), "zrodlo": zr}
@@ -651,7 +654,7 @@ def refinansowanie_kredytu_pl(args: dict) -> dict:
              "oplaca_sie": m is not None and w["oszczednosc_do_konca"] > 0,
              "werdykt": (f"Koszty {w['koszty_razem']:,.0f} zł wracają w {m}. miesiącu; do końca kredytu zostaje "
                          f"{w['oszczednosc_do_konca']:,.0f} zł.".replace(",", " ") if m else
-                         "Koszty nie wracają przed końcem kredytu: przeniesienie się nie opłaca.")}
+                         "Koszty nie wracają przed końcem kredytu: w tym rachunku przeniesienie kosztuje więcej, niż daje.")}
     uwagi = ["Ta sama kwota i pozostały okres, rata równa (stopa nominalna / 12); oszczędność = rata stara − rata nowa, "
              "bez dyskontowania. Stopy stałe przez cały okres: to porównanie, nie prognoza WIBOR-u ani POLSTR.",
              "Koszty domyślne: wpis 200 zł + wykreślenie 100 zł (opłaty sądowe), PCC 19 zł, wycena 700 zł (ZAŁOŻENIE), "
@@ -723,7 +726,7 @@ def osiemset_plus_18_lat_pl(args: dict) -> dict:
     w = zycie.osiemset_plus(wplata, lat, inf, r, konto == "ike")
     w.update({"inflacja": inf, "zwrot_realny_etf": r, "konto_etf": konto,
               "ranking": sorted(w["nominalnie"], key=w["nominalnie"].get, reverse=True)})
-    uwagi = ["Każda wpłata to osobna transza: ROD (12 lat) i ROS (6 lat) z oferty MF z grudnia 2026, w 1. roku 5,60% / "
+    uwagi = ["Każda wpłata to osobna transza: ROD (12 lat) i ROS (6 lat) z bieżącej oferty MF, w 1. roku 5,60% / "
              "5,00%, potem inflacja + marża 2,50 / 2,00 pp; po wykupie w terminie Belka i ponowny zakup na tych samych "
              "warunkach. Na koniec przedterminowy wykup: opłata 3 / 2 zł od 100 zł najwyżej do wysokości odsetek, Belka.",
              "ETF 80/20: wpłata na początku miesiąca, stopa nominalna = (1 + realna) × (1 + inflacja) − 1, Belka na końcu "
@@ -1159,8 +1162,8 @@ def optymalizuj_kolejnosc_kont(args: dict) -> dict:
                      "koszt_wlasny_mies": s["miesiecznie"]["koszt_netto_pracownika"],
                      "doplata_pracodawcy_mies": s["miesiecznie"]["pracodawca"],
                      "przewaga_PPK_po_latach_zl": s[klucz]["do_reki"] - s["wypisac_i_inwestowac_samemu"]["do_reki"],
-                     "warto": z_ppk > sam}
-        if ppk_wynik["warto"]:
+                     "ppk_daje_wiecej": z_ppk > sam}
+        if ppk_wynik["ppk_daje_wiecej"]:
             kroki.append({"konto": "PPK", "ile_zl": 12 * s["miesiecznie"]["koszt_netto_pracownika"],
                           "dlaczego": "dopłata pracodawcy 1,5% i państwa; potrącane z pensji, poza `kwota_miesieczna`"})
     powody = {"ikze": "zwrot PIT teraz, 10% podatku przy wypłacie po 65. r.ż.", "ike": "0% podatku po 60. r.ż.; limit roczny "
@@ -1191,7 +1194,7 @@ def optymalizuj_kolejnosc_kont(args: dict) -> dict:
              "Aktywa „etf_gpw” mają zwolnienie do 100 000 zł; „etf_zagraniczny”, np. VWCE, nie ma zwolnienia. "
              "Stawka OKI: 0,85% w 2027, potem 19% stopy referencyjnej NBP (ZAŁOŻENIE, domyślnie 3,75% → 0,71%).",
              "PPK liczone osobno, na złotówkę własną, bo wpłata schodzi z pensji. Zwrot PIT: z `pensja_brutto` dokładnie ze skali, "
-             "z `prog_pit` stałą stawką. IKZE na ryczałcie: wpisz swoją stawkę ryczałtu. Drogie długi spłać przed inwestowaniem."]
+             "z `prog_pit` stałą stawką. IKZE na ryczałcie: wpisz swoją stawkę ryczałtu. Długów ten rachunek nie obejmuje."]
     return _odp(wynik, [USTAWA, oki.ZRODLA_OKI["MP-IKE"], oki.ZRODLA_OKI["MP-IKZE"], oki.ZRODLA_OKI["NBP-REF"],
                         ppk.ZRODLO_USTAWA, "Skala PIT 12%/32%, 10% od wypłaty z IKZE (ustawa o PIT, art. 30 ust. 1 pkt 14); "
                         "Belka 19% (art. 30a ust. 1)"], uwagi, STAN_21)
@@ -1267,9 +1270,9 @@ def zerwij_czy_trzymaj_obligacje(args: dict) -> dict:
     else:
         lok = None
     naj = next(x for x in ranking if x["dostepna"])
-    opcje = [(naj["na_reke"], f"zerwij i kup {naj['seria']}")] + ([(lok["na_reke"], "zerwij i załóż lokatę")] if lok else [])
+    opcje = [(naj["na_reke"], f"więcej na rękę: wcześniejszy wykup i {naj['seria']}")] + ([(lok["na_reke"], "więcej na rękę: wcześniejszy wykup i lokata")] if lok else [])
     best = max(opcje)
-    werdykt = best[1] if best[0] > trzymaj + 0.005 else "trzymaj"
+    werdykt = best[1] if best[0] > trzymaj + 0.005 else "więcej na rękę: trzymanie"
     na_reke_rocznie = (trzymaj / zerw["gotowka"]) ** (12 / H) - 1
     wynik = {
         "seria": stara["kod"], "sztuk": n, "miesiace_od_zakupu": k, "miesiecy_do_wykupu": do_konca, "horyzont_miesiace": H,
@@ -1349,7 +1352,7 @@ def wynajem_vs_etf(args: dict) -> dict:
              "Założenia do zmiany: koszty właściciela 0,5% wartości rocznie, remont 2,5% wartości co 5 lat, 1 miesiąc pustostanu, "
              "sprzedaż 2%, ceny i czynsze +4%, ETF 7%, rata stała. To nie prognozy.",
              "Sprzedaż w ciągu 5 lat od końca roku zakupu: PIT 19% od zysku. Zakup na początku 2027 r.",
-             "ETF: Belka 19% raz na końcu, na IKE 0% do rocznego limitu; EDO: oferta z grudnia 2026, potem inflacja + marża, "
+             "ETF: Belka 19% raz na końcu, na IKE 0% do rocznego limitu; EDO: bieżąca oferta MF, potem inflacja + marża, "
              "Belka co 10 lat. `czynsz_rownowagi_z_ETF` = None: nawet 5% ceny miesięcznie nie wystarcza.",
              "Rachunek nie wycenia Twojego czasu, najemcy, który nie płaci, ani tego, że mieszkanie to jedno aktywo na kredyt."]
     return _odp(wynik, [oki.ZRODLA_OKI["NAJEM"], obligacje.OFERTA["zrodlo"] + f" (oferta {obligacje.OFERTA['miesiac']})",
@@ -1879,7 +1882,7 @@ def obligacje_drabina(args: dict) -> dict:
                  **drabina.rozloz(kwota, kody, infl, konto, wydatek, _calkowita(args, "wydatek_po_miesiacach", 12, 1, 120))}
         uwagi = ["Kwota dzieli się na równe części, po jednej na serię. Przy nagłym wydatku najpierw idą obligacje z najniższą opłatą za wykup.",
                  "Serię, która skończyła się przed wydatkiem, liczymy po kwocie z wykupu, bez odsetek za czas po nim."]
-    uwagi += ["Wszystkie zakupy na warunkach z oferty na grudzień 2026. Oferta zmienia się co miesiąc, a inflacja to Twoje założenie.",
+    uwagi += [f"Wszystkie zakupy na warunkach z oferty MF na miesiąc {obligacje.OFERTA['miesiac']}. Oferta zmienia się co miesiąc, a inflacja to Twoje założenie.",
               "Belkę pobiera bank przy wypłacie, więc tych obligacji nie wpisujesz do PIT-38. Na IKE podatku nie ma; limitu wpłat nie pilnujemy.",
               "OKI: obligacje do 25 000 zł średniej wartości są bez podatku. Tę wersję policzy `porownaj_obligacje_skarbowe`."]
     return _odp(wynik, [obligacje.OFERTA["zrodlo"] + f" (oferta {obligacje.OFERTA['miesiac']})", oki.ZRODLA_OKI["BELKA"], oki.ZRODLA_OKI["ART26"]], uwagi, STAN_23)
@@ -2052,10 +2055,18 @@ def koszt_godziny_zycia(args: dict) -> dict:
     dojazd = _liczba(args, "dojazd_min_dziennie", 0, minimum=0, maksimum=600)
     koszty = _liczba(args, "koszty_pracy_mies", 0, minimum=0, maksimum=1e7)
     cena = _liczba(args, "koszt_zakupu", minimum=0, maksimum=1e9)
-    wynik = {"netto": netto, "koszt_zakupu": cena, **podwyzka.godzina(netto, godziny, dojazd, koszty, cena)}
+    platnosc = _wybor(args, "platnosc", ("raz", "raty", "abonament"), "raz")
+    rat = _calkowita(args, "liczba_rat", None, 2, 180) if platnosc == "raty" else 1
+    suma = cena * (12 if platnosc == "abonament" else rat)
+    wynik = {"netto": netto, "koszt_zakupu": cena, **podwyzka.godzina(netto, godziny, dojazd, koszty, suma)}
+    if platnosc != "raz":
+        n = 180 if platnosc == "abonament" else rat
+        wynik |= {"platnosc": platnosc, "zaplacisz_razem" if platnosc == "raty" else "zaplacisz_w_rok": suma, "wplacone_przez_15_lat": cena * n, "warte_za_15_lat": sum(cena * 1.05 ** ((180 - k) / 12) for k in range(1, n + 1))}
     uwagi = ["Zwykła stawka to pensja podzielona przez 168 godzin. Prawdziwa odejmuje od pensji koszty pracy i dolicza dojazdy do czasu.",
              "Miesiąc ma średnio 52/12 tygodnia, a tydzień 5 dni pracy. Dzień to dzień pracy razem z dojazdem.",
              "`warte_za_15_lat`: ta sama kwota po 15 latach przy zysku 5% rocznie ponad inflację. To założenie, nie prognoza."]
+    if platnosc == "abonament":
+        uwagi.append("Przy abonamencie godziny, dni i miesiące dotyczą jednego roku, a `warte_za_15_lat` zakłada, że cena rośnie razem z innymi cenami.")
     return _odp(wynik, ["Rachunek na danych użytkownika, bez danych zewnętrznych"], uwagi, STAN_23)
 
 
@@ -2399,7 +2410,7 @@ NARZEDZIA = [
     },
     {
         "name": "kolejnosc_kont_2027",
-        "title": "Kolejność kont IKZE → IKE → OKI",
+        "title": "Podział kwoty między limity IKZE, IKE i OKI w 2027 roku",
         "description": "Porównuje majątek netto po 10 i 20 latach: wszystko na OKI vs kolejność IKZE (12 039,60 zł) → IKE "
                        "(30 099 zł) → OKI (100 000 zł) → zwykłe konto, dla podanej kwoty i progu PIT 12% / 32%.",
         "inputSchema": {"type": "object", "required": ["kwota"], "properties": {
@@ -2413,7 +2424,7 @@ NARZEDZIA = [
     {
         "name": "porownaj_obligacje_skarbowe",
         "title": "8 obligacji skarbowych MF",
-        "description": "Porównuje 8 detalicznych obligacji skarbowych z oferty MF z grudnia 2026 (OTS, ROR, DOR, TOS, COI, "
+        "description": "Porównuje 8 detalicznych obligacji skarbowych z oferty MF na styczeń 2027 (OTS, ROR, DOR, TOS, COI, "
                        "EDO, ROS, ROD) dla kwoty, horyzontu i prognozy inflacji: zwykłe konto z Belką, OKI (limit 25 tys. zł) i IKE, z "
                        "opłatą za wcześniejszy wykup. Opcjonalnie dokłada lokatę do rankingu.",
         "inputSchema": {"type": "object", "required": ["kwota"], "properties": {
@@ -2471,7 +2482,7 @@ NARZEDZIA = [
         "name": "policz_zamiane_obligacji",
         "title": "Zerwać starą serię obligacji czy trzymać",
         "description": "Liczy, czy opłaca się przedterminowo wykupić starą serię obligacji skarbowych (np. EDO, COI, TOS "
-                       "kupioną lata temu) i kupić nową z oferty MF z grudnia 2026: koszt zerwania (opłata za wykup + "
+                       "kupioną lata temu) i kupić nową z oferty MF na styczeń 2027: koszt zerwania (opłata za wykup + "
                        "Belka 19%), wartość obu ścieżek na gotówkę do wykupu starej serii i miesiąc break-even, od "
                        "którego zamiana wygrywa. Użyj, gdy ktoś pyta, czy przenieść stare obligacje do nowych.",
         "inputSchema": {"type": "object", "required": ["stara_kod", "miesiace_od_zakupu"], "properties": {
@@ -2545,10 +2556,10 @@ NARZEDZIA = [
             "oprocentowanie_nowe": {**_LICZBA, "description": "Oprocentowanie w nowym banku, %"},
             "marza_stara": {**_LICZBA, "description": "Zamiast oprocentowania: obecna marża, %"},
             "wskaznik_stary": {"type": "string", "enum": ["wibor3m", "wibor6m", "polstr"]},
-            "wartosc_wskaznika_stary": {**_LICZBA, "description": "Własna wartość wskaźnika, % (domyślnie ostatnia średnia miesięczna)"},
+            "wartosc_wskaznika_stary": {**_LICZBA, "description": "Własna wartość wskaźnika, % (WIBOR: domyślnie ostatnia średnia miesięczna; przy POLSTR podaj ją zawsze)"},
             "marza_nowa": {**_LICZBA, "description": "Zamiast oprocentowania: marża w nowym banku, %"},
             "wskaznik_nowy": {"type": "string", "enum": ["wibor3m", "wibor6m", "polstr"]},
-            "wartosc_wskaznika_nowy": {**_LICZBA, "description": "Własna wartość wskaźnika, %"},
+            "wartosc_wskaznika_nowy": {**_LICZBA, "description": "Własna wartość wskaźnika, %. Przy POLSTR podaj ją zawsze"},
             "miesiecy_od_podpisania": {"type": "integer", "default": 48, "description": "Ile miesięcy minęło od umowy"},
             "typ_stopy": {"type": "string", "enum": ["zmienna", "stala"], "default": "zmienna"},
             "koszt_banku_stala": {**_LICZBA, "description": "Przy stałej stopie: rekompensata = koszt banku, zł"},
@@ -2582,7 +2593,7 @@ NARZEDZIA = [
         "name": "osiemset_plus_18_lat_pl",
         "title": "800+ do 18 lat: konto, ROD, ROS czy ETF",
         "description": "Liczy, ile dziecko będzie miało na 18. urodziny, gdy co miesiąc odkładasz 800+ (albo inną kwotę): "
-                       "konto 0%, obligacje rodzinne ROD i ROS z oferty MF z grudnia 2026 (transze, odnowienia, Belka, "
+                       "konto 0%, obligacje rodzinne ROD i ROS z oferty MF na styczeń 2027 (transze, odnowienia, Belka, "
                        "opłata za przedterminowy wykup) i ETF 80/20 po Belce albo na IKE, nominalnie, po uwzględnieniu inflacji i "
                        "realnie wobec wpłat.",
         "inputSchema": {"type": "object", "properties": {
@@ -2756,7 +2767,7 @@ NARZEDZIA = [
     },
     {
         "name": "optymalizuj_kolejnosc_kont",
-        "title": "Gdzie wpłacać co miesiąc: poduszka, PPK, IKZE, IKE, OKI",
+        "title": "Miesięczna wpłata a limity PPK, IKZE, IKE i OKI",
         "description": "Układa kolejność comiesięcznych wpłat (poduszka, PPK, IKZE, IKE, OKI, zwykłe konto) dla Twoich zarobków, progu "
                        "PIT i kwoty, z limitami 2027, i podaje oszczędność podatkową w złotych wobec zwykłego konta. Dla jednej "
                        "kwoty wpłaconej raz użyj `kolejnosc_kont_2027`.",
@@ -3187,7 +3198,9 @@ NARZEDZIA = [
             "godziny_tygodniowo": {**_LICZBA, "default": 40, "description": "Ile godzin naprawdę pracujesz w tygodniu, z nadgodzinami"},
             "dojazd_min_dziennie": {**_LICZBA, "default": 0, "description": "Dojazd tam i z powrotem, minuty dziennie"},
             "koszty_pracy_mies": {**_LICZBA, "default": 0, "description": "Paliwo, bilet, jedzenie w pracy, zł miesięcznie"},
-            "koszt_zakupu": {**_LICZBA, "description": "Cena rzeczy, zł"},
+            "koszt_zakupu": {**_LICZBA, "description": "Cena rzeczy, zł; przy ratach jedna rata, przy abonamencie opłata za miesiąc"},
+            "platnosc": {"type": "string", "enum": ["raz", "raty", "abonament"], "default": "raz", "description": "raty = raty 0%"},
+            "liczba_rat": {"type": "integer", "minimum": 2, "maximum": 180, "description": "Tylko przy ratach"},
         }},
     },
     {
@@ -3298,3 +3311,94 @@ FUNKCJE = {
     "jdg_vs_spolka_2027": jdg_vs_spolka_2027,
     "timing_vs_dca_pln": timing_vs_dca_pln,
 }
+
+
+# ================================================================ v7.0: narzędzia 53-71
+from . import narzedzia_v7 as _v7  # noqa: E402  (na końcu, bo moduł korzysta z pomocników wyżej)
+
+NARZEDZIA += _v7.NARZEDZIA
+FUNKCJE.update(_v7.FUNKCJE)
+SCIEZKI_PORTALU.update(_v7.SCIEZKI_PORTALU)
+
+# ================================================================ v8.0: narzędzia 72-97
+from . import narzedzia_v8 as _v8  # noqa: E402
+
+NARZEDZIA += _v8.NARZEDZIA
+FUNKCJE.update(_v8.FUNKCJE)
+SCIEZKI_PORTALU.update(_v8.SCIEZKI_PORTALU)
+
+# ================================================================ v8.1: narzędzia 98-100
+from . import narzedzia_v81 as _v81  # noqa: E402
+
+NARZEDZIA += _v81.NARZEDZIA
+FUNKCJE.update(_v81.FUNKCJE)
+SCIEZKI_PORTALU.update(_v81.SCIEZKI_PORTALU)
+
+# ================================================================ v9: narzędzia 101-103
+from . import narzedzia_v9 as _v9  # noqa: E402
+
+NARZEDZIA += _v9.NARZEDZIA
+FUNKCJE.update(_v9.FUNKCJE)
+SCIEZKI_PORTALU.update(_v9.SCIEZKI_PORTALU)
+
+# ================================================================ v10.1: narzędzia 105-108
+from . import narzedzia_v10 as _v10  # noqa: E402
+
+NARZEDZIA += _v10.NARZEDZIA
+FUNKCJE.update(_v10.FUNKCJE)
+SCIEZKI_PORTALU.update(_v10.SCIEZKI_PORTALU)
+
+# ================================================================ v10.5: narzędzia 109-114, sześć ścieżek
+from . import narzedzia_v105 as _v105  # noqa: E402
+
+NARZEDZIA += _v105.NARZEDZIA
+FUNKCJE.update(_v105.FUNKCJE)
+SCIEZKI_PORTALU.update(_v105.SCIEZKI_PORTALU)
+
+# ================================================================ v11.0: narzędzie 115, liczenie od celu
+from . import narzedzia_v11 as _v11  # noqa: E402
+
+NARZEDZIA += _v11.NARZEDZIA
+FUNKCJE.update(_v11.FUNKCJE)
+SCIEZKI_PORTALU.update(_v11.SCIEZKI_PORTALU)
+
+# ================================================================ v11.5: narzędzia 116-117, badanie po numerze i stawka z cytatem
+from . import narzedzia_v115 as _v115  # noqa: E402
+
+NARZEDZIA += _v115.NARZEDZIA
+FUNKCJE.update(_v115.FUNKCJE)
+SCIEZKI_PORTALU.update(_v115.SCIEZKI_PORTALU)
+
+# ================================================================ v11.6: narzędzie 118, PIT z kilkoma ulgami naraz
+from . import narzedzia_v116 as _v116  # noqa: E402
+
+NARZEDZIA += _v116.NARZEDZIA
+FUNKCJE.update(_v116.FUNKCJE)
+SCIEZKI_PORTALU.update(_v116.SCIEZKI_PORTALU)
+
+# ================================================================ v12.0: narzędzia 119-122, najem, PIT-38 z sum, archiwa
+from . import narzedzia_v12 as _v12  # noqa: E402
+
+NARZEDZIA += _v12.NARZEDZIA
+FUNKCJE.update(_v12.FUNKCJE)
+SCIEZKI_PORTALU.update(_v12.SCIEZKI_PORTALU)
+
+# ================================================================ v12.5: narzędzia 123-126, kryptowaluty, rzeczy, składka za rok, spadek i zachowek
+from . import narzedzia_v125 as _v125  # noqa: E402
+
+NARZEDZIA += _v125.NARZEDZIA
+FUNKCJE.update(_v125.FUNKCJE)
+SCIEZKI_PORTALU.update(_v125.SCIEZKI_PORTALU)
+
+# ================================================================ v14: narzędzia 127-128, odsetki za zwłokę i terminy 2027
+from . import narzedzia_v14 as _v14  # noqa: E402
+
+NARZEDZIA += _v14.NARZEDZIA
+FUNKCJE.update(_v14.FUNKCJE)
+SCIEZKI_PORTALU.update(_v14.SCIEZKI_PORTALU)
+
+# ================================================================ v8.2: granice między narzędziami i jednostki
+from . import wybor as _opisy_narzedzi  # noqa: E402
+
+_opisy_narzedzi.opisz(NARZEDZIA)
+_opisy_narzedzi.dopisz_jednostki(NARZEDZIA)

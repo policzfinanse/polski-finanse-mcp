@@ -1,6 +1,6 @@
 """Drabina obligacji skarbowych: stały dopływ co miesiąc z kolejnych wykupów albo kwota rozłożona na różne terminy.
 
-Wykupy liczy obligacje.py (oferta z dane/obligacje_mf_2026_12.json). Warunki dzisiejszej oferty przyjęte dla wszystkich przyszłych zakupów.
+Wykupy liczy obligacje.py (oferta z dane/obligacje_mf_2027_01.json). Warunki dzisiejszej oferty przyjęte dla wszystkich przyszłych zakupów.
 """
 from __future__ import annotations
 

@@ -315,7 +315,7 @@ def test_zwrot_pit_ze_skali_na_przelomie_progu():
 def test_ppk_w_planie():
     w = _opt(prog_pit=None, pensja_brutto=10_000)
     p = w["PPK"]
-    assert p["warto"] and p["koszt_wlasny_mies"] == pytest.approx(200 + 150 * 0.12) and p["doplata_pracodawcy_mies"] == 150
+    assert p["ppk_daje_wiecej"] and p["koszt_wlasny_mies"] == pytest.approx(200 + 150 * 0.12) and p["doplata_pracodawcy_mies"] == 150
     assert w["kolejnosc_pierwszy_rok"][0]["konto"] == "PPK"
     assert _opt(forma="jdg", prog_pit=19)["PPK"] is None
 
@@ -366,7 +366,7 @@ def test_zerwanie_zgodne_z_policz_zamiane():
     edo = next(x for x in w["ranking_nowych_serii"] if x["seria"] == "EDO")
     assert w["trzymaj_do_horyzontu_na_reke"] == pytest.approx(z["trzymaj_stara"])
     assert edo["na_reke"] == pytest.approx(z["zamien_na_nowa"])
-    assert w["werdykt"].startswith("zerwij") == (w["przewaga_zerwania_zl"] > 0.005)
+    assert ("wcześniejszy wykup" in w["werdykt"]) == (w["przewaga_zerwania_zl"] > 0.005)
 
 
 @pytest.mark.parametrize("od,do,mies", [("2026-01-31", "2026-02-28", 1), ("2026-01-31", "2026-02-27", 0), ("2024-02-29", "2025-02-28", 12),

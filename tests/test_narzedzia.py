@@ -149,7 +149,7 @@ def test_kolejnosc_limity_2027():
 # ================================================================ 4. porownaj_obligacje_skarbowe
 def test_osiem_obligacji_z_oferty_grudzien_2026():
     assert obligacje.KODY == ("OTS", "ROR", "DOR", "TOS", "COI", "EDO", "ROS", "ROD")
-    assert obligacje.OFERTA["miesiac"] == "2026-12"
+    assert obligacje.OFERTA["miesiac"] == "2027-01"
     o = {x["kod"]: x for x in obligacje.OBLIGACJE}
     assert o["EDO"]["pierwsza"] == 0.0535 and o["EDO"]["marza"] == 0.02 and o["EDO"]["oplata"] == 3
     assert o["COI"]["pierwsza"] == 0.0475 and o["COI"]["oplata"] == 2
@@ -329,5 +329,5 @@ def test_kazda_odpowiedz_ma_zrodlo_date_klauzule():
     assert set(wsady) == set(N.FUNKCJE)
     for nazwa, wsad in wsady.items():
         d = N.FUNKCJE[nazwa](wsad)
-        assert d["zrodla"] and d["stan_danych"] in ("18.12.2026", "22.12.2026", "23.12.2026") and "nie stanowią porady" in d["klauzula"], nazwa
+        assert d["zrodla"] and d["stan_danych"] in ("18.12.2026", "22.12.2026", "23.12.2026", "24.12.2026") and "nie stanowią porady" in d["klauzula"], nazwa
         json.dumps(d, ensure_ascii=False)   # da się zserializować
